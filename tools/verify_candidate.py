@@ -115,6 +115,9 @@ def verify_one(level: int, pid: int, args) -> dict:
         "device_instance_id": device_instance_id(),
         "snapshot_id": args.snapshot,
         "seed": args.seed,
+        "input_transform": args.input_transform,
+        "seed_semantics": ("official KernelBench parity: torch.manual_seed(seed) immediately before "
+                           "get_init_inputs / Model / get_inputs / ModelNew; device RNG re-seeded too"),
         "tolerance": {"atol": args.atol, "rtol": args.rtol, "max_abs_error": float("inf"),
                       "source": "pilot-compat-atol-rtol"},
         "timing_protocol": {"warmup": args.warmup, "trials": args.trials, "flush_mb": args.flush_mb,
@@ -137,13 +140,27 @@ def verify_one(level: int, pid: int, args) -> dict:
         torch.manual_seed(args.seed)
         signal.signal(signal.SIGALRM, _alarm)
         signal.alarm(args.cpu_timeout)
-        ref_model = upstream.Model(*upstream.get_init_inputs()).eval()
+        # Official KernelBench parity: set_seed(seed) immediately before EACH
+        # construction (init inputs, reference model, inputs, candidate model).
+        init_inputs = upstream.get_init_inputs()
+        torch.manual_seed(args.seed)
+        ref_model = upstream.Model(*init_inputs).eval()
+        torch.manual_seed(args.seed)
         inputs = cast_inputs(upstream.get_inputs())
+        if args.input_transform == "shift":
+            inputs = [x - 0.5 if (torch.is_tensor(x) and x.is_floating_point()) else x for x in inputs]
+        elif args.input_transform == "scale":
+            inputs = [x * 2.0 - 1.0 if (torch.is_tensor(x) and x.is_floating_point()) else x for x in inputs]
         with torch.no_grad():
             ref = ref_model(*inputs)
         signal.alarm(0)
 
-        cand_model = cand.ModelNew(*upstream.get_init_inputs()).eval().cuda()
+        torch.manual_seed(args.seed)
+        try:
+            torch.musa.manual_seed(args.seed)
+        except Exception:  # noqa: BLE001 - RNG seeding is best-effort on device
+            pass
+        cand_model = cand.ModelNew(*init_inputs).eval().cuda()
         dev_inputs = [x.cuda() if torch.is_tensor(x) else x for x in inputs]
         with torch.no_grad():
             out = cand_model(*dev_inputs)
@@ -153,6 +170,10 @@ def verify_one(level: int, pid: int, args) -> dict:
         ok, max_abs, message = run_compare(out, ref, tolerance)
         rec["max_abs_diff"] = max_abs
         rec["allclose"] = bool(ok)
+        if torch.is_tensor(out) and torch.is_tensor(ref):
+            rec["output_dtype"] = str(out.dtype).replace("torch.", "")
+            rec["ref_dtype"] = str(ref.dtype).replace("torch.", "")
+            rec["dtype_match"] = bool(out.dtype == ref.dtype)
         rec["result"] = "candidate_correctness_pass" if ok else "candidate_correctness_mismatch"
         if message:
             rec["message"] = message[:300]
@@ -217,6 +238,8 @@ def main() -> int:
     ap.add_argument("--out", required=True)
     ap.add_argument("--snapshot", default="unknown")
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--input-transform", choices=["none", "shift", "scale"], default="none",
+                    help="audit-only input transform applied to floating point inputs")
     ap.add_argument("--atol", type=float, default=1e-2)
     ap.add_argument("--rtol", type=float, default=1e-2)
     ap.add_argument("--warmup", type=int, default=3)

@@ -9,8 +9,10 @@
 - **移植状态**：`existing_reference_unverified`——文件存在不等于已验证。逐题未核 provenance、
   candidate API、correctness、编译方式与 source hash。
 - **已知缺陷**：`level1/problem_027/model_new.py` 沿用了 MUSA 自带 `torch.selu` 的缺陷
-  （正区间漏乘 `scale`，`selu(1.0)=1.0` 而 PyTorch 语义为 1.0507）。修正版在
-  `solutions/level1/problem_027/model_new.py`，实测与 `torch.selu` 逐点一致（max_abs 0.0）。
+  （正区间漏乘 `scale`，`selu(1.0)=1.0` 而 PyTorch 语义为 1.0507）；`level1/problem_033/model_new.py`
+  实现的是 training-mode 批量统计而 KernelBench 用 eval 模式。两者的修正版分别在
+  `solutions/level1/problem_027/` 与 `solutions/level1/problem_033/`，实测与参考逐点一致（max_abs 0.0）。
+  其余 98 题在 official / shift / seed1 三组输入下均与 CPU fp32 参考一致（见 `docs/L1_AUDIT.md`）。
 - **已知参考缺陷（非候选问题）**：L1 题 72 的 grouped ConvTranspose3d 历史记录显示 MUSA 参考实现
   本身有误（`deepseek_api_level1_musa_s4000_baseline/README.md`），本仓库不做改写。
 
@@ -18,7 +20,10 @@
 
 - `solutions/level1/problem_027/model_new.py`：2026-11-26 新写，按 PyTorch 精确常量实现 SELU
   两分支（`scale=1.0507009873554805`、`alpha=1.6732632423543772`），用于绕过 MUSA 平台 selu 缺陷。
-- 新实现不得复制 `level*` 旧参考；完成验证后由评测仓决定是否升级状态。
+- `solutions/level1/problem_033/model_new.py`：2026-11-26 新写，保留 `nn.BatchNorm2d` 作参数/状态载体
+  （same-seed 初始化与参考模型一致），用 MUSA kernel 实现 **eval 模式** running-stats 归一化，修正旧候选的
+  training-mode 语义错误。
+- 全量复验与体检结论见 `docs/L1_AUDIT.md`；新实现不得复制 `level*` 旧参考；完成验证后由评测仓决定是否升级状态。
 
 ## 3. 证据边界
 

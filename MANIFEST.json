@@ -1,13 +1,13 @@
 {
  "schema": "kb_musa_kernels/1.0.0",
- "generated_at": "2026-11-26T21:11:34+0800",
+ "generated_at": "2026-11-26T23:23:29+0800",
  "note": "Kernel candidates only; upstream KernelBench problem files are NOT redistributed here. Candidate-correctness pass does not imply ported_verified.",
  "counts": {
-  "kernels": 108,
+  "kernels": 109,
   "by_group": {
    "level1": 100,
    "level3": 7,
-   "solutions/level1": 1
+   "solutions/level1": 2
   }
  },
  "kernels": [
@@ -352,6 +352,16 @@
    "provenance": "legacy_reference_deepseek_api"
   },
   {
+   "group": "solutions/level1",
+   "level": 1,
+   "problem_id": 33,
+   "path": "solutions/level1/problem_033/model_new.py",
+   "sha256": "73e7aee3603c1d2ae4b907da5d03a141e7069d2e2da22561ebdca2d60c3a9642",
+   "bytes": 2852,
+   "implementation_kind": "library_dispatch",
+   "provenance": "kb_solution"
+  },
+  {
    "group": "level1",
    "level": 1,
    "problem_id": 34,
@@ -518,7 +528,7 @@
    "path": "level1/problem_050/model_new.py",
    "sha256": "01e378ce7144831702a0339dce647609b0083851b175bfc79b9ca44643480aa2",
    "bytes": 6433,
-   "implementation_kind": "musa_extension",
+   "implementation_kind": "library_dispatch",
    "provenance": "legacy_reference_deepseek_api"
   },
   {
@@ -558,7 +568,7 @@
    "path": "level1/problem_054/model_new.py",
    "sha256": "c34d86fda2a06f5e33037882cfc2f335e7877a852abf5205f410d816fb121a78",
    "bytes": 8158,
-   "implementation_kind": "musa_extension",
+   "implementation_kind": "library_dispatch",
    "provenance": "legacy_reference_deepseek_api"
   },
   {
@@ -568,7 +578,7 @@
    "path": "level1/problem_055/model_new.py",
    "sha256": "1f87b9644ff7603d14ae6ba0bb34dd94c3b693abac09753409a8bd3b72576fad",
    "bytes": 7101,
-   "implementation_kind": "musa_extension",
+   "implementation_kind": "library_dispatch",
    "provenance": "legacy_reference_deepseek_api"
   },
   {
@@ -578,7 +588,7 @@
    "path": "level1/problem_056/model_new.py",
    "sha256": "f924b2666adf6a53cd1b61716d48bad03fcdfe4e77337dcf63b08c0b0c31642c",
    "bytes": 7109,
-   "implementation_kind": "musa_extension",
+   "implementation_kind": "library_dispatch",
    "provenance": "legacy_reference_deepseek_api"
   },
   {
@@ -588,7 +598,7 @@
    "path": "level1/problem_057/model_new.py",
    "sha256": "b4e9b0fa90e8d40dcdfbb80a61fbcb4e853de2f7c42458e86c79381cd6787b45",
    "bytes": 8066,
-   "implementation_kind": "musa_extension",
+   "implementation_kind": "library_dispatch",
    "provenance": "legacy_reference_deepseek_api"
   },
   {
@@ -598,7 +608,7 @@
    "path": "level1/problem_058/model_new.py",
    "sha256": "5e03b940a44d2fb3efaf642669f8f421dba36d82b64f71b89def5ab9cbe11cdd",
    "bytes": 9585,
-   "implementation_kind": "musa_extension",
+   "implementation_kind": "library_dispatch",
    "provenance": "legacy_reference_deepseek_api"
   },
   {
@@ -608,7 +618,7 @@
    "path": "level1/problem_059/model_new.py",
    "sha256": "423479bbdff30cbaa067c941fb9388d85c72ebb209c89eff8dc76b6f102d2b0e",
    "bytes": 8148,
-   "implementation_kind": "musa_extension",
+   "implementation_kind": "library_dispatch",
    "provenance": "legacy_reference_deepseek_api"
   },
   {
@@ -618,7 +628,7 @@
    "path": "level1/problem_060/model_new.py",
    "sha256": "7da7dcf43ff384cf3aa6b0724e2a881720c12daba09db88867294a02898d39c2",
    "bytes": 8132,
-   "implementation_kind": "musa_extension",
+   "implementation_kind": "library_dispatch",
    "provenance": "legacy_reference_deepseek_api"
   },
   {
@@ -628,7 +638,7 @@
    "path": "level1/problem_061/model_new.py",
    "sha256": "1c5f5f4092613d6642f27f20050c72222947d9da90af3b475e0e39569b4d6e5f",
    "bytes": 9519,
-   "implementation_kind": "musa_extension",
+   "implementation_kind": "library_dispatch",
    "provenance": "legacy_reference_deepseek_api"
   },
   {
@@ -638,7 +648,7 @@
    "path": "level1/problem_062/model_new.py",
    "sha256": "c994e93bd36a91bc80a6f3b2f9ef1018ca115842774e65f1e86953d30ec46acc",
    "bytes": 7109,
-   "implementation_kind": "musa_extension",
+   "implementation_kind": "library_dispatch",
    "provenance": "legacy_reference_deepseek_api"
   },
   {
@@ -648,7 +658,7 @@
    "path": "level1/problem_063/model_new.py",
    "sha256": "25d06b16b8abf486a326f4037bda50200b54ee404b9a58f4fd7159103f8ec74b",
    "bytes": 9305,
-   "implementation_kind": "musa_extension",
+   "implementation_kind": "library_dispatch",
    "provenance": "legacy_reference_deepseek_api"
   },
   {
@@ -658,7 +668,7 @@
    "path": "level1/problem_064/model_new.py",
    "sha256": "b93bbda80034f7f7a67d0ad2b3ab7cd921da28028a4bf6296ff3dd99acc566b8",
    "bytes": 6168,
-   "implementation_kind": "musa_extension",
+   "implementation_kind": "library_dispatch",
    "provenance": "legacy_reference_deepseek_api"
   },
   {
@@ -668,7 +678,7 @@
    "path": "level1/problem_065/model_new.py",
    "sha256": "87d7525b5369d270fd669c8b06b98de71f0ca0013c01b0b78a9bf8f9e2c5abc6",
    "bytes": 8013,
-   "implementation_kind": "musa_extension",
+   "implementation_kind": "library_dispatch",
    "provenance": "legacy_reference_deepseek_api"
   },
   {
@@ -678,7 +688,7 @@
    "path": "level1/problem_066/model_new.py",
    "sha256": "d611aa2fe557cbe344a5504014aab37a9c507f82f5f21d15f0087ea7d414e773",
    "bytes": 8162,
-   "implementation_kind": "musa_extension",
+   "implementation_kind": "library_dispatch",
    "provenance": "legacy_reference_deepseek_api"
   },
   {
@@ -688,7 +698,7 @@
    "path": "level1/problem_067/model_new.py",
    "sha256": "2d9329af1add11d95694ae54a383745bd62480de09c7ed559edc961e40673cdb",
    "bytes": 5876,
-   "implementation_kind": "musa_extension",
+   "implementation_kind": "library_dispatch",
    "provenance": "legacy_reference_deepseek_api"
   },
   {
@@ -698,7 +708,7 @@
    "path": "level1/problem_068/model_new.py",
    "sha256": "4798ccd0326f094b178342d3f64acdbcae5f0a3f51302396fdccdc4e8c670b51",
    "bytes": 9515,
-   "implementation_kind": "musa_extension",
+   "implementation_kind": "library_dispatch",
    "provenance": "legacy_reference_deepseek_api"
   },
   {
@@ -708,7 +718,7 @@
    "path": "level1/problem_069/model_new.py",
    "sha256": "782420161aaeb217e311b2492a011c30624664e8ff48416686bb44e7915dd57c",
    "bytes": 8071,
-   "implementation_kind": "musa_extension",
+   "implementation_kind": "library_dispatch",
    "provenance": "legacy_reference_deepseek_api"
   },
   {
@@ -718,7 +728,7 @@
    "path": "level1/problem_070/model_new.py",
    "sha256": "8875783a62726b7a42796e78477b0e94c7998fc885bb330e338bc27870553afb",
    "bytes": 9557,
-   "implementation_kind": "musa_extension",
+   "implementation_kind": "library_dispatch",
    "provenance": "legacy_reference_deepseek_api"
   },
   {
@@ -728,7 +738,7 @@
    "path": "level1/problem_071/model_new.py",
    "sha256": "0ee2bc21705c63738dd440ef6e1a362db5ba538f40e3f831c443606e0abee070",
    "bytes": 8013,
-   "implementation_kind": "musa_extension",
+   "implementation_kind": "library_dispatch",
    "provenance": "legacy_reference_deepseek_api"
   },
   {
@@ -738,7 +748,7 @@
    "path": "level1/problem_072/model_new.py",
    "sha256": "ec6a3afc66b191137d6d9414971f0b7b131ca8f4caa485e10de1a755aaaa4ec3",
    "bytes": 9515,
-   "implementation_kind": "musa_extension",
+   "implementation_kind": "library_dispatch",
    "provenance": "legacy_reference_deepseek_api"
   },
   {
@@ -748,7 +758,7 @@
    "path": "level1/problem_073/model_new.py",
    "sha256": "b96de1c8d8c562ce06d10d761cf50d795aaf6be5cad920a225ab291595ebfaa7",
    "bytes": 9475,
-   "implementation_kind": "musa_extension",
+   "implementation_kind": "library_dispatch",
    "provenance": "legacy_reference_deepseek_api"
   },
   {
@@ -758,7 +768,7 @@
    "path": "level1/problem_074/model_new.py",
    "sha256": "63d793515001fe06a2f0330416ebd9f84e6bc3d353858ea074d485bb965f4e15",
    "bytes": 6061,
-   "implementation_kind": "musa_extension",
+   "implementation_kind": "library_dispatch",
    "provenance": "legacy_reference_deepseek_api"
   },
   {
@@ -768,7 +778,7 @@
    "path": "level1/problem_075/model_new.py",
    "sha256": "0c3fa93d53513e194fa623e832249d8447fbd08fefd84be1149137231d4cacf3",
    "bytes": 8004,
-   "implementation_kind": "musa_extension",
+   "implementation_kind": "library_dispatch",
    "provenance": "legacy_reference_deepseek_api"
   },
   {
@@ -778,7 +788,7 @@
    "path": "level1/problem_076/model_new.py",
    "sha256": "6f0fc115d5c7fa4bc2122bab17390b3b259bc242746288564999b55f318e1d84",
    "bytes": 7972,
-   "implementation_kind": "musa_extension",
+   "implementation_kind": "library_dispatch",
    "provenance": "legacy_reference_deepseek_api"
   },
   {
@@ -788,7 +798,7 @@
    "path": "level1/problem_077/model_new.py",
    "sha256": "36b822b4cbb00149f226caff1367d5a57e8c22b2ca6719572f2a06347d1491b1",
    "bytes": 9465,
-   "implementation_kind": "musa_extension",
+   "implementation_kind": "library_dispatch",
    "provenance": "legacy_reference_deepseek_api"
   },
   {
@@ -798,7 +808,7 @@
    "path": "level1/problem_078/model_new.py",
    "sha256": "b53a36f64d9429823f8f5c1212f7f836029d3e6317477b008d4f7c61980db8b0",
    "bytes": 7931,
-   "implementation_kind": "musa_extension",
+   "implementation_kind": "library_dispatch",
    "provenance": "legacy_reference_deepseek_api"
   },
   {
@@ -808,7 +818,7 @@
    "path": "level1/problem_079/model_new.py",
    "sha256": "e6cfb3e05346a515f22fd2a8b1b0272a724fcd985b0c891d094c9b9f5c5e513b",
    "bytes": 6061,
-   "implementation_kind": "musa_extension",
+   "implementation_kind": "library_dispatch",
    "provenance": "legacy_reference_deepseek_api"
   },
   {
@@ -818,7 +828,7 @@
    "path": "level1/problem_080/model_new.py",
    "sha256": "6dcaf00954da92da45cd59cb071a1c8e7aac786b42ffae609f685a726122d6b6",
    "bytes": 7050,
-   "implementation_kind": "musa_extension",
+   "implementation_kind": "library_dispatch",
    "provenance": "legacy_reference_deepseek_api"
   },
   {
@@ -828,7 +838,7 @@
    "path": "level1/problem_081/model_new.py",
    "sha256": "d4f5a5b0603a222833f30e9cb268ca8379a194e4a7f73100d7a837fb581016f5",
    "bytes": 7959,
-   "implementation_kind": "musa_extension",
+   "implementation_kind": "library_dispatch",
    "provenance": "legacy_reference_deepseek_api"
   },
   {
@@ -838,7 +848,7 @@
    "path": "level1/problem_082/model_new.py",
    "sha256": "c8f47206ea25c4fc4f0b0ce4c87372e139487b89bf8787c1699316574e4d750b",
    "bytes": 6980,
-   "implementation_kind": "musa_extension",
+   "implementation_kind": "library_dispatch",
    "provenance": "legacy_reference_deepseek_api"
   },
   {
@@ -848,7 +858,7 @@
    "path": "level1/problem_083/model_new.py",
    "sha256": "70d01a23d50ceb1826f0ccfa38f5ebbb5f9d19a20b241a572434a4fa5bdcf5fd",
    "bytes": 7055,
-   "implementation_kind": "musa_extension",
+   "implementation_kind": "library_dispatch",
    "provenance": "legacy_reference_deepseek_api"
   },
   {
@@ -858,7 +868,7 @@
    "path": "level1/problem_084/model_new.py",
    "sha256": "64c864b3464ff5de8c99587f5777e3c8d179b454af716b9d5febc3418f2f21dd",
    "bytes": 7035,
-   "implementation_kind": "musa_extension",
+   "implementation_kind": "library_dispatch",
    "provenance": "legacy_reference_deepseek_api"
   },
   {
@@ -868,7 +878,7 @@
    "path": "level1/problem_085/model_new.py",
    "sha256": "f580af859626a70dd15a3ad39c446a0443c2f5e24f786e4fad5bf01b20e4be9e",
    "bytes": 7274,
-   "implementation_kind": "musa_extension",
+   "implementation_kind": "library_dispatch",
    "provenance": "legacy_reference_deepseek_api"
   },
   {
@@ -878,7 +888,7 @@
    "path": "level1/problem_086/model_new.py",
    "sha256": "39f54bc28c6daa2349fd3007e471680b4c478188fdca7a0333fb6807a58f3854",
    "bytes": 7581,
-   "implementation_kind": "musa_extension",
+   "implementation_kind": "library_dispatch",
    "provenance": "legacy_reference_deepseek_api"
   },
   {
@@ -888,7 +898,7 @@
    "path": "level1/problem_087/model_new.py",
    "sha256": "9b41ef03ebed2c365b8c3be39bc8f6af443a6b598f29011ba44459841deaa0bd",
    "bytes": 9094,
-   "implementation_kind": "musa_extension",
+   "implementation_kind": "library_dispatch",
    "provenance": "legacy_reference_deepseek_api"
   },
   {
@@ -1028,7 +1038,7 @@
    "path": "level3/problem_028/model_new.py",
    "sha256": "c358cafbce72cc51a16196105977ff7e9bc2d9a916d2a14102f902fcfaf02949",
    "bytes": 9636,
-   "implementation_kind": "musa_extension",
+   "implementation_kind": "library_dispatch",
    "provenance": "legacy_reference_deepseek_api"
   },
   {
@@ -1038,7 +1048,7 @@
    "path": "level3/problem_030/model_new.py",
    "sha256": "0793d522d2f9afde82f31750d7f7b123b657beb16ecad7231c122446bea90722",
    "bytes": 31313,
-   "implementation_kind": "musa_extension",
+   "implementation_kind": "library_dispatch",
    "provenance": "legacy_reference_deepseek_api"
   },
   {
@@ -1048,7 +1058,7 @@
    "path": "level3/problem_031/model_new.py",
    "sha256": "137264ba8e5bcc5a6bae9802151e0b9e73f46a82430c1bcdff93b1a11a004ec4",
    "bytes": 8445,
-   "implementation_kind": "musa_extension",
+   "implementation_kind": "library_dispatch",
    "provenance": "legacy_reference_deepseek_api"
   },
   {
@@ -1058,7 +1068,7 @@
    "path": "level3/problem_032/model_new.py",
    "sha256": "aa8493168fbd2817224a74dd5a1afa7670d72c31914a4cae48b4e307f7ea2e5e",
    "bytes": 8951,
-   "implementation_kind": "musa_extension",
+   "implementation_kind": "library_dispatch",
    "provenance": "legacy_reference_deepseek_api"
   },
   {
@@ -1068,7 +1078,7 @@
    "path": "level3/problem_043/model_new.py",
    "sha256": "a7491799a075d232ff203cea1c322805f557a9c4aac39c83723e747334c968d0",
    "bytes": 13618,
-   "implementation_kind": "musa_extension",
+   "implementation_kind": "library_dispatch",
    "provenance": "legacy_reference_deepseek_api"
   },
   {
@@ -1078,7 +1088,7 @@
    "path": "level3/problem_044/model_new.py",
    "sha256": "fd0f17b27a1916b69e604974595c4df2a238800e9eb786c264f938d1e9be348c",
    "bytes": 13346,
-   "implementation_kind": "musa_extension",
+   "implementation_kind": "library_dispatch",
    "provenance": "legacy_reference_deepseek_api"
   },
   {
@@ -1088,7 +1098,7 @@
    "path": "level3/problem_050/model_new.py",
    "sha256": "cedefc31d951ae056ba43d1e00b7d19ae01882eb946e5b907864e1cc5b5e9d4e",
    "bytes": 12149,
-   "implementation_kind": "musa_extension",
+   "implementation_kind": "library_dispatch",
    "provenance": "legacy_reference_deepseek_api"
   }
  ]

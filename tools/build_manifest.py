@@ -16,6 +16,7 @@ It never writes outside ``--root`` and never contacts the network.
 from __future__ import annotations
 
 import argparse
+import ast
 import glob
 import hashlib
 import json
@@ -47,6 +48,50 @@ def atomic_write(path: str, payload: dict) -> None:
     os.replace(tmp, path)
 
 
+def classify_implementation(path: str) -> str:
+    """Heuristic implementation kind: musa_extension / library_dispatch / torch_composition."""
+    try:
+        with open(path, encoding="utf-8") as fh:
+            tree = ast.parse(fh.read())
+    except Exception:  # noqa: BLE001
+        return "unknown"
+    ext_names = set()
+    for node in tree.body:
+        if isinstance(node, ast.Assign) and len(node.targets) == 1 and isinstance(node.targets[0], ast.Name):
+            value = node.value
+            if isinstance(value, ast.Call) and isinstance(value.func, ast.Name) and value.func.id == "load_inline":
+                ext_names.add(node.targets[0].id)
+    model_new = next((n for n in tree.body if isinstance(n, ast.ClassDef) and n.name == "ModelNew"), None)
+    if model_new is None:
+        return "unknown"
+    ext_used, library = False, False
+    for item in model_new.body:
+        if not isinstance(item, ast.FunctionDef):
+            continue
+        for node in ast.walk(item):
+            if isinstance(node, ast.Assign) and len(node.targets) == 1 and isinstance(node.targets[0], ast.Attribute):
+                target = node.targets[0]
+                if isinstance(target.value, ast.Name) and target.value.id == "self":
+                    value = node.value
+                    if isinstance(value, ast.Call) and isinstance(value.func, ast.Attribute) \
+                            and isinstance(value.func.value, ast.Name) and value.func.value.id == "nn":
+                        library = True
+                    if isinstance(value, ast.Name) and value.id in ext_names:
+                        ext_used = True
+            if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute):
+                func = node.func
+                if isinstance(func.value, ast.Name) and func.value.id in ext_names:
+                    ext_used = True
+                if isinstance(func.value, ast.Attribute) and isinstance(func.value.value, ast.Name) \
+                        and func.value.value.id == "self" and func.value.attr in ext_names:
+                    ext_used = True
+    if library:
+        return "library_dispatch"
+    if ext_used:
+        return "musa_extension"
+    return "torch_composition"
+
+
 def collect_kernels(root: str) -> list[dict]:
     kernels = []
     for group, level, provenance in GROUPS:
@@ -60,7 +105,7 @@ def collect_kernels(root: str) -> list[dict]:
                 "path": rel,
                 "sha256": sha256_file(path),
                 "bytes": os.path.getsize(path),
-                "implementation_kind": "musa_extension",
+                "implementation_kind": classify_implementation(path),
                 "provenance": provenance,
             })
     kernels.sort(key=lambda k: (k["level"], k["problem_id"], k["group"]))

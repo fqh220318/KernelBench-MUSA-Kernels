@@ -26,8 +26,10 @@ import time
 SCHEMA = "kb_musa_kernels/1.0.0"
 VSCHEMA = "kb_musa_kernels_verification/1.0.0"
 GROUPS = (("level1", 1, "legacy_reference_deepseek_api"),
+          ("level2", 2, "kb_l2_port_library"),
           ("level3", 3, "legacy_reference_deepseek_api"),
           ("solutions/level1", 1, "kb_solution"),
+          ("solutions/level2_fused", 2, "kb_l2_port_fused"),
           ("solutions/level3", 3, "kb_solution"))
 
 
@@ -85,6 +87,8 @@ def classify_implementation(path: str) -> str:
                 if isinstance(func.value, ast.Attribute) and isinstance(func.value.value, ast.Name) \
                         and func.value.value.id == "self" and func.value.attr in ext_names:
                     ext_used = True
+    if ext_used and library:
+        return "hybrid_kernel_library"
     if library:
         return "library_dispatch"
     if ext_used:
@@ -98,6 +102,10 @@ def collect_kernels(root: str) -> list[dict]:
         for path in sorted(glob.glob(os.path.join(root, group, "problem_*", "model_new.py"))):
             rel = os.path.relpath(path, root).replace(os.sep, "/")
             pid = int(os.path.basename(os.path.dirname(path)).split("_")[1])
+            text = open(path, encoding="utf-8").read()
+            prov = provenance
+            if group == "level2" and "load_inline(" in text:
+                prov = "kb_l2_port_fused"
             kernels.append({
                 "group": group,
                 "level": level,
@@ -106,7 +114,7 @@ def collect_kernels(root: str) -> list[dict]:
                 "sha256": sha256_file(path),
                 "bytes": os.path.getsize(path),
                 "implementation_kind": classify_implementation(path),
-                "provenance": provenance,
+                "provenance": prov,
             })
     kernels.sort(key=lambda k: (k["level"], k["problem_id"], k["group"]))
     return kernels

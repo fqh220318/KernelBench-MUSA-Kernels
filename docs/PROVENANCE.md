@@ -16,6 +16,17 @@
 - **已知参考缺陷（非候选问题）**：L1 题 72 的 grouped ConvTranspose3d 历史记录显示 MUSA 参考实现
   本身有误（`deepseek_api_level1_musa_s4000_baseline/README.md`），本仓库不做改写。
 
+## 1b. `level2/`（2026-11-26/27 第一轮 L2 MUSA 化）
+
+- 100 题，全部由 `gen_l2_candidates.py` 自动生成：
+  - **92 题 library_dispatch**：忠实复制上游 `Model` 并重命名为 `ModelNew`，经 torch_musa 库路径运行（无自定义 kernel）；
+  - **8 题 hybrid_kernel_library**（题 4、16、22、29、35、47、87、94）：重算子走库，连续 elementwise 链
+    （含 mish）编译为自定义 MUSA kernel，用于绕过 `aten::mish.out` 平台缺口。
+- 结果：100/100 与 CPU fp32 参考一致；A 基线 92 pass / 8 blocked（mish），B 救援 8/8 pass。
+- 生成器与复核细节见 `docs/L2_AUDIT.md`；`gen_report_library_arm.json` / `gen_report_fused_arm.json`
+  记录每题策略与来源。
+- 各题 `model_new.py` 为该题**当前最优通过实现**（A 或 B）；A 基线与 B 救援的原始记录都在私有 evidence 中。
+
 ## 2. `solutions/`（新实现）
 
 - `solutions/level1/problem_027/model_new.py`：2026-11-26 新写，按 PyTorch 精确常量实现 SELU

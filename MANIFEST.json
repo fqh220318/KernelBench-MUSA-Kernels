@@ -1,0 +1,1095 @@
+{
+ "schema": "kb_musa_kernels/1.0.0",
+ "generated_at": "2026-11-26T21:11:34+0800",
+ "note": "Kernel candidates only; upstream KernelBench problem files are NOT redistributed here. Candidate-correctness pass does not imply ported_verified.",
+ "counts": {
+  "kernels": 108,
+  "by_group": {
+   "level1": 100,
+   "level3": 7,
+   "solutions/level1": 1
+  }
+ },
+ "kernels": [
+  {
+   "group": "level1",
+   "level": 1,
+   "problem_id": 1,
+   "path": "level1/problem_001/model_new.py",
+   "sha256": "c2fc7a36ae918157d101f5946e66bc4dfd30f242a8195c108fb7758e96e33829",
+   "bytes": 3035,
+   "implementation_kind": "musa_extension",
+   "provenance": "legacy_reference_deepseek_api"
+  },
+  {
+   "group": "level1",
+   "level": 1,
+   "problem_id": 2,
+   "path": "level1/problem_002/model_new.py",
+   "sha256": "ab8106ce0c2d22797d3b606acaab55526be5203b085fd5c67a0191bb3bde0519",
+   "bytes": 4596,
+   "implementation_kind": "musa_extension",
+   "provenance": "legacy_reference_deepseek_api"
+  },
+  {
+   "group": "level1",
+   "level": 1,
+   "problem_id": 3,
+   "path": "level1/problem_003/model_new.py",
+   "sha256": "5a595644fed39352f0ccbaffb2a22fb4e3429de92be5c7f611f1b04576571266",
+   "bytes": 3698,
+   "implementation_kind": "musa_extension",
+   "provenance": "legacy_reference_deepseek_api"
+  },
+  {
+   "group": "level1",
+   "level": 1,
+   "problem_id": 4,
+   "path": "level1/problem_004/model_new.py",
+   "sha256": "4874cbb705468a41cc9e84e72810a12710480c8ae58acc24bd8e9af4abd12c95",
+   "bytes": 3028,
+   "implementation_kind": "musa_extension",
+   "provenance": "legacy_reference_deepseek_api"
+  },
+  {
+   "group": "level1",
+   "level": 1,
+   "problem_id": 5,
+   "path": "level1/problem_005/model_new.py",
+   "sha256": "adb5e58803d7bbd0ab3c79eb82d721a666c647996fed75620f41692b4d7612fc",
+   "bytes": 1857,
+   "implementation_kind": "musa_extension",
+   "provenance": "legacy_reference_deepseek_api"
+  },
+  {
+   "group": "level1",
+   "level": 1,
+   "problem_id": 6,
+   "path": "level1/problem_006/model_new.py",
+   "sha256": "6cc5708c455e57dd83bbfb790ffab54b154d220655bce48ff1fe42fa958f408c",
+   "bytes": 4586,
+   "implementation_kind": "musa_extension",
+   "provenance": "legacy_reference_deepseek_api"
+  },
+  {
+   "group": "level1",
+   "level": 1,
+   "problem_id": 7,
+   "path": "level1/problem_007/model_new.py",
+   "sha256": "b610fc9bb5adaf2b73e43dfbb12464ff516a59290e2dfb4e9903d30850b1630e",
+   "bytes": 4586,
+   "implementation_kind": "musa_extension",
+   "provenance": "legacy_reference_deepseek_api"
+  },
+  {
+   "group": "level1",
+   "level": 1,
+   "problem_id": 8,
+   "path": "level1/problem_008/model_new.py",
+   "sha256": "390892b1f66ea74b8e8a5bde1758bedf91edce2fe06b4ccef35f4d97116e7c9f",
+   "bytes": 4606,
+   "implementation_kind": "musa_extension",
+   "provenance": "legacy_reference_deepseek_api"
+  },
+  {
+   "group": "level1",
+   "level": 1,
+   "problem_id": 9,
+   "path": "level1/problem_009/model_new.py",
+   "sha256": "47134bc396b454a23e30bace85424fd4666fb3194a331d459078c1957cea8b29",
+   "bytes": 4626,
+   "implementation_kind": "musa_extension",
+   "provenance": "legacy_reference_deepseek_api"
+  },
+  {
+   "group": "level1",
+   "level": 1,
+   "problem_id": 10,
+   "path": "level1/problem_010/model_new.py",
+   "sha256": "8a09623724583b5931a40b9fa49041b72cc60f702abf32d432c57dca395b4700",
+   "bytes": 4831,
+   "implementation_kind": "musa_extension",
+   "provenance": "legacy_reference_deepseek_api"
+  },
+  {
+   "group": "level1",
+   "level": 1,
+   "problem_id": 11,
+   "path": "level1/problem_011/model_new.py",
+   "sha256": "707d98878b139b2ffad116c3a85370719665577a63006de328fab7bee0d1082f",
+   "bytes": 2139,
+   "implementation_kind": "musa_extension",
+   "provenance": "legacy_reference_deepseek_api"
+  },
+  {
+   "group": "level1",
+   "level": 1,
+   "problem_id": 12,
+   "path": "level1/problem_012/model_new.py",
+   "sha256": "d223c8eb6196a8a6304b93c6807d3b27723240cf520daffd9c3e764ca2738321",
+   "bytes": 1600,
+   "implementation_kind": "musa_extension",
+   "provenance": "legacy_reference_deepseek_api"
+  },
+  {
+   "group": "level1",
+   "level": 1,
+   "problem_id": 13,
+   "path": "level1/problem_013/model_new.py",
+   "sha256": "1cf88120b651e43f37ccea465d50ef62f6d5797ada2059bf1c7db2a8bcf8246f",
+   "bytes": 4607,
+   "implementation_kind": "musa_extension",
+   "provenance": "legacy_reference_deepseek_api"
+  },
+  {
+   "group": "level1",
+   "level": 1,
+   "problem_id": 14,
+   "path": "level1/problem_014/model_new.py",
+   "sha256": "4427faa2f7dfc06d9ee4fdd3a83c58e27e81bfca4dceb85d900e655cf10f0faf",
+   "bytes": 4690,
+   "implementation_kind": "musa_extension",
+   "provenance": "legacy_reference_deepseek_api"
+  },
+  {
+   "group": "level1",
+   "level": 1,
+   "problem_id": 15,
+   "path": "level1/problem_015/model_new.py",
+   "sha256": "ee31d43def41d87115c7cb9e677102c84a8b7eaf5f181d6faac59d8107c0f8f2",
+   "bytes": 4690,
+   "implementation_kind": "musa_extension",
+   "provenance": "legacy_reference_deepseek_api"
+  },
+  {
+   "group": "level1",
+   "level": 1,
+   "problem_id": 16,
+   "path": "level1/problem_016/model_new.py",
+   "sha256": "2f05fbbf02f3d7635aba76270e7deca99cd685d9483088a3290656d36c855be2",
+   "bytes": 4686,
+   "implementation_kind": "musa_extension",
+   "provenance": "legacy_reference_deepseek_api"
+  },
+  {
+   "group": "level1",
+   "level": 1,
+   "problem_id": 17,
+   "path": "level1/problem_017/model_new.py",
+   "sha256": "ed1f18fa690da5643d783ae57e3550dfb574e4f04814c9cb013cfd8519b425b2",
+   "bytes": 4686,
+   "implementation_kind": "musa_extension",
+   "provenance": "legacy_reference_deepseek_api"
+  },
+  {
+   "group": "level1",
+   "level": 1,
+   "problem_id": 18,
+   "path": "level1/problem_018/model_new.py",
+   "sha256": "1a1064c1798c3055fbe5e341511c8545ca3abbed5dea6a76d7d67d023acbcdf1",
+   "bytes": 4787,
+   "implementation_kind": "musa_extension",
+   "provenance": "legacy_reference_deepseek_api"
+  },
+  {
+   "group": "level1",
+   "level": 1,
+   "problem_id": 19,
+   "path": "level1/problem_019/model_new.py",
+   "sha256": "c8555f5b06d02bcad4267e561e715926e3d64ce96605d31af8c1c19b558529ae",
+   "bytes": 1712,
+   "implementation_kind": "musa_extension",
+   "provenance": "legacy_reference_deepseek_api"
+  },
+  {
+   "group": "level1",
+   "level": 1,
+   "problem_id": 20,
+   "path": "level1/problem_020/model_new.py",
+   "sha256": "340c918b434cca4bcfd62701f95d8d8567f5ac1b57b34f2e5c560e6bbea65bcd",
+   "bytes": 2106,
+   "implementation_kind": "musa_extension",
+   "provenance": "legacy_reference_deepseek_api"
+  },
+  {
+   "group": "level1",
+   "level": 1,
+   "problem_id": 21,
+   "path": "level1/problem_021/model_new.py",
+   "sha256": "67e9451b52a43d7ba3bab61571ad2a9c408772bee87aa0ff84b4e437cafd6253",
+   "bytes": 1922,
+   "implementation_kind": "musa_extension",
+   "provenance": "legacy_reference_deepseek_api"
+  },
+  {
+   "group": "level1",
+   "level": 1,
+   "problem_id": 22,
+   "path": "level1/problem_022/model_new.py",
+   "sha256": "a8fd1c47e8e8ecaf1d37944bfd6e933be9d384e0c48bc629a6f626d685f5219d",
+   "bytes": 1706,
+   "implementation_kind": "musa_extension",
+   "provenance": "legacy_reference_deepseek_api"
+  },
+  {
+   "group": "level1",
+   "level": 1,
+   "problem_id": 23,
+   "path": "level1/problem_023/model_new.py",
+   "sha256": "22bb01a42ba35fb3631f43b60c6d9f0e4b91e3c164ae3688484225fb01e03007",
+   "bytes": 3313,
+   "implementation_kind": "musa_extension",
+   "provenance": "legacy_reference_deepseek_api"
+  },
+  {
+   "group": "level1",
+   "level": 1,
+   "problem_id": 24,
+   "path": "level1/problem_024/model_new.py",
+   "sha256": "b2b76adaad1e46d1f746ac41ace03b33078d4918cf3d2c8e41349235cdfc4703",
+   "bytes": 3398,
+   "implementation_kind": "musa_extension",
+   "provenance": "legacy_reference_deepseek_api"
+  },
+  {
+   "group": "level1",
+   "level": 1,
+   "problem_id": 25,
+   "path": "level1/problem_025/model_new.py",
+   "sha256": "63d606366a3e5bd61fac3565f270666f36e59980401ceb80cbbfb5846cd426ba",
+   "bytes": 1963,
+   "implementation_kind": "musa_extension",
+   "provenance": "legacy_reference_deepseek_api"
+  },
+  {
+   "group": "level1",
+   "level": 1,
+   "problem_id": 26,
+   "path": "level1/problem_026/model_new.py",
+   "sha256": "c617ca6b268cad6705161be0d576617ee98ce173625ab638756aa0b029a9cef1",
+   "bytes": 1826,
+   "implementation_kind": "musa_extension",
+   "provenance": "legacy_reference_deepseek_api"
+  },
+  {
+   "group": "level1",
+   "level": 1,
+   "problem_id": 27,
+   "path": "level1/problem_027/model_new.py",
+   "sha256": "88d165946d7e2f83db0b63fd6c0af1bfc56cce5ade0255f2c162d3ce916534b3",
+   "bytes": 1171,
+   "implementation_kind": "musa_extension",
+   "provenance": "legacy_reference_deepseek_api"
+  },
+  {
+   "group": "solutions/level1",
+   "level": 1,
+   "problem_id": 27,
+   "path": "solutions/level1/problem_027/model_new.py",
+   "sha256": "e798c9894eda3dec88491ac915f1fee2e5acae040926d553e05442aac0e1e2b0",
+   "bytes": 1840,
+   "implementation_kind": "musa_extension",
+   "provenance": "kb_solution"
+  },
+  {
+   "group": "level1",
+   "level": 1,
+   "problem_id": 28,
+   "path": "level1/problem_028/model_new.py",
+   "sha256": "ab881231112f8cccd2a8fa74c789fc733059237b5b038f893506c4860bbfbfa4",
+   "bytes": 1918,
+   "implementation_kind": "musa_extension",
+   "provenance": "legacy_reference_deepseek_api"
+  },
+  {
+   "group": "level1",
+   "level": 1,
+   "problem_id": 29,
+   "path": "level1/problem_029/model_new.py",
+   "sha256": "fa332dc7a9de16dd71c2922fbd170f4e5ee8a7fe165630907e4f0441a59545b9",
+   "bytes": 2009,
+   "implementation_kind": "musa_extension",
+   "provenance": "legacy_reference_deepseek_api"
+  },
+  {
+   "group": "level1",
+   "level": 1,
+   "problem_id": 30,
+   "path": "level1/problem_030/model_new.py",
+   "sha256": "8b5eba4e16007f816a43154c807668be8e321ae116614a02e99ccd7576c4089d",
+   "bytes": 1125,
+   "implementation_kind": "musa_extension",
+   "provenance": "legacy_reference_deepseek_api"
+  },
+  {
+   "group": "level1",
+   "level": 1,
+   "problem_id": 31,
+   "path": "level1/problem_031/model_new.py",
+   "sha256": "8306ff1df2471edcdd4f39e9aa76b48568cc8e035b10f13171d46c3a00bbbe6d",
+   "bytes": 1942,
+   "implementation_kind": "musa_extension",
+   "provenance": "legacy_reference_deepseek_api"
+  },
+  {
+   "group": "level1",
+   "level": 1,
+   "problem_id": 32,
+   "path": "level1/problem_032/model_new.py",
+   "sha256": "9e33c985eee2767a747ac298d1c980f92d21f9b0e3be2edb99604e6660b6014f",
+   "bytes": 1796,
+   "implementation_kind": "musa_extension",
+   "provenance": "legacy_reference_deepseek_api"
+  },
+  {
+   "group": "level1",
+   "level": 1,
+   "problem_id": 33,
+   "path": "level1/problem_033/model_new.py",
+   "sha256": "93af2a280aa13d70b38847c6308c9fde0d52e4a80d239ef6c320a1eab4f4d542",
+   "bytes": 3177,
+   "implementation_kind": "musa_extension",
+   "provenance": "legacy_reference_deepseek_api"
+  },
+  {
+   "group": "level1",
+   "level": 1,
+   "problem_id": 34,
+   "path": "level1/problem_034/model_new.py",
+   "sha256": "a2dc8e1c68e328970c952c83e5aa13323ebd3823937cd18f5aa8608296c6a7ce",
+   "bytes": 2857,
+   "implementation_kind": "musa_extension",
+   "provenance": "legacy_reference_deepseek_api"
+  },
+  {
+   "group": "level1",
+   "level": 1,
+   "problem_id": 35,
+   "path": "level1/problem_035/model_new.py",
+   "sha256": "ec4c4dcaa314405d264ed7aaff03c649ca4cfb9be1f911855a8ab7fa1839cdbc",
+   "bytes": 3461,
+   "implementation_kind": "musa_extension",
+   "provenance": "legacy_reference_deepseek_api"
+  },
+  {
+   "group": "level1",
+   "level": 1,
+   "problem_id": 36,
+   "path": "level1/problem_036/model_new.py",
+   "sha256": "9858fa4360e20290be8c3fe6241819e15a9daa65b8eed687ef6c31269720c718",
+   "bytes": 2273,
+   "implementation_kind": "musa_extension",
+   "provenance": "legacy_reference_deepseek_api"
+  },
+  {
+   "group": "level1",
+   "level": 1,
+   "problem_id": 37,
+   "path": "level1/problem_037/model_new.py",
+   "sha256": "b7a8f04117a5caa61f03bae75e99b688c7dbbbaf866163ae6b486ef936339048",
+   "bytes": 2878,
+   "implementation_kind": "musa_extension",
+   "provenance": "legacy_reference_deepseek_api"
+  },
+  {
+   "group": "level1",
+   "level": 1,
+   "problem_id": 38,
+   "path": "level1/problem_038/model_new.py",
+   "sha256": "2ae04289e86ce27b8354e7c5401169d78cc7a1ba2ea6307b8cc798de32c0eeba",
+   "bytes": 3389,
+   "implementation_kind": "musa_extension",
+   "provenance": "legacy_reference_deepseek_api"
+  },
+  {
+   "group": "level1",
+   "level": 1,
+   "problem_id": 39,
+   "path": "level1/problem_039/model_new.py",
+   "sha256": "72fdba06eb354c3a512dd1e03d508f09086b5faa65501b9b13ac2826a81fac23",
+   "bytes": 3401,
+   "implementation_kind": "musa_extension",
+   "provenance": "legacy_reference_deepseek_api"
+  },
+  {
+   "group": "level1",
+   "level": 1,
+   "problem_id": 40,
+   "path": "level1/problem_040/model_new.py",
+   "sha256": "6ba26631fac80126af9975114c927a13964197212eb7f06e3670c93d7da4a090",
+   "bytes": 2705,
+   "implementation_kind": "musa_extension",
+   "provenance": "legacy_reference_deepseek_api"
+  },
+  {
+   "group": "level1",
+   "level": 1,
+   "problem_id": 41,
+   "path": "level1/problem_041/model_new.py",
+   "sha256": "e76655734310dc69611e27a62e3631c87f9005e37dbece6b800e529e969e245a",
+   "bytes": 2920,
+   "implementation_kind": "musa_extension",
+   "provenance": "legacy_reference_deepseek_api"
+  },
+  {
+   "group": "level1",
+   "level": 1,
+   "problem_id": 42,
+   "path": "level1/problem_042/model_new.py",
+   "sha256": "1f09756dd9b4505541206c0361ade46bf723a14ef6adca5d1355424b4b65c709",
+   "bytes": 4304,
+   "implementation_kind": "musa_extension",
+   "provenance": "legacy_reference_deepseek_api"
+  },
+  {
+   "group": "level1",
+   "level": 1,
+   "problem_id": 43,
+   "path": "level1/problem_043/model_new.py",
+   "sha256": "e62d44e43d73c93883a4e251360ce57e0092b0c5d900531e8044d3ac5b985ad9",
+   "bytes": 5214,
+   "implementation_kind": "musa_extension",
+   "provenance": "legacy_reference_deepseek_api"
+  },
+  {
+   "group": "level1",
+   "level": 1,
+   "problem_id": 44,
+   "path": "level1/problem_044/model_new.py",
+   "sha256": "f0a5bd21deacf87d8b41b7a28fe0390760819727e359cf2487aa630afaed7f94",
+   "bytes": 2490,
+   "implementation_kind": "musa_extension",
+   "provenance": "legacy_reference_deepseek_api"
+  },
+  {
+   "group": "level1",
+   "level": 1,
+   "problem_id": 45,
+   "path": "level1/problem_045/model_new.py",
+   "sha256": "481d8bb1c410631424cff18af17c0d7c45e96bca4f4984b1381b340c7f9e96af",
+   "bytes": 4070,
+   "implementation_kind": "musa_extension",
+   "provenance": "legacy_reference_deepseek_api"
+  },
+  {
+   "group": "level1",
+   "level": 1,
+   "problem_id": 46,
+   "path": "level1/problem_046/model_new.py",
+   "sha256": "d21c1e641e6c6d4bccb1aaeff15a826883163a524ca206c1062a5b8571c4ae45",
+   "bytes": 4887,
+   "implementation_kind": "musa_extension",
+   "provenance": "legacy_reference_deepseek_api"
+  },
+  {
+   "group": "level1",
+   "level": 1,
+   "problem_id": 47,
+   "path": "level1/problem_047/model_new.py",
+   "sha256": "43c6473f48f578ee003c5d44762116e233eced5bbcc6c5bc183a79df091b7ef0",
+   "bytes": 3267,
+   "implementation_kind": "musa_extension",
+   "provenance": "legacy_reference_deepseek_api"
+  },
+  {
+   "group": "level1",
+   "level": 1,
+   "problem_id": 48,
+   "path": "level1/problem_048/model_new.py",
+   "sha256": "904e2294d6864d92231016ade3d21a1d2b609a901223baeae3cd6a8f5b33e5c4",
+   "bytes": 3368,
+   "implementation_kind": "musa_extension",
+   "provenance": "legacy_reference_deepseek_api"
+  },
+  {
+   "group": "level1",
+   "level": 1,
+   "problem_id": 49,
+   "path": "level1/problem_049/model_new.py",
+   "sha256": "85453d6893cd6fcf99590fe8b5454e3ff4c70afe4e1e2ddb2cf384b4dc762df5",
+   "bytes": 3372,
+   "implementation_kind": "musa_extension",
+   "provenance": "legacy_reference_deepseek_api"
+  },
+  {
+   "group": "level1",
+   "level": 1,
+   "problem_id": 50,
+   "path": "level1/problem_050/model_new.py",
+   "sha256": "01e378ce7144831702a0339dce647609b0083851b175bfc79b9ca44643480aa2",
+   "bytes": 6433,
+   "implementation_kind": "musa_extension",
+   "provenance": "legacy_reference_deepseek_api"
+  },
+  {
+   "group": "level1",
+   "level": 1,
+   "problem_id": 51,
+   "path": "level1/problem_051/model_new.py",
+   "sha256": "a145f230fa04b0c09c07141fea48cac4e4f9544f58557e87f96ecae3eb675423",
+   "bytes": 3712,
+   "implementation_kind": "musa_extension",
+   "provenance": "legacy_reference_deepseek_api"
+  },
+  {
+   "group": "level1",
+   "level": 1,
+   "problem_id": 52,
+   "path": "level1/problem_052/model_new.py",
+   "sha256": "e7238263717ea20cfe6c82d84663bbb99087faca8189f4f0d29b3576e287bf3b",
+   "bytes": 3708,
+   "implementation_kind": "musa_extension",
+   "provenance": "legacy_reference_deepseek_api"
+  },
+  {
+   "group": "level1",
+   "level": 1,
+   "problem_id": 53,
+   "path": "level1/problem_053/model_new.py",
+   "sha256": "75fd80f939325a368134ac10b3f33fbc03f5f812c0d900d3f515e80c525fd923",
+   "bytes": 3371,
+   "implementation_kind": "musa_extension",
+   "provenance": "legacy_reference_deepseek_api"
+  },
+  {
+   "group": "level1",
+   "level": 1,
+   "problem_id": 54,
+   "path": "level1/problem_054/model_new.py",
+   "sha256": "c34d86fda2a06f5e33037882cfc2f335e7877a852abf5205f410d816fb121a78",
+   "bytes": 8158,
+   "implementation_kind": "musa_extension",
+   "provenance": "legacy_reference_deepseek_api"
+  },
+  {
+   "group": "level1",
+   "level": 1,
+   "problem_id": 55,
+   "path": "level1/problem_055/model_new.py",
+   "sha256": "1f87b9644ff7603d14ae6ba0bb34dd94c3b693abac09753409a8bd3b72576fad",
+   "bytes": 7101,
+   "implementation_kind": "musa_extension",
+   "provenance": "legacy_reference_deepseek_api"
+  },
+  {
+   "group": "level1",
+   "level": 1,
+   "problem_id": 56,
+   "path": "level1/problem_056/model_new.py",
+   "sha256": "f924b2666adf6a53cd1b61716d48bad03fcdfe4e77337dcf63b08c0b0c31642c",
+   "bytes": 7109,
+   "implementation_kind": "musa_extension",
+   "provenance": "legacy_reference_deepseek_api"
+  },
+  {
+   "group": "level1",
+   "level": 1,
+   "problem_id": 57,
+   "path": "level1/problem_057/model_new.py",
+   "sha256": "b4e9b0fa90e8d40dcdfbb80a61fbcb4e853de2f7c42458e86c79381cd6787b45",
+   "bytes": 8066,
+   "implementation_kind": "musa_extension",
+   "provenance": "legacy_reference_deepseek_api"
+  },
+  {
+   "group": "level1",
+   "level": 1,
+   "problem_id": 58,
+   "path": "level1/problem_058/model_new.py",
+   "sha256": "5e03b940a44d2fb3efaf642669f8f421dba36d82b64f71b89def5ab9cbe11cdd",
+   "bytes": 9585,
+   "implementation_kind": "musa_extension",
+   "provenance": "legacy_reference_deepseek_api"
+  },
+  {
+   "group": "level1",
+   "level": 1,
+   "problem_id": 59,
+   "path": "level1/problem_059/model_new.py",
+   "sha256": "423479bbdff30cbaa067c941fb9388d85c72ebb209c89eff8dc76b6f102d2b0e",
+   "bytes": 8148,
+   "implementation_kind": "musa_extension",
+   "provenance": "legacy_reference_deepseek_api"
+  },
+  {
+   "group": "level1",
+   "level": 1,
+   "problem_id": 60,
+   "path": "level1/problem_060/model_new.py",
+   "sha256": "7da7dcf43ff384cf3aa6b0724e2a881720c12daba09db88867294a02898d39c2",
+   "bytes": 8132,
+   "implementation_kind": "musa_extension",
+   "provenance": "legacy_reference_deepseek_api"
+  },
+  {
+   "group": "level1",
+   "level": 1,
+   "problem_id": 61,
+   "path": "level1/problem_061/model_new.py",
+   "sha256": "1c5f5f4092613d6642f27f20050c72222947d9da90af3b475e0e39569b4d6e5f",
+   "bytes": 9519,
+   "implementation_kind": "musa_extension",
+   "provenance": "legacy_reference_deepseek_api"
+  },
+  {
+   "group": "level1",
+   "level": 1,
+   "problem_id": 62,
+   "path": "level1/problem_062/model_new.py",
+   "sha256": "c994e93bd36a91bc80a6f3b2f9ef1018ca115842774e65f1e86953d30ec46acc",
+   "bytes": 7109,
+   "implementation_kind": "musa_extension",
+   "provenance": "legacy_reference_deepseek_api"
+  },
+  {
+   "group": "level1",
+   "level": 1,
+   "problem_id": 63,
+   "path": "level1/problem_063/model_new.py",
+   "sha256": "25d06b16b8abf486a326f4037bda50200b54ee404b9a58f4fd7159103f8ec74b",
+   "bytes": 9305,
+   "implementation_kind": "musa_extension",
+   "provenance": "legacy_reference_deepseek_api"
+  },
+  {
+   "group": "level1",
+   "level": 1,
+   "problem_id": 64,
+   "path": "level1/problem_064/model_new.py",
+   "sha256": "b93bbda80034f7f7a67d0ad2b3ab7cd921da28028a4bf6296ff3dd99acc566b8",
+   "bytes": 6168,
+   "implementation_kind": "musa_extension",
+   "provenance": "legacy_reference_deepseek_api"
+  },
+  {
+   "group": "level1",
+   "level": 1,
+   "problem_id": 65,
+   "path": "level1/problem_065/model_new.py",
+   "sha256": "87d7525b5369d270fd669c8b06b98de71f0ca0013c01b0b78a9bf8f9e2c5abc6",
+   "bytes": 8013,
+   "implementation_kind": "musa_extension",
+   "provenance": "legacy_reference_deepseek_api"
+  },
+  {
+   "group": "level1",
+   "level": 1,
+   "problem_id": 66,
+   "path": "level1/problem_066/model_new.py",
+   "sha256": "d611aa2fe557cbe344a5504014aab37a9c507f82f5f21d15f0087ea7d414e773",
+   "bytes": 8162,
+   "implementation_kind": "musa_extension",
+   "provenance": "legacy_reference_deepseek_api"
+  },
+  {
+   "group": "level1",
+   "level": 1,
+   "problem_id": 67,
+   "path": "level1/problem_067/model_new.py",
+   "sha256": "2d9329af1add11d95694ae54a383745bd62480de09c7ed559edc961e40673cdb",
+   "bytes": 5876,
+   "implementation_kind": "musa_extension",
+   "provenance": "legacy_reference_deepseek_api"
+  },
+  {
+   "group": "level1",
+   "level": 1,
+   "problem_id": 68,
+   "path": "level1/problem_068/model_new.py",
+   "sha256": "4798ccd0326f094b178342d3f64acdbcae5f0a3f51302396fdccdc4e8c670b51",
+   "bytes": 9515,
+   "implementation_kind": "musa_extension",
+   "provenance": "legacy_reference_deepseek_api"
+  },
+  {
+   "group": "level1",
+   "level": 1,
+   "problem_id": 69,
+   "path": "level1/problem_069/model_new.py",
+   "sha256": "782420161aaeb217e311b2492a011c30624664e8ff48416686bb44e7915dd57c",
+   "bytes": 8071,
+   "implementation_kind": "musa_extension",
+   "provenance": "legacy_reference_deepseek_api"
+  },
+  {
+   "group": "level1",
+   "level": 1,
+   "problem_id": 70,
+   "path": "level1/problem_070/model_new.py",
+   "sha256": "8875783a62726b7a42796e78477b0e94c7998fc885bb330e338bc27870553afb",
+   "bytes": 9557,
+   "implementation_kind": "musa_extension",
+   "provenance": "legacy_reference_deepseek_api"
+  },
+  {
+   "group": "level1",
+   "level": 1,
+   "problem_id": 71,
+   "path": "level1/problem_071/model_new.py",
+   "sha256": "0ee2bc21705c63738dd440ef6e1a362db5ba538f40e3f831c443606e0abee070",
+   "bytes": 8013,
+   "implementation_kind": "musa_extension",
+   "provenance": "legacy_reference_deepseek_api"
+  },
+  {
+   "group": "level1",
+   "level": 1,
+   "problem_id": 72,
+   "path": "level1/problem_072/model_new.py",
+   "sha256": "ec6a3afc66b191137d6d9414971f0b7b131ca8f4caa485e10de1a755aaaa4ec3",
+   "bytes": 9515,
+   "implementation_kind": "musa_extension",
+   "provenance": "legacy_reference_deepseek_api"
+  },
+  {
+   "group": "level1",
+   "level": 1,
+   "problem_id": 73,
+   "path": "level1/problem_073/model_new.py",
+   "sha256": "b96de1c8d8c562ce06d10d761cf50d795aaf6be5cad920a225ab291595ebfaa7",
+   "bytes": 9475,
+   "implementation_kind": "musa_extension",
+   "provenance": "legacy_reference_deepseek_api"
+  },
+  {
+   "group": "level1",
+   "level": 1,
+   "problem_id": 74,
+   "path": "level1/problem_074/model_new.py",
+   "sha256": "63d793515001fe06a2f0330416ebd9f84e6bc3d353858ea074d485bb965f4e15",
+   "bytes": 6061,
+   "implementation_kind": "musa_extension",
+   "provenance": "legacy_reference_deepseek_api"
+  },
+  {
+   "group": "level1",
+   "level": 1,
+   "problem_id": 75,
+   "path": "level1/problem_075/model_new.py",
+   "sha256": "0c3fa93d53513e194fa623e832249d8447fbd08fefd84be1149137231d4cacf3",
+   "bytes": 8004,
+   "implementation_kind": "musa_extension",
+   "provenance": "legacy_reference_deepseek_api"
+  },
+  {
+   "group": "level1",
+   "level": 1,
+   "problem_id": 76,
+   "path": "level1/problem_076/model_new.py",
+   "sha256": "6f0fc115d5c7fa4bc2122bab17390b3b259bc242746288564999b55f318e1d84",
+   "bytes": 7972,
+   "implementation_kind": "musa_extension",
+   "provenance": "legacy_reference_deepseek_api"
+  },
+  {
+   "group": "level1",
+   "level": 1,
+   "problem_id": 77,
+   "path": "level1/problem_077/model_new.py",
+   "sha256": "36b822b4cbb00149f226caff1367d5a57e8c22b2ca6719572f2a06347d1491b1",
+   "bytes": 9465,
+   "implementation_kind": "musa_extension",
+   "provenance": "legacy_reference_deepseek_api"
+  },
+  {
+   "group": "level1",
+   "level": 1,
+   "problem_id": 78,
+   "path": "level1/problem_078/model_new.py",
+   "sha256": "b53a36f64d9429823f8f5c1212f7f836029d3e6317477b008d4f7c61980db8b0",
+   "bytes": 7931,
+   "implementation_kind": "musa_extension",
+   "provenance": "legacy_reference_deepseek_api"
+  },
+  {
+   "group": "level1",
+   "level": 1,
+   "problem_id": 79,
+   "path": "level1/problem_079/model_new.py",
+   "sha256": "e6cfb3e05346a515f22fd2a8b1b0272a724fcd985b0c891d094c9b9f5c5e513b",
+   "bytes": 6061,
+   "implementation_kind": "musa_extension",
+   "provenance": "legacy_reference_deepseek_api"
+  },
+  {
+   "group": "level1",
+   "level": 1,
+   "problem_id": 80,
+   "path": "level1/problem_080/model_new.py",
+   "sha256": "6dcaf00954da92da45cd59cb071a1c8e7aac786b42ffae609f685a726122d6b6",
+   "bytes": 7050,
+   "implementation_kind": "musa_extension",
+   "provenance": "legacy_reference_deepseek_api"
+  },
+  {
+   "group": "level1",
+   "level": 1,
+   "problem_id": 81,
+   "path": "level1/problem_081/model_new.py",
+   "sha256": "d4f5a5b0603a222833f30e9cb268ca8379a194e4a7f73100d7a837fb581016f5",
+   "bytes": 7959,
+   "implementation_kind": "musa_extension",
+   "provenance": "legacy_reference_deepseek_api"
+  },
+  {
+   "group": "level1",
+   "level": 1,
+   "problem_id": 82,
+   "path": "level1/problem_082/model_new.py",
+   "sha256": "c8f47206ea25c4fc4f0b0ce4c87372e139487b89bf8787c1699316574e4d750b",
+   "bytes": 6980,
+   "implementation_kind": "musa_extension",
+   "provenance": "legacy_reference_deepseek_api"
+  },
+  {
+   "group": "level1",
+   "level": 1,
+   "problem_id": 83,
+   "path": "level1/problem_083/model_new.py",
+   "sha256": "70d01a23d50ceb1826f0ccfa38f5ebbb5f9d19a20b241a572434a4fa5bdcf5fd",
+   "bytes": 7055,
+   "implementation_kind": "musa_extension",
+   "provenance": "legacy_reference_deepseek_api"
+  },
+  {
+   "group": "level1",
+   "level": 1,
+   "problem_id": 84,
+   "path": "level1/problem_084/model_new.py",
+   "sha256": "64c864b3464ff5de8c99587f5777e3c8d179b454af716b9d5febc3418f2f21dd",
+   "bytes": 7035,
+   "implementation_kind": "musa_extension",
+   "provenance": "legacy_reference_deepseek_api"
+  },
+  {
+   "group": "level1",
+   "level": 1,
+   "problem_id": 85,
+   "path": "level1/problem_085/model_new.py",
+   "sha256": "f580af859626a70dd15a3ad39c446a0443c2f5e24f786e4fad5bf01b20e4be9e",
+   "bytes": 7274,
+   "implementation_kind": "musa_extension",
+   "provenance": "legacy_reference_deepseek_api"
+  },
+  {
+   "group": "level1",
+   "level": 1,
+   "problem_id": 86,
+   "path": "level1/problem_086/model_new.py",
+   "sha256": "39f54bc28c6daa2349fd3007e471680b4c478188fdca7a0333fb6807a58f3854",
+   "bytes": 7581,
+   "implementation_kind": "musa_extension",
+   "provenance": "legacy_reference_deepseek_api"
+  },
+  {
+   "group": "level1",
+   "level": 1,
+   "problem_id": 87,
+   "path": "level1/problem_087/model_new.py",
+   "sha256": "9b41ef03ebed2c365b8c3be39bc8f6af443a6b598f29011ba44459841deaa0bd",
+   "bytes": 9094,
+   "implementation_kind": "musa_extension",
+   "provenance": "legacy_reference_deepseek_api"
+  },
+  {
+   "group": "level1",
+   "level": 1,
+   "problem_id": 88,
+   "path": "level1/problem_088/model_new.py",
+   "sha256": "24db2a789856858cfd9ad05660c1fb62d82a73befdb3d437f122e84bbebedc42",
+   "bytes": 2197,
+   "implementation_kind": "musa_extension",
+   "provenance": "legacy_reference_deepseek_api"
+  },
+  {
+   "group": "level1",
+   "level": 1,
+   "problem_id": 89,
+   "path": "level1/problem_089/model_new.py",
+   "sha256": "ab857e9e0737c2f8a73c9afadcbe1d2942d7341b0c6d70316c919da6437879da",
+   "bytes": 7533,
+   "implementation_kind": "musa_extension",
+   "provenance": "legacy_reference_deepseek_api"
+  },
+  {
+   "group": "level1",
+   "level": 1,
+   "problem_id": 90,
+   "path": "level1/problem_090/model_new.py",
+   "sha256": "b5a2bf10b90ffbad3bcde89107dd4131c6b5d90136724781dde539c2713fe0c5",
+   "bytes": 7533,
+   "implementation_kind": "musa_extension",
+   "provenance": "legacy_reference_deepseek_api"
+  },
+  {
+   "group": "level1",
+   "level": 1,
+   "problem_id": 91,
+   "path": "level1/problem_091/model_new.py",
+   "sha256": "f16800ff752d299845caf4c5d9b9ab0abca5e9b9ba0f85b06cb1757be96b335d",
+   "bytes": 7533,
+   "implementation_kind": "musa_extension",
+   "provenance": "legacy_reference_deepseek_api"
+  },
+  {
+   "group": "level1",
+   "level": 1,
+   "problem_id": 92,
+   "path": "level1/problem_092/model_new.py",
+   "sha256": "88c49724608109db636b8fc0af29d5a9e775077e8eccea2c37f8764b4c7a3db3",
+   "bytes": 7533,
+   "implementation_kind": "musa_extension",
+   "provenance": "legacy_reference_deepseek_api"
+  },
+  {
+   "group": "level1",
+   "level": 1,
+   "problem_id": 93,
+   "path": "level1/problem_093/model_new.py",
+   "sha256": "32ad4c023720f4fb2c8a87c39aa1d6be924d74f997cb3fb2b487c9f9d0d38f90",
+   "bytes": 7553,
+   "implementation_kind": "musa_extension",
+   "provenance": "legacy_reference_deepseek_api"
+  },
+  {
+   "group": "level1",
+   "level": 1,
+   "problem_id": 94,
+   "path": "level1/problem_094/model_new.py",
+   "sha256": "34d40709ddef94fc66c946a7a90d5d483427355ea12f7f01a0deaed3814e921c",
+   "bytes": 2495,
+   "implementation_kind": "musa_extension",
+   "provenance": "legacy_reference_deepseek_api"
+  },
+  {
+   "group": "level1",
+   "level": 1,
+   "problem_id": 95,
+   "path": "level1/problem_095/model_new.py",
+   "sha256": "5f6ef6a712afea11838cd77c84e29b5f46d21648f3135276892567100516f4fb",
+   "bytes": 3407,
+   "implementation_kind": "musa_extension",
+   "provenance": "legacy_reference_deepseek_api"
+  },
+  {
+   "group": "level1",
+   "level": 1,
+   "problem_id": 96,
+   "path": "level1/problem_096/model_new.py",
+   "sha256": "8fabd00429668ae6d9e221c2c48f501ff3b1dfac5cbbc0af131f8b98641f24f5",
+   "bytes": 2776,
+   "implementation_kind": "musa_extension",
+   "provenance": "legacy_reference_deepseek_api"
+  },
+  {
+   "group": "level1",
+   "level": 1,
+   "problem_id": 97,
+   "path": "level1/problem_097/model_new.py",
+   "sha256": "df252d66356ac60f8d0b4168cc13f1871c81221c1640d6c037bc0d509b1d17e9",
+   "bytes": 8309,
+   "implementation_kind": "musa_extension",
+   "provenance": "legacy_reference_deepseek_api"
+  },
+  {
+   "group": "level1",
+   "level": 1,
+   "problem_id": 98,
+   "path": "level1/problem_098/model_new.py",
+   "sha256": "1a32c5988116a8e173fd61e0734d8a13ad9e5c07f83a98f35347c58604d740b7",
+   "bytes": 2341,
+   "implementation_kind": "musa_extension",
+   "provenance": "legacy_reference_deepseek_api"
+  },
+  {
+   "group": "level1",
+   "level": 1,
+   "problem_id": 99,
+   "path": "level1/problem_099/model_new.py",
+   "sha256": "3a87c9cdbe73b66f908749e2a7b0c3cdc317ed8bf74dbf2da89500305b2ebb04",
+   "bytes": 2930,
+   "implementation_kind": "musa_extension",
+   "provenance": "legacy_reference_deepseek_api"
+  },
+  {
+   "group": "level1",
+   "level": 1,
+   "problem_id": 100,
+   "path": "level1/problem_100/model_new.py",
+   "sha256": "e14ba0973af5a271e28f57e9619adef0754bd92d15ed850d61abffc495d1726f",
+   "bytes": 2465,
+   "implementation_kind": "musa_extension",
+   "provenance": "legacy_reference_deepseek_api"
+  },
+  {
+   "group": "level3",
+   "level": 3,
+   "problem_id": 28,
+   "path": "level3/problem_028/model_new.py",
+   "sha256": "c358cafbce72cc51a16196105977ff7e9bc2d9a916d2a14102f902fcfaf02949",
+   "bytes": 9636,
+   "implementation_kind": "musa_extension",
+   "provenance": "legacy_reference_deepseek_api"
+  },
+  {
+   "group": "level3",
+   "level": 3,
+   "problem_id": 30,
+   "path": "level3/problem_030/model_new.py",
+   "sha256": "0793d522d2f9afde82f31750d7f7b123b657beb16ecad7231c122446bea90722",
+   "bytes": 31313,
+   "implementation_kind": "musa_extension",
+   "provenance": "legacy_reference_deepseek_api"
+  },
+  {
+   "group": "level3",
+   "level": 3,
+   "problem_id": 31,
+   "path": "level3/problem_031/model_new.py",
+   "sha256": "137264ba8e5bcc5a6bae9802151e0b9e73f46a82430c1bcdff93b1a11a004ec4",
+   "bytes": 8445,
+   "implementation_kind": "musa_extension",
+   "provenance": "legacy_reference_deepseek_api"
+  },
+  {
+   "group": "level3",
+   "level": 3,
+   "problem_id": 32,
+   "path": "level3/problem_032/model_new.py",
+   "sha256": "aa8493168fbd2817224a74dd5a1afa7670d72c31914a4cae48b4e307f7ea2e5e",
+   "bytes": 8951,
+   "implementation_kind": "musa_extension",
+   "provenance": "legacy_reference_deepseek_api"
+  },
+  {
+   "group": "level3",
+   "level": 3,
+   "problem_id": 43,
+   "path": "level3/problem_043/model_new.py",
+   "sha256": "a7491799a075d232ff203cea1c322805f557a9c4aac39c83723e747334c968d0",
+   "bytes": 13618,
+   "implementation_kind": "musa_extension",
+   "provenance": "legacy_reference_deepseek_api"
+  },
+  {
+   "group": "level3",
+   "level": 3,
+   "problem_id": 44,
+   "path": "level3/problem_044/model_new.py",
+   "sha256": "fd0f17b27a1916b69e604974595c4df2a238800e9eb786c264f938d1e9be348c",
+   "bytes": 13346,
+   "implementation_kind": "musa_extension",
+   "provenance": "legacy_reference_deepseek_api"
+  },
+  {
+   "group": "level3",
+   "level": 3,
+   "problem_id": 50,
+   "path": "level3/problem_050/model_new.py",
+   "sha256": "cedefc31d951ae056ba43d1e00b7d19ae01882eb946e5b907864e1cc5b5e9d4e",
+   "bytes": 12149,
+   "implementation_kind": "musa_extension",
+   "provenance": "legacy_reference_deepseek_api"
+  }
+ ]
+}

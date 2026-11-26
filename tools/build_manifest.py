@@ -1,0 +1,165 @@
+#!/usr/bin/env python3
+"""Build MANIFEST.json and verification/status.json for the KB-MUSA kernel repository.
+
+Reads the kernel tree (level1/, level3/, solutions/level1/) and, when available,
+the bound evidence records from the private evaluation repository
+(``evidence/kb_musa_v2/**/l{level}_cand_*.json``).
+
+This script intentionally keeps the repository self-describing:
+
+* MANIFEST.json  -> every kernel file with sha256/bytes/provenance;
+* verification/status.json -> the latest bound candidate-correctness record per
+  (group, level, problem_id), including device binding and the evidence path.
+
+It never writes outside ``--root`` and never contacts the network.
+"""
+from __future__ import annotations
+
+import argparse
+import glob
+import hashlib
+import json
+import os
+import time
+
+SCHEMA = "kb_musa_kernels/1.0.0"
+VSCHEMA = "kb_musa_kernels_verification/1.0.0"
+GROUPS = (("level1", 1, "legacy_reference_deepseek_api"),
+          ("level3", 3, "legacy_reference_deepseek_api"),
+          ("solutions/level1", 1, "kb_solution"),
+          ("solutions/level3", 3, "kb_solution"))
+
+
+def sha256_file(path: str) -> str:
+    h = hashlib.sha256()
+    with open(path, "rb") as fh:
+        for chunk in iter(lambda: fh.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def atomic_write(path: str, payload: dict) -> None:
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as fh:
+        json.dump(payload, fh, ensure_ascii=False, indent=1, sort_keys=False)
+        fh.flush()
+        os.fsync(fh.fileno())
+    os.replace(tmp, path)
+
+
+def collect_kernels(root: str) -> list[dict]:
+    kernels = []
+    for group, level, provenance in GROUPS:
+        for path in sorted(glob.glob(os.path.join(root, group, "problem_*", "model_new.py"))):
+            rel = os.path.relpath(path, root).replace(os.sep, "/")
+            pid = int(os.path.basename(os.path.dirname(path)).split("_")[1])
+            kernels.append({
+                "group": group,
+                "level": level,
+                "problem_id": pid,
+                "path": rel,
+                "sha256": sha256_file(path),
+                "bytes": os.path.getsize(path),
+                "implementation_kind": "musa_extension",
+                "provenance": provenance,
+            })
+    kernels.sort(key=lambda k: (k["level"], k["problem_id"], k["group"]))
+    return kernels
+
+
+def collect_verification(evidence_root: str) -> list[dict]:
+    records = []
+    if not evidence_root or not os.path.isdir(evidence_root):
+        return records
+    for path in sorted(glob.glob(os.path.join(evidence_root, "**", "l*_cand_*.json"), recursive=True)):
+        if os.path.basename(path).startswith("index_"):
+            continue
+        try:
+            d = json.load(open(path, encoding="utf-8"))
+        except Exception:  # noqa: BLE001
+            continue
+        group = "solutions" if os.sep + "solutions" + os.sep in path else "legacy_reference"
+        records.append({
+            "group": group,
+            "level": d.get("level"),
+            "problem_id": d.get("problem_id"),
+            "result": d.get("result"),
+            "max_abs_diff": d.get("max_abs_diff"),
+            "allclose": d.get("allclose"),
+            "candidate_sha256": d.get("candidate_sha256"),
+            "problem_sha256": d.get("problem_sha256"),
+            "device_name": d.get("device_name"),
+            "device_instance_id": d.get("device_instance_id"),
+            "snapshot_id": d.get("snapshot_id"),
+            "python": d.get("python"),
+            "torch": d.get("torch"),
+            "torch_musa": d.get("torch_musa"),
+            "seed": d.get("seed"),
+            "tolerance": d.get("tolerance"),
+            "started_at": d.get("started_at"),
+            "finished_at": d.get("finished_at"),
+            "evidence_path": os.path.relpath(path, evidence_root).replace(os.sep, "/"),
+        })
+    # keep every record; callers derive the per-slot latest view
+    records.sort(key=lambda r: (r.get("level") or 0, r.get("problem_id") or 0,
+                                r.get("finished_at") or "", r.get("evidence_path") or ""))
+    return records
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--root", default=".")
+    ap.add_argument("--evidence", default=os.environ.get("KB_MUSA_EVIDENCE",
+                                                         "/root/MUSA_Operator_Eval_Private/evidence/kb_musa_v2"),
+                    help="private evidence root (kb_musa_v2); omit to skip verification")
+    args = ap.parse_args()
+    root = os.path.abspath(args.root)
+
+    kernels = collect_kernels(root)
+    verification = collect_verification(args.evidence)
+    manifest = {
+        "schema": SCHEMA,
+        "generated_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
+        "note": ("Kernel candidates only; upstream KernelBench problem files are NOT redistributed here. "
+                 "Candidate-correctness pass does not imply ported_verified."),
+        "counts": {
+            "kernels": len(kernels),
+            "by_group": {g: sum(1 for k in kernels if k["group"] == g) for g in sorted({k["group"] for k in kernels})},
+        },
+        "kernels": kernels,
+    }
+    atomic_write(os.path.join(root, "MANIFEST.json"), manifest)
+
+    os.makedirs(os.path.join(root, "verification"), exist_ok=True)
+    latest: dict[tuple, dict] = {}
+    for r in verification:
+        key = (r.get("level"), r.get("problem_id"))
+        stamp = (r.get("finished_at") or "", r.get("evidence_path") or "")
+        prev = latest.get(key)
+        if prev is None or stamp > ((prev.get("finished_at") or ""), (prev.get("evidence_path") or "")):
+            latest[key] = r
+    slots = [latest[k] for k in sorted(latest, key=lambda x: (x[0] or 0, x[1] or 0))]
+    status = {
+        "schema": VSCHEMA,
+        "generated_at": manifest["generated_at"],
+        "evidence_root": "private evaluation repo: evidence/kb_musa_v2 (not duplicated here)",
+        "note": ("Snapshot of bound candidate-correctness records. Authoritative evidence lives in the "
+                 "private evaluation repository; this file is a derived index. 'by_slot' is the latest "
+                 "record per (level, problem_id); 'records' keeps every observed record."),
+        "counts": {
+            "records": len(verification),
+            "slots": len(slots),
+            "pass": sum(1 for r in slots if r["result"] == "candidate_correctness_pass"),
+        },
+        "by_slot": slots,
+        "records": verification,
+    }
+    atomic_write(os.path.join(root, "verification", "status.json"), status)
+
+    print(json.dumps({"kernels": len(kernels), "verification": len(verification),
+                      "pass": status["counts"]["pass"]}, ensure_ascii=False))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

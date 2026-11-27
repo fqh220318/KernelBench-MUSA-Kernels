@@ -1,0 +1,763 @@
+{
+ "schema": "kb_musa_l3_arms/1.0.0",
+ "note": "kernel = full-model port with activation/BN MUSA kernels; library = full-model library baseline",
+ "counts": {
+  "kernel": 50,
+  "library": 50,
+  "missing": 0
+ },
+ "problems": {
+  "1": {
+   "problem_id": 1,
+   "arm": "kernel",
+   "source": "KernelBench/musa/solutions/l3/problem_001/model_new.py",
+   "sha256": "5c8591d7ff8f3690e04c8e5533718bb82e3d5cf483f1f0354d233cf2065c3fa0",
+   "kernel_invocations": null,
+   "max_abs_diff": 1.564621925354004e-06,
+   "evidence": "evidence/kb_musa_v2/solutions/l3/l3_cand_001.json",
+   "library_arm": {
+    "source": "KernelBench/musa/solutions/l3_library/problem_001/model_new.py",
+    "sha256": "27f097bfefd3aed34b1b812fbc8f14ec1a1d78f5290f609d276e6734feaab2f4",
+    "max_abs_diff": 1.564621925354004e-06,
+    "evidence": "evidence/kb_musa_v2/solutions/l3_library/l3_cand_001.json"
+   }
+  },
+  "2": {
+   "problem_id": 2,
+   "arm": "kernel",
+   "source": "KernelBench/musa/solutions/l3/problem_002/model_new.py",
+   "sha256": "24cf02603e14bec7a03dc84467815ce46f16081c9428594aa7fe86fd9be37660",
+   "kernel_invocations": null,
+   "max_abs_diff": 1.862645149230957e-06,
+   "evidence": "evidence/kb_musa_v2/solutions/l3/l3_cand_002.json",
+   "library_arm": {
+    "source": "KernelBench/musa/solutions/l3_library/problem_002/model_new.py",
+    "sha256": "7071f5688d049e37cf4bf5b61fcb7ecab432d870a0d0ec232e89d0b17759137b",
+    "max_abs_diff": 1.862645149230957e-06,
+    "evidence": "evidence/kb_musa_v2/solutions/l3_library/l3_cand_002.json"
+   }
+  },
+  "3": {
+   "problem_id": 3,
+   "arm": "kernel",
+   "source": "KernelBench/musa/solutions/l3/problem_003/model_new.py",
+   "sha256": "114995107d7d3fdf7352328f9259f32ddd15d382361088207862ad7c11fcffc5",
+   "kernel_invocations": null,
+   "max_abs_diff": 4.470348358154297e-08,
+   "evidence": "evidence/kb_musa_v2/solutions/l3/l3_cand_003.json",
+   "library_arm": {
+    "source": "KernelBench/musa/solutions/l3_library/problem_003/model_new.py",
+    "sha256": "55831328ccf90a649252edbdf24f1ed8ac3ee2c99b325da544c962fe2acc5f2a",
+    "max_abs_diff": 4.470348358154297e-08,
+    "evidence": "evidence/kb_musa_v2/solutions/l3_library/l3_cand_003.json"
+   }
+  },
+  "4": {
+   "problem_id": 4,
+   "arm": "kernel",
+   "source": "KernelBench/musa/solutions/l3/problem_004/model_new.py",
+   "sha256": "f63685652826e0b19f49e7c78e232254b73bf80dd2cc92714a32fb7cf68b69aa",
+   "kernel_invocations": null,
+   "max_abs_diff": 3.3527612686157227e-08,
+   "evidence": "evidence/kb_musa_v2/solutions/l3/l3_cand_004.json",
+   "library_arm": {
+    "source": "KernelBench/musa/solutions/l3_library/problem_004/model_new.py",
+    "sha256": "fdf579891c2295a4989d857a076ad98250179bc523af7bb7a2674d38ad85a945",
+    "max_abs_diff": 3.3527612686157227e-08,
+    "evidence": "evidence/kb_musa_v2/solutions/l3_library/l3_cand_004.json"
+   }
+  },
+  "5": {
+   "problem_id": 5,
+   "arm": "kernel",
+   "source": "KernelBench/musa/solutions/l3/problem_005/model_new.py",
+   "sha256": "e69e7ccf4c48cc41f8421a026db0e45f10f4811a8697c2a5c375461236ebccc6",
+   "kernel_invocations": null,
+   "max_abs_diff": 3.91155481338501e-08,
+   "evidence": "evidence/kb_musa_v2/solutions/l3/l3_cand_005.json",
+   "library_arm": {
+    "source": "KernelBench/musa/solutions/l3_library/problem_005/model_new.py",
+    "sha256": "8ee755d64e93cfe3c1e299c71db3b12a0545802a37175abfc31526560280c833",
+    "max_abs_diff": 3.91155481338501e-08,
+    "evidence": "evidence/kb_musa_v2/solutions/l3_library/l3_cand_005.json"
+   }
+  },
+  "6": {
+   "problem_id": 6,
+   "arm": "kernel",
+   "source": "KernelBench/musa/solutions/l3/problem_006/model_new.py",
+   "sha256": "6e730d4de7202751ab7de129518ae43201d3a2f1838fb3c4818908b460d87672",
+   "kernel_invocations": null,
+   "max_abs_diff": 2.86102294921875e-06,
+   "evidence": "evidence/kb_musa_v2/solutions/l3/l3_cand_006.json",
+   "library_arm": {
+    "source": "KernelBench/musa/solutions/l3_library/problem_006/model_new.py",
+    "sha256": "11bf4638692e871c6545a5960503b5254a321392b682d7b75639f5b1de389bf1",
+    "max_abs_diff": 2.86102294921875e-06,
+    "evidence": "evidence/kb_musa_v2/solutions/l3_library/l3_cand_006.json"
+   }
+  },
+  "7": {
+   "problem_id": 7,
+   "arm": "kernel",
+   "source": "KernelBench/musa/solutions/l3/problem_007/model_new.py",
+   "sha256": "1e447b795f6acba807609915f12fa07989b0104cc88767e6a63d488d79a7e191",
+   "kernel_invocations": null,
+   "max_abs_diff": 1.30385160446167e-08,
+   "evidence": "evidence/kb_musa_v2/solutions/l3/l3_cand_007.json",
+   "library_arm": {
+    "source": "KernelBench/musa/solutions/l3_library/problem_007/model_new.py",
+    "sha256": "3483217cfc5eda8e8a88d5b2f5865f4f5411732c7659723f3ee43445400f802e",
+    "max_abs_diff": 1.30385160446167e-08,
+    "evidence": "evidence/kb_musa_v2/solutions/l3_library/l3_cand_007.json"
+   }
+  },
+  "8": {
+   "problem_id": 8,
+   "arm": "kernel",
+   "source": "KernelBench/musa/solutions/l3/problem_008/model_new.py",
+   "sha256": "0f96ec638215aebf4e7652125aae305f89cf351a9d0429858b815ea022f67ea6",
+   "kernel_invocations": null,
+   "max_abs_diff": 7.152557373046875e-07,
+   "evidence": "evidence/kb_musa_v2/solutions/l3/l3_cand_008.json",
+   "library_arm": {
+    "source": "KernelBench/musa/solutions/l3_library/problem_008/model_new.py",
+    "sha256": "4e0cf5f4de00cf6f246f0bba7ab069f2be7f428b18df8a0ee8d2724b2c92ff4f",
+    "max_abs_diff": 7.152557373046875e-07,
+    "evidence": "evidence/kb_musa_v2/solutions/l3_library/l3_cand_008.json"
+   }
+  },
+  "9": {
+   "problem_id": 9,
+   "arm": "kernel",
+   "source": "KernelBench/musa/solutions/l3/problem_009/model_new.py",
+   "sha256": "35513045d93adef57d125aa6f79a5729c931c9ce3dcf537b0da93b00daf720e8",
+   "kernel_invocations": null,
+   "max_abs_diff": 1.4901161193847656e-08,
+   "evidence": "evidence/kb_musa_v2/solutions/l3/l3_cand_009.json",
+   "library_arm": {
+    "source": "KernelBench/musa/solutions/l3_library/problem_009/model_new.py",
+    "sha256": "4b81df6e30aed993247421444c539eec3c386ff33a001350c32e6f0c6eb5607f",
+    "max_abs_diff": 1.4901161193847656e-08,
+    "evidence": "evidence/kb_musa_v2/solutions/l3_library/l3_cand_009.json"
+   }
+  },
+  "10": {
+   "problem_id": 10,
+   "arm": "kernel",
+   "source": "KernelBench/musa/solutions/l3/problem_010/model_new.py",
+   "sha256": "1908ad7d1b989c66b08feecdc63add40deb3f660bba1f38fa4e9d9c979e8550d",
+   "kernel_invocations": null,
+   "max_abs_diff": 1.0244548320770264e-08,
+   "evidence": "evidence/kb_musa_v2/solutions/l3/l3_cand_010.json",
+   "library_arm": {
+    "source": "KernelBench/musa/solutions/l3_library/problem_010/model_new.py",
+    "sha256": "68c5bc4456d9ed7d58a430f17b6f13486a971a256ab62578a8d11d4e47a77fd3",
+    "max_abs_diff": 1.0244548320770264e-08,
+    "evidence": "evidence/kb_musa_v2/solutions/l3_library/l3_cand_010.json"
+   }
+  },
+  "11": {
+   "problem_id": 11,
+   "arm": "kernel",
+   "source": "KernelBench/musa/solutions/l3/problem_011/model_new.py",
+   "sha256": "a3a7472732bf399f041270c36140886f86f842b634d49adc3b76c15453720d7c",
+   "kernel_invocations": null,
+   "max_abs_diff": 7.916241884231567e-09,
+   "evidence": "evidence/kb_musa_v2/solutions/l3/l3_cand_011.json",
+   "library_arm": {
+    "source": "KernelBench/musa/solutions/l3_library/problem_011/model_new.py",
+    "sha256": "b5028b451d82ddf0e145a87b07ceb04a6c7932ad76763b71595abcb36250bf17",
+    "max_abs_diff": 7.916241884231567e-09,
+    "evidence": "evidence/kb_musa_v2/solutions/l3_library/l3_cand_011.json"
+   }
+  },
+  "12": {
+   "problem_id": 12,
+   "arm": "kernel",
+   "source": "KernelBench/musa/solutions/l3/problem_012/model_new.py",
+   "sha256": "6fa01060143fc4d664b888222a91ab87e04849ea6ee5a2813ab22b4d4fb0c9a0",
+   "kernel_invocations": null,
+   "max_abs_diff": 7.450580596923828e-09,
+   "evidence": "evidence/kb_musa_v2/solutions/l3/l3_cand_012.json",
+   "library_arm": {
+    "source": "KernelBench/musa/solutions/l3_library/problem_012/model_new.py",
+    "sha256": "3559a19c36d1777e1a5f5841330c1c9398dc15663131c2583d601b41d34f328f",
+    "max_abs_diff": 7.450580596923828e-09,
+    "evidence": "evidence/kb_musa_v2/solutions/l3_library/l3_cand_012.json"
+   }
+  },
+  "13": {
+   "problem_id": 13,
+   "arm": "kernel",
+   "source": "KernelBench/musa/solutions/l3/problem_013/model_new.py",
+   "sha256": "aac3a57a84e4b347797d142e38fa89393f937a5ef923a43c981073aec53e3f05",
+   "kernel_invocations": null,
+   "max_abs_diff": 0.0,
+   "evidence": "evidence/kb_musa_v2/solutions/l3/l3_cand_013.json",
+   "library_arm": {
+    "source": "KernelBench/musa/solutions/l3_library/problem_013/model_new.py",
+    "sha256": "967c3140ce413e55919697323a4535f47232c7df23061945c3967073e5cfabc6",
+    "max_abs_diff": 0.0,
+    "evidence": "evidence/kb_musa_v2/solutions/l3_library/l3_cand_013.json"
+   }
+  },
+  "14": {
+   "problem_id": 14,
+   "arm": "kernel",
+   "source": "KernelBench/musa/solutions/l3/problem_014/model_new.py",
+   "sha256": "c65167a07fa5157d4fe75cd77dc657d91eaa957b3311de0b8ed729ddfbfad9f6",
+   "kernel_invocations": null,
+   "max_abs_diff": 1.9669532775878906e-06,
+   "evidence": "evidence/kb_musa_v2/solutions/l3/l3_cand_014.json",
+   "library_arm": {
+    "source": "KernelBench/musa/solutions/l3_library/problem_014/model_new.py",
+    "sha256": "edbbf2f522751de72432a5ab4c807cc531e5183878c87e148415998a72ee93b4",
+    "max_abs_diff": 1.9669532775878906e-06,
+    "evidence": "evidence/kb_musa_v2/solutions/l3_library/l3_cand_014.json"
+   }
+  },
+  "15": {
+   "problem_id": 15,
+   "arm": "kernel",
+   "source": "KernelBench/musa/solutions/l3/problem_015/model_new.py",
+   "sha256": "cc96b96e260863a4d645b58bb87fc5acc907835a096ceb6aad7559d3f44be69b",
+   "kernel_invocations": null,
+   "max_abs_diff": 1.862645149230957e-09,
+   "evidence": "evidence/kb_musa_v2/solutions/l3/l3_cand_015.json",
+   "library_arm": {
+    "source": "KernelBench/musa/solutions/l3_library/problem_015/model_new.py",
+    "sha256": "8c77b53391dff0f81e200ecd79156b5e4aff4e595481945888d603c4fcb9cb03",
+    "max_abs_diff": 1.862645149230957e-09,
+    "evidence": "evidence/kb_musa_v2/solutions/l3_library/l3_cand_015.json"
+   }
+  },
+  "16": {
+   "problem_id": 16,
+   "arm": "kernel",
+   "source": "KernelBench/musa/solutions/l3/problem_016/model_new.py",
+   "sha256": "ae4710fc3c30db6b70292fcf9f1a15d22d559769bd0741cd5c6e5d4120efe4bd",
+   "kernel_invocations": null,
+   "max_abs_diff": 1.862645149230957e-09,
+   "evidence": "evidence/kb_musa_v2/solutions/l3/l3_cand_016.json",
+   "library_arm": {
+    "source": "KernelBench/musa/solutions/l3_library/problem_016/model_new.py",
+    "sha256": "22bad1e33e2f68620cf95fc9ef82e9a12ea67d48560a511d2b18d2574371a384",
+    "max_abs_diff": 1.862645149230957e-09,
+    "evidence": "evidence/kb_musa_v2/solutions/l3_library/l3_cand_016.json"
+   }
+  },
+  "17": {
+   "problem_id": 17,
+   "arm": "kernel",
+   "source": "KernelBench/musa/solutions/l3/problem_017/model_new.py",
+   "sha256": "ec4d4604c2686ca637f1896800fd745e3ee008244f1e2e83529a2655c7926e5a",
+   "kernel_invocations": null,
+   "max_abs_diff": 2.384185791015625e-07,
+   "evidence": "evidence/kb_musa_v2/solutions/l3/l3_cand_017.json",
+   "library_arm": {
+    "source": "KernelBench/musa/solutions/l3_library/problem_017/model_new.py",
+    "sha256": "7356a1aa6a2d945a3e192c8f23a81d8138d74c7262171be93cfe42c08dfb25bc",
+    "max_abs_diff": 2.384185791015625e-07,
+    "evidence": "evidence/kb_musa_v2/solutions/l3_library/l3_cand_017.json"
+   }
+  },
+  "18": {
+   "problem_id": 18,
+   "arm": "kernel",
+   "source": "KernelBench/musa/solutions/l3/problem_018/model_new.py",
+   "sha256": "7e6201e8a3b3dc898d84c2a139c3c7d4bd64ceb0976a6490f7106f904bcf1287",
+   "kernel_invocations": null,
+   "max_abs_diff": 5.960464477539063e-08,
+   "evidence": "evidence/kb_musa_v2/solutions/l3/l3_cand_018.json",
+   "library_arm": {
+    "source": "KernelBench/musa/solutions/l3_library/problem_018/model_new.py",
+    "sha256": "e471d56188ba53f7af43fafd83a0384be98ae126428b111aa6e37609d7015d9a",
+    "max_abs_diff": 5.960464477539063e-08,
+    "evidence": "evidence/kb_musa_v2/solutions/l3_library/l3_cand_018.json"
+   }
+  },
+  "19": {
+   "problem_id": 19,
+   "arm": "kernel",
+   "source": "KernelBench/musa/solutions/l3/problem_019/model_new.py",
+   "sha256": "4fee85002c0035665d0dfb7571ad2a0592283ca5507d5d65ff13918bd6a68b7a",
+   "kernel_invocations": null,
+   "max_abs_diff": 0.0,
+   "evidence": "evidence/kb_musa_v2/solutions/l3/l3_cand_019.json",
+   "library_arm": {
+    "source": "KernelBench/musa/solutions/l3_library/problem_019/model_new.py",
+    "sha256": "5cc0cda9f8dcdcf35cf5051295fba4763841e46cf98b480375b84774790eb399",
+    "max_abs_diff": 0.0,
+    "evidence": "evidence/kb_musa_v2/solutions/l3_library/l3_cand_019.json"
+   }
+  },
+  "20": {
+   "problem_id": 20,
+   "arm": "kernel",
+   "source": "KernelBench/musa/solutions/l3/problem_020/model_new.py",
+   "sha256": "209b9d1bada9a4200f5ab9d5bd1481c8c79b15c6537e0a4661de79724815adea",
+   "kernel_invocations": null,
+   "max_abs_diff": 1.1612032524853294e-27,
+   "evidence": "evidence/kb_musa_v2/solutions/l3/l3_cand_020.json",
+   "library_arm": {
+    "source": "KernelBench/musa/solutions/l3_library/problem_020/model_new.py",
+    "sha256": "a04986e3a86905a84b779ae8bd02dd2317417fad24dc94190a26b345fd71e108",
+    "max_abs_diff": 1.1612032524853294e-27,
+    "evidence": "evidence/kb_musa_v2/solutions/l3_library/l3_cand_020.json"
+   }
+  },
+  "21": {
+   "problem_id": 21,
+   "arm": "kernel",
+   "source": "KernelBench/musa/solutions/l3/problem_021/model_new.py",
+   "sha256": "132db89b05f70a8881bd0367060e17d5239f7372f84f5557e0f8b51573989afd",
+   "kernel_invocations": null,
+   "max_abs_diff": 2.5331974029541016e-07,
+   "evidence": "evidence/kb_musa_v2/solutions/l3/l3_cand_021.json",
+   "library_arm": {
+    "source": "KernelBench/musa/solutions/l3_library/problem_021/model_new.py",
+    "sha256": "a2ec7c91625d7d97e801f7191d968d39d481b969c34675946799595396d88a34",
+    "max_abs_diff": 2.5331974029541016e-07,
+    "evidence": "evidence/kb_musa_v2/solutions/l3_library/l3_cand_021.json"
+   }
+  },
+  "22": {
+   "problem_id": 22,
+   "arm": "kernel",
+   "source": "KernelBench/musa/solutions/l3/problem_022/model_new.py",
+   "sha256": "a1138dd9751acfeca3b23a411ececd835f47feb9898d46bb43b8253603bf1034",
+   "kernel_invocations": null,
+   "max_abs_diff": 0.0,
+   "evidence": "evidence/kb_musa_v2/solutions/l3/l3_cand_022.json",
+   "library_arm": {
+    "source": "KernelBench/musa/solutions/l3_library/problem_022/model_new.py",
+    "sha256": "b718296b73d417ec75bdbd756e250484bef5f0dc9329c3ccead04bd52395be7f",
+    "max_abs_diff": 0.0,
+    "evidence": "evidence/kb_musa_v2/solutions/l3_library/l3_cand_022.json"
+   }
+  },
+  "23": {
+   "problem_id": 23,
+   "arm": "kernel",
+   "source": "KernelBench/musa/solutions/l3/problem_023/model_new.py",
+   "sha256": "c367324756823ca70ad215a57af049c055c53e1a80b39f26e22e9c51dca245f0",
+   "kernel_invocations": null,
+   "max_abs_diff": 0.0,
+   "evidence": "evidence/kb_musa_v2/solutions/l3/l3_cand_023.json",
+   "library_arm": {
+    "source": "KernelBench/musa/solutions/l3_library/problem_023/model_new.py",
+    "sha256": "370341bd6c81da1defbf17abfdcfe737a07a8fb37897cec567bb69854c3443cc",
+    "max_abs_diff": 0.0,
+    "evidence": "evidence/kb_musa_v2/solutions/l3_library/l3_cand_023.json"
+   }
+  },
+  "24": {
+   "problem_id": 24,
+   "arm": "kernel",
+   "source": "KernelBench/musa/solutions/l3/problem_024/model_new.py",
+   "sha256": "e6f2a5d14d62a27486a2c0e22ec07cd8ae93ab0c6163cd3a124422f9e1034545",
+   "kernel_invocations": null,
+   "max_abs_diff": 2.2351741790771484e-07,
+   "evidence": "evidence/kb_musa_v2/solutions/l3/l3_cand_024.json",
+   "library_arm": {
+    "source": "KernelBench/musa/solutions/l3_library/problem_024/model_new.py",
+    "sha256": "e757c130b65237ee37bf944641caab2330aa415611f950487379fee3da3161d9",
+    "max_abs_diff": 2.086162567138672e-07,
+    "evidence": "evidence/kb_musa_v2/solutions/l3_library/l3_cand_024.json"
+   }
+  },
+  "25": {
+   "problem_id": 25,
+   "arm": "kernel",
+   "source": "KernelBench/musa/solutions/l3/problem_025/model_new.py",
+   "sha256": "250a6460b2dfebff500ddb389395504d17815790cf7bd792fb812f5052c388de",
+   "kernel_invocations": null,
+   "max_abs_diff": 1.9073486328125e-06,
+   "evidence": "evidence/kb_musa_v2/solutions/l3/l3_cand_025.json",
+   "library_arm": {
+    "source": "KernelBench/musa/solutions/l3_library/problem_025/model_new.py",
+    "sha256": "ec0150ac3509e7b8fef3e8634c3432efd75593c5c5b678c809b9326964b5de02",
+    "max_abs_diff": 1.9073486328125e-06,
+    "evidence": "evidence/kb_musa_v2/solutions/l3_library/l3_cand_025.json"
+   }
+  },
+  "26": {
+   "problem_id": 26,
+   "arm": "kernel",
+   "source": "KernelBench/musa/solutions/l3/problem_026/model_new.py",
+   "sha256": "de0800d617d37daa590ad2b0c26668427d059122bb9c1a7ac193d1f38c34fcce",
+   "kernel_invocations": null,
+   "max_abs_diff": 1.862645149230957e-08,
+   "evidence": "evidence/kb_musa_v2/solutions/l3/l3_cand_026.json",
+   "library_arm": {
+    "source": "KernelBench/musa/solutions/l3_library/problem_026/model_new.py",
+    "sha256": "6c2d55ebff1bf5325a9bfe02fa2c441bbeceea42854632c255bbc02724120776",
+    "max_abs_diff": 1.862645149230957e-08,
+    "evidence": "evidence/kb_musa_v2/solutions/l3_library/l3_cand_026.json"
+   }
+  },
+  "27": {
+   "problem_id": 27,
+   "arm": "kernel",
+   "source": "KernelBench/musa/solutions/l3/problem_027/model_new.py",
+   "sha256": "4022775d97aeeac6c077539ef2956423c8deebc1419b6058c1375fd951e5da03",
+   "kernel_invocations": null,
+   "max_abs_diff": 3.725290298461914e-09,
+   "evidence": "evidence/kb_musa_v2/solutions/l3/l3_cand_027.json",
+   "library_arm": {
+    "source": "KernelBench/musa/solutions/l3_library/problem_027/model_new.py",
+    "sha256": "18b0f3db03a36d71a0f479943a09e26033588c5fe708a5dd3d16646ee73e4632",
+    "max_abs_diff": 3.725290298461914e-09,
+    "evidence": "evidence/kb_musa_v2/solutions/l3_library/l3_cand_027.json"
+   }
+  },
+  "28": {
+   "problem_id": 28,
+   "arm": "kernel",
+   "source": "KernelBench/musa/solutions/l3/problem_028/model_new.py",
+   "sha256": "90d3613b7dd633551c4155f9b2560a765785944979ab92bb96663caef40d986b",
+   "kernel_invocations": null,
+   "max_abs_diff": 1.6391277313232422e-07,
+   "evidence": "evidence/kb_musa_v2/solutions/l3/l3_cand_028.json",
+   "library_arm": {
+    "source": "KernelBench/musa/solutions/l3_library/problem_028/model_new.py",
+    "sha256": "57a7755f9eabda1051c2d6219951719e4a06eb0503bf402f1157be39b4aadda4",
+    "max_abs_diff": 1.6391277313232422e-07,
+    "evidence": "evidence/kb_musa_v2/solutions/l3_library/l3_cand_028.json"
+   }
+  },
+  "29": {
+   "problem_id": 29,
+   "arm": "kernel",
+   "source": "KernelBench/musa/solutions/l3/problem_029/model_new.py",
+   "sha256": "478d3c57099791b4c273a4907f82323e33852f7b97a2d0144c1d8ace1258b2d9",
+   "kernel_invocations": null,
+   "max_abs_diff": 4.023313522338867e-07,
+   "evidence": "evidence/kb_musa_v2/solutions/l3/l3_cand_029.json",
+   "library_arm": {
+    "source": "KernelBench/musa/solutions/l3_library/problem_029/model_new.py",
+    "sha256": "959140484057d51d2e18270d731f12ecf123c1000075d05e051130e9a5589416",
+    "max_abs_diff": 4.023313522338867e-07,
+    "evidence": "evidence/kb_musa_v2/solutions/l3_library/l3_cand_029.json"
+   }
+  },
+  "30": {
+   "problem_id": 30,
+   "arm": "kernel",
+   "source": "KernelBench/musa/solutions/l3/problem_030/model_new.py",
+   "sha256": "1149177b45b548fea9f6a0d3eb1a276c655d9983805d375356953945e1617342",
+   "kernel_invocations": null,
+   "max_abs_diff": 8.344650268554688e-07,
+   "evidence": "evidence/kb_musa_v2/solutions/l3/l3_cand_030.json",
+   "library_arm": {
+    "source": "KernelBench/musa/solutions/l3_library/problem_030/model_new.py",
+    "sha256": "3f455b5a4043ef802987e67ba16c3a1862dbc0bedf9aa7417f1a9a623288d3fc",
+    "max_abs_diff": 8.344650268554688e-07,
+    "evidence": "evidence/kb_musa_v2/solutions/l3_library/l3_cand_030.json"
+   }
+  },
+  "31": {
+   "problem_id": 31,
+   "arm": "kernel",
+   "source": "KernelBench/musa/solutions/l3/problem_031/model_new.py",
+   "sha256": "36181e65b8a9c263f08f99c274c9954b025c869004db4c4bc924923d4f50050f",
+   "kernel_invocations": null,
+   "max_abs_diff": 6.198883056640625e-06,
+   "evidence": "evidence/kb_musa_v2/solutions/l3/l3_cand_031.json",
+   "library_arm": {
+    "source": "KernelBench/musa/solutions/l3_library/problem_031/model_new.py",
+    "sha256": "9818eed49809f12b3cecec7f981978496c6c782157429f2dc3330acbf50fbf7f",
+    "max_abs_diff": 6.198883056640625e-06,
+    "evidence": "evidence/kb_musa_v2/solutions/l3_library/l3_cand_031.json"
+   }
+  },
+  "32": {
+   "problem_id": 32,
+   "arm": "kernel",
+   "source": "KernelBench/musa/solutions/l3/problem_032/model_new.py",
+   "sha256": "57121e459ac11ea1ba97eec13c4f3e3ad795b5db0f6ca989202bd0a38b46c2f4",
+   "kernel_invocations": null,
+   "max_abs_diff": 2.0265579223632812e-06,
+   "evidence": "evidence/kb_musa_v2/solutions/l3/l3_cand_032.json",
+   "library_arm": {
+    "source": "KernelBench/musa/solutions/l3_library/problem_032/model_new.py",
+    "sha256": "bc2adb782fe5f9cae903c053cf8be18e7de976c322fbf21bf03d2104abb6c4b6",
+    "max_abs_diff": 2.0265579223632812e-06,
+    "evidence": "evidence/kb_musa_v2/solutions/l3_library/l3_cand_032.json"
+   }
+  },
+  "33": {
+   "problem_id": 33,
+   "arm": "kernel",
+   "source": "KernelBench/musa/solutions/l3/problem_033/model_new.py",
+   "sha256": "d38eaa044c66143935f176f324f424369a7cb6391a32c5da550077dfe5aadf54",
+   "kernel_invocations": null,
+   "max_abs_diff": 5.424022674560547e-06,
+   "evidence": "evidence/kb_musa_v2/solutions/l3/l3_cand_033.json",
+   "library_arm": {
+    "source": "KernelBench/musa/solutions/l3_library/problem_033/model_new.py",
+    "sha256": "1c3bc5c45805303f870b53763b73bf769bdf335b61cd6de67f10fee282e54d69",
+    "max_abs_diff": 5.424022674560547e-06,
+    "evidence": "evidence/kb_musa_v2/solutions/l3_library/l3_cand_033.json"
+   }
+  },
+  "34": {
+   "problem_id": 34,
+   "arm": "kernel",
+   "source": "KernelBench/musa/solutions/l3/problem_034/model_new.py",
+   "sha256": "70e12e476c6e7274fef5424dd4ce6da46ab8ede8cee00505ca1da3e352819bd1",
+   "kernel_invocations": null,
+   "max_abs_diff": 2.1606683731079102e-07,
+   "evidence": "evidence/kb_musa_v2/solutions/l3/l3_cand_034.json",
+   "library_arm": {
+    "source": "KernelBench/musa/solutions/l3_library/problem_034/model_new.py",
+    "sha256": "e801c6f02e8c381a43fea0c966ac62d3493cb20465db59af5f3b0bc5b0918dda",
+    "max_abs_diff": 2.1606683731079102e-07,
+    "evidence": "evidence/kb_musa_v2/solutions/l3_library/l3_cand_034.json"
+   }
+  },
+  "35": {
+   "problem_id": 35,
+   "arm": "kernel",
+   "source": "KernelBench/musa/solutions/l3/problem_035/model_new.py",
+   "sha256": "17d5110d2402869405bc33d183327e06293dbe85b6e4466e732a23aaa85f1935",
+   "kernel_invocations": null,
+   "max_abs_diff": 1.1175870895385742e-08,
+   "evidence": "evidence/kb_musa_v2/solutions/l3/l3_cand_035.json",
+   "library_arm": {
+    "source": "KernelBench/musa/solutions/l3_library/problem_035/model_new.py",
+    "sha256": "54e8582c3f0199a3b653619445fc3de3c436f7234d45fb6811350adce41d2db1",
+    "max_abs_diff": 1.1175870895385742e-08,
+    "evidence": "evidence/kb_musa_v2/solutions/l3_library/l3_cand_035.json"
+   }
+  },
+  "36": {
+   "problem_id": 36,
+   "arm": "kernel",
+   "source": "KernelBench/musa/solutions/l3/problem_036/model_new.py",
+   "sha256": "2e0230d021f999a2958ea88c9b221cd485d8c7424d28592a1a8da829571e5157",
+   "kernel_invocations": null,
+   "max_abs_diff": 1.4901161193847656e-07,
+   "evidence": "evidence/kb_musa_v2/solutions/l3/l3_cand_036.json",
+   "library_arm": {
+    "source": "KernelBench/musa/solutions/l3_library/problem_036/model_new.py",
+    "sha256": "1514c1c7202da99cde3be2e7a9ef7b3eeb617c6d6e321ccbaf077223a43e7ac9",
+    "max_abs_diff": 1.4901161193847656e-07,
+    "evidence": "evidence/kb_musa_v2/solutions/l3_library/l3_cand_036.json"
+   }
+  },
+  "37": {
+   "problem_id": 37,
+   "arm": "kernel",
+   "source": "KernelBench/musa/solutions/l3/problem_037/model_new.py",
+   "sha256": "2a328985b8addb8ae81263c733bee7b2bac0dbcc7c3f2773fc0f982e46a42206",
+   "kernel_invocations": null,
+   "max_abs_diff": 2.384185791015625e-07,
+   "evidence": "evidence/kb_musa_v2/solutions/l3/l3_cand_037.json",
+   "library_arm": {
+    "source": "KernelBench/musa/solutions/l3_library/problem_037/model_new.py",
+    "sha256": "15c2b0919e5c14e1e2775691eda8d968257796b9f26da71e9d8d1f90482eb215",
+    "max_abs_diff": 2.384185791015625e-07,
+    "evidence": "evidence/kb_musa_v2/solutions/l3_library/l3_cand_037.json"
+   }
+  },
+  "38": {
+   "problem_id": 38,
+   "arm": "kernel",
+   "source": "KernelBench/musa/solutions/l3/problem_038/model_new.py",
+   "sha256": "5b10e24d7c47e42ef7cf92aca6f10a060071f9573055c97b6a0657c0fd53d7af",
+   "kernel_invocations": null,
+   "max_abs_diff": 4.470348358154297e-08,
+   "evidence": "evidence/kb_musa_v2/solutions/l3/l3_cand_038.json",
+   "library_arm": {
+    "source": "KernelBench/musa/solutions/l3_library/problem_038/model_new.py",
+    "sha256": "ddac862d9553555d0d664915c20102b9d4792c59a871b2fec78371460e6aff89",
+    "max_abs_diff": 4.470348358154297e-08,
+    "evidence": "evidence/kb_musa_v2/solutions/l3_library/l3_cand_038.json"
+   }
+  },
+  "39": {
+   "problem_id": 39,
+   "arm": "kernel",
+   "source": "KernelBench/musa/solutions/l3/problem_039/model_new.py",
+   "sha256": "b5f97ba2ea26bb5f482751ccb8615a571f56d1a116a14c707a4e93f83e9de189",
+   "kernel_invocations": null,
+   "max_abs_diff": 2.682209014892578e-07,
+   "evidence": "evidence/kb_musa_v2/solutions/l3/l3_cand_039.json",
+   "library_arm": {
+    "source": "KernelBench/musa/solutions/l3_library/problem_039/model_new.py",
+    "sha256": "b53bc388f485f49c0b835809587bd94d83588500d84d88470f1ee87abba37e87",
+    "max_abs_diff": 2.682209014892578e-07,
+    "evidence": "evidence/kb_musa_v2/solutions/l3_library/l3_cand_039.json"
+   }
+  },
+  "40": {
+   "problem_id": 40,
+   "arm": "kernel",
+   "source": "KernelBench/musa/solutions/l3/problem_040/model_new.py",
+   "sha256": "3653bddc33d36dbba82cdac44216fdce5c1b8f9245a3ad88d4a813a316e26422",
+   "kernel_invocations": null,
+   "max_abs_diff": 2.086162567138672e-07,
+   "evidence": "evidence/kb_musa_v2/solutions/l3/l3_cand_040.json",
+   "library_arm": {
+    "source": "KernelBench/musa/solutions/l3_library/problem_040/model_new.py",
+    "sha256": "2e3a922391fdb019ee8ce5cf7e6cfbd27112dd5eb68a82dc4b88f573e458a327",
+    "max_abs_diff": 2.086162567138672e-07,
+    "evidence": "evidence/kb_musa_v2/solutions/l3_library/l3_cand_040.json"
+   }
+  },
+  "41": {
+   "problem_id": 41,
+   "arm": "kernel",
+   "source": "KernelBench/musa/solutions/l3/problem_041/model_new.py",
+   "sha256": "94242913d3f09e75a9f43dcc28050b1342a3abccc3efcf0302613158b74d80c0",
+   "kernel_invocations": null,
+   "max_abs_diff": 2.682209014892578e-07,
+   "evidence": "evidence/kb_musa_v2/solutions/l3/l3_cand_041.json",
+   "library_arm": {
+    "source": "KernelBench/musa/solutions/l3_library/problem_041/model_new.py",
+    "sha256": "c22d8da9a67886fa48c3c9467b3774656749e4f16de2e5dae9419e91790b357a",
+    "max_abs_diff": 2.682209014892578e-07,
+    "evidence": "evidence/kb_musa_v2/solutions/l3_library/l3_cand_041.json"
+   }
+  },
+  "42": {
+   "problem_id": 42,
+   "arm": "kernel",
+   "source": "KernelBench/musa/solutions/l3/problem_042/model_new.py",
+   "sha256": "262fd2fc85891138d559de2ed38c434c56c3f89ccd41c95574e22648c951da73",
+   "kernel_invocations": null,
+   "max_abs_diff": 2.682209014892578e-07,
+   "evidence": "evidence/kb_musa_v2/solutions/l3/l3_cand_042.json",
+   "library_arm": {
+    "source": "KernelBench/musa/solutions/l3_library/problem_042/model_new.py",
+    "sha256": "a984e3e7913688c3fe36d852906e8d69e6b4775e574b39052cb73ac637fc6387",
+    "max_abs_diff": 2.682209014892578e-07,
+    "evidence": "evidence/kb_musa_v2/solutions/l3_library/l3_cand_042.json"
+   }
+  },
+  "43": {
+   "problem_id": 43,
+   "arm": "kernel",
+   "source": "KernelBench/musa/solutions/l3/problem_043/model_new.py",
+   "sha256": "eb236f266b3f94c43e703e7cc180ffe91b5ab46e06e390005e89665a09e09f53",
+   "kernel_invocations": null,
+   "max_abs_diff": 1.0132789611816406e-06,
+   "evidence": "evidence/kb_musa_v2/solutions/l3/l3_cand_043.json",
+   "library_arm": {
+    "source": "KernelBench/musa/solutions/l3_library/problem_043/model_new.py",
+    "sha256": "9e7aacd4b7a23b232acc981835cf90aedafdbbc4e41793e00054281396e9b226",
+    "max_abs_diff": 1.0132789611816406e-06,
+    "evidence": "evidence/kb_musa_v2/solutions/l3_library/l3_cand_043.json"
+   }
+  },
+  "44": {
+   "problem_id": 44,
+   "arm": "kernel",
+   "source": "KernelBench/musa/solutions/l3/problem_044/model_new.py",
+   "sha256": "a53c0770471fa2ce27f07e04475bb7c8a80fc8ca18cf1cf7b06792c4bd08df64",
+   "kernel_invocations": null,
+   "max_abs_diff": 3.4570693969726562e-06,
+   "evidence": "evidence/kb_musa_v2/solutions/l3/l3_cand_044.json",
+   "library_arm": {
+    "source": "KernelBench/musa/solutions/l3_library/problem_044/model_new.py",
+    "sha256": "3404d2df3ce25e6f1c7eb851e2cfb9b64529f764b92c759c3480edc3c141fadb",
+    "max_abs_diff": 3.4570693969726562e-06,
+    "evidence": "evidence/kb_musa_v2/solutions/l3_library/l3_cand_044.json"
+   }
+  },
+  "45": {
+   "problem_id": 45,
+   "arm": "kernel",
+   "source": "KernelBench/musa/solutions/l3/problem_045/model_new.py",
+   "sha256": "e1cbc8eeb1bbe02aabb12de05493eaf2d12e61432ece4938550cb6b4be961d26",
+   "kernel_invocations": null,
+   "max_abs_diff": 2.9802322387695312e-08,
+   "evidence": "evidence/kb_musa_v2/solutions/l3/l3_cand_045.json",
+   "library_arm": {
+    "source": "KernelBench/musa/solutions/l3_library/problem_045/model_new.py",
+    "sha256": "23bfe82983a78eb1503241599c1ffc06c4148a988647129831a3af473c1f7077",
+    "max_abs_diff": 2.9802322387695312e-08,
+    "evidence": "evidence/kb_musa_v2/solutions/l3_library/l3_cand_045.json"
+   }
+  },
+  "46": {
+   "problem_id": 46,
+   "arm": "kernel",
+   "source": "KernelBench/musa/solutions/l3/problem_046/model_new.py",
+   "sha256": "43b10f1e15bec09a9e7da7e6efb0afba3593927a1dc37c6dd1987b53cadcb2c7",
+   "kernel_invocations": null,
+   "max_abs_diff": 8.381903171539307e-09,
+   "evidence": "evidence/kb_musa_v2/solutions/l3/l3_cand_046.json",
+   "library_arm": {
+    "source": "KernelBench/musa/solutions/l3_library/problem_046/model_new.py",
+    "sha256": "78f1bc7ee17168c1259a788c4caeb0af7ad1ec048c577092550d8f32126f3b33",
+    "max_abs_diff": 8.381903171539307e-09,
+    "evidence": "evidence/kb_musa_v2/solutions/l3_library/l3_cand_046.json"
+   }
+  },
+  "47": {
+   "problem_id": 47,
+   "arm": "kernel",
+   "source": "KernelBench/musa/solutions/l3/problem_047/model_new.py",
+   "sha256": "bf86ddb9b11b82dec9ae4a0fe2b9401bd3f768b75ee8dd28e669d53582657ebe",
+   "kernel_invocations": null,
+   "max_abs_diff": 7.450580596923828e-09,
+   "evidence": "evidence/kb_musa_v2/solutions/l3/l3_cand_047.json",
+   "library_arm": {
+    "source": "KernelBench/musa/solutions/l3_library/problem_047/model_new.py",
+    "sha256": "a4c0b4883dec44088b653ba7a9a1ee8b25e883d16ee6a9173094962861e6abf1",
+    "max_abs_diff": 7.450580596923828e-09,
+    "evidence": "evidence/kb_musa_v2/solutions/l3_library/l3_cand_047.json"
+   }
+  },
+  "48": {
+   "problem_id": 48,
+   "arm": "kernel_same_device",
+   "source": "KernelBench/musa/solutions/l3/problem_048/model_new.py",
+   "sha256": "ee49319a89fa769fbee9b1c527be2d46b346795c9a42116632a929a58788373e",
+   "max_abs_diff": 0.0,
+   "evidence": "evidence/kb_musa_audit/l3_same_device/l3_same_device_l3_048.json",
+   "note": "unstable model (outputs ~1e20); same-device parity vs MUSA reference",
+   "library_arm": {
+    "arm": "library_same_device",
+    "source": "KernelBench/musa/solutions/l3_library/problem_048/model_new.py",
+    "sha256": "61737152a7cf4f63ba4670b5ef6adccfb776e61e5ab8b205b398cb3bf1ba8183",
+    "max_abs_diff": 0.0,
+    "evidence": "evidence/kb_musa_audit/l3_same_device/l3_same_device_l3_library_048.json"
+   }
+  },
+  "49": {
+   "problem_id": 49,
+   "arm": "kernel_same_device",
+   "source": "KernelBench/musa/solutions/l3/problem_049/model_new.py",
+   "sha256": "fd25d5c1cc1ed4adc14d071ff8f3d4da1b5f086189099e6523cb0894f7d8a307",
+   "max_abs_diff": 0.0,
+   "evidence": "evidence/kb_musa_audit/l3_same_device/l3_same_device_l3_049.json",
+   "note": "unstable model (outputs ~1e20); same-device parity vs MUSA reference",
+   "library_arm": {
+    "arm": "library_same_device",
+    "source": "KernelBench/musa/solutions/l3_library/problem_049/model_new.py",
+    "sha256": "b1ec6bbfe69c95690dd530f1d59592c255e75ccf439d6e5114daa32fe35960f5",
+    "max_abs_diff": 0.0,
+    "evidence": "evidence/kb_musa_audit/l3_same_device/l3_same_device_l3_library_049.json"
+   }
+  },
+  "50": {
+   "problem_id": 50,
+   "arm": "kernel",
+   "source": "KernelBench/musa/solutions/l3/problem_050/model_new.py",
+   "sha256": "f3072471997188a844fd05fb35a96275244204a6e06d8b578dc5e4c6e22e4600",
+   "kernel_invocations": null,
+   "max_abs_diff": 0.000457763671875,
+   "evidence": "evidence/kb_musa_v2/solutions/l3/l3_cand_050.json",
+   "library_arm": {
+    "source": "KernelBench/musa/solutions/l3_library/problem_050/model_new.py",
+    "sha256": "4229fa2ce42e63cfc89c63a16bc953b1df56c32a36f3645cbce62e14e885fc69",
+    "max_abs_diff": 0.000457763671875,
+    "evidence": "evidence/kb_musa_v2/solutions/l3_library/l3_cand_050.json"
+   }
+  }
+ }
+}

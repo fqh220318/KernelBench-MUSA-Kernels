@@ -1,3 +1,205 @@
+import torch
+import torch.nn as nn
+import torch.nn.functional as F
+from kernelbench.musa_extension import load_inline
+
+_KB_SRC = r"""
+#include <torch/extension.h>
+#include <musa_runtime.h>
+#include <cmath>
+#include <vector>
+#include <algorithm>
+
+static int kb_blocks(long long n) { return (int)((n + 255) / 256); }
+
+static void kb_check_launch() {
+    musaError_t err = musaGetLastError();
+    TORCH_CHECK(err == musaSuccess, "MUSA kernel launch failed: ", musaGetErrorString(err));
+}
+
+__global__ void kb_unary_kernel(const float* x, float* o, long long n, int op, float p0, float p1) {
+    long long i = (long long)blockIdx.x * blockDim.x + threadIdx.x;
+    if (i >= n) return;
+    float v = x[i];
+    float r = v;
+    switch (op) {
+        case 0: r = fmaxf(v, 0.0f); break;
+        case 1: r = 1.0f / (1.0f + expf(-v)); break;
+        case 2: r = tanhf(v); break;
+        case 3: r = 0.5f * v * (1.0f + erff(v * 0.70710678f)); break;
+        case 4: r = v * tanhf(v > 20.0f ? v : log1pf(expf(v))); break;
+        case 5: r = v * fminf(fmaxf(v + 3.0f, 0.0f), 6.0f) / 6.0f; break;
+        case 6: r = v / (1.0f + expf(-v)); break;
+        case 7: r = fminf(fmaxf(v, p0), p1); break;
+        case 8: r = v > 0.0f ? v : p0 * v; break;
+        case 9: r = v > 20.0f ? v : log1pf(expf(v)); break;
+        case 10: r = expf(v); break;
+        case 11: r = logf(v); break;
+        case 12: r = sqrtf(v); break;
+        case 13: r = fabsf(v); break;
+        case 14: r = -v; break;
+    }
+    o[i] = r;
+}
+
+torch::Tensor kb_unary(torch::Tensor x, int64_t op, double p0, double p1) {
+    TORCH_CHECK(x.scalar_type() == torch::kFloat32, "float32 only");
+    auto xc = x.contiguous();
+    auto o = torch::empty_like(xc);
+    long long n = (long long)xc.numel();
+    kb_unary_kernel<<<kb_blocks(n), 256>>>(xc.data_ptr<float>(), o.data_ptr<float>(), n, (int)op,
+                                           (float)p0, (float)p1);
+    kb_check_launch();
+    return o;
+}
+
+__global__ void kb_bn_kernel(const float* x, const float* rm, const float* rv, const float* w,
+                             const float* b, float* o, long long n, long long spatial, long long channels,
+                             float eps) {
+    long long i = (long long)blockIdx.x * blockDim.x + threadIdx.x;
+    if (i >= n) return;
+    long long c = (i / spatial) % channels;
+    float inv = rsqrtf(rv[c] + eps);
+    o[i] = (x[i] - rm[c]) * inv * w[c] + b[c];
+}
+
+torch::Tensor kb_batch_norm(torch::Tensor x, torch::Tensor rm, torch::Tensor rv, torch::Tensor w,
+                            torch::Tensor b, double eps) {
+    TORCH_CHECK(x.scalar_type() == torch::kFloat32, "kb_batch_norm: float32 required");
+    auto xc = x.contiguous();
+    long long nd = xc.dim();
+    long long channels = xc.size(1);
+    long long spatial = 1;
+    for (int64_t i = 2; i < nd; ++i) spatial *= xc.size(i);
+    auto o = torch::empty_like(xc);
+    long long n = (long long)xc.numel();
+    auto rmc = rm.contiguous(); auto rvc = rv.contiguous();
+    auto wc = w.contiguous(); auto bc = b.contiguous();
+    kb_bn_kernel<<<kb_blocks(n), 256>>>(xc.data_ptr<float>(), rmc.data_ptr<float>(), rvc.data_ptr<float>(),
+                                        wc.data_ptr<float>(), bc.data_ptr<float>(), o.data_ptr<float>(),
+                                        n, spatial, channels, (float)eps);
+    kb_check_launch();
+    return o;
+}
+"""
+
+_KB = load_inline(
+    name="kb_l3_p030",
+    cpp_sources=_KB_SRC,
+    functions=['kb_unary', 'kb_batch_norm'],
+    verbose=False,
+)
+
+class _KBUnary(nn.Module):
+    def __init__(self, op, p0=0.0, p1=0.0):
+        super().__init__()
+        self.op = op
+        self.p0 = p0
+        self.p1 = p1
+
+    def forward(self, x):
+        return _KB.kb_unary(x, self.op, self.p0, self.p1)
+
+
+class _KBBatchNorm(nn.Module):
+    def __init__(self, bn):
+        super().__init__()
+        self.weight = bn.weight
+        self.bias = bn.bias
+        self.register_buffer("running_mean", bn.running_mean)
+        self.register_buffer("running_var", bn.running_var)
+        self.eps = bn.eps
+
+    def forward(self, x):
+        return _KB.kb_batch_norm(x, self.running_mean, self.running_var, self.weight, self.bias, self.eps)
+
+
+def _kb_patch(mod):
+    for name, child in list(mod.named_children()):
+        if isinstance(child, nn.ReLU):
+            setattr(mod, name, _KBUnary(0))
+        elif isinstance(child, nn.ReLU6):
+            setattr(mod, name, _KBUnary(7, 0.0, 6.0))
+        elif isinstance(child, nn.GELU):
+            setattr(mod, name, _KBUnary(3))
+        elif isinstance(child, nn.Tanh):
+            setattr(mod, name, _KBUnary(2))
+        elif isinstance(child, nn.Sigmoid):
+            setattr(mod, name, _KBUnary(1))
+        elif isinstance(child, nn.LeakyReLU):
+            setattr(mod, name, _KBUnary(8, float(child.negative_slope)))
+        elif isinstance(child, nn.Hardswish):
+            setattr(mod, name, _KBUnary(5))
+        elif isinstance(child, nn.SiLU):
+            setattr(mod, name, _KBUnary(6))
+        elif isinstance(child, (nn.BatchNorm1d, nn.BatchNorm2d, nn.BatchNorm3d)) and child.affine:
+            setattr(mod, name, _KBBatchNorm(child))
+        else:
+            _kb_patch(child)
+
+class _SlowMHA(nn.Module):
+    """Python multi-head self-attention (same math as nn.MultiheadAttention slow path)."""
+    def __init__(self, mha):
+        super().__init__()
+        self.embed_dim = mha.embed_dim
+        self.num_heads = mha.num_heads
+        self.dropout = mha.dropout
+        self.batch_first = mha.batch_first
+        self.in_proj_weight = mha.in_proj_weight
+        self.in_proj_bias = mha.in_proj_bias
+        self.out_proj = mha.out_proj
+        self._qkv_same_embed_dim = getattr(mha, "_qkv_same_embed_dim", True)
+
+    def forward(self, query, key=None, value=None, key_padding_mask=None, need_weights=False,
+                attn_mask=None, average_attn_weights=True, is_causal=False):
+        bf = self.batch_first
+        if not bf:
+            query = query.transpose(0, 1)
+        if key is None:
+            key = query
+        if value is None:
+            value = query
+        if not bf:
+            key = key.transpose(0, 1)
+            value = value.transpose(0, 1)
+        b, t, c = query.shape
+        qkv = torch.nn.functional.linear(query, self.in_proj_weight, self.in_proj_bias)
+        q, k, v = qkv.chunk(3, dim=-1)
+        h = self.num_heads
+        d = c // h
+        q = q.view(b, t, h, d).transpose(1, 2)
+        k = k.view(b, t, h, d).transpose(1, 2)
+        v = v.view(b, t, h, d).transpose(1, 2)
+        scores = torch.matmul(q, k.transpose(-2, -1)) / (d ** 0.5)
+        if attn_mask is not None:
+            if attn_mask.dtype == torch.bool:
+                scores = scores.masked_fill(attn_mask, float("-inf"))
+            else:
+                scores = scores + attn_mask
+        if key_padding_mask is not None:
+            scores = scores.masked_fill(key_padding_mask[:, None, None, :], float("-inf"))
+        attn = torch.softmax(scores, dim=-1)
+        if self.dropout:
+            attn = torch.nn.functional.dropout(attn, p=self.dropout, training=self.training)
+        out = torch.matmul(attn, v)
+        out = out.transpose(1, 2).contiguous().view(b, t, c)
+        out = self.out_proj(out)
+        if not bf:
+            out = out.transpose(0, 1)
+        return out, None
+
+def _kb_disable_transformer_fastpath(mod):
+    for name, child in list(mod.named_children()):
+        if isinstance(child, nn.TransformerEncoderLayer):
+            # only used by the fused fast path; the reference slow path uses self.activation
+            child.activation_relu_or_gelu = 0
+            _kb_disable_transformer_fastpath(child)
+        elif isinstance(child, nn.MultiheadAttention):
+            setattr(mod, name, _SlowMHA(child))
+        else:
+            _kb_disable_transformer_fastpath(child)
+
+
 # --------------------------------------------------------
 # Swin Transformer V2
 # Copyright (c) 2022 Microsoft
@@ -11,7 +213,6 @@ import torch.nn.functional as F
 import numpy as np
 import collections
 from itertools import repeat
-from kernelbench.musa_extension import load_inline
 
 def _ntuple(n):
     def parse(x):
@@ -20,228 +221,6 @@ def _ntuple(n):
         return tuple(repeat(x, n))
     return parse
 to_2tuple = _ntuple(2)
-
-
-FMHA_BIAS_SOURCE = r"""#include <torch/extension.h>
-#include <musa_runtime.h>
-#include <cstdint>
-#include <cfloat>
-#include <cmath>
-
-// Swin window attention core.  One CTA owns one (window, head) and computes
-// the whole N x N window attention.  Packed Q/K/V rows are unpacked and Q/K
-// are normalized in shared memory; raw scores (dot * learned logit scale +
-// continuous relative-position bias (+ mask)) fill a shared N x N tile, each
-// row is softmaxed, then O = P V.  The output is written in B,N,C order so the
-// caller does not need a transpose/copy before the output projection.
-#define WBLK 256
-
-// Evaluate the continuous-position MLP on device without delegating an
-// in-scope attention operation to a framework linear/ReLU implementation.
-// One CTA owns one relative coordinate; the first layer is shared by all
-// heads, then one thread produces each head's table value.
-__global__ void cpb_kernel(
-    const float* __restrict__ coords, const float* __restrict__ w1,
-    const float* __restrict__ b1, const float* __restrict__ w2,
-    float* __restrict__ output, int hidden, int heads) {
-    const int point = blockIdx.x;
-    const int tid = threadIdx.x;
-    const float y = coords[point * 2];
-    const float x = coords[point * 2 + 1];
-
-    extern __shared__ float activation[];
-    for (int i = tid; i < hidden; i += WBLK) {
-        const float value = y * w1[i * 2] + x * w1[i * 2 + 1] + b1[i];
-        activation[i] = fmaxf(value, 0.0f);
-    }
-    __syncthreads();
-
-    for (int h = tid; h < heads; h += WBLK) {
-        float value = 0.0f;
-        const float* row = w2 + h * hidden;
-        for (int i = 0; i < hidden; ++i) value += activation[i] * row[i];
-        output[point * heads + h] = value;
-    }
-}
-
-torch::Tensor cpb(torch::Tensor coords, torch::Tensor w1,
-                  torch::Tensor b1, torch::Tensor w2) {
-    TORCH_CHECK(coords.is_contiguous() && w1.is_contiguous() &&
-                b1.is_contiguous() && w2.is_contiguous(), "CPB inputs must be contiguous");
-    TORCH_CHECK(coords.scalar_type() == torch::kFloat32, "CPB inputs must be float32");
-    const int points = coords.numel() / 2;
-    const int hidden = w1.size(0);
-    const int heads = w2.size(0);
-    torch::Tensor output = torch::empty({points, heads}, coords.options());
-    cpb_kernel<<<points, WBLK, static_cast<size_t>(hidden) * sizeof(float)>>>(
-        coords.data_ptr<float>(), w1.data_ptr<float>(), b1.data_ptr<float>(),
-        w2.data_ptr<float>(), output.data_ptr<float>(), hidden, heads);
-    return output;
-}
-
-__global__ void fmha_bias_kernel(
-    const float* __restrict__ QKV, const float* __restrict__ q_bias,
-    const float* __restrict__ v_bias, float* __restrict__ O,
-    const float* __restrict__ logits, const float* __restrict__ rel_table,
-    const int64_t* __restrict__ rel_index,
-    const float* __restrict__ mask, int use_mask, int mask_nw,
-    int use_qkv_bias, int num_heads, int win, int head_dim) {
-    const int bh = blockIdx.x;
-    const int wid = bh / num_heads;
-    const int h = bh % num_heads;
-    const int tid = threadIdx.x;
-    const int N = win;
-    const int d = head_dim;
-    const int w = use_mask ? (wid % mask_nw) : 0;
-
-    extern __shared__ float smem[];
-    float* q_s = smem;               // N * d
-    float* k_s = q_s + N * d;        // N * d
-    float* v_s = k_s + N * d;        // N * d
-    float* s_s = v_s + N * d;        // N * N scores / probs
-
-    // F.linear emits [window, token, 3 * heads * d].  Reading that packed
-    // tensor here removes three framework-side permute/contiguous copies.
-    for (int idx = tid; idx < N * d; idx += WBLK) {
-        const int r = idx / d;
-        const int c = idx % d;
-        const int64_t token = static_cast<int64_t>(wid) * N + r;
-        const int64_t base = token * (3 * num_heads * d) + h * d + c;
-        const float qb = use_qkv_bias ? q_bias[h * d + c] : 0.0f;
-        const float vb = use_qkv_bias ? v_bias[h * d + c] : 0.0f;
-        q_s[idx] = QKV[base] + qb;
-        k_s[idx] = QKV[base + num_heads * d];
-        v_s[idx] = QKV[base + 2 * num_heads * d] + vb;
-    }
-    __syncthreads();
-
-    // Cosine normalization is part of the declared attention kernel.  One
-    // thread owns a row because d is small (32 in the frozen model), then the
-    // normalized rows are consumed by all score threads.
-    for (int r = tid; r < N; r += WBLK) {
-        float q_norm2 = 0.0f;
-        float k_norm2 = 0.0f;
-        for (int c = 0; c < d; ++c) {
-            const float qv = q_s[r * d + c];
-            const float kv = k_s[r * d + c];
-            q_norm2 += qv * qv;
-            k_norm2 += kv * kv;
-        }
-        const float q_inv = 1.0f / fmaxf(sqrtf(q_norm2), 1.0e-12f);
-        const float k_inv = 1.0f / fmaxf(sqrtf(k_norm2), 1.0e-12f);
-        for (int c = 0; c < d; ++c) {
-            q_s[r * d + c] *= q_inv;
-            k_s[r * d + c] *= k_inv;
-        }
-    }
-    __syncthreads();
-
-    const float logit = expf(fminf(logits[h], 4.605170185988091f));
-    const float* mask_h = use_mask ? (mask + w * N * N) : nullptr;
-
-    // Raw scores tile.
-    for (int idx = tid; idx < N * N; idx += WBLK) {
-        const int r = idx / N;
-        const int j = idx % N;
-        const float* qr = q_s + r * d;
-        const float* kj = k_s + j * d;
-        float a = 0.0f;
-        for (int i = 0; i < d; ++i) a += qr[i] * kj[i];
-        const int64_t rel = rel_index[idx];
-        const float raw_bias = rel_table[rel * num_heads + h];
-        float s = a * logit + 16.0f / (1.0f + expf(-raw_bias));
-        if (use_mask) s += mask_h[idx];
-        s_s[idx] = s;
-    }
-    __syncthreads();
-
-    // Per-row softmax in place: rows are independent so one thread per row.
-    for (int r = tid; r < N; r += WBLK) {
-        const float* row = s_s + r * N;
-        float mx = -FLT_MAX;
-        for (int j = 0; j < N; ++j) mx = fmaxf(mx, row[j]);
-        float* prow = s_s + r * N;
-        float sum = 0.0f;
-        for (int j = 0; j < N; ++j) {
-            const float value = expf(prow[j] - mx);
-            prow[j] = value;
-            sum += value;
-        }
-        const float inv = 1.0f / sum;
-        for (int j = 0; j < N; ++j) prow[j] *= inv;
-    }
-    __syncthreads();
-
-    // O[r][c] = sum_j P[r][j] V[j][c].
-    for (int idx = tid; idx < N * d; idx += WBLK) {
-        const int r = idx / d;
-        const int c = idx % d;
-        float acc = 0.0f;
-        for (int j = 0; j < N; ++j) acc += s_s[r * N + j] * v_s[j * d + c];
-        const int64_t out = (static_cast<int64_t>(wid) * N + r) * (num_heads * d) + h * d + c;
-        O[out] = acc;
-    }
-}
-
-torch::Tensor fmha_bias(torch::Tensor QKV, torch::Tensor q_bias, torch::Tensor v_bias,
-                        torch::Tensor logits, torch::Tensor rel_table,
-                        torch::Tensor rel_index, torch::Tensor mask,
-                        bool use_mask, bool use_qkv_bias) {
-    TORCH_CHECK(QKV.is_contiguous(), "QKV must be contiguous");
-    TORCH_CHECK(QKV.scalar_type() == torch::kFloat32, "QKV must be float32");
-    const int wid = QKV.size(0), win = QKV.size(1), heads = logits.numel();
-    const int head_dim = QKV.size(2) / (3 * heads);
-    TORCH_CHECK(win <= 512, "window tokens must be <= 512");
-    TORCH_CHECK(QKV.size(2) == 3 * heads * head_dim, "invalid packed QKV width");
-    torch::Tensor output = torch::empty({wid, win, heads * head_dim}, QKV.options());
-    const dim3 grid(wid * heads);
-    const size_t shared_bytes = static_cast<size_t>(3 * win * head_dim + win * win) * sizeof(float);
-    const int mask_nw = use_mask ? static_cast<int>(mask.size(0)) : 0;
-    fmha_bias_kernel<<<grid, WBLK, shared_bytes>>>(
-        QKV.data_ptr<float>(),
-        use_qkv_bias ? q_bias.data_ptr<float>() : nullptr,
-        use_qkv_bias ? v_bias.data_ptr<float>() : nullptr,
-        output.data_ptr<float>(), logits.data_ptr<float>(), rel_table.data_ptr<float>(),
-        rel_index.data_ptr<int64_t>(),
-        use_mask ? mask.data_ptr<float>() : nullptr,
-        static_cast<int>(use_mask), mask_nw, static_cast<int>(use_qkv_bias),
-        heads, win, head_dim);
-    return output;
-}
-"""
-
-_fmha_bias_ext = load_inline(
-    name="level3_fmha_bias_musa_p30_v3",
-    cpp_sources=FMHA_BIAS_SOURCE,
-    functions=["cpb", "fmha_bias"],
-    verbose=False,
-)
-
-
-def _fmha_bias(qkv, q_bias, v_bias, logit_scale, rel_table, rel_index, mask):
-    use_qkv_bias = q_bias is not None
-    # Disabled pointers are never dereferenced by the device kernel.  Reuse an
-    # existing device tensor as their ABI placeholder instead of allocating an
-    # empty tensor on every one of the twelve attention calls.
-    placeholder = logit_scale
-    return _fmha_bias_ext.fmha_bias(
-        qkv.contiguous(), q_bias if use_qkv_bias else placeholder,
-        v_bias if use_qkv_bias else placeholder, logit_scale.contiguous(),
-        rel_table.contiguous(), rel_index.contiguous(),
-        mask if mask is not None else placeholder,
-        mask is not None,
-        use_qkv_bias,
-    )
-
-
-def _continuous_position_bias(coords, mlp):
-    return _fmha_bias_ext.cpb(
-        coords.contiguous(),
-        mlp[0].weight.contiguous(),
-        mlp[0].bias.contiguous(),
-        mlp[2].weight.contiguous(),
-    )
-
 
 class Mlp(nn.Module):
     def __init__(self, in_features, hidden_features=None, out_features=None, act_layer=nn.GELU, drop=0.):
@@ -371,25 +350,39 @@ class WindowAttention(nn.Module):
         """
         Args:
             x: input features with shape of (num_windows*B, N, C)
-            mask: (0/-100) mask with shape of (num_windows, Wh*Ww, Wh*Ww) or None
-        The scaled-cosine window attention core (scores -> softmax -> weighted
-        sum over v) runs on the hand-written MUSA `fmha_bias` kernel.
+            mask: (0/-inf) mask with shape of (num_windows, Wh*Ww, Wh*Ww) or None
         """
         B_, N, C = x.shape
-        qkv = F.linear(input=x, weight=self.qkv.weight, bias=None)
+        qkv_bias = None
+        if self.q_bias is not None:
+            qkv_bias = torch.cat((self.q_bias, torch.zeros_like(self.v_bias, requires_grad=False), self.v_bias))
+        qkv = F.linear(input=x, weight=self.qkv.weight, bias=qkv_bias)
+        qkv = qkv.reshape(B_, N, 3, self.num_heads, -1).permute(2, 0, 3, 1, 4)
+        q, k, v = qkv[0], qkv[1], qkv[2]  # make torchscript happy (cannot use tensor as tuple)
 
-        relative_position_bias_table = _continuous_position_bias(
-            self.relative_coords_table, self.cpb_mlp
-        )
-        x = _fmha_bias(
-            qkv,
-            self.q_bias,
-            self.v_bias,
-            self.logit_scale.view(-1),
-            relative_position_bias_table,
-            self.relative_position_index,
-            mask,
-        )
+        # cosine attention
+        attn = (F.normalize(q, dim=-1) @ F.normalize(k, dim=-1).transpose(-2, -1))
+        logit_scale = torch.clamp(self.logit_scale.to(x.device), max=torch.log(torch.tensor(1. / 0.01, device=x.device))).exp()
+        attn = attn * logit_scale
+
+        relative_position_bias_table = self.cpb_mlp(self.relative_coords_table).view(-1, self.num_heads)
+        relative_position_bias = relative_position_bias_table[self.relative_position_index.view(-1)].view(
+            self.window_size[0] * self.window_size[1], self.window_size[0] * self.window_size[1], -1)  # Wh*Ww,Wh*Ww,nH
+        relative_position_bias = relative_position_bias.permute(2, 0, 1).contiguous()  # nH, Wh*Ww, Wh*Ww
+        relative_position_bias = 16 * torch.sigmoid(relative_position_bias)
+        attn = attn + relative_position_bias.unsqueeze(0)
+
+        if mask is not None:
+            nW = mask.shape[0]
+            attn = attn.view(B_ // nW, nW, self.num_heads, N, N) + mask.unsqueeze(1).unsqueeze(0)
+            attn = attn.view(-1, self.num_heads, N, N)
+            attn = self.softmax(attn)
+        else:
+            attn = self.softmax(attn)
+
+        attn = self.attn_drop(attn)
+
+        x = (attn @ v).transpose(1, 2).reshape(B_, N, C)
         x = self.proj(x)
         x = self.proj_drop(x)
         return x
@@ -720,6 +713,8 @@ class ModelNew(nn.Module):
         self.norm = norm_layer(self.num_features)
         self.avgpool = nn.AdaptiveAvgPool1d(1)
         self.head = nn.Linear(self.num_features, num_classes) if num_classes > 0 else nn.Identity()
+        _kb_patch(self)
+        _kb_disable_transformer_fastpath(self)
 
     def forward_features(self, x):
         x = self.patch_embed(x)

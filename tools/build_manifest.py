@@ -87,6 +87,12 @@ def classify_implementation(path: str) -> str:
                 if isinstance(func.value, ast.Attribute) and isinstance(func.value.value, ast.Name) \
                         and func.value.value.id == "self" and func.value.attr in ext_names:
                     ext_used = True
+    if not ext_used:
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute) \
+                    and isinstance(node.func.value, ast.Name) and node.func.value.id in ext_names:
+                ext_used = True
+                break
     if ext_used and library:
         return "hybrid_kernel_library"
     if library:
@@ -104,6 +110,13 @@ def collect_kernels(root: str) -> list[dict]:
             arms = json.load(open(arms_path, encoding="utf-8")).get("problems", {})
         except Exception:  # noqa: BLE001
             arms = {}
+    arms3 = {}
+    arms3_path = os.path.join(root, "level3", "arms.json")
+    if os.path.isfile(arms3_path):
+        try:
+            arms3 = json.load(open(arms3_path, encoding="utf-8")).get("problems", {})
+        except Exception:  # noqa: BLE001
+            arms3 = {}
     kernels = []
     for group, level, provenance in GROUPS:
         for path in sorted(glob.glob(os.path.join(root, group, "problem_*", "model_new.py"))):
@@ -112,10 +125,15 @@ def collect_kernels(root: str) -> list[dict]:
             text = open(path, encoding="utf-8").read()
             prov = provenance
             l2_arm = None
+            l3_arm = None
             if group == "level2":
                 l2_arm = (arms.get(str(pid)) or {}).get("arm")
                 if l2_arm and l2_arm != "missing":
                     prov = f"kb_l2_port_{l2_arm}"
+            if group == "level3":
+                l3_arm = (arms3.get(str(pid)) or {}).get("arm")
+                if l3_arm and l3_arm != "missing":
+                    prov = f"kb_l3_port_{l3_arm}"
             kernels.append({
                 "group": group,
                 "level": level,
@@ -126,6 +144,7 @@ def collect_kernels(root: str) -> list[dict]:
                 "implementation_kind": classify_implementation(path),
                 "provenance": prov,
                 **({"l2_arm": l2_arm} if group == "level2" else {}),
+                **({"l3_arm": l3_arm} if group == "level3" else {}),
             })
     kernels.sort(key=lambda k: (k["level"], k["problem_id"], k["group"]))
     return kernels

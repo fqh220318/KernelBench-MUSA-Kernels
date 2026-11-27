@@ -1,4 +1,6 @@
 from kernelbench.musa_extension import load_inline
+_KB_EW_COUNTS = {"n": 0}
+
 import torch
 import torch.nn as nn
 
@@ -118,10 +120,13 @@ class ModelNew(nn.Module):
         """
         x = self.matmul(x)
         x = _KB_EW_EXT_0.kb_ew(x, self.scale_factor)
+        _KB_EW_COUNTS["n"] += 1
         x = x + x
         x = _KB_EW_EXT_1.kb_ew(x, self.clamp_min, self.clamp_max)
+        _KB_EW_COUNTS["n"] += 1
         x = torch.logsumexp(x, dim=1, keepdim=True)
         x = _KB_EW_EXT_2.kb_ew(x)
+        _KB_EW_COUNTS["n"] += 1
         return x
 
 batch_size = 1024

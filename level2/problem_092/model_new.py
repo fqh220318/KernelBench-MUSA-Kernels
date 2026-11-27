@@ -1,5 +1,71 @@
+from kernelbench.musa_extension import load_inline
+_KB_EW_COUNTS = {"n": 0}
+
 import torch
 import torch.nn as nn
+
+_KB_EW_SRC_0 = r"""
+#include <torch/extension.h>
+#include <musa_runtime.h>
+
+__global__ void kb_ew_kernel(const float* x, float* out, long long n) {
+    long long i = (long long)blockIdx.x * blockDim.x + threadIdx.x;
+    if (i < n) {
+        float X = x[i];
+        out[i] = tanhf(X);
+    }
+}
+
+torch::Tensor kb_ew(torch::Tensor x) {
+    TORCH_CHECK(x.scalar_type() == torch::kFloat32, "kb_ew: float32 required");
+    TORCH_CHECK(x.is_contiguous(), "kb_ew: contiguous required");
+    auto out = torch::empty_like(x);
+    long long n = (long long)x.numel();
+    const int block = 256;
+    long long grid = (n + block - 1) / block;
+    kb_ew_kernel<<<(unsigned int)grid, block>>>(x.data_ptr<float>(), out.data_ptr<float>(), n);
+    return out;
+}
+"""
+
+_KB_EW_EXT_0 = load_inline(
+    name="kb_l2_p092_ew0",
+    cpp_sources=_KB_EW_SRC_0,
+    functions=["kb_ew"],
+    verbose=False,
+)
+
+_KB_EW_SRC_1 = r"""
+#include <torch/extension.h>
+#include <musa_runtime.h>
+
+__global__ void kb_ew_kernel(const float* x, float* out, long long n) {
+    long long i = (long long)blockIdx.x * blockDim.x + threadIdx.x;
+    if (i < n) {
+        float X = x[i];
+        out[i] = ((X) * fminf(fmaxf((X) + 3.0f, 0.0f), 6.0f) / 6.0f);
+    }
+}
+
+torch::Tensor kb_ew(torch::Tensor x) {
+    TORCH_CHECK(x.scalar_type() == torch::kFloat32, "kb_ew: float32 required");
+    TORCH_CHECK(x.is_contiguous(), "kb_ew: contiguous required");
+    auto out = torch::empty_like(x);
+    long long n = (long long)x.numel();
+    const int block = 256;
+    long long grid = (n + block - 1) / block;
+    kb_ew_kernel<<<(unsigned int)grid, block>>>(x.data_ptr<float>(), out.data_ptr<float>(), n);
+    return out;
+}
+"""
+
+_KB_EW_EXT_1 = load_inline(
+    name="kb_l2_p092_ew1",
+    cpp_sources=_KB_EW_SRC_1,
+    functions=["kb_ew"],
+    verbose=False,
+)
+
 
 class ModelNew(nn.Module):
     """
@@ -13,18 +79,15 @@ class ModelNew(nn.Module):
         self.tanh = nn.Tanh()
         self.hard_swish = nn.Hardswish()
 
-    def forward(self, x):
         # Convolution
+    def forward(self, x):
         x_conv = self.conv(x)
-        # Group Normalization
         x_norm = self.group_norm(x_conv)
-        # Tanh
-        x_tanh = self.tanh(x_norm)
-        # HardSwish
-        x_hard_swish = self.hard_swish(x_tanh)
-        # Residual Addition
+        x_tanh = _KB_EW_EXT_0.kb_ew(x_norm)
+        _KB_EW_COUNTS["n"] += 1
+        x_hard_swish = _KB_EW_EXT_1.kb_ew(x_tanh)
+        _KB_EW_COUNTS["n"] += 1
         x_res = x_conv + x_hard_swish
-        # LogSumExp
         x_logsumexp = torch.logsumexp(x_res, dim=1, keepdim=True)
         return x_logsumexp
 

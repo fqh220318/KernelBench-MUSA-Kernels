@@ -8,6 +8,7 @@
 
 ```text
 level1/problem_001..100/model_new.py   旧参考实现（legacy reference，来源见 docs/PROVENANCE.md）
+level2/problem_001..100/model_new.py   L2 移植树（2026-11-26/27：22 库派发 + 70 融合 kernel + 8 mish 救援，见 docs/L2_AUDIT.md）
 level3/problem_028..050/model_new.py   旧参考实现（7 题）
 solutions/level1/problem_027/          新写/修复实现（RW-07，修复 MUSA selu 平台缺陷）
 tools/verify_candidate.py              候选验证器（绑定哈希/设备/版本/seed/tolerance）
@@ -57,4 +58,5 @@ python3 tools/build_manifest.py --root . --evidence /root/MUSA_Operator_Eval_Pri
 - 本仓库**不含**上游题面、隐藏数据、正式 baseline、排名或 GM；
 - 不同 `device_instance_id` / snapshot 的证据**不得混表**；
 - legacy reference 的 provenance 与已知限制见 `docs/PROVENANCE.md`；
-- 新增实现请放 `solutions/level{1,2,3}/problem_<3 位>/model_new.py`，不要修改 `level*` 下的旧参考。
+- `level1/`、`level3/` 是旧参考，**不要修改**；L2 新实现位于 `level2/`，修复/替代实现放
+  `solutions/level{1,3}/problem_<3 位>/model_new.py`；每题当前 arm 见 `level2/arms.json`。

@@ -6,15 +6,17 @@
 
 ## 1. 结果
 
-| arm | 实现方式 | 题数 | pass | blocked |
-|---|---|---:|---:|---:|
-| A `level2/`（库基线） | `library_dispatch`（torch_musa 库路径，无自定义 kernel） | 100 | **92** | 8 |
-| B `solutions/l2_fused/`（救援） | 融合 elementwise MUSA kernel（重算子仍走库） | 8 | **8** | 0 |
-| **有效覆盖** | A 通过 + B 救回 | 100 | **100** | **0** |
+| arm | 实现方式 | 题数 | pass | 备注 |
+|---|---|---:|---:|---|
+| `library`（A 基线） | `library_dispatch`（torch_musa 库路径，无自定义 kernel） | 22 | 22 | 纯 conv/norm/pool/归约/softmax 链，无可融合 elementwise |
+| `kernel`（升级） | 库 heavy op + 融合 elementwise MUSA kernel | 70 | **70** | `kernel_invocations > 0` 全部记录 |
+| `rescue`（mish 救援） | 库 heavy op + 融合 kernel（含 mish） | 8 | **8** | 绕过 `aten::mish.out` 缺口 |
+| **合计** | | **100** | **100** | 0 失败 |
 
-- A 的 8 个 blocked 全部是同一平台缺口：`aten::mish.out` 未在 MUSA 后端注册（题 4、16、22、29、35、47、87、94）。
-- B 对上述 8 题生成融合 kernel 后**全部转 pass**（max_abs 1e-7～6e-5）。题 22 的 `x * mish(x)` 复合模式在补pattern 后通过。
-- 题 83 首轮因生成器只复制 class、丢失模块级常量 `min_value` 而 NameError；改为复制完整源文件后通过。
+- 8 题的平台缺口 `aten::mish.out`（题 4、16、22、29、35、47、87、94）由 `rescue` arm 的自定义 kernel 绕过（max_abs 1e-7～6e-5）。
+- 70 题由 `kernel` arm 升级为"库 heavy op + 融合 elementwise kernel"，全部 pass 且记录 `kernel_invocations>=1`（证明 kernel 真被调用，非静默回退）。
+- 22 题保持库派发：其 forward 只有 conv/norm/pool/softmax/归约，或含张量常量（bias/残差）与跨维归约，生成器没有可安全融合的一元/标量链。
+- 生成器修复两处：题 83（整文件复制保留模块级常量）；题 90（`leaky_relu(negative_slope=0.2)` 关键字参数此前被忽略为 0.01 → 修复后 pass）。
 
 ## 2. 复核结论（第一轮后）
 
@@ -23,7 +25,7 @@
 | 可运行性 | 100/100 在目标 MUSA 设备上可执行（A 或 B） |
 | 正确性（官方输入） | 100/100 与 CPU fp32 参考一致（atol=rtol=1e-2） |
 | 平台缺口 | `aten::mish.out` 缺失——已用自定义 kernel 绕过，不是修好后端 |
-| 实现类型 | 92 library_dispatch（无 kernel）+ 8 hybrid（融合 elementwise kernel） |
+| 实现类型 | 22 library_dispatch + 78 hybrid_kernel_library（含 8 rescue） |
 | 跳过/失败 | 0 个最终未解决；A arm 的 8 个 blocked 已由 B arm 覆盖 |
 | 证据绑定 | 每题为一条 JSON（problem/candidate/runner sha、device、snapshot、seed、tolerance、result） |
 

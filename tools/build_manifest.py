@@ -97,6 +97,13 @@ def classify_implementation(path: str) -> str:
 
 
 def collect_kernels(root: str) -> list[dict]:
+    arms = {}
+    arms_path = os.path.join(root, "level2", "arms.json")
+    if os.path.isfile(arms_path):
+        try:
+            arms = json.load(open(arms_path, encoding="utf-8")).get("problems", {})
+        except Exception:  # noqa: BLE001
+            arms = {}
     kernels = []
     for group, level, provenance in GROUPS:
         for path in sorted(glob.glob(os.path.join(root, group, "problem_*", "model_new.py"))):
@@ -104,8 +111,11 @@ def collect_kernels(root: str) -> list[dict]:
             pid = int(os.path.basename(os.path.dirname(path)).split("_")[1])
             text = open(path, encoding="utf-8").read()
             prov = provenance
-            if group == "level2" and "load_inline(" in text:
-                prov = "kb_l2_port_fused"
+            l2_arm = None
+            if group == "level2":
+                l2_arm = (arms.get(str(pid)) or {}).get("arm")
+                if l2_arm and l2_arm != "missing":
+                    prov = f"kb_l2_port_{l2_arm}"
             kernels.append({
                 "group": group,
                 "level": level,
@@ -115,6 +125,7 @@ def collect_kernels(root: str) -> list[dict]:
                 "bytes": os.path.getsize(path),
                 "implementation_kind": classify_implementation(path),
                 "provenance": prov,
+                **({"l2_arm": l2_arm} if group == "level2" else {}),
             })
     kernels.sort(key=lambda k: (k["level"], k["problem_id"], k["group"]))
     return kernels

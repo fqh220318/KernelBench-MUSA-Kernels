@@ -1,6 +1,6 @@
 {
  "schema": "kb_musa_kernels/1.0.0",
- "generated_at": "2026-11-26T23:59:00+0800",
+ "generated_at": "2026-11-27T08:39:36+0800",
  "note": "Kernel candidates only; upstream KernelBench problem files are NOT redistributed here. Candidate-correctness pass does not imply ported_verified.",
  "counts": {
   "kernels": 209,
@@ -1037,50 +1037,55 @@
    "level": 2,
    "problem_id": 1,
    "path": "level2/problem_001/model_new.py",
-   "sha256": "6e84a7f9c1a7e530bc1c14c64dea81b315061ae691113a1521c30910dee6bfc3",
-   "bytes": 828,
-   "implementation_kind": "library_dispatch",
-   "provenance": "kb_l2_port_library"
+   "sha256": "44c82930e7a65692ab665c2797ee11cc71471d746c171ccb3935a03b8069edb0",
+   "bytes": 1832,
+   "implementation_kind": "hybrid_kernel_library",
+   "provenance": "kb_l2_port_kernel",
+   "l2_arm": "kernel"
   },
   {
    "group": "level2",
    "level": 2,
    "problem_id": 2,
    "path": "level2/problem_002/model_new.py",
-   "sha256": "a4706aec5760c1c3684c6ac9f4b72c7d9484bba8f2ab01556baba7048127a615",
-   "bytes": 1285,
-   "implementation_kind": "library_dispatch",
-   "provenance": "kb_l2_port_library"
+   "sha256": "8f10a239233f35d9c9c4b89fdd0d13ad31a467d179f307130d475960967c876d",
+   "bytes": 3292,
+   "implementation_kind": "hybrid_kernel_library",
+   "provenance": "kb_l2_port_kernel",
+   "l2_arm": "kernel"
   },
   {
    "group": "level2",
    "level": 2,
    "problem_id": 3,
    "path": "level2/problem_003/model_new.py",
-   "sha256": "2915d20e2bbb42a09e1e7065b39406ce66b3e005e14649d596470e8a43977f67",
-   "bytes": 1430,
-   "implementation_kind": "library_dispatch",
-   "provenance": "kb_l2_port_library"
+   "sha256": "972ced0c9b3cb9ff3a894134f865489231def53fc0e868e9ad09db00d9e03a21",
+   "bytes": 2471,
+   "implementation_kind": "hybrid_kernel_library",
+   "provenance": "kb_l2_port_kernel",
+   "l2_arm": "kernel"
   },
   {
    "group": "level2",
    "level": 2,
    "problem_id": 4,
    "path": "level2/problem_004/model_new.py",
-   "sha256": "06c1af6d24b0cc8ccfe33228ccc8261e50e1522b3d051fe9597f07fc1b703aa4",
-   "bytes": 1872,
+   "sha256": "714759e028a5a8d9754a3cbb0e98a4d734e468a01d97486656881e6decf84520",
+   "bytes": 1930,
    "implementation_kind": "hybrid_kernel_library",
-   "provenance": "kb_l2_port_fused"
+   "provenance": "kb_l2_port_rescue",
+   "l2_arm": "rescue"
   },
   {
    "group": "level2",
    "level": 2,
    "problem_id": 5,
    "path": "level2/problem_005/model_new.py",
-   "sha256": "ed74a04682e81bf99cb79749e692d72f23f4bef5131d755b8f8c6f236e31271d",
-   "bytes": 978,
-   "implementation_kind": "library_dispatch",
-   "provenance": "kb_l2_port_library"
+   "sha256": "c47b07a4d6f416b6f9e328b7fb3a4c6b83939dc0871ff400288c75fdc2f0c6de",
+   "bytes": 1976,
+   "implementation_kind": "hybrid_kernel_library",
+   "provenance": "kb_l2_port_kernel",
+   "l2_arm": "kernel"
   },
   {
    "group": "level2",
@@ -1090,87 +1095,96 @@
    "sha256": "83bb3d1c3c7e4b417ee0abbb19124a1512275f4b30c62b3caa10bfe50c6a8a74",
    "bytes": 1230,
    "implementation_kind": "library_dispatch",
-   "provenance": "kb_l2_port_library"
+   "provenance": "kb_l2_port_library",
+   "l2_arm": "library"
   },
   {
    "group": "level2",
    "level": 2,
    "problem_id": 7,
    "path": "level2/problem_007/model_new.py",
-   "sha256": "e1fca32f53a8f32fa81ae178c0ec1a18e4b23d1d60c2e0e002771f5bb1d0797f",
-   "bytes": 1013,
-   "implementation_kind": "library_dispatch",
-   "provenance": "kb_l2_port_library"
+   "sha256": "6d49edd8232ada12b25d81da78d3a65228d0f418c32fb8c96e8a9354f18e3c61",
+   "bytes": 2116,
+   "implementation_kind": "hybrid_kernel_library",
+   "provenance": "kb_l2_port_kernel",
+   "l2_arm": "kernel"
   },
   {
    "group": "level2",
    "level": 2,
    "problem_id": 8,
    "path": "level2/problem_008/model_new.py",
-   "sha256": "1321e22bac3551cf18073661dcf2bf66cdb80d7c516b1cb07c9e12ccb578af87",
-   "bytes": 1346,
-   "implementation_kind": "library_dispatch",
-   "provenance": "kb_l2_port_library"
+   "sha256": "474e06164b564b0e4b1666cbbc55da9309f9e089c4b73eba4309331340ebe5ec",
+   "bytes": 2389,
+   "implementation_kind": "hybrid_kernel_library",
+   "provenance": "kb_l2_port_kernel",
+   "l2_arm": "kernel"
   },
   {
    "group": "level2",
    "level": 2,
    "problem_id": 9,
    "path": "level2/problem_009/model_new.py",
-   "sha256": "12c7b419f313bcfe4f365126033fc48b5ef9957d72bb14387b839b3f8ebe01fd",
-   "bytes": 882,
-   "implementation_kind": "library_dispatch",
-   "provenance": "kb_l2_port_library"
+   "sha256": "41e13bf4ed24339edf9c9d040889050db6d778a3539f2965f1dd1eb1588eb83b",
+   "bytes": 1938,
+   "implementation_kind": "hybrid_kernel_library",
+   "provenance": "kb_l2_port_kernel",
+   "l2_arm": "kernel"
   },
   {
    "group": "level2",
    "level": 2,
    "problem_id": 10,
    "path": "level2/problem_010/model_new.py",
-   "sha256": "83a1535668340a594cc1c2f59f2d0997c317c2b96e7b8c3a45467cc3ae436481",
-   "bytes": 1345,
-   "implementation_kind": "library_dispatch",
-   "provenance": "kb_l2_port_library"
+   "sha256": "372273cb22a2316721fc6b98f08246aee4c0f8de1ee5e34e208178514ac1ea16",
+   "bytes": 3386,
+   "implementation_kind": "hybrid_kernel_library",
+   "provenance": "kb_l2_port_kernel",
+   "l2_arm": "kernel"
   },
   {
    "group": "level2",
    "level": 2,
    "problem_id": 11,
    "path": "level2/problem_011/model_new.py",
-   "sha256": "cea418ffa19c863cbd400801c1f799c01a387fe68a7a800aa8a6f2075d48fe63",
-   "bytes": 1287,
-   "implementation_kind": "library_dispatch",
-   "provenance": "kb_l2_port_library"
+   "sha256": "d8319404694b0cb0f65653321f32ca54f6fac5819b8f5731a6baa2968a347ff2",
+   "bytes": 2286,
+   "implementation_kind": "hybrid_kernel_library",
+   "provenance": "kb_l2_port_kernel",
+   "l2_arm": "kernel"
   },
   {
    "group": "level2",
    "level": 2,
    "problem_id": 12,
    "path": "level2/problem_012/model_new.py",
-   "sha256": "22454df2189800c750c15be857fce8e0b43a893bd9abce5bd78ec0de1063de9a",
-   "bytes": 822,
-   "implementation_kind": "library_dispatch",
-   "provenance": "kb_l2_port_library"
+   "sha256": "ce7f90729e85a9e37fe72d0df8482b51235cd0fdbc0dfcbb076fc19fb725aace",
+   "bytes": 1944,
+   "implementation_kind": "hybrid_kernel_library",
+   "provenance": "kb_l2_port_kernel",
+   "l2_arm": "kernel"
   },
   {
    "group": "level2",
    "level": 2,
    "problem_id": 13,
    "path": "level2/problem_013/model_new.py",
-   "sha256": "0309355ab9690a7191bbbf2d65ba0735e6d64531c96aa049813932e8c2ca5701",
-   "bytes": 1613,
-   "implementation_kind": "library_dispatch",
-   "provenance": "kb_l2_port_library"
+   "sha256": "010304b0feb5061d3fc462a0976af6f240ee0365dcad3a78882f5dc0179e8387",
+   "bytes": 2342,
+   "implementation_kind": "hybrid_kernel_library",
+   "provenance": "kb_l2_port_kernel",
+   "l2_arm": "kernel"
   },
   {
    "group": "level2",
    "level": 2,
    "problem_id": 14,
    "path": "level2/problem_014/model_new.py",
-   "sha256": "7557f10a3f8f2cef5f65335f4bc5b88917914b0c7af7dcaf2d9ed923d66865b2",
-   "bytes": 1048,
-   "implementation_kind": "library_dispatch",
-   "provenance": "kb_l2_port_library"
+   "sha256": "83a94f1364f210312b60e07b7bb1b6e8e3822e7f053bd03aa68b9cb7d5f561d5",
+   "bytes": 3014,
+   "implementation_kind": "hybrid_kernel_library",
+   "provenance": "kb_l2_port_kernel",
+   "l2_arm": "kernel"
   },
   {
    "group": "level2",
@@ -1180,27 +1194,30 @@
    "sha256": "536b47dfb32dc785e62993a3472b6bc1581a722bf2b6d5d78ffad99cfbe4560b",
    "bytes": 1005,
    "implementation_kind": "library_dispatch",
-   "provenance": "kb_l2_port_library"
+   "provenance": "kb_l2_port_library",
+   "l2_arm": "library"
   },
   {
    "group": "level2",
    "level": 2,
    "problem_id": 16,
    "path": "level2/problem_016/model_new.py",
-   "sha256": "3975d556dc00f51fa7c92469b560415cc007ab00bc35c231b9f3a6b7af407e0d",
-   "bytes": 2251,
+   "sha256": "f151a502ad58f4c5323bd3a61ca5a121a1af9dc742b66d79c4188e0ed52cf72c",
+   "bytes": 2309,
    "implementation_kind": "hybrid_kernel_library",
-   "provenance": "kb_l2_port_fused"
+   "provenance": "kb_l2_port_rescue",
+   "l2_arm": "rescue"
   },
   {
    "group": "level2",
    "level": 2,
    "problem_id": 17,
    "path": "level2/problem_017/model_new.py",
-   "sha256": "c3ebf88515d843a8127f320f80c3a86cfd65f281150b5c29d7468a8ab2714103",
-   "bytes": 883,
-   "implementation_kind": "library_dispatch",
-   "provenance": "kb_l2_port_library"
+   "sha256": "a42adc295042a55e0c61249bf21c8c4f5e9d68e596655c4995a37020de01b9f2",
+   "bytes": 1926,
+   "implementation_kind": "hybrid_kernel_library",
+   "provenance": "kb_l2_port_kernel",
+   "l2_arm": "kernel"
   },
   {
    "group": "level2",
@@ -1210,17 +1227,19 @@
    "sha256": "b07ba458fd4ded13aaad530bf27f8548c987a9f66d22a0e34a39d0107dedda30",
    "bytes": 1240,
    "implementation_kind": "library_dispatch",
-   "provenance": "kb_l2_port_library"
+   "provenance": "kb_l2_port_library",
+   "l2_arm": "library"
   },
   {
    "group": "level2",
    "level": 2,
    "problem_id": 19,
    "path": "level2/problem_019/model_new.py",
-   "sha256": "427e96e4496ec3871a03a57c55c4c8f340661ea6317ef59781ab17adea2ff1c6",
-   "bytes": 981,
-   "implementation_kind": "library_dispatch",
-   "provenance": "kb_l2_port_library"
+   "sha256": "9e25c7769125cc562acf4eb9cfbfca843022114330d4197cc44f05cbf6cfa218",
+   "bytes": 2007,
+   "implementation_kind": "hybrid_kernel_library",
+   "provenance": "kb_l2_port_kernel",
+   "l2_arm": "kernel"
   },
   {
    "group": "level2",
@@ -1230,27 +1249,30 @@
    "sha256": "e4b4b3b259ff5cb4aabc6baf90fd6ec41a7703b70975c45ca260ef2e67d3f105",
    "bytes": 1193,
    "implementation_kind": "library_dispatch",
-   "provenance": "kb_l2_port_library"
+   "provenance": "kb_l2_port_library",
+   "l2_arm": "library"
   },
   {
    "group": "level2",
    "level": 2,
    "problem_id": 21,
    "path": "level2/problem_021/model_new.py",
-   "sha256": "5c189f3578bd4351de734bbdb255192cf3f5d8acef18a7911c5d549699fd9f7a",
-   "bytes": 1141,
-   "implementation_kind": "library_dispatch",
-   "provenance": "kb_l2_port_library"
+   "sha256": "e3c4b38e2dae363cc47c218f848c40a7431df8976a0fb5add9f3c20fb52cc2cd",
+   "bytes": 2156,
+   "implementation_kind": "hybrid_kernel_library",
+   "provenance": "kb_l2_port_kernel",
+   "l2_arm": "kernel"
   },
   {
    "group": "level2",
    "level": 2,
    "problem_id": 22,
    "path": "level2/problem_022/model_new.py",
-   "sha256": "cdfcf081965dcda1b8593543b336458ff396866664e6fdff89644e451298387d",
-   "bytes": 4166,
+   "sha256": "563cb767b4b4550c8e9e2dc6177117af38aafe48418b2efe523c9485cb19bc79",
+   "bytes": 4288,
    "implementation_kind": "hybrid_kernel_library",
-   "provenance": "kb_l2_port_fused"
+   "provenance": "kb_l2_port_rescue",
+   "l2_arm": "rescue"
   },
   {
    "group": "level2",
@@ -1260,7 +1282,8 @@
    "sha256": "12b27728bb724d86fed1a763cd3fd963a310e56c5f3bf4a25e0b660c70b58b9d",
    "bytes": 1084,
    "implementation_kind": "library_dispatch",
-   "provenance": "kb_l2_port_library"
+   "provenance": "kb_l2_port_library",
+   "l2_arm": "library"
   },
   {
    "group": "level2",
@@ -1270,17 +1293,19 @@
    "sha256": "42226f5a36127908d1fea003242ce419fd20cc38dab06198ea7741c47342b01b",
    "bytes": 1247,
    "implementation_kind": "library_dispatch",
-   "provenance": "kb_l2_port_library"
+   "provenance": "kb_l2_port_library",
+   "l2_arm": "library"
   },
   {
    "group": "level2",
    "level": 2,
    "problem_id": 25,
    "path": "level2/problem_025/model_new.py",
-   "sha256": "723bf7aca640c9786e4c3c05507c4a9f725b3ebed6b72fbab69ea85f953353bb",
-   "bytes": 816,
-   "implementation_kind": "library_dispatch",
-   "provenance": "kb_l2_port_library"
+   "sha256": "3b41d8ea50c7e58cc303316879db070674a1604cec4acb229fe6fcec816278fc",
+   "bytes": 1741,
+   "implementation_kind": "hybrid_kernel_library",
+   "provenance": "kb_l2_port_kernel",
+   "l2_arm": "kernel"
   },
   {
    "group": "level2",
@@ -1290,17 +1315,19 @@
    "sha256": "1dc55465016a45df9345523ca9ff632394b86d9ccd0d4743b2496a35bc9510d8",
    "bytes": 1546,
    "implementation_kind": "library_dispatch",
-   "provenance": "kb_l2_port_library"
+   "provenance": "kb_l2_port_library",
+   "l2_arm": "library"
   },
   {
    "group": "level2",
    "level": 2,
    "problem_id": 27,
    "path": "level2/problem_027/model_new.py",
-   "sha256": "3e5ea165cfded546c72425d3211758b7a1003569466c8ef0915cd6daf6d43529",
-   "bytes": 1172,
-   "implementation_kind": "library_dispatch",
-   "provenance": "kb_l2_port_library"
+   "sha256": "49108198aae707a42c4e5a2167e9d18c0ad78db21a1e98068edfbf5276d35399",
+   "bytes": 2017,
+   "implementation_kind": "hybrid_kernel_library",
+   "provenance": "kb_l2_port_kernel",
+   "l2_arm": "kernel"
   },
   {
    "group": "level2",
@@ -1310,47 +1337,52 @@
    "sha256": "865801ec38244c2ec5f0ea1340a2731f3745b36ee7affbd91ea5bc496bb0bc11",
    "bytes": 1257,
    "implementation_kind": "library_dispatch",
-   "provenance": "kb_l2_port_library"
+   "provenance": "kb_l2_port_library",
+   "l2_arm": "library"
   },
   {
    "group": "level2",
    "level": 2,
    "problem_id": 29,
    "path": "level2/problem_029/model_new.py",
-   "sha256": "9fade4c32749a38b58067e9746684eaef6c28ab91caa294d2c8f634875fa89cb",
-   "bytes": 1797,
+   "sha256": "138eaba60e85935cfd5c1c948493be1c34269af46ad56af865aa861056491375",
+   "bytes": 1855,
    "implementation_kind": "hybrid_kernel_library",
-   "provenance": "kb_l2_port_fused"
+   "provenance": "kb_l2_port_rescue",
+   "l2_arm": "rescue"
   },
   {
    "group": "level2",
    "level": 2,
    "problem_id": 30,
    "path": "level2/problem_030/model_new.py",
-   "sha256": "4ea914c4419590974e17e5c8e62daaf36c5197d40b048bb737f85212608411a2",
-   "bytes": 1123,
-   "implementation_kind": "library_dispatch",
-   "provenance": "kb_l2_port_library"
+   "sha256": "e80a90ffbc53f80340e12db701670b9bbd2b83ff0049dd9bf5618186b33bf11f",
+   "bytes": 2237,
+   "implementation_kind": "hybrid_kernel_library",
+   "provenance": "kb_l2_port_kernel",
+   "l2_arm": "kernel"
   },
   {
    "group": "level2",
    "level": 2,
    "problem_id": 31,
    "path": "level2/problem_031/model_new.py",
-   "sha256": "e30698f163f85d30db540cfd671df530d22a98243f257ecddcef2022bffc9e94",
-   "bytes": 1141,
-   "implementation_kind": "library_dispatch",
-   "provenance": "kb_l2_port_library"
+   "sha256": "fee8bfce547643915b6e4230e5b2f6763aa7d1af90c3a601b60e83d5dc990af9",
+   "bytes": 2184,
+   "implementation_kind": "hybrid_kernel_library",
+   "provenance": "kb_l2_port_kernel",
+   "l2_arm": "kernel"
   },
   {
    "group": "level2",
    "level": 2,
    "problem_id": 32,
    "path": "level2/problem_032/model_new.py",
-   "sha256": "e3b7f96da133395bf2d38cfb4168908e8557d01ac91f3a11a42afe6ff290a1cf",
-   "bytes": 1114,
-   "implementation_kind": "library_dispatch",
-   "provenance": "kb_l2_port_library"
+   "sha256": "95a42fcb63d88394124adee8c05fd2d3d9a21bd2b0d58f1368463d3c466a9203",
+   "bytes": 2114,
+   "implementation_kind": "hybrid_kernel_library",
+   "provenance": "kb_l2_port_kernel",
+   "l2_arm": "kernel"
   },
   {
    "group": "level2",
@@ -1360,37 +1392,41 @@
    "sha256": "1b27f001fbdf1b58770b130c918f50099a6a7cc5e784c9c97ca9b370da18d804",
    "bytes": 873,
    "implementation_kind": "library_dispatch",
-   "provenance": "kb_l2_port_library"
+   "provenance": "kb_l2_port_library",
+   "l2_arm": "library"
   },
   {
    "group": "level2",
    "level": 2,
    "problem_id": 34,
    "path": "level2/problem_034/model_new.py",
-   "sha256": "e2a911658ac73a03a0080b48478c1d29a4fc8919b6e515e6bb67fa4a313aaa3a",
-   "bytes": 1356,
-   "implementation_kind": "library_dispatch",
-   "provenance": "kb_l2_port_library"
+   "sha256": "abdfb5639607d9f84703822888764729de7510e4f0378f603c28ffbecb6537e6",
+   "bytes": 2408,
+   "implementation_kind": "hybrid_kernel_library",
+   "provenance": "kb_l2_port_kernel",
+   "l2_arm": "kernel"
   },
   {
    "group": "level2",
    "level": 2,
    "problem_id": 35,
    "path": "level2/problem_035/model_new.py",
-   "sha256": "ac01319a27e4a712c57aac0430ed19bd0cab29acfa4b1b89e2898d1ea6bffa8b",
-   "bytes": 2957,
+   "sha256": "726b38bd2e0af7041a64248b88b52b4ca5b00b3e2f6c4607a10eefd053bd3c6f",
+   "bytes": 3047,
    "implementation_kind": "hybrid_kernel_library",
-   "provenance": "kb_l2_port_fused"
+   "provenance": "kb_l2_port_rescue",
+   "l2_arm": "rescue"
   },
   {
    "group": "level2",
    "level": 2,
    "problem_id": 36,
    "path": "level2/problem_036/model_new.py",
-   "sha256": "017df074b3050a94770029dc1e9142021df2604b1700be75c528e2806e163fff",
-   "bytes": 1230,
-   "implementation_kind": "library_dispatch",
-   "provenance": "kb_l2_port_library"
+   "sha256": "8734f852f20c11148c54e2575086d5c52fcf1ebab48ff22a198f943e8c401e83",
+   "bytes": 2152,
+   "implementation_kind": "hybrid_kernel_library",
+   "provenance": "kb_l2_port_kernel",
+   "l2_arm": "kernel"
   },
   {
    "group": "level2",
@@ -1400,17 +1436,19 @@
    "sha256": "98297146087540ab1081e85a44bb0a9acdecf5a7925137c579a0462a34029574",
    "bytes": 1158,
    "implementation_kind": "library_dispatch",
-   "provenance": "kb_l2_port_library"
+   "provenance": "kb_l2_port_library",
+   "l2_arm": "library"
   },
   {
    "group": "level2",
    "level": 2,
    "problem_id": 38,
    "path": "level2/problem_038/model_new.py",
-   "sha256": "4f7067c7ea861afc081b3eac9e4bdaa5127a5b104025b5344f821f245264527c",
-   "bytes": 1806,
-   "implementation_kind": "library_dispatch",
-   "provenance": "kb_l2_port_library"
+   "sha256": "52996f94eee4b6c78072b77e0f64df99ae62204c6cdfb8c5a2b95fa0d3d84794",
+   "bytes": 2840,
+   "implementation_kind": "hybrid_kernel_library",
+   "provenance": "kb_l2_port_kernel",
+   "l2_arm": "kernel"
   },
   {
    "group": "level2",
@@ -1420,107 +1458,118 @@
    "sha256": "77ef4ba02b56b75bcc60697a44d8db369247343dc8be2cd89cd16db7a457bc71",
    "bytes": 859,
    "implementation_kind": "library_dispatch",
-   "provenance": "kb_l2_port_library"
+   "provenance": "kb_l2_port_library",
+   "l2_arm": "library"
   },
   {
    "group": "level2",
    "level": 2,
    "problem_id": 40,
    "path": "level2/problem_040/model_new.py",
-   "sha256": "16b517335fda0512a56ab059b82e28fedf6e85eadc855229c5454815904172cb",
-   "bytes": 1226,
-   "implementation_kind": "library_dispatch",
-   "provenance": "kb_l2_port_library"
+   "sha256": "b2bcad4ff895c04d1712a62d491206d51c98d7c647a37dbec3d936d4af59c130",
+   "bytes": 2277,
+   "implementation_kind": "hybrid_kernel_library",
+   "provenance": "kb_l2_port_kernel",
+   "l2_arm": "kernel"
   },
   {
    "group": "level2",
    "level": 2,
    "problem_id": 41,
    "path": "level2/problem_041/model_new.py",
-   "sha256": "35e84e1dbde90b599494e41beb44004c853911f785d27fa6f322709125577ff8",
-   "bytes": 920,
-   "implementation_kind": "library_dispatch",
-   "provenance": "kb_l2_port_library"
+   "sha256": "2bae37def8cb90efb595e3f9be6f28f53d66b86eb71abb3d3d1f76284da6b85d",
+   "bytes": 1925,
+   "implementation_kind": "hybrid_kernel_library",
+   "provenance": "kb_l2_port_kernel",
+   "l2_arm": "kernel"
   },
   {
    "group": "level2",
    "level": 2,
    "problem_id": 42,
    "path": "level2/problem_042/model_new.py",
-   "sha256": "5ef64689374d8e5b9c484b596ac54dadee29a4d6d375e07875d520e2ddb6876e",
-   "bytes": 1103,
-   "implementation_kind": "library_dispatch",
-   "provenance": "kb_l2_port_library"
+   "sha256": "52279ae02cee5a8844cde4f9f4529784c2ef687b1db4aea342078f3699e6dc55",
+   "bytes": 2080,
+   "implementation_kind": "hybrid_kernel_library",
+   "provenance": "kb_l2_port_kernel",
+   "l2_arm": "kernel"
   },
   {
    "group": "level2",
    "level": 2,
    "problem_id": 43,
    "path": "level2/problem_043/model_new.py",
-   "sha256": "9aaba99e5bca5016dc79b16e38d788c6abdae2bd4353356facbc12481beb9005",
-   "bytes": 1165,
-   "implementation_kind": "library_dispatch",
-   "provenance": "kb_l2_port_library"
+   "sha256": "3103fac1998801ce18eeccd5188fe220d7f92d6e7c307c1e1fb617b34cb42bf8",
+   "bytes": 2161,
+   "implementation_kind": "hybrid_kernel_library",
+   "provenance": "kb_l2_port_kernel",
+   "l2_arm": "kernel"
   },
   {
    "group": "level2",
    "level": 2,
    "problem_id": 44,
    "path": "level2/problem_044/model_new.py",
-   "sha256": "597de557c0e3bc7fb820c250ad21a7c1c1dcdf10e7cd894bf118af9633d81902",
-   "bytes": 1196,
-   "implementation_kind": "library_dispatch",
-   "provenance": "kb_l2_port_library"
+   "sha256": "cdc799f13b55a9f9148df69f9c31693188d97039e83dfa49e685c6a456a0f674",
+   "bytes": 2174,
+   "implementation_kind": "hybrid_kernel_library",
+   "provenance": "kb_l2_port_kernel",
+   "l2_arm": "kernel"
   },
   {
    "group": "level2",
    "level": 2,
    "problem_id": 45,
    "path": "level2/problem_045/model_new.py",
-   "sha256": "b82198ce0f34c21e7a1dbd96686c1b7ba3ddc2a6c26c259a1805f2ccda6333a3",
-   "bytes": 858,
-   "implementation_kind": "library_dispatch",
-   "provenance": "kb_l2_port_library"
+   "sha256": "34fadeb764d7bb8446e1166d9ef88fbcc0378e869580fc2a0456e874e9cbfb86",
+   "bytes": 1826,
+   "implementation_kind": "hybrid_kernel_library",
+   "provenance": "kb_l2_port_kernel",
+   "l2_arm": "kernel"
   },
   {
    "group": "level2",
    "level": 2,
    "problem_id": 46,
    "path": "level2/problem_046/model_new.py",
-   "sha256": "88240c9cf481dba591fb9e6bd24357225bc9ab1042bb743366c162a3a92f9801",
-   "bytes": 1123,
-   "implementation_kind": "library_dispatch",
-   "provenance": "kb_l2_port_library"
+   "sha256": "9f7c55c1065b0bb4c602b062a593643b9dee4f5af858ead08f915893fd59d93e",
+   "bytes": 2173,
+   "implementation_kind": "hybrid_kernel_library",
+   "provenance": "kb_l2_port_kernel",
+   "l2_arm": "kernel"
   },
   {
    "group": "level2",
    "level": 2,
    "problem_id": 47,
    "path": "level2/problem_047/model_new.py",
-   "sha256": "aa3e3cc01d525541e8d064f321d338355ca6645d24e4d0965843f2ba2d18a4d7",
-   "bytes": 1968,
+   "sha256": "c8b7b1ec26a02fc68cf540f4c32b196486d0d09ccdfaa1b5aa0cf1eeaa49d9b7",
+   "bytes": 2026,
    "implementation_kind": "hybrid_kernel_library",
-   "provenance": "kb_l2_port_fused"
+   "provenance": "kb_l2_port_rescue",
+   "l2_arm": "rescue"
   },
   {
    "group": "level2",
    "level": 2,
    "problem_id": 48,
    "path": "level2/problem_048/model_new.py",
-   "sha256": "304c02597ee552987aebdfb21840ac2ef3c39d05c407b586ae3a93ee17a0a979",
-   "bytes": 1075,
-   "implementation_kind": "library_dispatch",
-   "provenance": "kb_l2_port_library"
+   "sha256": "1c93507e29b76bf8f1c83057a367c542b061b5bb28981c2733971350e98dc25f",
+   "bytes": 3008,
+   "implementation_kind": "hybrid_kernel_library",
+   "provenance": "kb_l2_port_kernel",
+   "l2_arm": "kernel"
   },
   {
    "group": "level2",
    "level": 2,
    "problem_id": 49,
    "path": "level2/problem_049/model_new.py",
-   "sha256": "634649f39f7bf96324672997206f1092aa785aad8220793e5f80b7a9f5878bfe",
-   "bytes": 1231,
-   "implementation_kind": "library_dispatch",
-   "provenance": "kb_l2_port_library"
+   "sha256": "9afb84af954e103f2e424d7cb3b6dac008438da4d61c28b24296118f9c7f068b",
+   "bytes": 2247,
+   "implementation_kind": "hybrid_kernel_library",
+   "provenance": "kb_l2_port_kernel",
+   "l2_arm": "kernel"
   },
   {
    "group": "level2",
@@ -1530,17 +1579,19 @@
    "sha256": "64cde811d19e17c728e3d9d4d574dc79dceaab83f2f66da81d5bc44e72d9a5df",
    "bytes": 1269,
    "implementation_kind": "library_dispatch",
-   "provenance": "kb_l2_port_library"
+   "provenance": "kb_l2_port_library",
+   "l2_arm": "library"
   },
   {
    "group": "level2",
    "level": 2,
    "problem_id": 51,
    "path": "level2/problem_051/model_new.py",
-   "sha256": "deaba264a24bc2478e816247e67af5c29d454a4f687afa4d697915acdd0e5833",
-   "bytes": 1041,
-   "implementation_kind": "library_dispatch",
-   "provenance": "kb_l2_port_library"
+   "sha256": "d550d55ca44f920cdd3a6ee882b8b417f898fb1108ab8c8020aeb16e76775f2f",
+   "bytes": 1946,
+   "implementation_kind": "hybrid_kernel_library",
+   "provenance": "kb_l2_port_kernel",
+   "l2_arm": "kernel"
   },
   {
    "group": "level2",
@@ -1550,57 +1601,63 @@
    "sha256": "dd632d547fffe2ec5224ac442492b797fd8f85427a568561c2e00ee63e1febea",
    "bytes": 876,
    "implementation_kind": "library_dispatch",
-   "provenance": "kb_l2_port_library"
+   "provenance": "kb_l2_port_library",
+   "l2_arm": "library"
   },
   {
    "group": "level2",
    "level": 2,
    "problem_id": 53,
    "path": "level2/problem_053/model_new.py",
-   "sha256": "acedc53ff16045f16ae87fc87a7e27fde548c80534a85d1b48a59e8b3c966f94",
-   "bytes": 946,
-   "implementation_kind": "library_dispatch",
-   "provenance": "kb_l2_port_library"
+   "sha256": "8a92b8733fc4d8405cc16ae0a46b4318964782a429aa61b38ef4fa00ea65edc9",
+   "bytes": 2151,
+   "implementation_kind": "hybrid_kernel_library",
+   "provenance": "kb_l2_port_kernel",
+   "l2_arm": "kernel"
   },
   {
    "group": "level2",
    "level": 2,
    "problem_id": 54,
    "path": "level2/problem_054/model_new.py",
-   "sha256": "74316939630c4449593cdab2147c699f01f7beb58f1e18d218465e2ef7cb79d6",
-   "bytes": 972,
-   "implementation_kind": "library_dispatch",
-   "provenance": "kb_l2_port_library"
+   "sha256": "b8d7459119d33cbf2816a4e2dd317253f48c0393cce4e2110a3bbab9d6ff9108",
+   "bytes": 2087,
+   "implementation_kind": "hybrid_kernel_library",
+   "provenance": "kb_l2_port_kernel",
+   "l2_arm": "kernel"
   },
   {
    "group": "level2",
    "level": 2,
    "problem_id": 55,
    "path": "level2/problem_055/model_new.py",
-   "sha256": "b5a3906a08d38df5526e17d88acbea304d491289da08083c4733a8199162214f",
-   "bytes": 1079,
-   "implementation_kind": "library_dispatch",
-   "provenance": "kb_l2_port_library"
+   "sha256": "027841d4f257e463d5b6088b7ba5cff0c3b31560cca24621e02d95c3fc1c56b4",
+   "bytes": 2122,
+   "implementation_kind": "hybrid_kernel_library",
+   "provenance": "kb_l2_port_kernel",
+   "l2_arm": "kernel"
   },
   {
    "group": "level2",
    "level": 2,
    "problem_id": 56,
    "path": "level2/problem_056/model_new.py",
-   "sha256": "9f9726a9932614f6c7f8fe8b5ab1cd1c93ce677fca92598ff2e6b1de918085ae",
-   "bytes": 821,
-   "implementation_kind": "library_dispatch",
-   "provenance": "kb_l2_port_library"
+   "sha256": "90f055cea87ae187ec176bf780f73a9b137bd8367412e7d89f11eb628675fedf",
+   "bytes": 1836,
+   "implementation_kind": "hybrid_kernel_library",
+   "provenance": "kb_l2_port_kernel",
+   "l2_arm": "kernel"
   },
   {
    "group": "level2",
    "level": 2,
    "problem_id": 57,
    "path": "level2/problem_057/model_new.py",
-   "sha256": "c51ee9edc0f7d8b6b0b22fc2fc07fe4463fee74f6c60225bd50075c19751c7d6",
-   "bytes": 741,
-   "implementation_kind": "library_dispatch",
-   "provenance": "kb_l2_port_library"
+   "sha256": "07d2fff09da49f8715363870972fabe1e009fc70484641189a78e2ac18259bed",
+   "bytes": 1761,
+   "implementation_kind": "hybrid_kernel_library",
+   "provenance": "kb_l2_port_kernel",
+   "l2_arm": "kernel"
   },
   {
    "group": "level2",
@@ -1610,77 +1667,85 @@
    "sha256": "998478d61bc971a36cbcbed6ffab25103a00cb2ab1c9538a5e331d7074fd303b",
    "bytes": 1087,
    "implementation_kind": "library_dispatch",
-   "provenance": "kb_l2_port_library"
+   "provenance": "kb_l2_port_library",
+   "l2_arm": "library"
   },
   {
    "group": "level2",
    "level": 2,
    "problem_id": 59,
    "path": "level2/problem_059/model_new.py",
-   "sha256": "41cf0865c6471698be094936238849e5249970c79fae23798931f092e4fdc2f7",
-   "bytes": 782,
-   "implementation_kind": "library_dispatch",
-   "provenance": "kb_l2_port_library"
+   "sha256": "2a3a2bc2fe6778fde86089bafa3277ef33e3b13a1cf849046ecdef82bdd8d167",
+   "bytes": 1798,
+   "implementation_kind": "hybrid_kernel_library",
+   "provenance": "kb_l2_port_kernel",
+   "l2_arm": "kernel"
   },
   {
    "group": "level2",
    "level": 2,
    "problem_id": 60,
    "path": "level2/problem_060/model_new.py",
-   "sha256": "3aa8f394b65f8aaa4b40555796dbf5d7807065020da7e60230fe98b578b9832d",
-   "bytes": 1161,
-   "implementation_kind": "library_dispatch",
-   "provenance": "kb_l2_port_library"
+   "sha256": "1cb40c08825e3b5b0d7ac40fb26ca61dc441ef69dab74bcbca526edb04790ff3",
+   "bytes": 2139,
+   "implementation_kind": "hybrid_kernel_library",
+   "provenance": "kb_l2_port_kernel",
+   "l2_arm": "kernel"
   },
   {
    "group": "level2",
    "level": 2,
    "problem_id": 61,
    "path": "level2/problem_061/model_new.py",
-   "sha256": "bc9f52f1a729fd81271e3f16754d268c73248e50aa73bcbde1096336ba9aeba1",
-   "bytes": 1169,
-   "implementation_kind": "library_dispatch",
-   "provenance": "kb_l2_port_library"
+   "sha256": "35b9b01125e3d71d0ceb5b6a7cc03b2dad780aa970d56aa466133040d6a3c54b",
+   "bytes": 2174,
+   "implementation_kind": "hybrid_kernel_library",
+   "provenance": "kb_l2_port_kernel",
+   "l2_arm": "kernel"
   },
   {
    "group": "level2",
    "level": 2,
    "problem_id": 62,
    "path": "level2/problem_062/model_new.py",
-   "sha256": "10dd53f59cd2aeb34da5d3468226a2846a93c70d35b370a44bb5194ab3c8e3ec",
-   "bytes": 1123,
-   "implementation_kind": "library_dispatch",
-   "provenance": "kb_l2_port_library"
+   "sha256": "19c662c255d9a845d429c6a146eb4f9f0ec3c32fe6e4d910c755100d54e7f7f8",
+   "bytes": 2209,
+   "implementation_kind": "hybrid_kernel_library",
+   "provenance": "kb_l2_port_kernel",
+   "l2_arm": "kernel"
   },
   {
    "group": "level2",
    "level": 2,
    "problem_id": 63,
    "path": "level2/problem_063/model_new.py",
-   "sha256": "1aa2cdfa081fabf9e5be5033959e7f831512af515d7bebe16ff1db401e40c19b",
-   "bytes": 704,
-   "implementation_kind": "library_dispatch",
-   "provenance": "kb_l2_port_library"
+   "sha256": "543a51f784b9554d24e46cf03e204fcf354f1e82c38751fedb01a6d8a2fd67fe",
+   "bytes": 1734,
+   "implementation_kind": "hybrid_kernel_library",
+   "provenance": "kb_l2_port_kernel",
+   "l2_arm": "kernel"
   },
   {
    "group": "level2",
    "level": 2,
    "problem_id": 64,
    "path": "level2/problem_064/model_new.py",
-   "sha256": "2f36261ae2b5e6354a2bed24f9ebb49e07447aebcfbcd985c4ad710a8bbcea1a",
-   "bytes": 1016,
-   "implementation_kind": "library_dispatch",
-   "provenance": "kb_l2_port_library"
+   "sha256": "bb1686fee759a441565eadfefcf087cf11bd0387df0bf28eeedd1480b30f0b1c",
+   "bytes": 2400,
+   "implementation_kind": "hybrid_kernel_library",
+   "provenance": "kb_l2_port_kernel",
+   "l2_arm": "kernel"
   },
   {
    "group": "level2",
    "level": 2,
    "problem_id": 65,
    "path": "level2/problem_065/model_new.py",
-   "sha256": "fec178a15a629ed38e7bfbe1fab86444723ca6c1c4d574f0df9e0e095c814d87",
-   "bytes": 910,
-   "implementation_kind": "library_dispatch",
-   "provenance": "kb_l2_port_library"
+   "sha256": "9521b0fa816d551fe269b7af89ca24cf6a7d2f94e85a5a7e000cafeeaa2b415a",
+   "bytes": 1891,
+   "implementation_kind": "hybrid_kernel_library",
+   "provenance": "kb_l2_port_kernel",
+   "l2_arm": "kernel"
   },
   {
    "group": "level2",
@@ -1690,17 +1755,19 @@
    "sha256": "a705862c22dd58285913a53cc8659fbe1a0fdb7889dfccdec98048c1ee850887",
    "bytes": 967,
    "implementation_kind": "library_dispatch",
-   "provenance": "kb_l2_port_library"
+   "provenance": "kb_l2_port_library",
+   "l2_arm": "library"
   },
   {
    "group": "level2",
    "level": 2,
    "problem_id": 67,
    "path": "level2/problem_067/model_new.py",
-   "sha256": "94feff1a22d94de9835adb4be97a2611edc138ba2f6be421f520cf9af1ac5f8f",
-   "bytes": 1007,
-   "implementation_kind": "library_dispatch",
-   "provenance": "kb_l2_port_library"
+   "sha256": "0a2d8ace5fc87804324beb135943ba1dc7d0813bb52d8d6ebc0f662556dca948",
+   "bytes": 2025,
+   "implementation_kind": "hybrid_kernel_library",
+   "provenance": "kb_l2_port_kernel",
+   "l2_arm": "kernel"
   },
   {
    "group": "level2",
@@ -1710,37 +1777,41 @@
    "sha256": "bdf3a179a1248b2c8c05e01a8f66511afd16e13f94edf749c24c17245d5882ce",
    "bytes": 755,
    "implementation_kind": "library_dispatch",
-   "provenance": "kb_l2_port_library"
+   "provenance": "kb_l2_port_library",
+   "l2_arm": "library"
   },
   {
    "group": "level2",
    "level": 2,
    "problem_id": 69,
    "path": "level2/problem_069/model_new.py",
-   "sha256": "fe8d5b85c55403057d20623cff455188efc06b5ef801e1296a139a9ef3a2b1b6",
-   "bytes": 960,
-   "implementation_kind": "library_dispatch",
-   "provenance": "kb_l2_port_library"
+   "sha256": "8e702cd8c6d80a2590a433b6e36583686b748d282cbb90916b7dd25ae95a28a8",
+   "bytes": 1969,
+   "implementation_kind": "hybrid_kernel_library",
+   "provenance": "kb_l2_port_kernel",
+   "l2_arm": "kernel"
   },
   {
    "group": "level2",
    "level": 2,
    "problem_id": 70,
    "path": "level2/problem_070/model_new.py",
-   "sha256": "1ac6737cd1e2bd1aa47cf70f3ee449c63e4fb87d893045cd64a9e1a42c88d090",
-   "bytes": 1006,
-   "implementation_kind": "library_dispatch",
-   "provenance": "kb_l2_port_library"
+   "sha256": "89b59f54dec2f829981ceb1582d3c88c2f8fe7ac60d78fea5d2ef5d3d48f3c20",
+   "bytes": 2055,
+   "implementation_kind": "hybrid_kernel_library",
+   "provenance": "kb_l2_port_kernel",
+   "l2_arm": "kernel"
   },
   {
    "group": "level2",
    "level": 2,
    "problem_id": 71,
    "path": "level2/problem_071/model_new.py",
-   "sha256": "74a88fe79ca8bc2d46325fe1586d1b393b21560b08f12d7276dab3ac06d282e0",
-   "bytes": 823,
-   "implementation_kind": "library_dispatch",
-   "provenance": "kb_l2_port_library"
+   "sha256": "13efeb97c0b580891216d432d4037d51ff102f8170b2e0d80dc8f243b941ade1",
+   "bytes": 1883,
+   "implementation_kind": "hybrid_kernel_library",
+   "provenance": "kb_l2_port_kernel",
+   "l2_arm": "kernel"
   },
   {
    "group": "level2",
@@ -1750,27 +1821,30 @@
    "sha256": "b61faf3b563d9a2aab77b5e8fe0c0790c1dd3eede298c7627c58bb756b466afb",
    "bytes": 1142,
    "implementation_kind": "library_dispatch",
-   "provenance": "kb_l2_port_library"
+   "provenance": "kb_l2_port_library",
+   "l2_arm": "library"
   },
   {
    "group": "level2",
    "level": 2,
    "problem_id": 73,
    "path": "level2/problem_073/model_new.py",
-   "sha256": "6060f6de5ec55d4e1c2e511d4452da091e83283185bda71d796735d1c492abd8",
-   "bytes": 876,
-   "implementation_kind": "library_dispatch",
-   "provenance": "kb_l2_port_library"
+   "sha256": "aef31b0aa0916ce55c8d1398f42d85ff285a29ca3b228e63fd07244d6d429842",
+   "bytes": 1919,
+   "implementation_kind": "hybrid_kernel_library",
+   "provenance": "kb_l2_port_kernel",
+   "l2_arm": "kernel"
   },
   {
    "group": "level2",
    "level": 2,
    "problem_id": 74,
    "path": "level2/problem_074/model_new.py",
-   "sha256": "30163742a2bb718c6cbcaefcd5a914aec3dd493080e0d1fc1a28845cc7cd334c",
-   "bytes": 1350,
-   "implementation_kind": "library_dispatch",
-   "provenance": "kb_l2_port_library"
+   "sha256": "b52e3c0010a940afc0c6d04ba768b28e5653d8816082fb09dab75f7a9fe2c927",
+   "bytes": 3427,
+   "implementation_kind": "hybrid_kernel_library",
+   "provenance": "kb_l2_port_kernel",
+   "l2_arm": "kernel"
   },
   {
    "group": "level2",
@@ -1780,27 +1854,30 @@
    "sha256": "a4ab2fcbab323770d6fe11027ec4f47ab2a8d34360ba7022784057521d92ac00",
    "bytes": 908,
    "implementation_kind": "library_dispatch",
-   "provenance": "kb_l2_port_library"
+   "provenance": "kb_l2_port_library",
+   "l2_arm": "library"
   },
   {
    "group": "level2",
    "level": 2,
    "problem_id": 76,
    "path": "level2/problem_076/model_new.py",
-   "sha256": "031007117ee9dc22dac4e963e4c4a7d8c62cb2fe3a3c4c0a4c6da3bd2c0dba68",
-   "bytes": 967,
-   "implementation_kind": "library_dispatch",
-   "provenance": "kb_l2_port_library"
+   "sha256": "bfee8501c1f336450cc65aff898e2d6fb4060aab177a6633866bb0c728c1a374",
+   "bytes": 1963,
+   "implementation_kind": "hybrid_kernel_library",
+   "provenance": "kb_l2_port_kernel",
+   "l2_arm": "kernel"
   },
   {
    "group": "level2",
    "level": 2,
    "problem_id": 77,
    "path": "level2/problem_077/model_new.py",
-   "sha256": "3f24a1f812dcc038422af5268f407f9c480d3861a62aca0b5bff5e47793f1b26",
-   "bytes": 1128,
-   "implementation_kind": "library_dispatch",
-   "provenance": "kb_l2_port_library"
+   "sha256": "6d8d292e26c26649ee40084058add1264df2d64807c5983e6884a24818d1ce74",
+   "bytes": 2171,
+   "implementation_kind": "hybrid_kernel_library",
+   "provenance": "kb_l2_port_kernel",
+   "l2_arm": "kernel"
   },
   {
    "group": "level2",
@@ -1810,47 +1887,52 @@
    "sha256": "f920551693816a349cd4d1242a6231c95bcdd64709bd19362c33155ea2ba9643",
    "bytes": 1030,
    "implementation_kind": "library_dispatch",
-   "provenance": "kb_l2_port_library"
+   "provenance": "kb_l2_port_library",
+   "l2_arm": "library"
   },
   {
    "group": "level2",
    "level": 2,
    "problem_id": 79,
    "path": "level2/problem_079/model_new.py",
-   "sha256": "2b1180aae9fe6ed5ad9edb5976a368bf7b255aa1ae276bd88997be9075cfd2e1",
-   "bytes": 1267,
-   "implementation_kind": "library_dispatch",
-   "provenance": "kb_l2_port_library"
+   "sha256": "9cbc9aa78b420cf59eead01f6045c7ee5dc9fe6535a0142f915434d599fb724a",
+   "bytes": 2345,
+   "implementation_kind": "hybrid_kernel_library",
+   "provenance": "kb_l2_port_kernel",
+   "l2_arm": "kernel"
   },
   {
    "group": "level2",
    "level": 2,
    "problem_id": 80,
    "path": "level2/problem_080/model_new.py",
-   "sha256": "3e4b9ba474d2375f877a0251bfd69c5fa3557fba7d26519c4988173fcf816d66",
-   "bytes": 970,
-   "implementation_kind": "library_dispatch",
-   "provenance": "kb_l2_port_library"
+   "sha256": "941c608eea39e81c3164f4419a820eaba032eb1bfbc00b4268521c45216e9c23",
+   "bytes": 1996,
+   "implementation_kind": "hybrid_kernel_library",
+   "provenance": "kb_l2_port_kernel",
+   "l2_arm": "kernel"
   },
   {
    "group": "level2",
    "level": 2,
    "problem_id": 81,
    "path": "level2/problem_081/model_new.py",
-   "sha256": "c1fc2aa632c30e7b2998ddece04a0901b3f7115366ef94879d1f437540260112",
-   "bytes": 1069,
-   "implementation_kind": "library_dispatch",
-   "provenance": "kb_l2_port_library"
+   "sha256": "01a17553cffe4d166259a7658e621e50f1252fe33d0e5b7eef67638b3f52ba76",
+   "bytes": 2925,
+   "implementation_kind": "hybrid_kernel_library",
+   "provenance": "kb_l2_port_kernel",
+   "l2_arm": "kernel"
   },
   {
    "group": "level2",
    "level": 2,
    "problem_id": 82,
    "path": "level2/problem_082/model_new.py",
-   "sha256": "37ae0b115342d0c13d6f6cc9996bdbea3ccd846f7425f3a4946fdbaf125e172e",
-   "bytes": 1231,
-   "implementation_kind": "library_dispatch",
-   "provenance": "kb_l2_port_library"
+   "sha256": "98e2bd50d70fd40849c9fcaba1018f2d26f5b032c045558ec5c1234c5afb82f4",
+   "bytes": 2165,
+   "implementation_kind": "hybrid_kernel_library",
+   "provenance": "kb_l2_port_kernel",
+   "l2_arm": "kernel"
   },
   {
    "group": "level2",
@@ -1860,7 +1942,8 @@
    "sha256": "117450c0a951db0d98b63fe13fd46e06b0262544f4acb569a1d9b142e43ac0b2",
    "bytes": 1108,
    "implementation_kind": "library_dispatch",
-   "provenance": "kb_l2_port_library"
+   "provenance": "kb_l2_port_library",
+   "l2_arm": "library"
   },
   {
    "group": "level2",
@@ -1870,47 +1953,52 @@
    "sha256": "4c73edea74f2e80363d1e18f90a8f0d2b18f8cf498f58d8fdb75c5364b215236",
    "bytes": 1187,
    "implementation_kind": "library_dispatch",
-   "provenance": "kb_l2_port_library"
+   "provenance": "kb_l2_port_library",
+   "l2_arm": "library"
   },
   {
    "group": "level2",
    "level": 2,
    "problem_id": 85,
    "path": "level2/problem_085/model_new.py",
-   "sha256": "9e6fc3f8dd9f5cfb3c3070bfcd094fa601369acfe9bcbdf4173725bb375f9d80",
-   "bytes": 1534,
-   "implementation_kind": "library_dispatch",
-   "provenance": "kb_l2_port_library"
+   "sha256": "5c11345af46101d45559acc2beaa6de26b2ca8567e55d3c3d22b53bca3ea7313",
+   "bytes": 2604,
+   "implementation_kind": "hybrid_kernel_library",
+   "provenance": "kb_l2_port_kernel",
+   "l2_arm": "kernel"
   },
   {
    "group": "level2",
    "level": 2,
    "problem_id": 86,
    "path": "level2/problem_086/model_new.py",
-   "sha256": "3386a09218175103abc9f5924430913a2743b4517888047fb1f88080ca4ff893",
-   "bytes": 923,
-   "implementation_kind": "library_dispatch",
-   "provenance": "kb_l2_port_library"
+   "sha256": "53172f9e89b683cdae71597c0ae920b29a8c4c8ba9578e6734157bb740fdc627",
+   "bytes": 1976,
+   "implementation_kind": "hybrid_kernel_library",
+   "provenance": "kb_l2_port_kernel",
+   "l2_arm": "kernel"
   },
   {
    "group": "level2",
    "level": 2,
    "problem_id": 87,
    "path": "level2/problem_087/model_new.py",
-   "sha256": "398853c7c7f84d6380a7d543c90dff8082a74aed6bf20423f877bc98e76838e4",
-   "bytes": 2068,
+   "sha256": "c7e2ce1e3fd96bd4c108271271b577c5df79e1522d48decb9f18d31ee672fd15",
+   "bytes": 2126,
    "implementation_kind": "hybrid_kernel_library",
-   "provenance": "kb_l2_port_fused"
+   "provenance": "kb_l2_port_rescue",
+   "l2_arm": "rescue"
   },
   {
    "group": "level2",
    "level": 2,
    "problem_id": 88,
    "path": "level2/problem_088/model_new.py",
-   "sha256": "48b660be821b0c1104ce13cbb1cb86c8a7562ecac3ac4a16905df975a0d0731d",
-   "bytes": 1308,
-   "implementation_kind": "library_dispatch",
-   "provenance": "kb_l2_port_library"
+   "sha256": "88c233d77513b16456e92db55bdf8c991636359403953a67053e74aaa7662bc1",
+   "bytes": 2981,
+   "implementation_kind": "hybrid_kernel_library",
+   "provenance": "kb_l2_port_kernel",
+   "l2_arm": "kernel"
   },
   {
    "group": "level2",
@@ -1920,117 +2008,129 @@
    "sha256": "838d29beba81aac80657a0c55613337e9d694f5d87549be22fcbd2a116c1a6f3",
    "bytes": 1627,
    "implementation_kind": "library_dispatch",
-   "provenance": "kb_l2_port_library"
+   "provenance": "kb_l2_port_library",
+   "l2_arm": "library"
   },
   {
    "group": "level2",
    "level": 2,
    "problem_id": 90,
    "path": "level2/problem_090/model_new.py",
-   "sha256": "ea9e8eb31b598ca31978fe42a2a53e87e076871b11cc7d4e8e475ae83f952fa5",
-   "bytes": 1041,
-   "implementation_kind": "library_dispatch",
-   "provenance": "kb_l2_port_library"
+   "sha256": "107c220a562d9f096e3fbeb60207c2170b7855963f46590b83660b6a9d530e8d",
+   "bytes": 3081,
+   "implementation_kind": "hybrid_kernel_library",
+   "provenance": "kb_l2_port_kernel",
+   "l2_arm": "kernel"
   },
   {
    "group": "level2",
    "level": 2,
    "problem_id": 91,
    "path": "level2/problem_091/model_new.py",
-   "sha256": "f84572c8cf1db15511d51ff222de3011fdf1af03c88f81f59a55888e19c0e50a",
-   "bytes": 1241,
-   "implementation_kind": "library_dispatch",
-   "provenance": "kb_l2_port_library"
+   "sha256": "f57fd4ba2a73829e0df0dfb7bcc546d50f455572a610ab4aa1fcacc85a57ae36",
+   "bytes": 2282,
+   "implementation_kind": "hybrid_kernel_library",
+   "provenance": "kb_l2_port_kernel",
+   "l2_arm": "kernel"
   },
   {
    "group": "level2",
    "level": 2,
    "problem_id": 92,
    "path": "level2/problem_092/model_new.py",
-   "sha256": "57fe6727309e23948ffca0665da103a80ef562a5c4541203ecd2d8eee0b1165d",
-   "bytes": 1254,
-   "implementation_kind": "library_dispatch",
-   "provenance": "kb_l2_port_library"
+   "sha256": "c11c746233d2b114e4c80b9ac7a44e600130127bb5bb9719c6e22c9aa0a4bc65",
+   "bytes": 3097,
+   "implementation_kind": "hybrid_kernel_library",
+   "provenance": "kb_l2_port_kernel",
+   "l2_arm": "kernel"
   },
   {
    "group": "level2",
    "level": 2,
    "problem_id": 93,
    "path": "level2/problem_093/model_new.py",
-   "sha256": "1cc9035ce1f3f6fd61dc82dd20e8c2aa545e81fec0198dc109712e12df79f5ea",
-   "bytes": 1108,
-   "implementation_kind": "library_dispatch",
-   "provenance": "kb_l2_port_library"
+   "sha256": "0700cca6cbab5da4692f5fe25d03fd6aea6228d3c69dd9562e7fc5df3a5a31ed",
+   "bytes": 3124,
+   "implementation_kind": "hybrid_kernel_library",
+   "provenance": "kb_l2_port_kernel",
+   "l2_arm": "kernel"
   },
   {
    "group": "level2",
    "level": 2,
    "problem_id": 94,
    "path": "level2/problem_094/model_new.py",
-   "sha256": "b0fe2f7dca3cb3e860ce1f4151d8bc121ebb74eccc4b9980f8baab88c457ad7e",
-   "bytes": 2366,
+   "sha256": "2c6bf8461b6d28c88877b0dac8925230f7eccfbcfa67cdfc494b51f46f59712c",
+   "bytes": 2424,
    "implementation_kind": "hybrid_kernel_library",
-   "provenance": "kb_l2_port_fused"
+   "provenance": "kb_l2_port_rescue",
+   "l2_arm": "rescue"
   },
   {
    "group": "level2",
    "level": 2,
    "problem_id": 95,
    "path": "level2/problem_095/model_new.py",
-   "sha256": "eb063b2949bb85ef257937f7df35e64dc329686bff0360da21f15636e98ffedc",
-   "bytes": 981,
-   "implementation_kind": "library_dispatch",
-   "provenance": "kb_l2_port_library"
+   "sha256": "46a8c88ad747d61ec20a5d2e6a3f1c052c314f079ce2db024623628a73a07d0b",
+   "bytes": 2001,
+   "implementation_kind": "hybrid_kernel_library",
+   "provenance": "kb_l2_port_kernel",
+   "l2_arm": "kernel"
   },
   {
    "group": "level2",
    "level": 2,
    "problem_id": 96,
    "path": "level2/problem_096/model_new.py",
-   "sha256": "82408c88782ef77feda4bb09422cd180010345768a3a797ee5b3f965ba6b54d7",
-   "bytes": 1321,
-   "implementation_kind": "library_dispatch",
-   "provenance": "kb_l2_port_library"
+   "sha256": "c6a6ae4aab4d01c95866f4408eba56bac16f04b93a57b6667ca5282393452bdf",
+   "bytes": 2364,
+   "implementation_kind": "hybrid_kernel_library",
+   "provenance": "kb_l2_port_kernel",
+   "l2_arm": "kernel"
   },
   {
    "group": "level2",
    "level": 2,
    "problem_id": 97,
    "path": "level2/problem_097/model_new.py",
-   "sha256": "d88b6a28f421543741fb4e950dd32d060b1c26e497a84af132404329a9725f40",
-   "bytes": 1083,
-   "implementation_kind": "library_dispatch",
-   "provenance": "kb_l2_port_library"
+   "sha256": "015cfa1e8ad17e890d402aea1d0aed32a7fdd22053989de509c9cb72bf01f11b",
+   "bytes": 2128,
+   "implementation_kind": "hybrid_kernel_library",
+   "provenance": "kb_l2_port_kernel",
+   "l2_arm": "kernel"
   },
   {
    "group": "level2",
    "level": 2,
    "problem_id": 98,
    "path": "level2/problem_098/model_new.py",
-   "sha256": "d6a75656c68031fb7602f8fff09dc31811f72e71c9e577fa7ce66798654096be",
-   "bytes": 1150,
-   "implementation_kind": "library_dispatch",
-   "provenance": "kb_l2_port_library"
+   "sha256": "74e73a6ded4137e3f16c67ecd3a791725521dd51eb9b555901cad229b012ed6a",
+   "bytes": 2202,
+   "implementation_kind": "hybrid_kernel_library",
+   "provenance": "kb_l2_port_kernel",
+   "l2_arm": "kernel"
   },
   {
    "group": "level2",
    "level": 2,
    "problem_id": 99,
    "path": "level2/problem_099/model_new.py",
-   "sha256": "f05a8cd9b7b7909a4b0c5330e735451c2aaedcdf7cfce2f105056ecdc7158d18",
-   "bytes": 675,
-   "implementation_kind": "library_dispatch",
-   "provenance": "kb_l2_port_library"
+   "sha256": "d91e6de5a41a922892189c735a564d23b57f0ae63fe985fa71d9da9bbba0c9fd",
+   "bytes": 1701,
+   "implementation_kind": "hybrid_kernel_library",
+   "provenance": "kb_l2_port_kernel",
+   "l2_arm": "kernel"
   },
   {
    "group": "level2",
    "level": 2,
    "problem_id": 100,
    "path": "level2/problem_100/model_new.py",
-   "sha256": "4592c6eb7d49a1985db2263e11fa3fb16d7c7e78368f85bf397c882744238641",
-   "bytes": 1063,
-   "implementation_kind": "library_dispatch",
-   "provenance": "kb_l2_port_library"
+   "sha256": "1d08cee443ae6f6bbb82bfcab7190ecae6233652a4f6867d937220b7f3a3c0e6",
+   "bytes": 2106,
+   "implementation_kind": "hybrid_kernel_library",
+   "provenance": "kb_l2_port_kernel",
+   "l2_arm": "kernel"
   },
   {
    "group": "level3",

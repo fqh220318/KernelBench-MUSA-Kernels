@@ -1,4 +1,6 @@
 from kernelbench.musa_extension import load_inline
+_KB_EW_COUNTS = {"n": 0}
+
 import torch
 import torch.nn as nn
 
@@ -48,6 +50,7 @@ class ModelNew(nn.Module):
     def forward(self, x):
         x = self.conv_transpose(x)
         x = _KB_EW_EXT_0.kb_ew(x, self.add_value, -1.0, 1.0, self.scale)
+        _KB_EW_COUNTS["n"] += 1
         return x
 
 batch_size = 128

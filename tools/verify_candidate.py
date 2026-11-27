@@ -128,7 +128,14 @@ def verify_one(level: int, pid: int, args) -> dict:
         problem_path = find_problem(level, pid)
         rec["problem_file"] = os.path.basename(problem_path)
         rec["problem_sha256"] = sha256_file(problem_path)
-        cand_path = os.path.join(args.candidate_root, f"problem_{pid}", "model_new.py")
+        cand_path = None
+        for _name in (f"problem_{pid:03d}", f"problem_{pid}"):
+            _p = os.path.join(args.candidate_root, _name, "model_new.py")
+            if os.path.isfile(_p):
+                cand_path = _p
+                break
+        if cand_path is None:
+            cand_path = os.path.join(args.candidate_root, f"problem_{pid:03d}", "model_new.py")
         rec["candidate_path"] = os.path.relpath(cand_path, REPO)
         rec["candidate_sha256"] = sha256_file(cand_path)
 
@@ -168,6 +175,12 @@ def verify_one(level: int, pid: int, args) -> dict:
 
         tolerance = {"atol": args.atol, "rtol": args.rtol, "max_abs_error": float("inf")}
         ok, max_abs, message = run_compare(out, ref, tolerance)
+        try:
+            _counts = getattr(cand, "_KB_EW_COUNTS", None)
+            if isinstance(_counts, dict):
+                rec["kernel_invocations"] = int(_counts.get("n", 0))
+        except Exception:  # noqa: BLE001
+            pass
         rec["max_abs_diff"] = max_abs
         rec["allclose"] = bool(ok)
         if torch.is_tensor(out) and torch.is_tensor(ref):

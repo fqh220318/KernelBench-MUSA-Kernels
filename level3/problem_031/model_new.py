@@ -17,6 +17,66 @@ static void kb_check_launch() {
     TORCH_CHECK(err == musaSuccess, "MUSA kernel launch failed: ", musaGetErrorString(err));
 }
 
+__global__ void kb_bn_kernel(const float* x, const float* rm, const float* rv, const float* w,
+                             const float* b, float* o, long long n, long long spatial, long long channels,
+                             float eps) {
+    long long i = (long long)blockIdx.x * blockDim.x + threadIdx.x;
+    if (i >= n) return;
+    long long c = (i / spatial) % channels;
+    float inv = rsqrtf(rv[c] + eps);
+    o[i] = (x[i] - rm[c]) * inv * w[c] + b[c];
+}
+
+torch::Tensor kb_batch_norm(torch::Tensor x, torch::Tensor rm, torch::Tensor rv, torch::Tensor w,
+                            torch::Tensor b, double eps) {
+    TORCH_CHECK(x.scalar_type() == torch::kFloat32, "kb_batch_norm: float32 required");
+    auto xc = x.contiguous();
+    long long nd = xc.dim();
+    long long channels = xc.size(1);
+    long long spatial = 1;
+    for (int64_t i = 2; i < nd; ++i) spatial *= xc.size(i);
+    auto o = torch::empty_like(xc);
+    long long n = (long long)xc.numel();
+    auto rmc = rm.contiguous(); auto rvc = rv.contiguous();
+    auto wc = w.contiguous(); auto bc = b.contiguous();
+    kb_bn_kernel<<<kb_blocks(n), 256>>>(xc.data_ptr<float>(), rmc.data_ptr<float>(), rvc.data_ptr<float>(),
+                                        wc.data_ptr<float>(), bc.data_ptr<float>(), o.data_ptr<float>(),
+                                        n, spatial, channels, (float)eps);
+    kb_check_launch();
+    return o;
+}
+
+__global__ void kb_softmax_kernel(const float* x, float* o, long long pre, long long n, long long post) {
+    long long idx = (long long)blockIdx.x * blockDim.x + threadIdx.x;
+    long long total = pre * post;
+    if (idx >= total) return;
+    long long p = idx / post;
+    long long q = idx % post;
+    const float* base = x + (p * n) * post + q;
+    float m = -INFINITY;
+    for (long long k = 0; k < n; ++k) m = fmaxf(m, base[k * post]);
+    float s = 0.0f;
+    for (long long k = 0; k < n; ++k) s += expf(base[k * post] - m);
+    float* ob = o + (p * n) * post + q;
+    for (long long k = 0; k < n; ++k) ob[k * post] = expf(base[k * post] - m) / s;
+}
+
+torch::Tensor kb_softmax(torch::Tensor x, int64_t dim) {
+    TORCH_CHECK(x.scalar_type() == torch::kFloat32, "kb_softmax: float32 required");
+    auto xc = x.contiguous();
+    long long nd = xc.dim();
+    int64_t d = dim < 0 ? dim + nd : dim;
+    TORCH_CHECK(d >= 0 && d < nd, "bad softmax dim");
+    std::vector<int64_t> s = xc.sizes().vec();
+    long long pre = 1, n = s[d], post = 1;
+    for (int64_t i = 0; i < d; ++i) pre *= s[i];
+    for (int64_t i = d + 1; i < nd; ++i) post *= s[i];
+    auto o = torch::empty_like(xc);
+    kb_softmax_kernel<<<kb_blocks(pre * post), 256>>>(xc.data_ptr<float>(), o.data_ptr<float>(), pre, n, post);
+    kb_check_launch();
+    return o;
+}
+
 __global__ void kb_unary_kernel(const float* x, float* o, long long n, int op, float p0, float p1) {
     long long i = (long long)blockIdx.x * blockDim.x + threadIdx.x;
     if (i >= n) return;
@@ -52,41 +112,12 @@ torch::Tensor kb_unary(torch::Tensor x, int64_t op, double p0, double p1) {
     kb_check_launch();
     return o;
 }
-
-__global__ void kb_bn_kernel(const float* x, const float* rm, const float* rv, const float* w,
-                             const float* b, float* o, long long n, long long spatial, long long channels,
-                             float eps) {
-    long long i = (long long)blockIdx.x * blockDim.x + threadIdx.x;
-    if (i >= n) return;
-    long long c = (i / spatial) % channels;
-    float inv = rsqrtf(rv[c] + eps);
-    o[i] = (x[i] - rm[c]) * inv * w[c] + b[c];
-}
-
-torch::Tensor kb_batch_norm(torch::Tensor x, torch::Tensor rm, torch::Tensor rv, torch::Tensor w,
-                            torch::Tensor b, double eps) {
-    TORCH_CHECK(x.scalar_type() == torch::kFloat32, "kb_batch_norm: float32 required");
-    auto xc = x.contiguous();
-    long long nd = xc.dim();
-    long long channels = xc.size(1);
-    long long spatial = 1;
-    for (int64_t i = 2; i < nd; ++i) spatial *= xc.size(i);
-    auto o = torch::empty_like(xc);
-    long long n = (long long)xc.numel();
-    auto rmc = rm.contiguous(); auto rvc = rv.contiguous();
-    auto wc = w.contiguous(); auto bc = b.contiguous();
-    kb_bn_kernel<<<kb_blocks(n), 256>>>(xc.data_ptr<float>(), rmc.data_ptr<float>(), rvc.data_ptr<float>(),
-                                        wc.data_ptr<float>(), bc.data_ptr<float>(), o.data_ptr<float>(),
-                                        n, spatial, channels, (float)eps);
-    kb_check_launch();
-    return o;
-}
 """
 
 _KB = load_inline(
     name="kb_l3_p031",
     cpp_sources=_KB_SRC,
-    functions=['kb_unary', 'kb_batch_norm'],
+    functions=['kb_batch_norm', 'kb_softmax', 'kb_unary'],
     verbose=False,
 )
 
@@ -178,7 +209,7 @@ class _SlowMHA(nn.Module):
                 scores = scores + attn_mask
         if key_padding_mask is not None:
             scores = scores.masked_fill(key_padding_mask[:, None, None, :], float("-inf"))
-        attn = torch.softmax(scores, dim=-1)
+        attn = _KB.kb_softmax(scores, -1)
         if self.dropout:
             attn = torch.nn.functional.dropout(attn, p=self.dropout, training=self.training)
         out = torch.matmul(attn, v)
@@ -191,7 +222,6 @@ class _SlowMHA(nn.Module):
 def _kb_disable_transformer_fastpath(mod):
     for name, child in list(mod.named_children()):
         if isinstance(child, nn.TransformerEncoderLayer):
-            # only used by the fused fast path; the reference slow path uses self.activation
             child.activation_relu_or_gelu = 0
             _kb_disable_transformer_fastpath(child)
         elif isinstance(child, nn.MultiheadAttention):

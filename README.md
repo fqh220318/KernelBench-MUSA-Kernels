@@ -9,7 +9,7 @@
 ```text
 level1/problem_001..100/model_new.py   旧参考实现（legacy reference，来源见 docs/PROVENANCE.md）
 level2/problem_001..100/model_new.py   L2 移植树（2026-11-27 最终：100 题统一 op-kernel — softmax/reduce/lse/norm/binary/scale/unary 走自定义 MUSA kernel，conv/linear/pool 走库；全部含 launch 错误检查与 dtype 守卫，见 docs/L2_AUDIT.md）
-level3/problem_001..050/model_new.py   L3 全量移植（2026-11-27：50 题 kernel 版；库基线在 solutions/l3_library/）
+level3/problem_001..050/model_new.py   L3 全量移植（39 kernel + 9 port + 2 same-device；库基线在 solutions/l3_library/，见 docs/L3_AUDIT.md）
 solutions/level1/problem_027/          新写/修复实现（RW-07，修复 MUSA selu 平台缺陷）
 tools/verify_candidate.py              候选验证器（绑定哈希/设备/版本/seed/tolerance）
 tools/build_manifest.py                重建 MANIFEST.json 与 verification/status.json

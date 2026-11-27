@@ -150,7 +150,7 @@ def collect_kernels(root: str) -> list[dict]:
     return kernels
 
 
-def collect_verification(evidence_root: str) -> list[dict]:
+def collect_verification(evidence_root: str, audit_root: str = "") -> list[dict]:
     records = []
     if not evidence_root or not os.path.isdir(evidence_root):
         return records
@@ -183,6 +183,34 @@ def collect_verification(evidence_root: str) -> list[dict]:
             "finished_at": d.get("finished_at"),
             "evidence_path": os.path.relpath(path, evidence_root).replace(os.sep, "/"),
         })
+    if audit_root and os.path.isdir(audit_root):
+        for path in sorted(glob.glob(os.path.join(audit_root, "**", "*_same_device_*.json"), recursive=True)):
+            try:
+                d = json.load(open(path, encoding="utf-8"))
+            except Exception:  # noqa: BLE001
+                continue
+            mtime = time.strftime("%Y-%m-%dT%H:%M:%S%z", time.localtime(os.path.getmtime(path)))
+            records.append({
+                "group": "audit_same_device",
+                "level": d.get("level", 3),
+                "problem_id": d.get("problem_id"),
+                "result": d.get("result"),
+                "max_abs_diff": d.get("max_abs_diff"),
+                "allclose": d.get("allclose"),
+                "candidate_sha256": None,
+                "problem_sha256": None,
+                "device_name": d.get("device"),
+                "device_instance_id": d.get("device_instance_id"),
+                "snapshot_id": d.get("snapshot"),
+                "python": None,
+                "torch": None,
+                "torch_musa": None,
+                "seed": d.get("seed"),
+                "tolerance": d.get("tolerance"),
+                "started_at": None,
+                "finished_at": mtime,
+                "evidence_path": os.path.relpath(path, audit_root).replace(os.sep, "/"),
+            })
     # keep every record; callers derive the per-slot latest view
     records.sort(key=lambda r: (r.get("level") or 0, r.get("problem_id") or 0,
                                 r.get("finished_at") or "", r.get("evidence_path") or ""))
@@ -195,11 +223,15 @@ def main() -> int:
     ap.add_argument("--evidence", default=os.environ.get("KB_MUSA_EVIDENCE",
                                                          "/root/MUSA_Operator_Eval_Private/evidence/kb_musa_v2"),
                     help="private evidence root (kb_musa_v2); omit to skip verification")
+    ap.add_argument("--audit-evidence", default=os.environ.get("KB_MUSA_AUDIT_EVIDENCE",
+                                                               "/root/MUSA_Operator_Eval_Private/evidence/kb_musa_audit"),
+                    help="private audit evidence root (same-device parity records)")
     args = ap.parse_args()
     root = os.path.abspath(args.root)
 
     kernels = collect_kernels(root)
-    verification = collect_verification(args.evidence)
+    audit_evidence = args.audit_evidence
+    verification = collect_verification(args.evidence, audit_evidence)
     manifest = {
         "schema": SCHEMA,
         "generated_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
@@ -233,6 +265,7 @@ def main() -> int:
             "records": len(verification),
             "slots": len(slots),
             "pass": sum(1 for r in slots if r["result"] == "candidate_correctness_pass"),
+            "same_device_pass": sum(1 for r in slots if r["result"] == "same_device_parity_pass"),
         },
         "by_slot": slots,
         "records": verification,

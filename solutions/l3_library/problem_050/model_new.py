@@ -55,7 +55,6 @@ class _SlowMHA(nn.Module):
 def _kb_disable_transformer_fastpath(mod):
     for name, child in list(mod.named_children()):
         if isinstance(child, nn.TransformerEncoderLayer):
-            # only used by the fused fast path; the reference slow path uses self.activation
             child.activation_relu_or_gelu = 0
             _kb_disable_transformer_fastpath(child)
         elif isinstance(child, nn.MultiheadAttention):

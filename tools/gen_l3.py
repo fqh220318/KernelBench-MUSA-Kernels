@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Generate L3 MUSA products.
 
-variant="kernel"  : full-model port; activation + BatchNorm modules replaced by MUSA kernels.
-variant="library": full-model library-dispatch baseline (no custom kernels).
-Both variants bypass torch fused fast paths that have no MUSA kernel
-(aten::_transformer_encoder_layer_fwd / _native_multi_head_attention) by using a
-Python multi-head attention with identical math and disabled encoder-layer fast path.
+variant="kernel"  : full-model port + activation/BatchNorm module kernels + inline
+                    F.relu/F.gelu/F.silu/F.softmax rewritten to MUSA kernels +
+                    Python multi-head attention using kb_softmax.
+variant="library" : full-model library-dispatch baseline (no custom kernels).
+Both variants bypass torch fused fast paths without MUSA kernels
+(aten::_transformer_encoder_layer_fwd / _native_multi_head_attention).
 """
 from __future__ import annotations
 
@@ -19,10 +20,12 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from kb_ops_lib import HEADER as KB_HEADER, BLOCKS as KB_BLOCKS  # noqa: E402
 
-USED = ["kb_unary", "kb_batch_norm"]
-KERNEL_SRC = KB_HEADER + "".join(KB_BLOCKS[n] for n in USED)
+UNARY = {"relu": 0, "sigmoid": 1, "tanh": 2, "gelu": 3, "mish": 4, "hardswish": 5,
+         "silu": 6, "swish": 6, "softplus": 9, "exp": 10}
+PATCH = ("nn.ReLU", "nn.ReLU6", "nn.GELU", "nn.Tanh", "nn.Sigmoid", "nn.LeakyReLU",
+         "nn.Hardswish", "nn.SiLU")
 
-SLOW_MHA = r'''
+SLOW_MHA_TMPL = r'''
 class _SlowMHA(nn.Module):
     """Python multi-head self-attention (same math as nn.MultiheadAttention slow path)."""
     def __init__(self, mha):
@@ -64,7 +67,7 @@ class _SlowMHA(nn.Module):
                 scores = scores + attn_mask
         if key_padding_mask is not None:
             scores = scores.masked_fill(key_padding_mask[:, None, None, :], float("-inf"))
-        attn = torch.softmax(scores, dim=-1)
+        attn = __SOFTMAX__
         if self.dropout:
             attn = torch.nn.functional.dropout(attn, p=self.dropout, training=self.training)
         out = torch.matmul(attn, v)
@@ -79,7 +82,6 @@ TRANSFORMER_PATCH = r'''
 def _kb_disable_transformer_fastpath(mod):
     for name, child in list(mod.named_children()):
         if isinstance(child, nn.TransformerEncoderLayer):
-            # only used by the fused fast path; the reference slow path uses self.activation
             child.activation_relu_or_gelu = 0
             _kb_disable_transformer_fastpath(child)
         elif isinstance(child, nn.MultiheadAttention):
@@ -145,10 +147,73 @@ def rename(src: str) -> str | None:
     return re.sub(r"super\(\s*Model\s*,", "super(ModelNew,", s)
 
 
+def _is_func(node, names):
+    if not isinstance(node, ast.Attribute):
+        return None
+    root = node.value
+    ok = False
+    if isinstance(root, ast.Name) and root.id == "F":
+        ok = True
+    elif isinstance(root, ast.Attribute):
+        if isinstance(root.value, ast.Attribute) and isinstance(root.value.value, ast.Name) \
+                and root.value.value.id == "torch" and root.value.attr == "nn" and root.attr == "functional":
+            ok = True
+        elif isinstance(root.value, ast.Name) and root.value.id == "torch":
+            ok = True
+    if ok and node.attr in names:
+        return node.attr
+    return None
+
+
+def _dim_of(call):
+    if len(call.args) > 1 and isinstance(call.args[1], ast.Constant) and isinstance(call.args[1].value, int):
+        return str(call.args[1].value)
+    for kw in call.keywords:
+        if kw.arg == "dim" and isinstance(kw.value, ast.Constant) and isinstance(kw.value.value, int):
+            return str(kw.value.value)
+    return "-1"
+
+
+def rewrite_calls(src: str) -> tuple[str, set[str]]:
+    """Rewrite inline F.relu/F.gelu/F.silu/F.softmax/torch.softmax calls to kernels."""
+    tree = ast.parse(src)
+    edits = []
+    used = set()
+    for node in ast.walk(tree):
+        if not isinstance(node, ast.Call):
+            continue
+        name = _is_func(node.func, set(UNARY) | {"softmax"})
+        if name is None:
+            continue
+        if not node.args:
+            continue
+        arg = ast.get_source_segment(src, node.args[0])
+        if arg is None:
+            continue
+        if name == "softmax":
+            repl = f"_KB.kb_softmax({arg}, {_dim_of(node)})"
+            used.add("kb_softmax")
+        else:
+            repl = f"_KB.kb_unary({arg}, {UNARY[name]}, 0.0, 0.0)"
+            used.add("kb_unary")
+        edits.append((node.lineno, node.col_offset, node.end_lineno, node.end_col_offset, repl))
+    lines = src.splitlines(keepends=True)
+    for (sl, sc, el, ec, repl) in sorted(edits, reverse=True):
+        start = sum(len(x) for x in lines[: sl - 1]) + sc
+        end = sum(len(x) for x in lines[: el - 1]) + ec
+        src = src[:start] + repl + src[end:]
+    return src, used
+
+
 def build(src: str, pid: int, variant: str) -> str | None:
     s = rename(src)
     if s is None:
         return None
+    needs_mha = ("MultiheadAttention" in s) or ("TransformerEncoder" in s)
+    if variant == "kernel":
+        s, used = rewrite_calls(s)
+    else:
+        used = set()
     tree = ast.parse(s)
     cls = next((n for n in tree.body if isinstance(n, ast.ClassDef) and n.name == "ModelNew"), None)
     if cls is None:
@@ -156,6 +221,11 @@ def build(src: str, pid: int, variant: str) -> str | None:
     init = next((n for n in cls.body if isinstance(n, ast.FunctionDef) and n.name == "__init__"), None)
     if init is None:
         return None
+    blocks = set(used)
+    if variant == "kernel":
+        blocks |= {"kb_unary", "kb_batch_norm"}
+        if needs_mha:
+            blocks.add("kb_softmax")
     lines = s.splitlines()
     insert = ["        _kb_disable_transformer_fastpath(self)"]
     if variant == "kernel":
@@ -163,20 +233,25 @@ def build(src: str, pid: int, variant: str) -> str | None:
     for line in reversed(insert):
         lines.insert(init.end_lineno, line)
     body = "\n".join(lines)
+    mha_src = SLOW_MHA_TMPL.replace("__SOFTMAX__",
+                                    "_KB.kb_softmax(scores, -1)" if variant == "kernel" else "torch.softmax(scores, dim=-1)")
+    mha = mha_src if needs_mha else ""
     if variant == "kernel":
+        blocks = sorted(blocks)
+        ext_src = KB_HEADER + "".join(KB_BLOCKS[n] for n in blocks)
         header = (
             "import torch\nimport torch.nn as nn\nimport torch.nn.functional as F\n"
             "from kernelbench.musa_extension import load_inline\n\n"
-            f'_KB_SRC = r"""{KERNEL_SRC}"""\n\n'
+            f'_KB_SRC = r"""{ext_src}"""\n\n'
             f'_KB = load_inline(\n    name="kb_l3_p{pid:03d}",\n    cpp_sources=_KB_SRC,\n'
-            f"    functions={USED!r},\n    verbose=False,\n)\n"
+            f"    functions={blocks!r},\n    verbose=False,\n)\n"
             + KERNEL_HELPER
-            + SLOW_MHA
+            + mha
             + TRANSFORMER_PATCH
             + "\n\n"
         )
     else:
-        header = "import torch\nimport torch.nn as nn\n" + SLOW_MHA + TRANSFORMER_PATCH + "\n\n"
+        header = "import torch\nimport torch.nn as nn\n" + mha + TRANSFORMER_PATCH + "\n\n"
     return header + body + "\n"
 
 

@@ -122,6 +122,25 @@ def main():
             entry["arm"] = "missing"
             counts["missing"] += 1
         arms[str(pid)] = entry
+    smoke = {}
+    try:
+        for r in json.load(open("/tmp/l3_smoke_audit.json", encoding="utf-8")):
+            if r.get("arm") == "kernel":
+                smoke[int(r["pid"])] = sum((r.get("counts") or {}).values())
+    except Exception:  # noqa: BLE001
+        smoke = {}
+    # products whose only kernels are kb_softmax (counted separately)
+    SOFTMAX_ONLY = {31, 32, 43, 44}
+    for key, e in arms.items():
+        arm = e.get("arm")
+        if arm in ("kernel", "kernel_same_device") and smoke.get(int(key), 0) == 0 \
+                and int(key) not in SOFTMAX_ONLY:
+            e["arm"] = arm.replace("kernel", "port")
+            e["note"] = ("no custom kernel executed at runtime: activations are inline F.* or "
+                         "library-internal (LSTM/GRU/Mamba2/plain conv)")
+    counts = {}
+    for e in arms.values():
+        counts[e.get("arm")] = counts.get(e.get("arm"), 0) + 1
     out = {"schema": "kb_musa_l3_arms/1.0.0",
            "note": "kernel = full-model port with activation/BN MUSA kernels; library = full-model library baseline",
            "counts": counts, "problems": arms}

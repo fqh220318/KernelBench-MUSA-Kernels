@@ -17,6 +17,35 @@ static void kb_check_launch() {
     TORCH_CHECK(err == musaSuccess, "MUSA kernel launch failed: ", musaGetErrorString(err));
 }
 
+__global__ void kb_bn_kernel(const float* x, const float* rm, const float* rv, const float* w,
+                             const float* b, float* o, long long n, long long spatial, long long channels,
+                             float eps) {
+    long long i = (long long)blockIdx.x * blockDim.x + threadIdx.x;
+    if (i >= n) return;
+    long long c = (i / spatial) % channels;
+    float inv = rsqrtf(rv[c] + eps);
+    o[i] = (x[i] - rm[c]) * inv * w[c] + b[c];
+}
+
+torch::Tensor kb_batch_norm(torch::Tensor x, torch::Tensor rm, torch::Tensor rv, torch::Tensor w,
+                            torch::Tensor b, double eps) {
+    TORCH_CHECK(x.scalar_type() == torch::kFloat32, "kb_batch_norm: float32 required");
+    auto xc = x.contiguous();
+    long long nd = xc.dim();
+    long long channels = xc.size(1);
+    long long spatial = 1;
+    for (int64_t i = 2; i < nd; ++i) spatial *= xc.size(i);
+    auto o = torch::empty_like(xc);
+    long long n = (long long)xc.numel();
+    auto rmc = rm.contiguous(); auto rvc = rv.contiguous();
+    auto wc = w.contiguous(); auto bc = b.contiguous();
+    kb_bn_kernel<<<kb_blocks(n), 256>>>(xc.data_ptr<float>(), rmc.data_ptr<float>(), rvc.data_ptr<float>(),
+                                        wc.data_ptr<float>(), bc.data_ptr<float>(), o.data_ptr<float>(),
+                                        n, spatial, channels, (float)eps);
+    kb_check_launch();
+    return o;
+}
+
 __global__ void kb_unary_kernel(const float* x, float* o, long long n, int op, float p0, float p1) {
     long long i = (long long)blockIdx.x * blockDim.x + threadIdx.x;
     if (i >= n) return;
@@ -52,41 +81,12 @@ torch::Tensor kb_unary(torch::Tensor x, int64_t op, double p0, double p1) {
     kb_check_launch();
     return o;
 }
-
-__global__ void kb_bn_kernel(const float* x, const float* rm, const float* rv, const float* w,
-                             const float* b, float* o, long long n, long long spatial, long long channels,
-                             float eps) {
-    long long i = (long long)blockIdx.x * blockDim.x + threadIdx.x;
-    if (i >= n) return;
-    long long c = (i / spatial) % channels;
-    float inv = rsqrtf(rv[c] + eps);
-    o[i] = (x[i] - rm[c]) * inv * w[c] + b[c];
-}
-
-torch::Tensor kb_batch_norm(torch::Tensor x, torch::Tensor rm, torch::Tensor rv, torch::Tensor w,
-                            torch::Tensor b, double eps) {
-    TORCH_CHECK(x.scalar_type() == torch::kFloat32, "kb_batch_norm: float32 required");
-    auto xc = x.contiguous();
-    long long nd = xc.dim();
-    long long channels = xc.size(1);
-    long long spatial = 1;
-    for (int64_t i = 2; i < nd; ++i) spatial *= xc.size(i);
-    auto o = torch::empty_like(xc);
-    long long n = (long long)xc.numel();
-    auto rmc = rm.contiguous(); auto rvc = rv.contiguous();
-    auto wc = w.contiguous(); auto bc = b.contiguous();
-    kb_bn_kernel<<<kb_blocks(n), 256>>>(xc.data_ptr<float>(), rmc.data_ptr<float>(), rvc.data_ptr<float>(),
-                                        wc.data_ptr<float>(), bc.data_ptr<float>(), o.data_ptr<float>(),
-                                        n, spatial, channels, (float)eps);
-    kb_check_launch();
-    return o;
-}
 """
 
 _KB = load_inline(
     name="kb_l3_p027",
     cpp_sources=_KB_SRC,
-    functions=['kb_unary', 'kb_batch_norm'],
+    functions=['kb_batch_norm', 'kb_unary'],
     verbose=False,
 )
 
@@ -137,61 +137,9 @@ def _kb_patch(mod):
         else:
             _kb_patch(child)
 
-class _SlowMHA(nn.Module):
-    """Python multi-head self-attention (same math as nn.MultiheadAttention slow path)."""
-    def __init__(self, mha):
-        super().__init__()
-        self.embed_dim = mha.embed_dim
-        self.num_heads = mha.num_heads
-        self.dropout = mha.dropout
-        self.batch_first = mha.batch_first
-        self.in_proj_weight = mha.in_proj_weight
-        self.in_proj_bias = mha.in_proj_bias
-        self.out_proj = mha.out_proj
-        self._qkv_same_embed_dim = getattr(mha, "_qkv_same_embed_dim", True)
-
-    def forward(self, query, key=None, value=None, key_padding_mask=None, need_weights=False,
-                attn_mask=None, average_attn_weights=True, is_causal=False):
-        bf = self.batch_first
-        if not bf:
-            query = query.transpose(0, 1)
-        if key is None:
-            key = query
-        if value is None:
-            value = query
-        if not bf:
-            key = key.transpose(0, 1)
-            value = value.transpose(0, 1)
-        b, t, c = query.shape
-        qkv = torch.nn.functional.linear(query, self.in_proj_weight, self.in_proj_bias)
-        q, k, v = qkv.chunk(3, dim=-1)
-        h = self.num_heads
-        d = c // h
-        q = q.view(b, t, h, d).transpose(1, 2)
-        k = k.view(b, t, h, d).transpose(1, 2)
-        v = v.view(b, t, h, d).transpose(1, 2)
-        scores = torch.matmul(q, k.transpose(-2, -1)) / (d ** 0.5)
-        if attn_mask is not None:
-            if attn_mask.dtype == torch.bool:
-                scores = scores.masked_fill(attn_mask, float("-inf"))
-            else:
-                scores = scores + attn_mask
-        if key_padding_mask is not None:
-            scores = scores.masked_fill(key_padding_mask[:, None, None, :], float("-inf"))
-        attn = torch.softmax(scores, dim=-1)
-        if self.dropout:
-            attn = torch.nn.functional.dropout(attn, p=self.dropout, training=self.training)
-        out = torch.matmul(attn, v)
-        out = out.transpose(1, 2).contiguous().view(b, t, c)
-        out = self.out_proj(out)
-        if not bf:
-            out = out.transpose(0, 1)
-        return out, None
-
 def _kb_disable_transformer_fastpath(mod):
     for name, child in list(mod.named_children()):
         if isinstance(child, nn.TransformerEncoderLayer):
-            # only used by the fused fast path; the reference slow path uses self.activation
             child.activation_relu_or_gelu = 0
             _kb_disable_transformer_fastpath(child)
         elif isinstance(child, nn.MultiheadAttention):

@@ -1,0 +1,67 @@
+{
+ "schema": "kb_musa_release_spec/1.0.0",
+ "release": "v1-draft",
+ "status": "draft_for_review",
+ "paper_type": "undecided",
+ "scope": {
+  "levels": [1, 2, 3],
+  "tasks": 250,
+  "candidate_files": 302,
+  "dtype": "float32",
+  "mode": "eval",
+  "level4": false,
+  "performance_claims": false
+ },
+ "objects": {
+  "primary_candidates": 250,
+  "repair_candidates": 2,
+  "library_baselines": 50
+ },
+ "environment": {
+  "device_model": "MTT S4000",
+  "device_instance_ids": ["gpu-05dad6a9ba800a3c"],
+  "snapshot_ids": ["musa-5f9d7b9dd1233a68"],
+  "python": "3.10.8",
+  "torch": "2.2.0",
+  "torch_musa": "1.3.0+81caf0a"
+ },
+ "protocol": {
+  "version": "kb-musa-v1",
+  "tolerance": {"atol": 0.01, "rtol": 0.01},
+  "max_abs_error_policy": "unbounded",
+  "seeds": {"official": 0, "independent": 1},
+  "input_transforms": ["none"]
+ },
+ "matrix": {
+  "primary": [
+   {"seed": 0, "input_transform": "none", "reference": "cpu_fp32"},
+   {"seed": 1, "input_transform": "none", "reference": "cpu_fp32"}
+  ],
+  "repair": [
+   {"seed": 0, "input_transform": "none", "reference": "cpu_fp32"},
+   {"seed": 1, "input_transform": "none", "reference": "cpu_fp32"}
+  ],
+  "library_baseline": [
+   {"seed": 0, "input_transform": "none", "reference": "cpu_fp32"}
+  ],
+  "same_device_parity": {
+   "problems": [48, 49],
+   "reference": "musa_upstream_parity",
+   "counted_as_candidate_pass": false
+  }
+ },
+ "license": {
+  "repository": "MIT",
+  "third_party": [
+   {"component": "KernelBench", "license": "MIT"},
+   {"component": "Swin Transformer", "license": "MIT"},
+   {"component": "minGPT", "license": "MIT"},
+   {"component": "NetVLAD", "license": "Apache-2.0"}
+  ]
+ },
+ "notes": [
+  "paper_type is undecided: KB-11 (performance chain) is not applicable until decided.",
+  "same_device_parity_pass is reported separately and is not counted as candidate_correctness_pass.",
+  "L1 problems 27/33 select the repair candidate; the level1/ primary files remain listed as superseded."
+ ]
+}

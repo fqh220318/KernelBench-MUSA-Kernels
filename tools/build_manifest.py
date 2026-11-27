@@ -1,39 +1,37 @@
 #!/usr/bin/env python3
-"""Build MANIFEST.json and verification/status.json for the KB-MUSA kernel repository.
+"""Build the formal release control plane for KernelBench-MUSA-Kernels.
 
-Reads the kernel tree (level1/, level3/, solutions/level1/) and, when available,
-the bound evidence records from the private evaluation repository
-(``evidence/kb_musa_v2/**/l{level}_cand_*.json``).
+Outputs (deterministic, strict JSON, no NaN/Infinity):
+  MANIFEST.json                    all published objects (302 files) + release tooling
+  release/selected_candidates.json task -> selected object, arm, sha256
+  verification/matrix.json         one cell per (task/arm, seed, transform, reference)
+  verification/status.json         derived counts + per-cell status (no latest-wins)
 
-This script intentionally keeps the repository self-describing:
-
-* MANIFEST.json  -> every kernel file with sha256/bytes/provenance;
-* verification/status.json -> the latest bound candidate-correctness record per
-  (group, level, problem_id), including device binding and the evidence path.
-
-It never writes outside ``--root`` and never contacts the network.
+Usage:
+  python3 tools/build_manifest.py --root . \
+      --evidence /root/MUSA_Operator_Eval_Private/evidence/kb_musa_v2 \
+      --audit-evidence /root/MUSA_Operator_Eval_Private/evidence/kb_musa_audit
 """
 from __future__ import annotations
 
 import argparse
-import ast
 import glob
 import hashlib
 import json
 import os
-import time
 
-SCHEMA = "kb_musa_kernels/1.0.0"
-VSCHEMA = "kb_musa_kernels_verification/1.0.0"
-GROUPS = (("level1", 1, "legacy_reference_deepseek_api"),
-          ("level2", 2, "kb_l2_port_library"),
-          ("level3", 3, "legacy_reference_deepseek_api"),
-          ("solutions/level1", 1, "kb_solution"),
-          ("solutions/level2_fused", 2, "kb_l2_port_fused"),
-          ("solutions/level3", 3, "kb_solution"))
+SPEC_REL = "release/release_spec.json"
+SCHEMA_MANIFEST = "kb_musa_manifest/2.0.0"
+SCHEMA_SELECTED = "kb_musa_selected/1.0.0"
+SCHEMA_MATRIX = "kb_musa_matrix/1.0.0"
+SCHEMA_STATUS = "kb_musa_status/1.0.0"
+RESULT_ENUM = {
+    "candidate_correctness_pass", "candidate_correctness_mismatch", "blocked", "unknown",
+    "same_device_parity_pass", "same_device_parity_mismatch",
+}
 
 
-def sha256_file(path: str) -> str:
+def sha256(path: str) -> str:
     h = hashlib.sha256()
     with open(path, "rb") as fh:
         for chunk in iter(lambda: fh.read(1 << 20), b""):
@@ -41,179 +39,68 @@ def sha256_file(path: str) -> str:
     return h.hexdigest()
 
 
+def strict_load(path: str):
+    def reject(value):
+        raise ValueError(f"non-finite JSON constant {value!r} in {path}")
+
+    with open(path, encoding="utf-8") as fh:
+        return json.load(fh, parse_constant=reject)
+
+
 def atomic_write(path: str, payload: dict) -> None:
     tmp = path + ".tmp"
     with open(tmp, "w", encoding="utf-8") as fh:
         json.dump(payload, fh, ensure_ascii=False, indent=1, sort_keys=False)
+        fh.write("\n")
         fh.flush()
         os.fsync(fh.fileno())
     os.replace(tmp, path)
 
 
-def classify_implementation(path: str) -> str:
-    """Heuristic implementation kind: musa_extension / library_dispatch / torch_composition."""
+def finite_or_none(v):
+    if v is None:
+        return None
     try:
-        with open(path, encoding="utf-8") as fh:
-            tree = ast.parse(fh.read())
-    except Exception:  # noqa: BLE001
-        return "unknown"
-    ext_names = set()
-    for node in tree.body:
-        if isinstance(node, ast.Assign) and len(node.targets) == 1 and isinstance(node.targets[0], ast.Name):
-            value = node.value
-            if isinstance(value, ast.Call) and isinstance(value.func, ast.Name) and value.func.id == "load_inline":
-                ext_names.add(node.targets[0].id)
-    model_new = next((n for n in tree.body if isinstance(n, ast.ClassDef) and n.name == "ModelNew"), None)
-    if model_new is None:
-        return "unknown"
-    ext_used, library = False, False
-    for item in model_new.body:
-        if not isinstance(item, ast.FunctionDef):
-            continue
-        for node in ast.walk(item):
-            if isinstance(node, ast.Assign) and len(node.targets) == 1 and isinstance(node.targets[0], ast.Attribute):
-                target = node.targets[0]
-                if isinstance(target.value, ast.Name) and target.value.id == "self":
-                    value = node.value
-                    if isinstance(value, ast.Call) and isinstance(value.func, ast.Attribute) \
-                            and isinstance(value.func.value, ast.Name) and value.func.value.id == "nn":
-                        library = True
-                    if isinstance(value, ast.Name) and value.id in ext_names:
-                        ext_used = True
-            if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute):
-                func = node.func
-                if isinstance(func.value, ast.Name) and func.value.id in ext_names:
-                    ext_used = True
-                if isinstance(func.value, ast.Attribute) and isinstance(func.value.value, ast.Name) \
-                        and func.value.value.id == "self" and func.value.attr in ext_names:
-                    ext_used = True
-    if not ext_used:
-        for node in ast.walk(tree):
-            if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute) \
-                    and isinstance(node.func.value, ast.Name) and node.func.value.id in ext_names:
-                ext_used = True
-                break
-    if ext_used and library:
-        return "hybrid_kernel_library"
-    if library:
-        return "library_dispatch"
-    if ext_used:
-        return "musa_extension"
-    return "torch_composition"
+        f = float(v)
+    except (TypeError, ValueError):
+        return None
+    return f if f == f and f not in (float("inf"), float("-inf")) else None
 
 
-def collect_kernels(root: str) -> list[dict]:
-    arms = {}
-    arms_path = os.path.join(root, "level2", "arms.json")
-    if os.path.isfile(arms_path):
-        try:
-            arms = json.load(open(arms_path, encoding="utf-8")).get("problems", {})
-        except Exception:  # noqa: BLE001
-            arms = {}
-    arms3 = {}
-    arms3_path = os.path.join(root, "level3", "arms.json")
-    if os.path.isfile(arms3_path):
-        try:
-            arms3 = json.load(open(arms3_path, encoding="utf-8")).get("problems", {})
-        except Exception:  # noqa: BLE001
-            arms3 = {}
-    kernels = []
-    for group, level, provenance in GROUPS:
-        for path in sorted(glob.glob(os.path.join(root, group, "problem_*", "model_new.py"))):
-            rel = os.path.relpath(path, root).replace(os.sep, "/")
-            pid = int(os.path.basename(os.path.dirname(path)).split("_")[1])
-            text = open(path, encoding="utf-8").read()
-            prov = provenance
-            l2_arm = None
-            l3_arm = None
-            if group == "level2":
-                l2_arm = (arms.get(str(pid)) or {}).get("arm")
-                if l2_arm and l2_arm != "missing":
-                    prov = f"kb_l2_port_{l2_arm}"
-            if group == "level3":
-                l3_arm = (arms3.get(str(pid)) or {}).get("arm")
-                if l3_arm and l3_arm != "missing":
-                    prov = f"kb_l3_port_{l3_arm}"
-            kernels.append({
-                "group": group,
-                "level": level,
-                "problem_id": pid,
-                "path": rel,
-                "sha256": sha256_file(path),
-                "bytes": os.path.getsize(path),
-                "implementation_kind": classify_implementation(path),
-                "provenance": prov,
-                **({"l2_arm": l2_arm} if group == "level2" else {}),
-                **({"l3_arm": l3_arm} if group == "level3" else {}),
-            })
-    kernels.sort(key=lambda k: (k["level"], k["problem_id"], k["group"]))
-    return kernels
+def classify_group(rel: str) -> tuple[str, int, int]:
+    if rel.startswith("level1/"):
+        return "primary_candidate", 1, int(rel.split("/")[1].split("_")[1])
+    if rel.startswith("level2/"):
+        return "primary_candidate", 2, int(rel.split("/")[1].split("_")[1])
+    if rel.startswith("level3/"):
+        return "primary_candidate", 3, int(rel.split("/")[1].split("_")[1])
+    if rel.startswith("solutions/level1/"):
+        return "repair_candidate", 1, int(rel.split("/")[2].split("_")[1])
+    if rel.startswith("solutions/l3_library/"):
+        return "library_baseline", 3, int(rel.split("/")[2].split("_")[1])
+    raise ValueError(f"unexpected object path {rel}")
 
 
-def collect_verification(evidence_root: str, audit_root: str = "") -> list[dict]:
+def load_evidence(evidence_dir: str, audit_dir: str) -> list[dict]:
     records = []
-    if not evidence_root or not os.path.isdir(evidence_root):
-        return records
-    for path in sorted(glob.glob(os.path.join(evidence_root, "**", "l*_cand_*.json"), recursive=True)):
-        if os.path.basename(path).startswith("index_"):
+    for base in (evidence_dir, audit_dir):
+        if not base or not os.path.isdir(base):
             continue
-        try:
-            d = json.load(open(path, encoding="utf-8"))
-        except Exception:  # noqa: BLE001
-            continue
-        group = "solutions" if os.sep + "solutions" + os.sep in path else "legacy_reference"
-        records.append({
-            "group": group,
-            "level": d.get("level"),
-            "problem_id": d.get("problem_id"),
-            "result": d.get("result"),
-            "max_abs_diff": d.get("max_abs_diff"),
-            "allclose": d.get("allclose"),
-            "candidate_sha256": d.get("candidate_sha256"),
-            "problem_sha256": d.get("problem_sha256"),
-            "device_name": d.get("device_name"),
-            "device_instance_id": d.get("device_instance_id"),
-            "snapshot_id": d.get("snapshot_id"),
-            "python": d.get("python"),
-            "torch": d.get("torch"),
-            "torch_musa": d.get("torch_musa"),
-            "seed": d.get("seed"),
-            "tolerance": d.get("tolerance"),
-            "started_at": d.get("started_at"),
-            "finished_at": d.get("finished_at"),
-            "evidence_path": os.path.relpath(path, evidence_root).replace(os.sep, "/"),
-        })
-    if audit_root and os.path.isdir(audit_root):
-        for path in sorted(glob.glob(os.path.join(audit_root, "**", "*_same_device_*.json"), recursive=True)):
-            try:
-                d = json.load(open(path, encoding="utf-8"))
-            except Exception:  # noqa: BLE001
+        for path in glob.glob(os.path.join(base, "**", "*.json"), recursive=True):
+            name = os.path.basename(path)
+            if not (name.startswith("l") and ("_cand_" in name or "_same_device_" in name)):
                 continue
-            mtime = time.strftime("%Y-%m-%dT%H:%M:%S%z", time.localtime(os.path.getmtime(path)))
-            records.append({
-                "group": "audit_same_device",
-                "level": d.get("level", 3),
-                "problem_id": d.get("problem_id"),
-                "result": d.get("result"),
-                "max_abs_diff": d.get("max_abs_diff"),
-                "allclose": d.get("allclose"),
-                "candidate_sha256": None,
-                "problem_sha256": None,
-                "device_name": d.get("device"),
-                "device_instance_id": d.get("device_instance_id"),
-                "snapshot_id": d.get("snapshot"),
-                "python": None,
-                "torch": None,
-                "torch_musa": None,
-                "seed": d.get("seed"),
-                "tolerance": d.get("tolerance"),
-                "started_at": None,
-                "finished_at": mtime,
-                "evidence_path": os.path.relpath(path, audit_root).replace(os.sep, "/"),
-            })
-    # keep every record; callers derive the per-slot latest view
-    records.sort(key=lambda r: (r.get("level") or 0, r.get("problem_id") or 0,
-                                r.get("finished_at") or "", r.get("evidence_path") or ""))
+            try:
+                # historical evidence may carry Infinity in tolerance; parse leniently here,
+                # the validator decides how to report non-finite legacy fields
+                with open(path, encoding="utf-8") as fh:
+                    d = json.load(fh)
+            except Exception:  # noqa: BLE001 - unreadable evidence is surfaced by the validator
+                continue
+            if not isinstance(d, dict):
+                continue
+            d["_path"] = path
+            records.append(d)
     return records
 
 
@@ -221,59 +108,185 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", default=".")
     ap.add_argument("--evidence", default=os.environ.get("KB_MUSA_EVIDENCE",
-                                                         "/root/MUSA_Operator_Eval_Private/evidence/kb_musa_v2"),
-                    help="private evidence root (kb_musa_v2); omit to skip verification")
+                                                         "/root/MUSA_Operator_Eval_Private/evidence/kb_musa_v2"))
     ap.add_argument("--audit-evidence", default=os.environ.get("KB_MUSA_AUDIT_EVIDENCE",
-                                                               "/root/MUSA_Operator_Eval_Private/evidence/kb_musa_audit"),
-                    help="private audit evidence root (same-device parity records)")
+                                                               "/root/MUSA_Operator_Eval_Private/evidence/kb_musa_audit"))
     args = ap.parse_args()
     root = os.path.abspath(args.root)
+    spec = strict_load(os.path.join(root, SPEC_REL))
+    allowed_devices = set(spec.get("environment", {}).get("device_instance_ids", []))
+    allowed_snapshots = set(spec.get("environment", {}).get("snapshot_ids", []))
+    runner_sha = sha256(os.path.join(root, "tools", "verify_candidate.py"))
+    records = load_evidence(args.evidence, args.audit_evidence)
 
-    kernels = collect_kernels(root)
-    audit_evidence = args.audit_evidence
-    verification = collect_verification(args.evidence, audit_evidence)
-    manifest = {
-        "schema": SCHEMA,
-        "generated_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
-        "note": ("Kernel candidates only; upstream KernelBench problem files are NOT redistributed here. "
-                 "Candidate-correctness pass does not imply ported_verified."),
-        "counts": {
-            "kernels": len(kernels),
-            "by_group": {g: sum(1 for k in kernels if k["group"] == g) for g in sorted({k["group"] for k in kernels})},
-        },
-        "kernels": kernels,
-    }
-    atomic_write(os.path.join(root, "MANIFEST.json"), manifest)
+    # ---- objects (all 302 candidate/baseline files) ----
+    paths = []
+    for group in ("level1", "level2", "level3", "solutions/level1", "solutions/l3_library"):
+        paths += sorted(glob.glob(os.path.join(root, group, "problem_*", "model_new.py")))
+    objects = []
+    by_key = {}
+    for p in paths:
+        rel = os.path.relpath(p, root).replace(os.sep, "/")
+        otype, level, pid = classify_group(rel)
+        entry = {"path": rel, "object_type": otype, "level": level, "problem_id": pid,
+                 "sha256": sha256(p)}
+        objects.append(entry)
+        by_key[(level, pid, rel)] = entry
+    counts = {t: sum(1 for o in objects if o["object_type"] == t) for t in
+              ("primary_candidate", "repair_candidate", "library_baseline")}
+    assert counts["primary_candidate"] == 250, counts
+    assert counts["repair_candidate"] == 2, counts
+    assert counts["library_baseline"] == 50, counts
 
-    os.makedirs(os.path.join(root, "verification"), exist_ok=True)
-    latest: dict[tuple, dict] = {}
-    for r in verification:
-        key = (r.get("level"), r.get("problem_id"))
-        stamp = (r.get("finished_at") or "", r.get("evidence_path") or "")
-        prev = latest.get(key)
-        if prev is None or stamp > ((prev.get("finished_at") or ""), (prev.get("evidence_path") or "")):
-            latest[key] = r
-    slots = [latest[k] for k in sorted(latest, key=lambda x: (x[0] or 0, x[1] or 0))]
+    # ---- selected candidates (one per task, library baselines separate) ----
+    selected = []
+    for level in (1, 2, 3):
+        for pid in range(1, 101 if level < 3 else 51):
+            repair = by_key.get((level, pid, f"solutions/level1/problem_{pid:03d}/model_new.py"))
+            if level == 1 and repair:
+                chosen = repair
+            else:
+                chosen = by_key[(level, pid, f"level{level}/problem_{pid:03d}/model_new.py")]
+            selected.append({"level": level, "problem_id": pid, "arm": "repair" if chosen["object_type"] == "repair_candidate" else "primary",
+                             "path": chosen["path"], "sha256": chosen["sha256"]})
+    library = [{"level": 3, "problem_id": o["problem_id"], "arm": "library",
+                "path": o["path"], "sha256": o["sha256"]}
+               for o in objects if o["object_type"] == "library_baseline"]
+    selected_payload = {"schema": SCHEMA_SELECTED, "release": spec["release"],
+                        "tasks": 250, "library_baselines": 50, "selected": selected, "library": library}
+    atomic_write(os.path.join(root, "release", "selected_candidates.json"), selected_payload)
+
+    # ---- matrix ----
+    def find_standard(level, pid, sha, seed, transform):
+        def tf(r):
+            return r.get("input_transform") or "none"
+        hits = [r for r in records if r.get("kind") != "same_device_parity"
+                and r.get("candidate_sha256") == sha and r.get("level") == level
+                and r.get("problem_id") == pid and r.get("seed") == seed
+                and tf(r) == transform and r.get("result") in RESULT_ENUM]
+        if not hits:
+            return None
+        hits.sort(key=lambda r: (r.get("finished_at") or "", r.get("_path") or ""))
+        return hits[-1]
+
+    def find_same_device(pid, library_arm):
+        def hit(r):
+            if r.get("kind") != "same_device_parity" or r.get("level") != 3 or r.get("problem_id") != pid:
+                return False
+            path = r.get("_path") or ""
+            return ("l3_library" in path) if library_arm else ("l3_library" not in path)
+        hits = [r for r in records if hit(r)]
+        return hits[-1] if hits else None
+
+    cells = []
+    def add_cell(sel, seed, transform, reference, result, rec, note=""):
+        status = result if result else "missing"
+        cells.append({
+            "cell_id": f"L{sel['level']}-P{sel['problem_id']:03d}-{sel['arm']}-s{seed}-{transform}-{reference}",
+            "level": sel["level"], "problem_id": sel["problem_id"], "arm": sel["arm"],
+            "candidate_path": sel["path"], "candidate_sha256": sel["sha256"],
+            "seed": seed, "input_transform": transform, "reference": reference,
+            "status": status,
+            "runner_sha256": (rec or {}).get("runner_sha256"),
+            "runner_current": bool(rec and rec.get("runner_sha256") == runner_sha),
+            "device_instance_id": (rec or {}).get("device_instance_id"),
+            "snapshot_id": (rec or {}).get("snapshot_id"),
+            "max_abs_diff": finite_or_none((rec or {}).get("max_abs_diff")),
+            "evidence_path": (rec or {}).get("_path"),
+            "run_id": (rec or {}).get("run_id"),
+            "note": note,
+        })
+
+    for sel in selected:
+        for seed in (0, 1):
+            rec = find_standard(sel["level"], sel["problem_id"], sel["sha256"], seed, "none")
+            result = (rec or {}).get("result") if rec else None
+            if rec and rec.get("runner_sha256") != runner_sha:
+                result = "legacy_unreproducible"
+            if rec and (rec.get("device_instance_id") not in allowed_devices
+                        or rec.get("snapshot_id") not in allowed_snapshots):
+                result = "blocked"
+            add_cell(sel, seed, "none", "cpu_fp32", result, rec)
+    # library baseline cells (seed 0, cpu reference)
+    for lib in library:
+        rec = find_standard(3, lib["problem_id"], lib["sha256"], 0, "none")
+        result = (rec or {}).get("result") if rec else None
+        if rec and rec.get("runner_sha256") != runner_sha:
+            result = "legacy_unreproducible"
+        if rec and (rec.get("device_instance_id") not in allowed_devices
+                    or rec.get("snapshot_id") not in allowed_snapshots):
+            result = "blocked"
+        add_cell(lib, 0, "none", "cpu_fp32", result, rec)
+
+    # L3 48/49 same-device parity cells (both arms)
+    for pid in (48, 49):
+        for sel in [s for s in selected if s["level"] == 3 and s["problem_id"] == pid]:
+            rec = find_same_device(pid, sel["arm"] == "library")
+            add_cell(sel, 0, "none", "musa_upstream_parity",
+                     (rec or {}).get("result") if rec else None, rec,
+                     "parity_only: not counted as cpu-reference pass" if rec else "missing same-device evidence")
+        for lib in [l for l in library if l["problem_id"] == pid]:
+            rec = find_same_device(pid, True)
+            add_cell(lib, 0, "none", "musa_upstream_parity",
+                     (rec or {}).get("result") if rec else None, rec,
+                     "parity_only: not counted as cpu-reference pass" if rec else "missing same-device evidence")
+
+    matrix = {"schema": SCHEMA_MATRIX, "release": spec["release"], "protocol_version": spec["protocol"]["version"],
+              "runner_sha256": runner_sha, "cells": cells}
+    atomic_write(os.path.join(root, "verification", "matrix.json"), matrix)
+
+    # ---- status ----
+    summary = {}
+    for c in cells:
+        summary[c["status"]] = summary.get(c["status"], 0) + 1
     status = {
-        "schema": VSCHEMA,
-        "generated_at": manifest["generated_at"],
-        "evidence_root": "private evaluation repo: evidence/kb_musa_v2 (not duplicated here)",
-        "note": ("Snapshot of bound candidate-correctness records. Authoritative evidence lives in the "
-                 "private evaluation repository; this file is a derived index. 'by_slot' is the latest "
-                 "record per (level, problem_id); 'records' keeps every observed record."),
+        "schema": SCHEMA_STATUS,
+        "release": spec["release"],
+        "protocol_version": spec["protocol"]["version"],
+        "runner_sha256": runner_sha,
         "counts": {
-            "records": len(verification),
-            "slots": len(slots),
-            "pass": sum(1 for r in slots if r["result"] == "candidate_correctness_pass"),
-            "same_device_pass": sum(1 for r in slots if r["result"] == "same_device_parity_pass"),
+            "cells": len(cells),
+            "tasks": len(selected),
+            "library_baselines": len(library),
+            "candidate_files": len(objects),
+            "candidate_correctness_pass": summary.get("candidate_correctness_pass", 0),
+            "candidate_correctness_mismatch": summary.get("candidate_correctness_mismatch", 0),
+            "blocked": summary.get("blocked", 0),
+            "unknown": summary.get("unknown", 0),
+            "legacy_unreproducible": summary.get("legacy_unreproducible", 0),
+            "missing": summary.get("missing", 0),
+            "same_device_parity_pass": summary.get("same_device_parity_pass", 0),
+            "same_device_parity_mismatch": summary.get("same_device_parity_mismatch", 0),
         },
-        "by_slot": slots,
-        "records": verification,
+        "by_cell": [{k: c[k] for k in ("cell_id", "level", "problem_id", "arm", "seed",
+                                       "input_transform", "reference", "status", "runner_current",
+                                       "device_instance_id", "snapshot_id", "max_abs_diff", "evidence_path")}
+                    for c in cells],
     }
     atomic_write(os.path.join(root, "verification", "status.json"), status)
 
-    print(json.dumps({"kernels": len(kernels), "verification": len(verification),
-                      "pass": status["counts"]["pass"]}, ensure_ascii=False))
+    # ---- manifest (all 302 objects + release control files) ----
+    control = [SPEC_REL, "release/selected_candidates.json", "release/provenance.json",
+               "verification/matrix.json", "verification/status.json",
+               "schemas/candidate_evidence.schema.json", "schemas/release_status.schema.json",
+               "tools/verify_candidate.py", "tools/build_manifest.py", "tools/gen_provenance.py",
+               "tools/validate_release.py", "tools/kb_ops_lib.py", "tools/gen_l2_ops.py", "tools/gen_l3.py"]
+    tools = [{"path": rel, "sha256": sha256(os.path.join(root, rel))} for rel in control
+             if os.path.isfile(os.path.join(root, rel))]
+    manifest = {
+        "schema": SCHEMA_MANIFEST,
+        "release": spec["release"],
+        "objects": objects,
+        "control": tools,
+        "counts": {"objects": len(objects), "control": len(tools),
+                   "primary_candidate": counts["primary_candidate"],
+                   "repair_candidate": counts["repair_candidate"],
+                   "library_baseline": counts["library_baseline"],
+                   "tasks": 250, "candidate_files": len(objects)},
+    }
+    atomic_write(os.path.join(root, "MANIFEST.json"), manifest)
+    print(json.dumps({"objects": len(objects), "cells": len(cells), "status": status["counts"]},
+                     ensure_ascii=False))
     return 0
 
 

@@ -1,0 +1,46 @@
+KernelBench-MUSA-Kernels
+Copyright (c) 2026 KernelBench-MUSA-Kernels contributors
+
+This distribution contains material derived from the following upstream works.
+Full license texts are provided in LICENSE, licenses/MIT.txt and
+licenses/Apache-2.0.txt; per-file provenance is recorded in release/provenance.json.
+
+1. KernelBench
+   License: MIT
+   Copyright (c) 2023 Anne Ouyang, Simon Guo, Azalia Mirhoseini
+   Scaling Intelligence Lab, Stanford University
+   Upstream: https://github.com/ScalingIntelligence/KernelBench
+   Upstream commit: 8d037710795d00fb23b58a8d43d033ea8f44038e
+   Affected: L2/L3 candidate model and input code (embedded in level2/, level3/,
+   solutions/l3_library/); L1 problem specifications.
+
+2. Swin Transformer (SwinMLP, SwinTransformerV2)
+   License: MIT
+   Copyright (c) 2021, 2022 Microsoft
+   Author: Ze Liu
+   Affected: level3/problem_029, level3/problem_030 (and library baselines).
+
+3. minGPT
+   License: MIT
+   Copyright (c) 2022 Andrej Karpathy
+   Upstream: https://github.com/karpathy/minGPT
+   Affected: level3/problem_043, level3/problem_044, level3/problem_050
+   (and library baselines).
+
+4. NetVLAD
+   License: Apache License 2.0
+   Copyright 2018 Antoine Miech
+   Upstream: https://github.com/albanie/collaborative-experts
+   Affected: level3/problem_046, level3/problem_047 (and library baselines).
+
+5. L1 legacy candidates (level1/)
+   The original generation model, decoding parameters and licensing status of the
+   legacy DeepSeek-API-derived L1 candidates are unknown; they are retained as
+   legacy candidates and are not presented as newly authored reference
+   implementations. See docs/PROVENANCE.md and release/provenance.json.
+
+6. cudaLLM
+   License: Apache License 2.0, Copyright 2025 Bytedance Ltd. and/or its affiliates.
+   The cudaLLM tree is part of the upstream evaluation repository but is NOT
+   redistributed in this kernel repository; its NOTICE is reproduced here for
+   completeness.

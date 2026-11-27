@@ -1,7 +1,7 @@
 {
  "schema": "kb_musa_provenance/1.0.0",
  "generated_by": "tools/gen_provenance.py",
- "source_commit": "aff7fac7475de342ca42b611769139cd73850c41",
+ "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2",
  "upstream": {
   "kernelbench": {
    "project": "KernelBench",
@@ -2149,7 +2149,7 @@
    },
    "generator": {
     "tool": "hand-written",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "new implementation written for this repository (MUSA kernel / eval semantics)",
    "license": "MIT (this repository)",
@@ -2170,7 +2170,7 @@
    },
    "generator": {
     "tool": "hand-written",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "new implementation written for this repository (MUSA kernel / eval semantics)",
    "license": "MIT (this repository)",
@@ -2182,7 +2182,7 @@
    "object_type": "primary_candidate",
    "level": 2,
    "problem_id": 1,
-   "candidate_sha256": "9940f426b0da054886dfa330215d0067182efe3868622875d2cdf882116e3370",
+   "candidate_sha256": "31470b5697bde5b40065458f5ff3a2969b3117a2b380fd1d4e87b9e2e5674cc9",
    "upstream_source": {
     "project": "KernelBench",
     "commit": "8d037710795d00fb23b58a8d43d033ea8f44038e",
@@ -2191,7 +2191,7 @@
    },
    "generator": {
     "tool": "tools/gen_l2_ops.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model copy; activation/BatchNorm modules and inline F.*/softmax replaced by MUSA kernels; heavy ops on library path",
    "license": "MIT (KernelBench derivative)",
@@ -2203,7 +2203,7 @@
    "object_type": "primary_candidate",
    "level": 2,
    "problem_id": 2,
-   "candidate_sha256": "e01b2fa6d8dbca54c6a9586f729176ecb707e555655aded3311d123bcf476b92",
+   "candidate_sha256": "ba6844d7414d13f841e428c6d5d1aedc27b28b3ae301c0d2a3b56999df28bbb8",
    "upstream_source": {
     "project": "KernelBench",
     "commit": "8d037710795d00fb23b58a8d43d033ea8f44038e",
@@ -2212,7 +2212,7 @@
    },
    "generator": {
     "tool": "tools/gen_l2_ops.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model copy; activation/BatchNorm modules and inline F.*/softmax replaced by MUSA kernels; heavy ops on library path",
    "license": "MIT (KernelBench derivative)",
@@ -2224,7 +2224,7 @@
    "object_type": "primary_candidate",
    "level": 2,
    "problem_id": 3,
-   "candidate_sha256": "b9773fc73879ec4075503e1ed2b12dfb86d80900295a6d2e822862b20e658a52",
+   "candidate_sha256": "e987ecaa5ad705d460fe24c366fbfb5f489603099dbff66aa830b41cdf384c45",
    "upstream_source": {
     "project": "KernelBench",
     "commit": "8d037710795d00fb23b58a8d43d033ea8f44038e",
@@ -2233,7 +2233,7 @@
    },
    "generator": {
     "tool": "tools/gen_l2_ops.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model copy; activation/BatchNorm modules and inline F.*/softmax replaced by MUSA kernels; heavy ops on library path",
    "license": "MIT (KernelBench derivative)",
@@ -2254,7 +2254,7 @@
    },
    "generator": {
     "tool": "tools/gen_l2_ops.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model copy; activation/BatchNorm modules and inline F.*/softmax replaced by MUSA kernels; heavy ops on library path",
    "license": "MIT (KernelBench derivative)",
@@ -2266,7 +2266,7 @@
    "object_type": "primary_candidate",
    "level": 2,
    "problem_id": 5,
-   "candidate_sha256": "1378d42176afb440f797ec498ca908e2051f17ea16e533cc772ae09bbf8c40d4",
+   "candidate_sha256": "f690ed93d41ffba83c55fc9528c8931bff1f26a729494918715aff16c25ecfc0",
    "upstream_source": {
     "project": "KernelBench",
     "commit": "8d037710795d00fb23b58a8d43d033ea8f44038e",
@@ -2275,7 +2275,7 @@
    },
    "generator": {
     "tool": "tools/gen_l2_ops.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model copy; activation/BatchNorm modules and inline F.*/softmax replaced by MUSA kernels; heavy ops on library path",
    "license": "MIT (KernelBench derivative)",
@@ -2296,7 +2296,7 @@
    },
    "generator": {
     "tool": "tools/gen_l2_ops.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model copy; activation/BatchNorm modules and inline F.*/softmax replaced by MUSA kernels; heavy ops on library path",
    "license": "MIT (KernelBench derivative)",
@@ -2308,7 +2308,7 @@
    "object_type": "primary_candidate",
    "level": 2,
    "problem_id": 7,
-   "candidate_sha256": "d166186fe37113f07cdefa6dee38b26b9dad5533ca2fb8a9d03692add0c08f7e",
+   "candidate_sha256": "27c5d8005a13d520378d654735734095dad1cfb7c8be1844e625004d2c10875d",
    "upstream_source": {
     "project": "KernelBench",
     "commit": "8d037710795d00fb23b58a8d43d033ea8f44038e",
@@ -2317,7 +2317,7 @@
    },
    "generator": {
     "tool": "tools/gen_l2_ops.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model copy; activation/BatchNorm modules and inline F.*/softmax replaced by MUSA kernels; heavy ops on library path",
    "license": "MIT (KernelBench derivative)",
@@ -2329,7 +2329,7 @@
    "object_type": "primary_candidate",
    "level": 2,
    "problem_id": 8,
-   "candidate_sha256": "f68f1dd38c15a298f854f8500adc36d868a72637be87527375215937b7ff041c",
+   "candidate_sha256": "516c09f225c29d8c81b0487d309fc2241604f7d370d07c7ca6d9cdaabdb5f2f9",
    "upstream_source": {
     "project": "KernelBench",
     "commit": "8d037710795d00fb23b58a8d43d033ea8f44038e",
@@ -2338,7 +2338,7 @@
    },
    "generator": {
     "tool": "tools/gen_l2_ops.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model copy; activation/BatchNorm modules and inline F.*/softmax replaced by MUSA kernels; heavy ops on library path",
    "license": "MIT (KernelBench derivative)",
@@ -2359,7 +2359,7 @@
    },
    "generator": {
     "tool": "tools/gen_l2_ops.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model copy; activation/BatchNorm modules and inline F.*/softmax replaced by MUSA kernels; heavy ops on library path",
    "license": "MIT (KernelBench derivative)",
@@ -2371,7 +2371,7 @@
    "object_type": "primary_candidate",
    "level": 2,
    "problem_id": 10,
-   "candidate_sha256": "f684857575a4c3e3265cc8e030a126c9be2bd929638a8904ef160c29ebb5797a",
+   "candidate_sha256": "a12a77006bf1eb4211cec5d47913bfa51970e52b2e9195704397bb601bc3c754",
    "upstream_source": {
     "project": "KernelBench",
     "commit": "8d037710795d00fb23b58a8d43d033ea8f44038e",
@@ -2380,7 +2380,7 @@
    },
    "generator": {
     "tool": "tools/gen_l2_ops.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model copy; activation/BatchNorm modules and inline F.*/softmax replaced by MUSA kernels; heavy ops on library path",
    "license": "MIT (KernelBench derivative)",
@@ -2401,7 +2401,7 @@
    },
    "generator": {
     "tool": "tools/gen_l2_ops.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model copy; activation/BatchNorm modules and inline F.*/softmax replaced by MUSA kernels; heavy ops on library path",
    "license": "MIT (KernelBench derivative)",
@@ -2422,7 +2422,7 @@
    },
    "generator": {
     "tool": "tools/gen_l2_ops.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model copy; activation/BatchNorm modules and inline F.*/softmax replaced by MUSA kernels; heavy ops on library path",
    "license": "MIT (KernelBench derivative)",
@@ -2434,7 +2434,7 @@
    "object_type": "primary_candidate",
    "level": 2,
    "problem_id": 13,
-   "candidate_sha256": "2df025ca9f7a14d7b0144056df3d3b8957e7b1d011677724f0ce4e160f3c3e8d",
+   "candidate_sha256": "28361e4571579cb5c171c594f6e8a183cbb2aced1348e24872f91d9bfa48dace",
    "upstream_source": {
     "project": "KernelBench",
     "commit": "8d037710795d00fb23b58a8d43d033ea8f44038e",
@@ -2443,7 +2443,7 @@
    },
    "generator": {
     "tool": "tools/gen_l2_ops.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model copy; activation/BatchNorm modules and inline F.*/softmax replaced by MUSA kernels; heavy ops on library path",
    "license": "MIT (KernelBench derivative)",
@@ -2455,7 +2455,7 @@
    "object_type": "primary_candidate",
    "level": 2,
    "problem_id": 14,
-   "candidate_sha256": "cf89ed4d6d4cae715de014547a3d9b734e3fbb390339a33555f71bc5d2c0a4a6",
+   "candidate_sha256": "7d19749b2f1c2ab1de0db89f8bcf71e6887f3690df65c8efec3400de1e1cb1fb",
    "upstream_source": {
     "project": "KernelBench",
     "commit": "8d037710795d00fb23b58a8d43d033ea8f44038e",
@@ -2464,7 +2464,7 @@
    },
    "generator": {
     "tool": "tools/gen_l2_ops.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model copy; activation/BatchNorm modules and inline F.*/softmax replaced by MUSA kernels; heavy ops on library path",
    "license": "MIT (KernelBench derivative)",
@@ -2476,7 +2476,7 @@
    "object_type": "primary_candidate",
    "level": 2,
    "problem_id": 15,
-   "candidate_sha256": "90a61cfd7af955d9812edb317e1b55cef93fbf3f3e56d386a3592065b9e428ff",
+   "candidate_sha256": "cea27dea5d76f82668bc15feaa0c64a7ca49ee0d90fae224845bb27bece62544",
    "upstream_source": {
     "project": "KernelBench",
     "commit": "8d037710795d00fb23b58a8d43d033ea8f44038e",
@@ -2485,7 +2485,7 @@
    },
    "generator": {
     "tool": "tools/gen_l2_ops.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model copy; activation/BatchNorm modules and inline F.*/softmax replaced by MUSA kernels; heavy ops on library path",
    "license": "MIT (KernelBench derivative)",
@@ -2506,7 +2506,7 @@
    },
    "generator": {
     "tool": "tools/gen_l2_ops.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model copy; activation/BatchNorm modules and inline F.*/softmax replaced by MUSA kernels; heavy ops on library path",
    "license": "MIT (KernelBench derivative)",
@@ -2527,7 +2527,7 @@
    },
    "generator": {
     "tool": "tools/gen_l2_ops.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model copy; activation/BatchNorm modules and inline F.*/softmax replaced by MUSA kernels; heavy ops on library path",
    "license": "MIT (KernelBench derivative)",
@@ -2539,7 +2539,7 @@
    "object_type": "primary_candidate",
    "level": 2,
    "problem_id": 18,
-   "candidate_sha256": "26c3ee733971ebefc087871c4e5d33b1d811a4d4131c3d6f601f89f47d585ae8",
+   "candidate_sha256": "d906c150c29026ebdee8ec557293508bbaacc9d57dd4e0cfdce6c4927f891db0",
    "upstream_source": {
     "project": "KernelBench",
     "commit": "8d037710795d00fb23b58a8d43d033ea8f44038e",
@@ -2548,7 +2548,7 @@
    },
    "generator": {
     "tool": "tools/gen_l2_ops.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model copy; activation/BatchNorm modules and inline F.*/softmax replaced by MUSA kernels; heavy ops on library path",
    "license": "MIT (KernelBench derivative)",
@@ -2569,7 +2569,7 @@
    },
    "generator": {
     "tool": "tools/gen_l2_ops.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model copy; activation/BatchNorm modules and inline F.*/softmax replaced by MUSA kernels; heavy ops on library path",
    "license": "MIT (KernelBench derivative)",
@@ -2581,7 +2581,7 @@
    "object_type": "primary_candidate",
    "level": 2,
    "problem_id": 20,
-   "candidate_sha256": "c68209b5307f3fcd8e9c29a127c4e272071389b8954b505ba441a761ff8ef93f",
+   "candidate_sha256": "f476312ea50e3dd4a4883c78824e1a44af2a41c5fcb9eb7702178969a6309163",
    "upstream_source": {
     "project": "KernelBench",
     "commit": "8d037710795d00fb23b58a8d43d033ea8f44038e",
@@ -2590,7 +2590,7 @@
    },
    "generator": {
     "tool": "tools/gen_l2_ops.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model copy; activation/BatchNorm modules and inline F.*/softmax replaced by MUSA kernels; heavy ops on library path",
    "license": "MIT (KernelBench derivative)",
@@ -2602,7 +2602,7 @@
    "object_type": "primary_candidate",
    "level": 2,
    "problem_id": 21,
-   "candidate_sha256": "5389e527cc2f6abb53441f9bd4de7bf93a2fed44948ff6bfea9e82c6d696597b",
+   "candidate_sha256": "aa64a689c6ca755edd2264d2cc641be29fb0061dcdfec2e4db9584878758624d",
    "upstream_source": {
     "project": "KernelBench",
     "commit": "8d037710795d00fb23b58a8d43d033ea8f44038e",
@@ -2611,7 +2611,7 @@
    },
    "generator": {
     "tool": "tools/gen_l2_ops.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model copy; activation/BatchNorm modules and inline F.*/softmax replaced by MUSA kernels; heavy ops on library path",
    "license": "MIT (KernelBench derivative)",
@@ -2623,7 +2623,7 @@
    "object_type": "primary_candidate",
    "level": 2,
    "problem_id": 22,
-   "candidate_sha256": "02a24a4285ac375abd77124a380530924ec4ee4469e049ae8b23d7fc98a041a1",
+   "candidate_sha256": "833f8409208122b9ff0436f79afb5c926f068d3982da40a3a65d70a5a0b55a68",
    "upstream_source": {
     "project": "KernelBench",
     "commit": "8d037710795d00fb23b58a8d43d033ea8f44038e",
@@ -2632,7 +2632,7 @@
    },
    "generator": {
     "tool": "tools/gen_l2_ops.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model copy; activation/BatchNorm modules and inline F.*/softmax replaced by MUSA kernels; heavy ops on library path",
    "license": "MIT (KernelBench derivative)",
@@ -2644,7 +2644,7 @@
    "object_type": "primary_candidate",
    "level": 2,
    "problem_id": 23,
-   "candidate_sha256": "cd7319db0c45c3df193c41f7dea25d6282ff1e0639f9fbe2b6bea48e427a01f6",
+   "candidate_sha256": "7c9feaf00737cabcf901988bc5e671e850d6609736ad85ba6ae179820be2d8ba",
    "upstream_source": {
     "project": "KernelBench",
     "commit": "8d037710795d00fb23b58a8d43d033ea8f44038e",
@@ -2653,7 +2653,7 @@
    },
    "generator": {
     "tool": "tools/gen_l2_ops.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model copy; activation/BatchNorm modules and inline F.*/softmax replaced by MUSA kernels; heavy ops on library path",
    "license": "MIT (KernelBench derivative)",
@@ -2674,7 +2674,7 @@
    },
    "generator": {
     "tool": "tools/gen_l2_ops.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model copy; activation/BatchNorm modules and inline F.*/softmax replaced by MUSA kernels; heavy ops on library path",
    "license": "MIT (KernelBench derivative)",
@@ -2686,7 +2686,7 @@
    "object_type": "primary_candidate",
    "level": 2,
    "problem_id": 25,
-   "candidate_sha256": "73f8b6657b0264e1e08c3fb75a8dcfe9dde6deb9e6687bad236ab7932fc059d5",
+   "candidate_sha256": "22e16b917c180a236bc4be8b8b951a722ae0ea5b840c0f8ee99d980fbb7a20fd",
    "upstream_source": {
     "project": "KernelBench",
     "commit": "8d037710795d00fb23b58a8d43d033ea8f44038e",
@@ -2695,7 +2695,7 @@
    },
    "generator": {
     "tool": "tools/gen_l2_ops.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model copy; activation/BatchNorm modules and inline F.*/softmax replaced by MUSA kernels; heavy ops on library path",
    "license": "MIT (KernelBench derivative)",
@@ -2707,7 +2707,7 @@
    "object_type": "primary_candidate",
    "level": 2,
    "problem_id": 26,
-   "candidate_sha256": "52b4828d6128d7238e927a12e6cc126dd9d6de50b366c24363b61f177b44ea85",
+   "candidate_sha256": "11da363e46e13cd2dfa64505c3f3a96a8d85d59ed49e8a37ed535030e671cade",
    "upstream_source": {
     "project": "KernelBench",
     "commit": "8d037710795d00fb23b58a8d43d033ea8f44038e",
@@ -2716,7 +2716,7 @@
    },
    "generator": {
     "tool": "tools/gen_l2_ops.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model copy; activation/BatchNorm modules and inline F.*/softmax replaced by MUSA kernels; heavy ops on library path",
    "license": "MIT (KernelBench derivative)",
@@ -2728,7 +2728,7 @@
    "object_type": "primary_candidate",
    "level": 2,
    "problem_id": 27,
-   "candidate_sha256": "25a3eb34c12dd048286576a2baca6823364434d1c3cdd47cef5475d050b21498",
+   "candidate_sha256": "c90547e8a303fa6c7b6f320a7f94fd265632e22ed459e173678959d020eef00f",
    "upstream_source": {
     "project": "KernelBench",
     "commit": "8d037710795d00fb23b58a8d43d033ea8f44038e",
@@ -2737,7 +2737,7 @@
    },
    "generator": {
     "tool": "tools/gen_l2_ops.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model copy; activation/BatchNorm modules and inline F.*/softmax replaced by MUSA kernels; heavy ops on library path",
    "license": "MIT (KernelBench derivative)",
@@ -2749,7 +2749,7 @@
    "object_type": "primary_candidate",
    "level": 2,
    "problem_id": 28,
-   "candidate_sha256": "5e52eb62367009699d70de0a7070d8c2241e207393ac6930675ba14df9ac74fa",
+   "candidate_sha256": "b6c47829aa331c440b6f9ceac7d4050b02ff63e71ea6df1cdf5590f34718b07a",
    "upstream_source": {
     "project": "KernelBench",
     "commit": "8d037710795d00fb23b58a8d43d033ea8f44038e",
@@ -2758,7 +2758,7 @@
    },
    "generator": {
     "tool": "tools/gen_l2_ops.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model copy; activation/BatchNorm modules and inline F.*/softmax replaced by MUSA kernels; heavy ops on library path",
    "license": "MIT (KernelBench derivative)",
@@ -2779,7 +2779,7 @@
    },
    "generator": {
     "tool": "tools/gen_l2_ops.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model copy; activation/BatchNorm modules and inline F.*/softmax replaced by MUSA kernels; heavy ops on library path",
    "license": "MIT (KernelBench derivative)",
@@ -2800,7 +2800,7 @@
    },
    "generator": {
     "tool": "tools/gen_l2_ops.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model copy; activation/BatchNorm modules and inline F.*/softmax replaced by MUSA kernels; heavy ops on library path",
    "license": "MIT (KernelBench derivative)",
@@ -2812,7 +2812,7 @@
    "object_type": "primary_candidate",
    "level": 2,
    "problem_id": 31,
-   "candidate_sha256": "97f426570dbcc7e0d9d69fd362b40d94a5ceec3b34da17130f44378f332c9ef4",
+   "candidate_sha256": "5ad38d230db3aaeb8b5935dd5b4f50be560e8d4aa813b5abadd2650ea2c5f802",
    "upstream_source": {
     "project": "KernelBench",
     "commit": "8d037710795d00fb23b58a8d43d033ea8f44038e",
@@ -2821,7 +2821,7 @@
    },
    "generator": {
     "tool": "tools/gen_l2_ops.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model copy; activation/BatchNorm modules and inline F.*/softmax replaced by MUSA kernels; heavy ops on library path",
    "license": "MIT (KernelBench derivative)",
@@ -2833,7 +2833,7 @@
    "object_type": "primary_candidate",
    "level": 2,
    "problem_id": 32,
-   "candidate_sha256": "5d39d883146b46f398f09c8bcba8abba07dd56d01a3c0679821395915b022f14",
+   "candidate_sha256": "81c72c0b8d764deac9368f9f21984432359dda2c35da419e94833caa1d3e7af7",
    "upstream_source": {
     "project": "KernelBench",
     "commit": "8d037710795d00fb23b58a8d43d033ea8f44038e",
@@ -2842,7 +2842,7 @@
    },
    "generator": {
     "tool": "tools/gen_l2_ops.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model copy; activation/BatchNorm modules and inline F.*/softmax replaced by MUSA kernels; heavy ops on library path",
    "license": "MIT (KernelBench derivative)",
@@ -2854,7 +2854,7 @@
    "object_type": "primary_candidate",
    "level": 2,
    "problem_id": 33,
-   "candidate_sha256": "dbf75bca50c992942d10d7c6ac9b45dcdca690ef34cf24c0f9de06c3f079a3e9",
+   "candidate_sha256": "04e595ecdcefede9292139cfcc42a20b2e6f76c3046539cd397de0d5c67b3d41",
    "upstream_source": {
     "project": "KernelBench",
     "commit": "8d037710795d00fb23b58a8d43d033ea8f44038e",
@@ -2863,7 +2863,7 @@
    },
    "generator": {
     "tool": "tools/gen_l2_ops.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model copy; activation/BatchNorm modules and inline F.*/softmax replaced by MUSA kernels; heavy ops on library path",
    "license": "MIT (KernelBench derivative)",
@@ -2884,7 +2884,7 @@
    },
    "generator": {
     "tool": "tools/gen_l2_ops.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model copy; activation/BatchNorm modules and inline F.*/softmax replaced by MUSA kernels; heavy ops on library path",
    "license": "MIT (KernelBench derivative)",
@@ -2905,7 +2905,7 @@
    },
    "generator": {
     "tool": "tools/gen_l2_ops.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model copy; activation/BatchNorm modules and inline F.*/softmax replaced by MUSA kernels; heavy ops on library path",
    "license": "MIT (KernelBench derivative)",
@@ -2917,7 +2917,7 @@
    "object_type": "primary_candidate",
    "level": 2,
    "problem_id": 36,
-   "candidate_sha256": "eea898cfe0822ced092a99874e83f1c848e6c7ec2a87a95e78969cc996bcd02e",
+   "candidate_sha256": "fb26849786d3a465aef7fb854457963256fd6d6bf3ca4be60c28e48a27c27e2a",
    "upstream_source": {
     "project": "KernelBench",
     "commit": "8d037710795d00fb23b58a8d43d033ea8f44038e",
@@ -2926,7 +2926,7 @@
    },
    "generator": {
     "tool": "tools/gen_l2_ops.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model copy; activation/BatchNorm modules and inline F.*/softmax replaced by MUSA kernels; heavy ops on library path",
    "license": "MIT (KernelBench derivative)",
@@ -2938,7 +2938,7 @@
    "object_type": "primary_candidate",
    "level": 2,
    "problem_id": 37,
-   "candidate_sha256": "e6ce89d9f0f3ac15c2b5799bf97a3525682431af2e75fc6cfd0a7a336a620c4e",
+   "candidate_sha256": "c2dbcf68513505c3feaf406cee523b9f18ac825601624870d83a53e061068c98",
    "upstream_source": {
     "project": "KernelBench",
     "commit": "8d037710795d00fb23b58a8d43d033ea8f44038e",
@@ -2947,7 +2947,7 @@
    },
    "generator": {
     "tool": "tools/gen_l2_ops.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model copy; activation/BatchNorm modules and inline F.*/softmax replaced by MUSA kernels; heavy ops on library path",
    "license": "MIT (KernelBench derivative)",
@@ -2959,7 +2959,7 @@
    "object_type": "primary_candidate",
    "level": 2,
    "problem_id": 38,
-   "candidate_sha256": "55560f79efcd04d5ca433860ebd2e8af97efbfcc4f6ce935d84e6a4352ef736a",
+   "candidate_sha256": "68e29cef16a56448324f077560939197934d03c6715395fe12d6edc32730cfb7",
    "upstream_source": {
     "project": "KernelBench",
     "commit": "8d037710795d00fb23b58a8d43d033ea8f44038e",
@@ -2968,7 +2968,7 @@
    },
    "generator": {
     "tool": "tools/gen_l2_ops.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model copy; activation/BatchNorm modules and inline F.*/softmax replaced by MUSA kernels; heavy ops on library path",
    "license": "MIT (KernelBench derivative)",
@@ -2980,7 +2980,7 @@
    "object_type": "primary_candidate",
    "level": 2,
    "problem_id": 39,
-   "candidate_sha256": "955bf52ff14b7b967966807ba442449b9c6df22e384421beb52c05897eade683",
+   "candidate_sha256": "32823570f05cba1f61fa8c9495e655522ab935f0cc35ca4d61fe1ecfb44b29db",
    "upstream_source": {
     "project": "KernelBench",
     "commit": "8d037710795d00fb23b58a8d43d033ea8f44038e",
@@ -2989,7 +2989,7 @@
    },
    "generator": {
     "tool": "tools/gen_l2_ops.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model copy; activation/BatchNorm modules and inline F.*/softmax replaced by MUSA kernels; heavy ops on library path",
    "license": "MIT (KernelBench derivative)",
@@ -3001,7 +3001,7 @@
    "object_type": "primary_candidate",
    "level": 2,
    "problem_id": 40,
-   "candidate_sha256": "a36f48b4f15b45d92f2657ead533d0f56858cf46a27d7968273365c55cc8fbcb",
+   "candidate_sha256": "0f179fca4b4cd6f0363952a7f0eeb3d784f969ea0fa92d9cd682c7f25167386a",
    "upstream_source": {
     "project": "KernelBench",
     "commit": "8d037710795d00fb23b58a8d43d033ea8f44038e",
@@ -3010,7 +3010,7 @@
    },
    "generator": {
     "tool": "tools/gen_l2_ops.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model copy; activation/BatchNorm modules and inline F.*/softmax replaced by MUSA kernels; heavy ops on library path",
    "license": "MIT (KernelBench derivative)",
@@ -3031,7 +3031,7 @@
    },
    "generator": {
     "tool": "tools/gen_l2_ops.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model copy; activation/BatchNorm modules and inline F.*/softmax replaced by MUSA kernels; heavy ops on library path",
    "license": "MIT (KernelBench derivative)",
@@ -3043,7 +3043,7 @@
    "object_type": "primary_candidate",
    "level": 2,
    "problem_id": 42,
-   "candidate_sha256": "9a702805152cca1435271c3b9aa857a5882655a7e76126eac843d6cb87609d2a",
+   "candidate_sha256": "705fa7a347ff5d9fd75df715661f18176a136ca3694298323da3686fa9b4acd3",
    "upstream_source": {
     "project": "KernelBench",
     "commit": "8d037710795d00fb23b58a8d43d033ea8f44038e",
@@ -3052,7 +3052,7 @@
    },
    "generator": {
     "tool": "tools/gen_l2_ops.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model copy; activation/BatchNorm modules and inline F.*/softmax replaced by MUSA kernels; heavy ops on library path",
    "license": "MIT (KernelBench derivative)",
@@ -3073,7 +3073,7 @@
    },
    "generator": {
     "tool": "tools/gen_l2_ops.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model copy; activation/BatchNorm modules and inline F.*/softmax replaced by MUSA kernels; heavy ops on library path",
    "license": "MIT (KernelBench derivative)",
@@ -3085,7 +3085,7 @@
    "object_type": "primary_candidate",
    "level": 2,
    "problem_id": 44,
-   "candidate_sha256": "12a633d7f5445f083c5556153490ddae67ae7fa5ddbfb0b0d1a5a38faeb29784",
+   "candidate_sha256": "5e542449331a1c87653460b7fab569607a61356a383043af8c34dec79e9113b2",
    "upstream_source": {
     "project": "KernelBench",
     "commit": "8d037710795d00fb23b58a8d43d033ea8f44038e",
@@ -3094,7 +3094,7 @@
    },
    "generator": {
     "tool": "tools/gen_l2_ops.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model copy; activation/BatchNorm modules and inline F.*/softmax replaced by MUSA kernels; heavy ops on library path",
    "license": "MIT (KernelBench derivative)",
@@ -3115,7 +3115,7 @@
    },
    "generator": {
     "tool": "tools/gen_l2_ops.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model copy; activation/BatchNorm modules and inline F.*/softmax replaced by MUSA kernels; heavy ops on library path",
    "license": "MIT (KernelBench derivative)",
@@ -3136,7 +3136,7 @@
    },
    "generator": {
     "tool": "tools/gen_l2_ops.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model copy; activation/BatchNorm modules and inline F.*/softmax replaced by MUSA kernels; heavy ops on library path",
    "license": "MIT (KernelBench derivative)",
@@ -3157,7 +3157,7 @@
    },
    "generator": {
     "tool": "tools/gen_l2_ops.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model copy; activation/BatchNorm modules and inline F.*/softmax replaced by MUSA kernels; heavy ops on library path",
    "license": "MIT (KernelBench derivative)",
@@ -3169,7 +3169,7 @@
    "object_type": "primary_candidate",
    "level": 2,
    "problem_id": 48,
-   "candidate_sha256": "035916ca53bb61e47afb6ce483cb9848b850a825d9d8fda3fa22b56ad2597314",
+   "candidate_sha256": "06981462feb0d42f54c15da66dc88cc8d05cc3d5c73d3faa8c42547e9650c82e",
    "upstream_source": {
     "project": "KernelBench",
     "commit": "8d037710795d00fb23b58a8d43d033ea8f44038e",
@@ -3178,7 +3178,7 @@
    },
    "generator": {
     "tool": "tools/gen_l2_ops.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model copy; activation/BatchNorm modules and inline F.*/softmax replaced by MUSA kernels; heavy ops on library path",
    "license": "MIT (KernelBench derivative)",
@@ -3199,7 +3199,7 @@
    },
    "generator": {
     "tool": "tools/gen_l2_ops.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model copy; activation/BatchNorm modules and inline F.*/softmax replaced by MUSA kernels; heavy ops on library path",
    "license": "MIT (KernelBench derivative)",
@@ -3211,7 +3211,7 @@
    "object_type": "primary_candidate",
    "level": 2,
    "problem_id": 50,
-   "candidate_sha256": "5b1590948be0954cbfad83450ca0fed9bb358ebeb4a09def096eec8f9a6d00c8",
+   "candidate_sha256": "f240e1a925999d8662026a76abbc65f1037f82ddb0b182ea20339a5993331b31",
    "upstream_source": {
     "project": "KernelBench",
     "commit": "8d037710795d00fb23b58a8d43d033ea8f44038e",
@@ -3220,7 +3220,7 @@
    },
    "generator": {
     "tool": "tools/gen_l2_ops.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model copy; activation/BatchNorm modules and inline F.*/softmax replaced by MUSA kernels; heavy ops on library path",
    "license": "MIT (KernelBench derivative)",
@@ -3232,7 +3232,7 @@
    "object_type": "primary_candidate",
    "level": 2,
    "problem_id": 51,
-   "candidate_sha256": "2e47d5014a7bef023a34af8e08437f87c3d05e7f1cbfc69fb442398ded25e952",
+   "candidate_sha256": "f3f104a7477c5029366626e4a131a31b567dd0f713cd152167ab01d0b259bb01",
    "upstream_source": {
     "project": "KernelBench",
     "commit": "8d037710795d00fb23b58a8d43d033ea8f44038e",
@@ -3241,7 +3241,7 @@
    },
    "generator": {
     "tool": "tools/gen_l2_ops.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model copy; activation/BatchNorm modules and inline F.*/softmax replaced by MUSA kernels; heavy ops on library path",
    "license": "MIT (KernelBench derivative)",
@@ -3253,7 +3253,7 @@
    "object_type": "primary_candidate",
    "level": 2,
    "problem_id": 52,
-   "candidate_sha256": "d705059d91ef0315a501bbf72510f777efd9051652a377ae07e348ef320636a8",
+   "candidate_sha256": "6effa96ffaf29f11ddee6448629b6618442e18e0fd78cc48f4bf962d5c108349",
    "upstream_source": {
     "project": "KernelBench",
     "commit": "8d037710795d00fb23b58a8d43d033ea8f44038e",
@@ -3262,7 +3262,7 @@
    },
    "generator": {
     "tool": "tools/gen_l2_ops.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model copy; activation/BatchNorm modules and inline F.*/softmax replaced by MUSA kernels; heavy ops on library path",
    "license": "MIT (KernelBench derivative)",
@@ -3283,7 +3283,7 @@
    },
    "generator": {
     "tool": "tools/gen_l2_ops.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model copy; activation/BatchNorm modules and inline F.*/softmax replaced by MUSA kernels; heavy ops on library path",
    "license": "MIT (KernelBench derivative)",
@@ -3295,7 +3295,7 @@
    "object_type": "primary_candidate",
    "level": 2,
    "problem_id": 54,
-   "candidate_sha256": "29aaab91382de5dc0b17297322e563ab9baa06f24b2ea78e5066210f43814e9b",
+   "candidate_sha256": "c537ff7bca7e3a87654f99a1ec6145695829810d853b6973830cd290d850d992",
    "upstream_source": {
     "project": "KernelBench",
     "commit": "8d037710795d00fb23b58a8d43d033ea8f44038e",
@@ -3304,7 +3304,7 @@
    },
    "generator": {
     "tool": "tools/gen_l2_ops.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model copy; activation/BatchNorm modules and inline F.*/softmax replaced by MUSA kernels; heavy ops on library path",
    "license": "MIT (KernelBench derivative)",
@@ -3316,7 +3316,7 @@
    "object_type": "primary_candidate",
    "level": 2,
    "problem_id": 55,
-   "candidate_sha256": "2bfa189b4de400ddf810db9f03e066cc1755c5e53b2980d5179ab2a023f8d198",
+   "candidate_sha256": "b7f6919611aa6225d5601283d852e0dd2b5c625cd148b2fd2c9c0bbf1a7338d1",
    "upstream_source": {
     "project": "KernelBench",
     "commit": "8d037710795d00fb23b58a8d43d033ea8f44038e",
@@ -3325,7 +3325,7 @@
    },
    "generator": {
     "tool": "tools/gen_l2_ops.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model copy; activation/BatchNorm modules and inline F.*/softmax replaced by MUSA kernels; heavy ops on library path",
    "license": "MIT (KernelBench derivative)",
@@ -3337,7 +3337,7 @@
    "object_type": "primary_candidate",
    "level": 2,
    "problem_id": 56,
-   "candidate_sha256": "b6d49230b955aaabf3547586eebbd1a412d38eaeb75ded97a2c27b57c9e9ca81",
+   "candidate_sha256": "3f142282386522a5fb9d66414b2d2cf87381c46053e448db98fb6ab50ae5f5de",
    "upstream_source": {
     "project": "KernelBench",
     "commit": "8d037710795d00fb23b58a8d43d033ea8f44038e",
@@ -3346,7 +3346,7 @@
    },
    "generator": {
     "tool": "tools/gen_l2_ops.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model copy; activation/BatchNorm modules and inline F.*/softmax replaced by MUSA kernels; heavy ops on library path",
    "license": "MIT (KernelBench derivative)",
@@ -3358,7 +3358,7 @@
    "object_type": "primary_candidate",
    "level": 2,
    "problem_id": 57,
-   "candidate_sha256": "c8e79e338ff094b5d8e5b22e34afb71a73bde80aa63166eeb22e8d18a4019dbf",
+   "candidate_sha256": "d95394e8ff568f5919b8c78d8b85797a21377fb01ef79a908f5c065db371909f",
    "upstream_source": {
     "project": "KernelBench",
     "commit": "8d037710795d00fb23b58a8d43d033ea8f44038e",
@@ -3367,7 +3367,7 @@
    },
    "generator": {
     "tool": "tools/gen_l2_ops.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model copy; activation/BatchNorm modules and inline F.*/softmax replaced by MUSA kernels; heavy ops on library path",
    "license": "MIT (KernelBench derivative)",
@@ -3379,7 +3379,7 @@
    "object_type": "primary_candidate",
    "level": 2,
    "problem_id": 58,
-   "candidate_sha256": "f922a6b58716478d9baa763c452cb1258f601105e720dd7d2af4fb96de30c0bf",
+   "candidate_sha256": "59b594bc57a7936647e45177cf23ecf2ecf3e9254227ddea9c8d43a7bffe725f",
    "upstream_source": {
     "project": "KernelBench",
     "commit": "8d037710795d00fb23b58a8d43d033ea8f44038e",
@@ -3388,7 +3388,7 @@
    },
    "generator": {
     "tool": "tools/gen_l2_ops.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model copy; activation/BatchNorm modules and inline F.*/softmax replaced by MUSA kernels; heavy ops on library path",
    "license": "MIT (KernelBench derivative)",
@@ -3400,7 +3400,7 @@
    "object_type": "primary_candidate",
    "level": 2,
    "problem_id": 59,
-   "candidate_sha256": "bf286a43698becd5fb8049f5d321f812d5d75863bbb7a0488340b9d3c1323166",
+   "candidate_sha256": "eddd9d0fea86dbda1e29a397fee08e7ca992c6a33e889ca0ab0b6ab80d02b768",
    "upstream_source": {
     "project": "KernelBench",
     "commit": "8d037710795d00fb23b58a8d43d033ea8f44038e",
@@ -3409,7 +3409,7 @@
    },
    "generator": {
     "tool": "tools/gen_l2_ops.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model copy; activation/BatchNorm modules and inline F.*/softmax replaced by MUSA kernels; heavy ops on library path",
    "license": "MIT (KernelBench derivative)",
@@ -3421,7 +3421,7 @@
    "object_type": "primary_candidate",
    "level": 2,
    "problem_id": 60,
-   "candidate_sha256": "1fec022bbe7b30c2b99a74679fc5d1a89f2cac213f9a5487a1b79f654980173e",
+   "candidate_sha256": "6e84a5bb690bd7caa45523e8b878976bdef3bc7acb1c4f268adfb0c1bd3c3e15",
    "upstream_source": {
     "project": "KernelBench",
     "commit": "8d037710795d00fb23b58a8d43d033ea8f44038e",
@@ -3430,7 +3430,7 @@
    },
    "generator": {
     "tool": "tools/gen_l2_ops.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model copy; activation/BatchNorm modules and inline F.*/softmax replaced by MUSA kernels; heavy ops on library path",
    "license": "MIT (KernelBench derivative)",
@@ -3451,7 +3451,7 @@
    },
    "generator": {
     "tool": "tools/gen_l2_ops.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model copy; activation/BatchNorm modules and inline F.*/softmax replaced by MUSA kernels; heavy ops on library path",
    "license": "MIT (KernelBench derivative)",
@@ -3463,7 +3463,7 @@
    "object_type": "primary_candidate",
    "level": 2,
    "problem_id": 62,
-   "candidate_sha256": "992866abe967cfb6d627fb65b67be401bfbf98e4c93f43eebb25f71e9cccc53e",
+   "candidate_sha256": "6e6bf3b08d81c7f15c989e2fc245f091f1be51ce93e97292c0f24ce80a333589",
    "upstream_source": {
     "project": "KernelBench",
     "commit": "8d037710795d00fb23b58a8d43d033ea8f44038e",
@@ -3472,7 +3472,7 @@
    },
    "generator": {
     "tool": "tools/gen_l2_ops.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model copy; activation/BatchNorm modules and inline F.*/softmax replaced by MUSA kernels; heavy ops on library path",
    "license": "MIT (KernelBench derivative)",
@@ -3493,7 +3493,7 @@
    },
    "generator": {
     "tool": "tools/gen_l2_ops.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model copy; activation/BatchNorm modules and inline F.*/softmax replaced by MUSA kernels; heavy ops on library path",
    "license": "MIT (KernelBench derivative)",
@@ -3514,7 +3514,7 @@
    },
    "generator": {
     "tool": "tools/gen_l2_ops.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model copy; activation/BatchNorm modules and inline F.*/softmax replaced by MUSA kernels; heavy ops on library path",
    "license": "MIT (KernelBench derivative)",
@@ -3526,7 +3526,7 @@
    "object_type": "primary_candidate",
    "level": 2,
    "problem_id": 65,
-   "candidate_sha256": "bb1d481aa953fe2db211f529556ae36840d9df50a57b115ef94e8d089b23f4cc",
+   "candidate_sha256": "bee01b4b05c62ff68dbbfee1d8276a30079de77f10ae8705a2b233a81677b32c",
    "upstream_source": {
     "project": "KernelBench",
     "commit": "8d037710795d00fb23b58a8d43d033ea8f44038e",
@@ -3535,7 +3535,7 @@
    },
    "generator": {
     "tool": "tools/gen_l2_ops.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model copy; activation/BatchNorm modules and inline F.*/softmax replaced by MUSA kernels; heavy ops on library path",
    "license": "MIT (KernelBench derivative)",
@@ -3556,7 +3556,7 @@
    },
    "generator": {
     "tool": "tools/gen_l2_ops.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model copy; activation/BatchNorm modules and inline F.*/softmax replaced by MUSA kernels; heavy ops on library path",
    "license": "MIT (KernelBench derivative)",
@@ -3577,7 +3577,7 @@
    },
    "generator": {
     "tool": "tools/gen_l2_ops.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model copy; activation/BatchNorm modules and inline F.*/softmax replaced by MUSA kernels; heavy ops on library path",
    "license": "MIT (KernelBench derivative)",
@@ -3589,7 +3589,7 @@
    "object_type": "primary_candidate",
    "level": 2,
    "problem_id": 68,
-   "candidate_sha256": "6774a8628728b851e48dd1e67f4e4b825d69a5624cd808ec64a1ef16ebe553d2",
+   "candidate_sha256": "6b7e98ec3ec928285f9b76e314a483b445ffd482eb7a0a897eba7d7db7ff35dd",
    "upstream_source": {
     "project": "KernelBench",
     "commit": "8d037710795d00fb23b58a8d43d033ea8f44038e",
@@ -3598,7 +3598,7 @@
    },
    "generator": {
     "tool": "tools/gen_l2_ops.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model copy; activation/BatchNorm modules and inline F.*/softmax replaced by MUSA kernels; heavy ops on library path",
    "license": "MIT (KernelBench derivative)",
@@ -3619,7 +3619,7 @@
    },
    "generator": {
     "tool": "tools/gen_l2_ops.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model copy; activation/BatchNorm modules and inline F.*/softmax replaced by MUSA kernels; heavy ops on library path",
    "license": "MIT (KernelBench derivative)",
@@ -3631,7 +3631,7 @@
    "object_type": "primary_candidate",
    "level": 2,
    "problem_id": 70,
-   "candidate_sha256": "de0df7dda3e3979b8c13dde2c8d1624e0c9136ab7c9d89259c091219d9d294a9",
+   "candidate_sha256": "852504511f2628480a9ee8e77663fb8fd8ff6eface93ac0e27e30abdc8d74cbe",
    "upstream_source": {
     "project": "KernelBench",
     "commit": "8d037710795d00fb23b58a8d43d033ea8f44038e",
@@ -3640,7 +3640,7 @@
    },
    "generator": {
     "tool": "tools/gen_l2_ops.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model copy; activation/BatchNorm modules and inline F.*/softmax replaced by MUSA kernels; heavy ops on library path",
    "license": "MIT (KernelBench derivative)",
@@ -3661,7 +3661,7 @@
    },
    "generator": {
     "tool": "tools/gen_l2_ops.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model copy; activation/BatchNorm modules and inline F.*/softmax replaced by MUSA kernels; heavy ops on library path",
    "license": "MIT (KernelBench derivative)",
@@ -3682,7 +3682,7 @@
    },
    "generator": {
     "tool": "tools/gen_l2_ops.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model copy; activation/BatchNorm modules and inline F.*/softmax replaced by MUSA kernels; heavy ops on library path",
    "license": "MIT (KernelBench derivative)",
@@ -3703,7 +3703,7 @@
    },
    "generator": {
     "tool": "tools/gen_l2_ops.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model copy; activation/BatchNorm modules and inline F.*/softmax replaced by MUSA kernels; heavy ops on library path",
    "license": "MIT (KernelBench derivative)",
@@ -3715,7 +3715,7 @@
    "object_type": "primary_candidate",
    "level": 2,
    "problem_id": 74,
-   "candidate_sha256": "c65b7a0c14d58935fd3d828c677eb6c02d56e3504fe89d95ff236e710237aed2",
+   "candidate_sha256": "e69b581d45972fa7c4c0f5c09cb51647242d3fb34bec614918f08ae707846677",
    "upstream_source": {
     "project": "KernelBench",
     "commit": "8d037710795d00fb23b58a8d43d033ea8f44038e",
@@ -3724,7 +3724,7 @@
    },
    "generator": {
     "tool": "tools/gen_l2_ops.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model copy; activation/BatchNorm modules and inline F.*/softmax replaced by MUSA kernels; heavy ops on library path",
    "license": "MIT (KernelBench derivative)",
@@ -3736,7 +3736,7 @@
    "object_type": "primary_candidate",
    "level": 2,
    "problem_id": 75,
-   "candidate_sha256": "025c554546d278ea75f412caadc65519bacfd1280a8f172cc5c8fe530c3a886a",
+   "candidate_sha256": "8c6cc1730ddd792513a618e084a2da5253d957cccf93e57bf6ba08a2db8ba680",
    "upstream_source": {
     "project": "KernelBench",
     "commit": "8d037710795d00fb23b58a8d43d033ea8f44038e",
@@ -3745,7 +3745,7 @@
    },
    "generator": {
     "tool": "tools/gen_l2_ops.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model copy; activation/BatchNorm modules and inline F.*/softmax replaced by MUSA kernels; heavy ops on library path",
    "license": "MIT (KernelBench derivative)",
@@ -3757,7 +3757,7 @@
    "object_type": "primary_candidate",
    "level": 2,
    "problem_id": 76,
-   "candidate_sha256": "1edea91dca55662e448c15ae15ff03a01befb58834158550809979351e37631b",
+   "candidate_sha256": "e103bffa25dc74b641620ed7ad181d099e8d88aa86ced5180e060c0eeb92c57a",
    "upstream_source": {
     "project": "KernelBench",
     "commit": "8d037710795d00fb23b58a8d43d033ea8f44038e",
@@ -3766,7 +3766,7 @@
    },
    "generator": {
     "tool": "tools/gen_l2_ops.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model copy; activation/BatchNorm modules and inline F.*/softmax replaced by MUSA kernels; heavy ops on library path",
    "license": "MIT (KernelBench derivative)",
@@ -3787,7 +3787,7 @@
    },
    "generator": {
     "tool": "tools/gen_l2_ops.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model copy; activation/BatchNorm modules and inline F.*/softmax replaced by MUSA kernels; heavy ops on library path",
    "license": "MIT (KernelBench derivative)",
@@ -3799,7 +3799,7 @@
    "object_type": "primary_candidate",
    "level": 2,
    "problem_id": 78,
-   "candidate_sha256": "d3be6feb5b157265913c19eb2341ed64cffaade6b7ff75c4983bccd92aca980e",
+   "candidate_sha256": "db61d1709fd966a6bdf98d33879eb50dfa5c326c7cef0cf22c3e6abae68af064",
    "upstream_source": {
     "project": "KernelBench",
     "commit": "8d037710795d00fb23b58a8d43d033ea8f44038e",
@@ -3808,7 +3808,7 @@
    },
    "generator": {
     "tool": "tools/gen_l2_ops.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model copy; activation/BatchNorm modules and inline F.*/softmax replaced by MUSA kernels; heavy ops on library path",
    "license": "MIT (KernelBench derivative)",
@@ -3820,7 +3820,7 @@
    "object_type": "primary_candidate",
    "level": 2,
    "problem_id": 79,
-   "candidate_sha256": "ba43b279a442d22802f773edaa4bdb55a3c7d600b1c7b95ddb021d33ee202c37",
+   "candidate_sha256": "d872fd69ab303d462a7649ab09604d82a91a1c9e63553c2eb409754958e057e1",
    "upstream_source": {
     "project": "KernelBench",
     "commit": "8d037710795d00fb23b58a8d43d033ea8f44038e",
@@ -3829,7 +3829,7 @@
    },
    "generator": {
     "tool": "tools/gen_l2_ops.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model copy; activation/BatchNorm modules and inline F.*/softmax replaced by MUSA kernels; heavy ops on library path",
    "license": "MIT (KernelBench derivative)",
@@ -3841,7 +3841,7 @@
    "object_type": "primary_candidate",
    "level": 2,
    "problem_id": 80,
-   "candidate_sha256": "dd794cd92105dc1c69dce79b5ae433150f2b4bc77e19f64e425e446da2c0cf04",
+   "candidate_sha256": "62e9c94a7c64e1e6c5f908661b1519b5cb9290ef071125a98430b368b4fce5b5",
    "upstream_source": {
     "project": "KernelBench",
     "commit": "8d037710795d00fb23b58a8d43d033ea8f44038e",
@@ -3850,7 +3850,7 @@
    },
    "generator": {
     "tool": "tools/gen_l2_ops.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model copy; activation/BatchNorm modules and inline F.*/softmax replaced by MUSA kernels; heavy ops on library path",
    "license": "MIT (KernelBench derivative)",
@@ -3862,7 +3862,7 @@
    "object_type": "primary_candidate",
    "level": 2,
    "problem_id": 81,
-   "candidate_sha256": "40a4df88782adf3b0172a335b280eeb835dbce674fb5d725b3379f2e3c3f75c0",
+   "candidate_sha256": "da6ae69a662956b4a7b27d0f9a8ee6f3add6f7fddd8191e49147a1a417e05e1d",
    "upstream_source": {
     "project": "KernelBench",
     "commit": "8d037710795d00fb23b58a8d43d033ea8f44038e",
@@ -3871,7 +3871,7 @@
    },
    "generator": {
     "tool": "tools/gen_l2_ops.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model copy; activation/BatchNorm modules and inline F.*/softmax replaced by MUSA kernels; heavy ops on library path",
    "license": "MIT (KernelBench derivative)",
@@ -3883,7 +3883,7 @@
    "object_type": "primary_candidate",
    "level": 2,
    "problem_id": 82,
-   "candidate_sha256": "6f41852dac7feac82a6f9b201f3b11f8b6cc8cb0b818a067e6c6f5e1c417aa34",
+   "candidate_sha256": "b3d8cc4dbb1e7832716960c5a04c470a510f7e4b8d2bfa87a793e3f67669db4d",
    "upstream_source": {
     "project": "KernelBench",
     "commit": "8d037710795d00fb23b58a8d43d033ea8f44038e",
@@ -3892,7 +3892,7 @@
    },
    "generator": {
     "tool": "tools/gen_l2_ops.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model copy; activation/BatchNorm modules and inline F.*/softmax replaced by MUSA kernels; heavy ops on library path",
    "license": "MIT (KernelBench derivative)",
@@ -3904,7 +3904,7 @@
    "object_type": "primary_candidate",
    "level": 2,
    "problem_id": 83,
-   "candidate_sha256": "8978c6dd4c0425e0929e8b034171e5a0446d78114052b147fa0a94959b7a96ea",
+   "candidate_sha256": "20a4309a94e64adb6ed146020a9b037fb253eeab2d4d63241af360c644221cc3",
    "upstream_source": {
     "project": "KernelBench",
     "commit": "8d037710795d00fb23b58a8d43d033ea8f44038e",
@@ -3913,7 +3913,7 @@
    },
    "generator": {
     "tool": "tools/gen_l2_ops.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model copy; activation/BatchNorm modules and inline F.*/softmax replaced by MUSA kernels; heavy ops on library path",
    "license": "MIT (KernelBench derivative)",
@@ -3925,7 +3925,7 @@
    "object_type": "primary_candidate",
    "level": 2,
    "problem_id": 84,
-   "candidate_sha256": "c7b57611ad1826c2805e73a1ec9c1d8e4a9a317fcaa1a97d1f5638a96bdd1f0b",
+   "candidate_sha256": "5f7a20cba2f8f9571e1b2b6052362a6b19259946e9842fcb237a552e9adb8c70",
    "upstream_source": {
     "project": "KernelBench",
     "commit": "8d037710795d00fb23b58a8d43d033ea8f44038e",
@@ -3934,7 +3934,7 @@
    },
    "generator": {
     "tool": "tools/gen_l2_ops.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model copy; activation/BatchNorm modules and inline F.*/softmax replaced by MUSA kernels; heavy ops on library path",
    "license": "MIT (KernelBench derivative)",
@@ -3946,7 +3946,7 @@
    "object_type": "primary_candidate",
    "level": 2,
    "problem_id": 85,
-   "candidate_sha256": "95809d96e5b89cb02063516d58155b49991be80ca718c4d8c9ff20ef7fdd1754",
+   "candidate_sha256": "c2e00123dc41cd313e939d703c06f739b9a929fc3469aff256bb262c38451d15",
    "upstream_source": {
     "project": "KernelBench",
     "commit": "8d037710795d00fb23b58a8d43d033ea8f44038e",
@@ -3955,7 +3955,7 @@
    },
    "generator": {
     "tool": "tools/gen_l2_ops.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model copy; activation/BatchNorm modules and inline F.*/softmax replaced by MUSA kernels; heavy ops on library path",
    "license": "MIT (KernelBench derivative)",
@@ -3976,7 +3976,7 @@
    },
    "generator": {
     "tool": "tools/gen_l2_ops.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model copy; activation/BatchNorm modules and inline F.*/softmax replaced by MUSA kernels; heavy ops on library path",
    "license": "MIT (KernelBench derivative)",
@@ -3997,7 +3997,7 @@
    },
    "generator": {
     "tool": "tools/gen_l2_ops.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model copy; activation/BatchNorm modules and inline F.*/softmax replaced by MUSA kernels; heavy ops on library path",
    "license": "MIT (KernelBench derivative)",
@@ -4009,7 +4009,7 @@
    "object_type": "primary_candidate",
    "level": 2,
    "problem_id": 88,
-   "candidate_sha256": "a47bf8aa2860600ec965c947d22e37b53118cfd5b1af869df390f4c1a7cebcfb",
+   "candidate_sha256": "c8d18c087aff5e6d6872634e61cd8164f54ec1807e5445a186d84b991fe2ded3",
    "upstream_source": {
     "project": "KernelBench",
     "commit": "8d037710795d00fb23b58a8d43d033ea8f44038e",
@@ -4018,7 +4018,7 @@
    },
    "generator": {
     "tool": "tools/gen_l2_ops.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model copy; activation/BatchNorm modules and inline F.*/softmax replaced by MUSA kernels; heavy ops on library path",
    "license": "MIT (KernelBench derivative)",
@@ -4030,7 +4030,7 @@
    "object_type": "primary_candidate",
    "level": 2,
    "problem_id": 89,
-   "candidate_sha256": "5ab4709ff57e6c63bdeda7fe9fd1908130ad09db2a9e6a1e7fea1327802d1079",
+   "candidate_sha256": "7e4f358436fdb87357ea5ebb5ca279d8295868141923b148610b769c66bc9fc2",
    "upstream_source": {
     "project": "KernelBench",
     "commit": "8d037710795d00fb23b58a8d43d033ea8f44038e",
@@ -4039,7 +4039,7 @@
    },
    "generator": {
     "tool": "tools/gen_l2_ops.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model copy; activation/BatchNorm modules and inline F.*/softmax replaced by MUSA kernels; heavy ops on library path",
    "license": "MIT (KernelBench derivative)",
@@ -4051,7 +4051,7 @@
    "object_type": "primary_candidate",
    "level": 2,
    "problem_id": 90,
-   "candidate_sha256": "2abaad31a0c94c8691ac91214512d955ebeac88fad9f0e7f54021cc2f28bd1da",
+   "candidate_sha256": "0afba580d2bdef8509ef7cbf7197da0d0e59cabf9c88681229088f44e372931c",
    "upstream_source": {
     "project": "KernelBench",
     "commit": "8d037710795d00fb23b58a8d43d033ea8f44038e",
@@ -4060,7 +4060,7 @@
    },
    "generator": {
     "tool": "tools/gen_l2_ops.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model copy; activation/BatchNorm modules and inline F.*/softmax replaced by MUSA kernels; heavy ops on library path",
    "license": "MIT (KernelBench derivative)",
@@ -4072,7 +4072,7 @@
    "object_type": "primary_candidate",
    "level": 2,
    "problem_id": 91,
-   "candidate_sha256": "19639a075c73a97c3dacf1179df23cf6a5f7c92f46473a6b7be44d876a146282",
+   "candidate_sha256": "da95da005a1ab61a4302678c4f71a00c1536e3ada1a7461e2b9e711762b1f799",
    "upstream_source": {
     "project": "KernelBench",
     "commit": "8d037710795d00fb23b58a8d43d033ea8f44038e",
@@ -4081,7 +4081,7 @@
    },
    "generator": {
     "tool": "tools/gen_l2_ops.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model copy; activation/BatchNorm modules and inline F.*/softmax replaced by MUSA kernels; heavy ops on library path",
    "license": "MIT (KernelBench derivative)",
@@ -4093,7 +4093,7 @@
    "object_type": "primary_candidate",
    "level": 2,
    "problem_id": 92,
-   "candidate_sha256": "ee701ec024fe86e27f11fc82d02d05b7652456f7331085cacd631544da36778f",
+   "candidate_sha256": "38a9c3b7513083dc2db0c9d57cf5dc513810e496e1e21a1dafce215ce91a3a33",
    "upstream_source": {
     "project": "KernelBench",
     "commit": "8d037710795d00fb23b58a8d43d033ea8f44038e",
@@ -4102,7 +4102,7 @@
    },
    "generator": {
     "tool": "tools/gen_l2_ops.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model copy; activation/BatchNorm modules and inline F.*/softmax replaced by MUSA kernels; heavy ops on library path",
    "license": "MIT (KernelBench derivative)",
@@ -4114,7 +4114,7 @@
    "object_type": "primary_candidate",
    "level": 2,
    "problem_id": 93,
-   "candidate_sha256": "159a1c9c5948d82be665ef3b32384c9b8535ec82e5c5247e83285dc643598e16",
+   "candidate_sha256": "8b3d7e80195a49526523a1a6b53e95d00091dc51e9f387e2bcbb6c201f1ec82e",
    "upstream_source": {
     "project": "KernelBench",
     "commit": "8d037710795d00fb23b58a8d43d033ea8f44038e",
@@ -4123,7 +4123,7 @@
    },
    "generator": {
     "tool": "tools/gen_l2_ops.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model copy; activation/BatchNorm modules and inline F.*/softmax replaced by MUSA kernels; heavy ops on library path",
    "license": "MIT (KernelBench derivative)",
@@ -4135,7 +4135,7 @@
    "object_type": "primary_candidate",
    "level": 2,
    "problem_id": 94,
-   "candidate_sha256": "cc38d48bd700da80a78b99dc15c58439b23e125dd344caf12e3b7db0c129b41e",
+   "candidate_sha256": "d423a55e0219ed5abea977960c4209609aa0f72292f52226de242532fcd71a3e",
    "upstream_source": {
     "project": "KernelBench",
     "commit": "8d037710795d00fb23b58a8d43d033ea8f44038e",
@@ -4144,7 +4144,7 @@
    },
    "generator": {
     "tool": "tools/gen_l2_ops.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model copy; activation/BatchNorm modules and inline F.*/softmax replaced by MUSA kernels; heavy ops on library path",
    "license": "MIT (KernelBench derivative)",
@@ -4156,7 +4156,7 @@
    "object_type": "primary_candidate",
    "level": 2,
    "problem_id": 95,
-   "candidate_sha256": "f9c8de0152673164914fc59d7c905682c4117562b2f6fd8f75da04d87941c1bb",
+   "candidate_sha256": "b0ec28d0ed7b16c726acf4b6a793c18df948ae79144e8f03fd0d78a2dcef48db",
    "upstream_source": {
     "project": "KernelBench",
     "commit": "8d037710795d00fb23b58a8d43d033ea8f44038e",
@@ -4165,7 +4165,7 @@
    },
    "generator": {
     "tool": "tools/gen_l2_ops.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model copy; activation/BatchNorm modules and inline F.*/softmax replaced by MUSA kernels; heavy ops on library path",
    "license": "MIT (KernelBench derivative)",
@@ -4186,7 +4186,7 @@
    },
    "generator": {
     "tool": "tools/gen_l2_ops.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model copy; activation/BatchNorm modules and inline F.*/softmax replaced by MUSA kernels; heavy ops on library path",
    "license": "MIT (KernelBench derivative)",
@@ -4198,7 +4198,7 @@
    "object_type": "primary_candidate",
    "level": 2,
    "problem_id": 97,
-   "candidate_sha256": "0adf197ff2684c9b94537dd612bb23d6834231a6595051fae13c151178ded86d",
+   "candidate_sha256": "0e373b8fcb638e2bf784a458238662dd73468645812198b64f364e285cde8f9d",
    "upstream_source": {
     "project": "KernelBench",
     "commit": "8d037710795d00fb23b58a8d43d033ea8f44038e",
@@ -4207,7 +4207,7 @@
    },
    "generator": {
     "tool": "tools/gen_l2_ops.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model copy; activation/BatchNorm modules and inline F.*/softmax replaced by MUSA kernels; heavy ops on library path",
    "license": "MIT (KernelBench derivative)",
@@ -4219,7 +4219,7 @@
    "object_type": "primary_candidate",
    "level": 2,
    "problem_id": 98,
-   "candidate_sha256": "3d2f655cc82adeae6304c44de695d1fbf8cedb12710bb0771e3823399fbc74ee",
+   "candidate_sha256": "44b3c0c1ef2bbaa971aa8bee11968bea2398d7e3744ca97a49b791abcb29b385",
    "upstream_source": {
     "project": "KernelBench",
     "commit": "8d037710795d00fb23b58a8d43d033ea8f44038e",
@@ -4228,7 +4228,7 @@
    },
    "generator": {
     "tool": "tools/gen_l2_ops.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model copy; activation/BatchNorm modules and inline F.*/softmax replaced by MUSA kernels; heavy ops on library path",
    "license": "MIT (KernelBench derivative)",
@@ -4249,7 +4249,7 @@
    },
    "generator": {
     "tool": "tools/gen_l2_ops.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model copy; activation/BatchNorm modules and inline F.*/softmax replaced by MUSA kernels; heavy ops on library path",
    "license": "MIT (KernelBench derivative)",
@@ -4270,7 +4270,7 @@
    },
    "generator": {
     "tool": "tools/gen_l2_ops.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model copy; activation/BatchNorm modules and inline F.*/softmax replaced by MUSA kernels; heavy ops on library path",
    "license": "MIT (KernelBench derivative)",
@@ -4291,7 +4291,7 @@
    },
    "generator": {
     "tool": "tools/gen_l3.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model port; activation/BN module kernels; inline F.*/softmax kernels; MHA/Transformer fast paths bypassed",
    "license": "MIT (KernelBench derivative)",
@@ -4312,7 +4312,7 @@
    },
    "generator": {
     "tool": "tools/gen_l3.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model port; activation/BN module kernels; inline F.*/softmax kernels; MHA/Transformer fast paths bypassed",
    "license": "MIT (KernelBench derivative)",
@@ -4333,7 +4333,7 @@
    },
    "generator": {
     "tool": "tools/gen_l3.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model port; activation/BN module kernels; inline F.*/softmax kernels; MHA/Transformer fast paths bypassed",
    "license": "MIT (KernelBench derivative)",
@@ -4354,7 +4354,7 @@
    },
    "generator": {
     "tool": "tools/gen_l3.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model port; activation/BN module kernels; inline F.*/softmax kernels; MHA/Transformer fast paths bypassed",
    "license": "MIT (KernelBench derivative)",
@@ -4375,7 +4375,7 @@
    },
    "generator": {
     "tool": "tools/gen_l3.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model port; activation/BN module kernels; inline F.*/softmax kernels; MHA/Transformer fast paths bypassed",
    "license": "MIT (KernelBench derivative)",
@@ -4396,7 +4396,7 @@
    },
    "generator": {
     "tool": "tools/gen_l3.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model port; activation/BN module kernels; inline F.*/softmax kernels; MHA/Transformer fast paths bypassed",
    "license": "MIT (KernelBench derivative)",
@@ -4417,7 +4417,7 @@
    },
    "generator": {
     "tool": "tools/gen_l3.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model port; activation/BN module kernels; inline F.*/softmax kernels; MHA/Transformer fast paths bypassed",
    "license": "MIT (KernelBench derivative)",
@@ -4438,7 +4438,7 @@
    },
    "generator": {
     "tool": "tools/gen_l3.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model port; activation/BN module kernels; inline F.*/softmax kernels; MHA/Transformer fast paths bypassed",
    "license": "MIT (KernelBench derivative)",
@@ -4459,7 +4459,7 @@
    },
    "generator": {
     "tool": "tools/gen_l3.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model port; activation/BN module kernels; inline F.*/softmax kernels; MHA/Transformer fast paths bypassed",
    "license": "MIT (KernelBench derivative)",
@@ -4480,7 +4480,7 @@
    },
    "generator": {
     "tool": "tools/gen_l3.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model port; activation/BN module kernels; inline F.*/softmax kernels; MHA/Transformer fast paths bypassed",
    "license": "MIT (KernelBench derivative)",
@@ -4501,7 +4501,7 @@
    },
    "generator": {
     "tool": "tools/gen_l3.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model port; activation/BN module kernels; inline F.*/softmax kernels; MHA/Transformer fast paths bypassed",
    "license": "MIT (KernelBench derivative)",
@@ -4522,7 +4522,7 @@
    },
    "generator": {
     "tool": "tools/gen_l3.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model port; activation/BN module kernels; inline F.*/softmax kernels; MHA/Transformer fast paths bypassed",
    "license": "MIT (KernelBench derivative)",
@@ -4543,7 +4543,7 @@
    },
    "generator": {
     "tool": "tools/gen_l3.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model port; activation/BN module kernels; inline F.*/softmax kernels; MHA/Transformer fast paths bypassed",
    "license": "MIT (KernelBench derivative)",
@@ -4564,7 +4564,7 @@
    },
    "generator": {
     "tool": "tools/gen_l3.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model port; activation/BN module kernels; inline F.*/softmax kernels; MHA/Transformer fast paths bypassed",
    "license": "MIT (KernelBench derivative)",
@@ -4585,7 +4585,7 @@
    },
    "generator": {
     "tool": "tools/gen_l3.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model port; activation/BN module kernels; inline F.*/softmax kernels; MHA/Transformer fast paths bypassed",
    "license": "MIT (KernelBench derivative)",
@@ -4606,7 +4606,7 @@
    },
    "generator": {
     "tool": "tools/gen_l3.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model port; activation/BN module kernels; inline F.*/softmax kernels; MHA/Transformer fast paths bypassed",
    "license": "MIT (KernelBench derivative)",
@@ -4627,7 +4627,7 @@
    },
    "generator": {
     "tool": "tools/gen_l3.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model port; activation/BN module kernels; inline F.*/softmax kernels; MHA/Transformer fast paths bypassed",
    "license": "MIT (KernelBench derivative)",
@@ -4648,7 +4648,7 @@
    },
    "generator": {
     "tool": "tools/gen_l3.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model port; activation/BN module kernels; inline F.*/softmax kernels; MHA/Transformer fast paths bypassed",
    "license": "MIT (KernelBench derivative)",
@@ -4669,7 +4669,7 @@
    },
    "generator": {
     "tool": "tools/gen_l3.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model port; activation/BN module kernels; inline F.*/softmax kernels; MHA/Transformer fast paths bypassed",
    "license": "MIT (KernelBench derivative)",
@@ -4690,7 +4690,7 @@
    },
    "generator": {
     "tool": "tools/gen_l3.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model port; activation/BN module kernels; inline F.*/softmax kernels; MHA/Transformer fast paths bypassed",
    "license": "MIT (KernelBench derivative)",
@@ -4711,7 +4711,7 @@
    },
    "generator": {
     "tool": "tools/gen_l3.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model port; activation/BN module kernels; inline F.*/softmax kernels; MHA/Transformer fast paths bypassed",
    "license": "MIT (KernelBench derivative)",
@@ -4732,7 +4732,7 @@
    },
    "generator": {
     "tool": "tools/gen_l3.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model port; activation/BN module kernels; inline F.*/softmax kernels; MHA/Transformer fast paths bypassed",
    "license": "MIT (KernelBench derivative)",
@@ -4753,7 +4753,7 @@
    },
    "generator": {
     "tool": "tools/gen_l3.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model port; activation/BN module kernels; inline F.*/softmax kernels; MHA/Transformer fast paths bypassed",
    "license": "MIT (KernelBench derivative)",
@@ -4774,7 +4774,7 @@
    },
    "generator": {
     "tool": "tools/gen_l3.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model port; activation/BN module kernels; inline F.*/softmax kernels; MHA/Transformer fast paths bypassed",
    "license": "MIT (KernelBench derivative)",
@@ -4795,7 +4795,7 @@
    },
    "generator": {
     "tool": "tools/gen_l3.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model port; activation/BN module kernels; inline F.*/softmax kernels; MHA/Transformer fast paths bypassed",
    "license": "MIT (KernelBench derivative)",
@@ -4816,7 +4816,7 @@
    },
    "generator": {
     "tool": "tools/gen_l3.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model port; activation/BN module kernels; inline F.*/softmax kernels; MHA/Transformer fast paths bypassed",
    "license": "MIT (KernelBench derivative)",
@@ -4837,7 +4837,7 @@
    },
    "generator": {
     "tool": "tools/gen_l3.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model port; activation/BN module kernels; inline F.*/softmax kernels; MHA/Transformer fast paths bypassed",
    "license": "MIT (KernelBench derivative)",
@@ -4849,7 +4849,7 @@
    "object_type": "primary_candidate",
    "level": 3,
    "problem_id": 28,
-   "candidate_sha256": "a0d99cfded6cbc92a5318fb34d02367617aaf3a780e578bf856c4dc50a3fec4c",
+   "candidate_sha256": "e31aec6d72ba9fa5e3851e41b40b6208bc156b9e51a4512267227699cfd6d944",
    "upstream_source": {
     "project": "KernelBench",
     "commit": "8d037710795d00fb23b58a8d43d033ea8f44038e",
@@ -4858,7 +4858,7 @@
    },
    "generator": {
     "tool": "tools/gen_l3.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model port; activation/BN module kernels; inline F.*/softmax kernels; MHA/Transformer fast paths bypassed",
    "license": "MIT (KernelBench derivative)",
@@ -4879,7 +4879,7 @@
    },
    "generator": {
     "tool": "tools/gen_l3.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model port; activation/BN module kernels; inline F.*/softmax kernels; MHA/Transformer fast paths bypassed",
    "license": "MIT (KernelBench derivative)",
@@ -4903,7 +4903,7 @@
    },
    "generator": {
     "tool": "tools/gen_l3.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model port; activation/BN module kernels; inline F.*/softmax kernels; MHA/Transformer fast paths bypassed",
    "license": "MIT (KernelBench derivative)",
@@ -4918,7 +4918,7 @@
    "object_type": "primary_candidate",
    "level": 3,
    "problem_id": 31,
-   "candidate_sha256": "2747f8cc55771d93d2724bfc6d09a34c37570103a24335f5e8200c6b9c719a72",
+   "candidate_sha256": "8060aa4234e738f84f9aea2d89a2a4277345e26f67f7c2914da7e37dfe985cb4",
    "upstream_source": {
     "project": "KernelBench",
     "commit": "8d037710795d00fb23b58a8d43d033ea8f44038e",
@@ -4927,7 +4927,7 @@
    },
    "generator": {
     "tool": "tools/gen_l3.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model port; activation/BN module kernels; inline F.*/softmax kernels; MHA/Transformer fast paths bypassed",
    "license": "MIT (KernelBench derivative)",
@@ -4939,7 +4939,7 @@
    "object_type": "primary_candidate",
    "level": 3,
    "problem_id": 32,
-   "candidate_sha256": "783a701e5efb3df45995bab1d88a843014f2f1417c6d9e12f11790ce29f533c1",
+   "candidate_sha256": "757d2d23a2696554c47a8cc2426b94da1f82e5794c253c91d87f71ab26b64732",
    "upstream_source": {
     "project": "KernelBench",
     "commit": "8d037710795d00fb23b58a8d43d033ea8f44038e",
@@ -4948,7 +4948,7 @@
    },
    "generator": {
     "tool": "tools/gen_l3.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model port; activation/BN module kernels; inline F.*/softmax kernels; MHA/Transformer fast paths bypassed",
    "license": "MIT (KernelBench derivative)",
@@ -4969,7 +4969,7 @@
    },
    "generator": {
     "tool": "tools/gen_l3.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model port; activation/BN module kernels; inline F.*/softmax kernels; MHA/Transformer fast paths bypassed",
    "license": "MIT (KernelBench derivative)",
@@ -4990,7 +4990,7 @@
    },
    "generator": {
     "tool": "tools/gen_l3.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model port; activation/BN module kernels; inline F.*/softmax kernels; MHA/Transformer fast paths bypassed",
    "license": "MIT (KernelBench derivative)",
@@ -5011,7 +5011,7 @@
    },
    "generator": {
     "tool": "tools/gen_l3.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model port; activation/BN module kernels; inline F.*/softmax kernels; MHA/Transformer fast paths bypassed",
    "license": "MIT (KernelBench derivative)",
@@ -5032,7 +5032,7 @@
    },
    "generator": {
     "tool": "tools/gen_l3.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model port; activation/BN module kernels; inline F.*/softmax kernels; MHA/Transformer fast paths bypassed",
    "license": "MIT (KernelBench derivative)",
@@ -5053,7 +5053,7 @@
    },
    "generator": {
     "tool": "tools/gen_l3.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model port; activation/BN module kernels; inline F.*/softmax kernels; MHA/Transformer fast paths bypassed",
    "license": "MIT (KernelBench derivative)",
@@ -5074,7 +5074,7 @@
    },
    "generator": {
     "tool": "tools/gen_l3.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model port; activation/BN module kernels; inline F.*/softmax kernels; MHA/Transformer fast paths bypassed",
    "license": "MIT (KernelBench derivative)",
@@ -5095,7 +5095,7 @@
    },
    "generator": {
     "tool": "tools/gen_l3.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model port; activation/BN module kernels; inline F.*/softmax kernels; MHA/Transformer fast paths bypassed",
    "license": "MIT (KernelBench derivative)",
@@ -5116,7 +5116,7 @@
    },
    "generator": {
     "tool": "tools/gen_l3.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model port; activation/BN module kernels; inline F.*/softmax kernels; MHA/Transformer fast paths bypassed",
    "license": "MIT (KernelBench derivative)",
@@ -5137,7 +5137,7 @@
    },
    "generator": {
     "tool": "tools/gen_l3.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model port; activation/BN module kernels; inline F.*/softmax kernels; MHA/Transformer fast paths bypassed",
    "license": "MIT (KernelBench derivative)",
@@ -5158,7 +5158,7 @@
    },
    "generator": {
     "tool": "tools/gen_l3.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model port; activation/BN module kernels; inline F.*/softmax kernels; MHA/Transformer fast paths bypassed",
    "license": "MIT (KernelBench derivative)",
@@ -5170,7 +5170,7 @@
    "object_type": "primary_candidate",
    "level": 3,
    "problem_id": 43,
-   "candidate_sha256": "911da0b1b59ff1dd9a6c0c8a5ed3a184dd7922019b9843067dd2dd4e9a3712f6",
+   "candidate_sha256": "73699f83a8d96b6c676dfe2b0bf571688387e3bd0843fffc9b2371caab605aae",
    "upstream_source": {
     "project": "KernelBench",
     "commit": "8d037710795d00fb23b58a8d43d033ea8f44038e",
@@ -5179,7 +5179,7 @@
    },
    "generator": {
     "tool": "tools/gen_l3.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model port; activation/BN module kernels; inline F.*/softmax kernels; MHA/Transformer fast paths bypassed",
    "license": "MIT (KernelBench derivative)",
@@ -5194,7 +5194,7 @@
    "object_type": "primary_candidate",
    "level": 3,
    "problem_id": 44,
-   "candidate_sha256": "431376b1059b00a4c281abf6137fafc178c3c3b75c4111e90f285b1526e2a3d6",
+   "candidate_sha256": "53f55b412d46f66a0872a1a1392fd23884bc14010ad7717e4c75ff2f4e0389ca",
    "upstream_source": {
     "project": "KernelBench",
     "commit": "8d037710795d00fb23b58a8d43d033ea8f44038e",
@@ -5203,7 +5203,7 @@
    },
    "generator": {
     "tool": "tools/gen_l3.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model port; activation/BN module kernels; inline F.*/softmax kernels; MHA/Transformer fast paths bypassed",
    "license": "MIT (KernelBench derivative)",
@@ -5227,7 +5227,7 @@
    },
    "generator": {
     "tool": "tools/gen_l3.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model port; activation/BN module kernels; inline F.*/softmax kernels; MHA/Transformer fast paths bypassed",
    "license": "MIT (KernelBench derivative)",
@@ -5248,7 +5248,7 @@
    },
    "generator": {
     "tool": "tools/gen_l3.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model port; activation/BN module kernels; inline F.*/softmax kernels; MHA/Transformer fast paths bypassed",
    "license": "MIT (KernelBench derivative)",
@@ -5272,7 +5272,7 @@
    },
    "generator": {
     "tool": "tools/gen_l3.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model port; activation/BN module kernels; inline F.*/softmax kernels; MHA/Transformer fast paths bypassed",
    "license": "MIT (KernelBench derivative)",
@@ -5296,7 +5296,7 @@
    },
    "generator": {
     "tool": "tools/gen_l3.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model port; activation/BN module kernels; inline F.*/softmax kernels; MHA/Transformer fast paths bypassed",
    "license": "MIT (KernelBench derivative)",
@@ -5317,7 +5317,7 @@
    },
    "generator": {
     "tool": "tools/gen_l3.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model port; activation/BN module kernels; inline F.*/softmax kernels; MHA/Transformer fast paths bypassed",
    "license": "MIT (KernelBench derivative)",
@@ -5329,7 +5329,7 @@
    "object_type": "primary_candidate",
    "level": 3,
    "problem_id": 50,
-   "candidate_sha256": "560264ecf59cbf6119495d1307f8438d90a6cb119d379d716a61eb7a55adb765",
+   "candidate_sha256": "28e0794df78660f8535bd6e8d2248b0feb6234ce5fc138923d5aca3323587ca6",
    "upstream_source": {
     "project": "KernelBench",
     "commit": "8d037710795d00fb23b58a8d43d033ea8f44038e",
@@ -5338,7 +5338,7 @@
    },
    "generator": {
     "tool": "tools/gen_l3.py",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "full-model port; activation/BN module kernels; inline F.*/softmax kernels; MHA/Transformer fast paths bypassed",
    "license": "MIT (KernelBench derivative)",
@@ -5362,7 +5362,7 @@
    },
    "generator": {
     "tool": "tools/gen_l3.py --variant library",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "class rename only; library-dispatch baseline arm",
    "license": "MIT (KernelBench derivative)",
@@ -5383,7 +5383,7 @@
    },
    "generator": {
     "tool": "tools/gen_l3.py --variant library",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "class rename only; library-dispatch baseline arm",
    "license": "MIT (KernelBench derivative)",
@@ -5404,7 +5404,7 @@
    },
    "generator": {
     "tool": "tools/gen_l3.py --variant library",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "class rename only; library-dispatch baseline arm",
    "license": "MIT (KernelBench derivative)",
@@ -5425,7 +5425,7 @@
    },
    "generator": {
     "tool": "tools/gen_l3.py --variant library",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "class rename only; library-dispatch baseline arm",
    "license": "MIT (KernelBench derivative)",
@@ -5446,7 +5446,7 @@
    },
    "generator": {
     "tool": "tools/gen_l3.py --variant library",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "class rename only; library-dispatch baseline arm",
    "license": "MIT (KernelBench derivative)",
@@ -5467,7 +5467,7 @@
    },
    "generator": {
     "tool": "tools/gen_l3.py --variant library",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "class rename only; library-dispatch baseline arm",
    "license": "MIT (KernelBench derivative)",
@@ -5488,7 +5488,7 @@
    },
    "generator": {
     "tool": "tools/gen_l3.py --variant library",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "class rename only; library-dispatch baseline arm",
    "license": "MIT (KernelBench derivative)",
@@ -5509,7 +5509,7 @@
    },
    "generator": {
     "tool": "tools/gen_l3.py --variant library",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "class rename only; library-dispatch baseline arm",
    "license": "MIT (KernelBench derivative)",
@@ -5530,7 +5530,7 @@
    },
    "generator": {
     "tool": "tools/gen_l3.py --variant library",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "class rename only; library-dispatch baseline arm",
    "license": "MIT (KernelBench derivative)",
@@ -5551,7 +5551,7 @@
    },
    "generator": {
     "tool": "tools/gen_l3.py --variant library",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "class rename only; library-dispatch baseline arm",
    "license": "MIT (KernelBench derivative)",
@@ -5572,7 +5572,7 @@
    },
    "generator": {
     "tool": "tools/gen_l3.py --variant library",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "class rename only; library-dispatch baseline arm",
    "license": "MIT (KernelBench derivative)",
@@ -5593,7 +5593,7 @@
    },
    "generator": {
     "tool": "tools/gen_l3.py --variant library",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "class rename only; library-dispatch baseline arm",
    "license": "MIT (KernelBench derivative)",
@@ -5614,7 +5614,7 @@
    },
    "generator": {
     "tool": "tools/gen_l3.py --variant library",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "class rename only; library-dispatch baseline arm",
    "license": "MIT (KernelBench derivative)",
@@ -5635,7 +5635,7 @@
    },
    "generator": {
     "tool": "tools/gen_l3.py --variant library",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "class rename only; library-dispatch baseline arm",
    "license": "MIT (KernelBench derivative)",
@@ -5656,7 +5656,7 @@
    },
    "generator": {
     "tool": "tools/gen_l3.py --variant library",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "class rename only; library-dispatch baseline arm",
    "license": "MIT (KernelBench derivative)",
@@ -5677,7 +5677,7 @@
    },
    "generator": {
     "tool": "tools/gen_l3.py --variant library",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "class rename only; library-dispatch baseline arm",
    "license": "MIT (KernelBench derivative)",
@@ -5698,7 +5698,7 @@
    },
    "generator": {
     "tool": "tools/gen_l3.py --variant library",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "class rename only; library-dispatch baseline arm",
    "license": "MIT (KernelBench derivative)",
@@ -5719,7 +5719,7 @@
    },
    "generator": {
     "tool": "tools/gen_l3.py --variant library",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "class rename only; library-dispatch baseline arm",
    "license": "MIT (KernelBench derivative)",
@@ -5740,7 +5740,7 @@
    },
    "generator": {
     "tool": "tools/gen_l3.py --variant library",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "class rename only; library-dispatch baseline arm",
    "license": "MIT (KernelBench derivative)",
@@ -5761,7 +5761,7 @@
    },
    "generator": {
     "tool": "tools/gen_l3.py --variant library",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "class rename only; library-dispatch baseline arm",
    "license": "MIT (KernelBench derivative)",
@@ -5782,7 +5782,7 @@
    },
    "generator": {
     "tool": "tools/gen_l3.py --variant library",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "class rename only; library-dispatch baseline arm",
    "license": "MIT (KernelBench derivative)",
@@ -5803,7 +5803,7 @@
    },
    "generator": {
     "tool": "tools/gen_l3.py --variant library",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "class rename only; library-dispatch baseline arm",
    "license": "MIT (KernelBench derivative)",
@@ -5824,7 +5824,7 @@
    },
    "generator": {
     "tool": "tools/gen_l3.py --variant library",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "class rename only; library-dispatch baseline arm",
    "license": "MIT (KernelBench derivative)",
@@ -5845,7 +5845,7 @@
    },
    "generator": {
     "tool": "tools/gen_l3.py --variant library",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "class rename only; library-dispatch baseline arm",
    "license": "MIT (KernelBench derivative)",
@@ -5866,7 +5866,7 @@
    },
    "generator": {
     "tool": "tools/gen_l3.py --variant library",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "class rename only; library-dispatch baseline arm",
    "license": "MIT (KernelBench derivative)",
@@ -5887,7 +5887,7 @@
    },
    "generator": {
     "tool": "tools/gen_l3.py --variant library",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "class rename only; library-dispatch baseline arm",
    "license": "MIT (KernelBench derivative)",
@@ -5908,7 +5908,7 @@
    },
    "generator": {
     "tool": "tools/gen_l3.py --variant library",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "class rename only; library-dispatch baseline arm",
    "license": "MIT (KernelBench derivative)",
@@ -5920,7 +5920,7 @@
    "object_type": "library_baseline",
    "level": 3,
    "problem_id": 28,
-   "candidate_sha256": "57dd2a1e2a5445a78d2065c6311244351fd0fb2cfe2eb70c09d8e7e8424369cc",
+   "candidate_sha256": "fce0251ed7b84a1cf4d0f19fbca65df314cc3fa06c53a7c9e96674aa15c746d2",
    "upstream_source": {
     "project": "KernelBench",
     "commit": "8d037710795d00fb23b58a8d43d033ea8f44038e",
@@ -5929,7 +5929,7 @@
    },
    "generator": {
     "tool": "tools/gen_l3.py --variant library",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "class rename only; library-dispatch baseline arm",
    "license": "MIT (KernelBench derivative)",
@@ -5950,7 +5950,7 @@
    },
    "generator": {
     "tool": "tools/gen_l3.py --variant library",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "class rename only; library-dispatch baseline arm",
    "license": "MIT (KernelBench derivative)",
@@ -5974,7 +5974,7 @@
    },
    "generator": {
     "tool": "tools/gen_l3.py --variant library",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "class rename only; library-dispatch baseline arm",
    "license": "MIT (KernelBench derivative)",
@@ -5989,7 +5989,7 @@
    "object_type": "library_baseline",
    "level": 3,
    "problem_id": 31,
-   "candidate_sha256": "c7a8b3c225d1225d41fa493790641bdeb66c137ae12f48d397438ca4ed64d184",
+   "candidate_sha256": "a7cf09f37acf34f4a17f3fafe585d1d11f5909b49edd7dac9ae5fe82ab2112bc",
    "upstream_source": {
     "project": "KernelBench",
     "commit": "8d037710795d00fb23b58a8d43d033ea8f44038e",
@@ -5998,7 +5998,7 @@
    },
    "generator": {
     "tool": "tools/gen_l3.py --variant library",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "class rename only; library-dispatch baseline arm",
    "license": "MIT (KernelBench derivative)",
@@ -6010,7 +6010,7 @@
    "object_type": "library_baseline",
    "level": 3,
    "problem_id": 32,
-   "candidate_sha256": "e41b127fcfc17284618d906d7d254cc644d57fddf54e710da766863e5f584884",
+   "candidate_sha256": "b964ab4cac8db9e06db9833d9f8b8e7aef6b0aafd95fa191a0fdb8c2b2bcd548",
    "upstream_source": {
     "project": "KernelBench",
     "commit": "8d037710795d00fb23b58a8d43d033ea8f44038e",
@@ -6019,7 +6019,7 @@
    },
    "generator": {
     "tool": "tools/gen_l3.py --variant library",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "class rename only; library-dispatch baseline arm",
    "license": "MIT (KernelBench derivative)",
@@ -6040,7 +6040,7 @@
    },
    "generator": {
     "tool": "tools/gen_l3.py --variant library",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "class rename only; library-dispatch baseline arm",
    "license": "MIT (KernelBench derivative)",
@@ -6061,7 +6061,7 @@
    },
    "generator": {
     "tool": "tools/gen_l3.py --variant library",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "class rename only; library-dispatch baseline arm",
    "license": "MIT (KernelBench derivative)",
@@ -6082,7 +6082,7 @@
    },
    "generator": {
     "tool": "tools/gen_l3.py --variant library",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "class rename only; library-dispatch baseline arm",
    "license": "MIT (KernelBench derivative)",
@@ -6103,7 +6103,7 @@
    },
    "generator": {
     "tool": "tools/gen_l3.py --variant library",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "class rename only; library-dispatch baseline arm",
    "license": "MIT (KernelBench derivative)",
@@ -6124,7 +6124,7 @@
    },
    "generator": {
     "tool": "tools/gen_l3.py --variant library",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "class rename only; library-dispatch baseline arm",
    "license": "MIT (KernelBench derivative)",
@@ -6145,7 +6145,7 @@
    },
    "generator": {
     "tool": "tools/gen_l3.py --variant library",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "class rename only; library-dispatch baseline arm",
    "license": "MIT (KernelBench derivative)",
@@ -6166,7 +6166,7 @@
    },
    "generator": {
     "tool": "tools/gen_l3.py --variant library",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "class rename only; library-dispatch baseline arm",
    "license": "MIT (KernelBench derivative)",
@@ -6187,7 +6187,7 @@
    },
    "generator": {
     "tool": "tools/gen_l3.py --variant library",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "class rename only; library-dispatch baseline arm",
    "license": "MIT (KernelBench derivative)",
@@ -6208,7 +6208,7 @@
    },
    "generator": {
     "tool": "tools/gen_l3.py --variant library",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "class rename only; library-dispatch baseline arm",
    "license": "MIT (KernelBench derivative)",
@@ -6229,7 +6229,7 @@
    },
    "generator": {
     "tool": "tools/gen_l3.py --variant library",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "class rename only; library-dispatch baseline arm",
    "license": "MIT (KernelBench derivative)",
@@ -6241,7 +6241,7 @@
    "object_type": "library_baseline",
    "level": 3,
    "problem_id": 43,
-   "candidate_sha256": "6121272d7052393366890bc13b73c7f2cfdc237798b9178f6e224f6706f6fe93",
+   "candidate_sha256": "fce7378e0e2a575a5797f69f74e39d02ae1ce5ed56974b326abbcb70edcf2f52",
    "upstream_source": {
     "project": "KernelBench",
     "commit": "8d037710795d00fb23b58a8d43d033ea8f44038e",
@@ -6250,7 +6250,7 @@
    },
    "generator": {
     "tool": "tools/gen_l3.py --variant library",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "class rename only; library-dispatch baseline arm",
    "license": "MIT (KernelBench derivative)",
@@ -6265,7 +6265,7 @@
    "object_type": "library_baseline",
    "level": 3,
    "problem_id": 44,
-   "candidate_sha256": "90e3541a72adf7840e738f4488a2d635328acde07954504d32daaff9f0aaed59",
+   "candidate_sha256": "932bc013c4848fa42d2a2333db746bf463b742a94f09af2ad140db92b9889494",
    "upstream_source": {
     "project": "KernelBench",
     "commit": "8d037710795d00fb23b58a8d43d033ea8f44038e",
@@ -6274,7 +6274,7 @@
    },
    "generator": {
     "tool": "tools/gen_l3.py --variant library",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "class rename only; library-dispatch baseline arm",
    "license": "MIT (KernelBench derivative)",
@@ -6298,7 +6298,7 @@
    },
    "generator": {
     "tool": "tools/gen_l3.py --variant library",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "class rename only; library-dispatch baseline arm",
    "license": "MIT (KernelBench derivative)",
@@ -6319,7 +6319,7 @@
    },
    "generator": {
     "tool": "tools/gen_l3.py --variant library",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "class rename only; library-dispatch baseline arm",
    "license": "MIT (KernelBench derivative)",
@@ -6343,7 +6343,7 @@
    },
    "generator": {
     "tool": "tools/gen_l3.py --variant library",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "class rename only; library-dispatch baseline arm",
    "license": "MIT (KernelBench derivative)",
@@ -6367,7 +6367,7 @@
    },
    "generator": {
     "tool": "tools/gen_l3.py --variant library",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "class rename only; library-dispatch baseline arm",
    "license": "MIT (KernelBench derivative)",
@@ -6388,7 +6388,7 @@
    },
    "generator": {
     "tool": "tools/gen_l3.py --variant library",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "class rename only; library-dispatch baseline arm",
    "license": "MIT (KernelBench derivative)",
@@ -6400,7 +6400,7 @@
    "object_type": "library_baseline",
    "level": 3,
    "problem_id": 50,
-   "candidate_sha256": "2e76519e2de560bb1eddf800d4107af344dd51c97a7fedd3eb63999dfa925dbb",
+   "candidate_sha256": "c883aa7c8598efaff8011d04060c1e68663cb6d5ae14b6a455ba6fd126db96eb",
    "upstream_source": {
     "project": "KernelBench",
     "commit": "8d037710795d00fb23b58a8d43d033ea8f44038e",
@@ -6409,7 +6409,7 @@
    },
    "generator": {
     "tool": "tools/gen_l3.py --variant library",
-    "source_commit": "aff7fac7475de342ca42b611769139cd73850c41"
+    "source_commit": "cf09ce6c189ec57edceaf05931ce77c4da78aea2"
    },
    "modifications": "class rename only; library-dispatch baseline arm",
    "license": "MIT (KernelBench derivative)",

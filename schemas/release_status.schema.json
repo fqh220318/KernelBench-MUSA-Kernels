@@ -1,0 +1,53 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://github.com/fqh220318/KernelBench-MUSA-Kernels/schemas/release_status.schema.json",
+ "title": "KernelBench-MUSA release status",
+ "type": "object",
+ "required": ["schema", "release", "protocol_version", "runner_sha256", "counts", "by_cell"],
+ "properties": {
+  "schema": {"const": "kb_musa_status/1.0.0"},
+  "release": {"type": "string"},
+  "protocol_version": {"type": "string"},
+  "runner_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+  "counts": {
+   "type": "object",
+   "required": ["cells", "tasks", "library_baselines", "candidate_files",
+                "candidate_correctness_pass", "candidate_correctness_mismatch", "blocked",
+                "unknown", "legacy_unreproducible", "missing",
+                "same_device_parity_pass", "same_device_parity_mismatch"],
+   "properties": {
+    "cells": {"type": "integer", "minimum": 0},
+    "tasks": {"type": "integer", "minimum": 0},
+    "library_baselines": {"type": "integer", "minimum": 0},
+    "candidate_files": {"type": "integer", "minimum": 0},
+    "candidate_correctness_pass": {"type": "integer", "minimum": 0},
+    "candidate_correctness_mismatch": {"type": "integer", "minimum": 0},
+    "blocked": {"type": "integer", "minimum": 0},
+    "unknown": {"type": "integer", "minimum": 0},
+    "legacy_unreproducible": {"type": "integer", "minimum": 0},
+    "missing": {"type": "integer", "minimum": 0},
+    "same_device_parity_pass": {"type": "integer", "minimum": 0},
+    "same_device_parity_mismatch": {"type": "integer", "minimum": 0}
+   }
+  },
+  "by_cell": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": ["cell_id", "level", "problem_id", "arm", "seed", "input_transform",
+                 "reference", "status", "runner_current"],
+    "properties": {
+     "cell_id": {"type": "string"},
+     "level": {"enum": [1, 2, 3]},
+     "problem_id": {"type": "integer"},
+     "arm": {"type": "string"},
+     "seed": {"type": "integer"},
+     "input_transform": {"type": "string"},
+     "reference": {"type": "string"},
+     "status": {"type": "string"},
+     "runner_current": {"type": "boolean"}
+    }
+   }
+  }
+ }
+}

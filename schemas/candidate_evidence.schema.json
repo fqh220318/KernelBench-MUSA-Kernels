@@ -1,0 +1,62 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://github.com/fqh220318/KernelBench-MUSA-Kernels/schemas/candidate_evidence.schema.json",
+ "title": "KernelBench-MUSA candidate evidence record",
+ "oneOf": [
+  {"$ref": "#/$defs/candidate_run"},
+  {"$ref": "#/$defs/same_device_run"}
+ ],
+ "$defs": {
+  "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+  "result": {"enum": ["candidate_correctness_pass", "candidate_correctness_mismatch", "blocked", "unknown"]},
+  "candidate_run": {
+   "type": "object",
+   "required": ["schema", "level", "problem_id", "candidate_path", "candidate_sha256",
+                "problem_file", "problem_sha256", "runner_sha256", "device_instance_id",
+                "snapshot_id", "device_name", "seed", "input_transform", "tolerance",
+                "result", "started_at", "finished_at", "dtype_match", "ref_dtype", "output_dtype"],
+   "properties": {
+    "schema": {"const": "kb_musa_candidate/1.0.0"},
+    "level": {"enum": [1, 2, 3]},
+    "problem_id": {"type": "integer", "minimum": 1, "maximum": 100},
+    "candidate_path": {"type": "string", "minLength": 1},
+    "candidate_sha256": {"$ref": "#/$defs/sha256"},
+    "problem_file": {"type": "string", "minLength": 1},
+    "problem_sha256": {"$ref": "#/$defs/sha256"},
+    "runner_sha256": {"$ref": "#/$defs/sha256"},
+    "device_instance_id": {"type": "string", "minLength": 1},
+    "snapshot_id": {"type": "string", "minLength": 1},
+    "device_name": {"type": "string", "minLength": 1},
+    "seed": {"type": "integer", "minimum": 0},
+    "input_transform": {"enum": ["none", "shift", "scale"]},
+    "tolerance": {"type": "object", "required": ["atol", "rtol"]},
+    "result": {"$ref": "#/$defs/result"},
+    "max_abs_diff": {"type": ["number", "null"]},
+    "dtype_match": {"type": "boolean"},
+    "ref_dtype": {"type": "string"},
+    "output_dtype": {"type": "string"},
+    "started_at": {"type": "string"},
+    "finished_at": {"type": "string"}
+   }
+  },
+  "same_device_run": {
+   "type": "object",
+   "required": ["schema", "kind", "level", "problem_id", "result", "device", "snapshot",
+                "seed", "tolerance", "max_abs_diff"],
+   "properties": {
+    "schema": {"const": "kb_musa_l3_same_device/1.0.0"},
+    "kind": {"const": "same_device_parity"},
+    "level": {"const": 3},
+    "problem_id": {"type": "integer", "minimum": 1, "maximum": 50},
+    "result": {"enum": ["same_device_parity_pass", "same_device_parity_mismatch"]},
+    "device": {"type": "string"},
+    "snapshot": {"type": "string"},
+    "seed": {"type": "integer", "minimum": 0},
+    "tolerance": {"type": "object"},
+    "max_abs_diff": {"type": ["number", "null"]},
+    "reference": {"type": "string"},
+    "candidate": {"type": "string"}
+   }
+  }
+ }
+}

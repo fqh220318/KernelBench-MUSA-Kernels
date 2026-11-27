@@ -180,9 +180,17 @@ class _SlowMHA(nn.Module):
         self.in_proj_bias = mha.in_proj_bias
         self.out_proj = mha.out_proj
         self._qkv_same_embed_dim = getattr(mha, "_qkv_same_embed_dim", True)
+        self.bias_k = getattr(mha, "bias_k", None)
+        self.bias_v = getattr(mha, "bias_v", None)
 
     def forward(self, query, key=None, value=None, key_padding_mask=None, need_weights=False,
                 attn_mask=None, average_attn_weights=True, is_causal=False):
+        if key is not None and key is not query:
+            raise NotImplementedError("_SlowMHA: cross-attention is not supported")
+        if is_causal:
+            raise NotImplementedError("_SlowMHA: is_causal is not supported")
+        if self.bias_k is not None or self.bias_v is not None:
+            raise NotImplementedError("_SlowMHA: bias_k/bias_v are not supported")
         bf = self.batch_first
         if not bf:
             query = query.transpose(0, 1)
@@ -217,6 +225,9 @@ class _SlowMHA(nn.Module):
         out = self.out_proj(out)
         if not bf:
             out = out.transpose(0, 1)
+        if need_weights:
+            weights = attn.mean(dim=1) if average_attn_weights else attn
+            return out, weights
         return out, None
 
 def _kb_disable_transformer_fastpath(mod):

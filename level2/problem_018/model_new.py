@@ -76,10 +76,17 @@ torch::Tensor kb_reduce(torch::Tensor x, std::vector<int64_t> dims, bool keepdim
     for (auto d : dims) ds.push_back(d < 0 ? d + nd : d);
     std::sort(ds.begin(), ds.end());
     TORCH_CHECK(!ds.empty(), "reduce needs dims");
+    TORCH_CHECK((long long)ds.size() <= 8, "kb_reduce: too many dims");
+    for (size_t i = 1; i < ds.size(); ++i) {
+        TORCH_CHECK(ds[i] == ds[i - 1] + 1, "kb_reduce: dims must form a contiguous block");
+    }
+    TORCH_CHECK(ds.front() >= 0 && ds.back() < nd, "kb_reduce: dim out of range");
+    TORCH_CHECK(op >= 0 && op <= 4, "kb_reduce: invalid op");
     long long pre = 1, n = 1, post = 1;
     for (int64_t i = 0; i < ds.front(); ++i) pre *= s[i];
     for (auto d : ds) n *= s[d];
     for (int64_t i = ds.back() + 1; i < nd; ++i) post *= s[i];
+    TORCH_CHECK(n > 0, "kb_reduce: cannot reduce an empty dimension");
     auto o = torch::empty({pre, post}, xc.options());
     kb_reduce_kernel<<<kb_blocks(pre * post), 256>>>(xc.data_ptr<float>(), o.data_ptr<float>(), pre, n, post, (int)op);
     kb_check_launch();

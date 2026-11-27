@@ -38,9 +38,17 @@ class _SlowMHA(nn.Module):
         self.in_proj_bias = mha.in_proj_bias
         self.out_proj = mha.out_proj
         self._qkv_same_embed_dim = getattr(mha, "_qkv_same_embed_dim", True)
+        self.bias_k = getattr(mha, "bias_k", None)
+        self.bias_v = getattr(mha, "bias_v", None)
 
     def forward(self, query, key=None, value=None, key_padding_mask=None, need_weights=False,
                 attn_mask=None, average_attn_weights=True, is_causal=False):
+        if key is not None and key is not query:
+            raise NotImplementedError("_SlowMHA: cross-attention is not supported")
+        if is_causal:
+            raise NotImplementedError("_SlowMHA: is_causal is not supported")
+        if self.bias_k is not None or self.bias_v is not None:
+            raise NotImplementedError("_SlowMHA: bias_k/bias_v are not supported")
         bf = self.batch_first
         if not bf:
             query = query.transpose(0, 1)
@@ -75,6 +83,9 @@ class _SlowMHA(nn.Module):
         out = self.out_proj(out)
         if not bf:
             out = out.transpose(0, 1)
+        if need_weights:
+            weights = attn.mean(dim=1) if average_attn_weights else attn
+            return out, weights
         return out, None
 '''
 
@@ -190,15 +201,32 @@ def rewrite_calls(src: str) -> tuple[str, set[str]]:
         arg = ast.get_source_segment(src, node.args[0])
         if arg is None:
             continue
+        if name == "gelu":
+            approx = next((kw.value for kw in node.keywords if kw.arg == "approximate"), None)
+            if approx is not None and not (isinstance(approx, ast.Constant) and approx.value in ("none", None)):
+                continue
         if name == "softmax":
+            if any(kw.arg == "dtype" for kw in node.keywords):
+                continue
             repl = f"_KB.kb_softmax({arg}, {_dim_of(node)})"
             used.add("kb_softmax")
         else:
+            if any(kw.arg == "dtype" for kw in node.keywords):
+                continue
             repl = f"_KB.kb_unary({arg}, {UNARY[name]}, 0.0, 0.0)"
             used.add("kb_unary")
         edits.append((node.lineno, node.col_offset, node.end_lineno, node.end_col_offset, repl))
     lines = src.splitlines(keepends=True)
-    for (sl, sc, el, ec, repl) in sorted(edits, reverse=True):
+    # keep outermost edits only (nested calls are replaced by their parent rewrite)
+    edits.sort(key=lambda e: (e[0], e[1], -(e[2]), -(e[3])))
+    kept, last = [], None
+    for e in edits:
+        start, end = (e[0], e[1]), (e[2], e[3])
+        if last is not None and start < last:
+            continue
+        kept.append(e)
+        last = end
+    for (sl, sc, el, ec, repl) in sorted(kept, reverse=True):
         start = sum(len(x) for x in lines[: sl - 1]) + sc
         end = sum(len(x) for x in lines[: el - 1]) + ec
         src = src[:start] + repl + src[end:]

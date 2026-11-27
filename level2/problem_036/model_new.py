@@ -60,21 +60,25 @@ static void kb_fill_strides(const torch::Tensor& t, const std::vector<int64_t>& 
 }
 
 torch::Tensor kb_binary(torch::Tensor x, torch::Tensor y, int64_t op) {
-    TORCH_CHECK(y.scalar_type() == torch::kFloat32, "kb_binary: float32 required");TORCH_CHECK(x.scalar_type() == torch::kFloat32, "kb_binary: float32 required");
+    TORCH_CHECK(x.scalar_type() == torch::kFloat32 && y.scalar_type() == torch::kFloat32,
+                "kb_binary: float32 required");
+    TORCH_CHECK(op >= 0 && op <= 5, "kb_binary: invalid op");
+    if (y.device() != x.device()) y = y.to(x.device());
     auto bt = torch::broadcast_tensors({x, y});
     auto osz = bt[0].sizes().vec();
-    auto a = bt[0].contiguous();
-    auto b = bt[1].contiguous();
-    if (b.device() != a.device()) b = b.to(a.device());
     TORCH_CHECK(osz.size() <= 8, "kb_binary: too many dims");
     KBShape s;
     s.ndim = (long long)osz.size();
     for (long long d = 0; d < s.ndim; ++d) s.shape[d] = osz[d];
-    kb_fill_strides(a, osz, s.as, s.ndim);
-    kb_fill_strides(b, osz, s.bs, s.ndim);
-    auto o = torch::empty(osz, a.options());
+    // stride-based broadcast: never materialize the expanded inputs
+    kb_fill_strides(x, osz, s.as, s.ndim);
+    kb_fill_strides(y, osz, s.bs, s.ndim);
+    for (long long d = 0; d < s.ndim; ++d) {
+        TORCH_CHECK(s.as[d] >= 0 && s.bs[d] >= 0, "kb_binary: negative strides are not supported");
+    }
+    auto o = torch::empty(osz, x.options());
     long long n = (long long)o.numel();
-    kb_binary_kernel<<<kb_blocks(n), 256>>>(a.data_ptr<float>(), b.data_ptr<float>(), o.data_ptr<float>(),
+    kb_binary_kernel<<<kb_blocks(n), 256>>>(x.data_ptr<float>(), y.data_ptr<float>(), o.data_ptr<float>(),
                                             n, s, (int)op);
     kb_check_launch();
     return o;
@@ -107,10 +111,17 @@ torch::Tensor kb_reduce(torch::Tensor x, std::vector<int64_t> dims, bool keepdim
     for (auto d : dims) ds.push_back(d < 0 ? d + nd : d);
     std::sort(ds.begin(), ds.end());
     TORCH_CHECK(!ds.empty(), "reduce needs dims");
+    TORCH_CHECK((long long)ds.size() <= 8, "kb_reduce: too many dims");
+    for (size_t i = 1; i < ds.size(); ++i) {
+        TORCH_CHECK(ds[i] == ds[i - 1] + 1, "kb_reduce: dims must form a contiguous block");
+    }
+    TORCH_CHECK(ds.front() >= 0 && ds.back() < nd, "kb_reduce: dim out of range");
+    TORCH_CHECK(op >= 0 && op <= 4, "kb_reduce: invalid op");
     long long pre = 1, n = 1, post = 1;
     for (int64_t i = 0; i < ds.front(); ++i) pre *= s[i];
     for (auto d : ds) n *= s[d];
     for (int64_t i = ds.back() + 1; i < nd; ++i) post *= s[i];
+    TORCH_CHECK(n > 0, "kb_reduce: cannot reduce an empty dimension");
     auto o = torch::empty({pre, post}, xc.options());
     kb_reduce_kernel<<<kb_blocks(pre * post), 256>>>(xc.data_ptr<float>(), o.data_ptr<float>(), pre, n, post, (int)op);
     kb_check_launch();

@@ -1,0 +1,2714 @@
+{
+ "schema": "kb_musa_kernel_coverage/1.0.0",
+ "tools": {
+  "runtime_kernel_coverage.py": "e5e00ca4ad988a1b3cc4cfba259668242761a4ce885ae83fc5a01f485a55c366"
+ },
+ "candidates": [
+  {
+   "path": "level2/problem_001/model_new.py",
+   "level": 2,
+   "arm": "primary",
+   "sha256": "31470b5697bde5b40065458f5ff3a2969b3117a2b380fd1d4e87b9e2e5674cc9",
+   "ok": true,
+   "counts": {
+    "kb_unary": 1,
+    "kb_batch_norm": 0,
+    "kb_softmax": 0,
+    "kb_binary": 1,
+    "kb_scale": 0,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 2,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level2/problem_002/model_new.py",
+   "level": 2,
+   "arm": "primary",
+   "sha256": "ba6844d7414d13f841e428c6d5d1aedc27b28b3ae301c0d2a3b56999df28bbb8",
+   "ok": true,
+   "counts": {
+    "kb_unary": 2,
+    "kb_batch_norm": 0,
+    "kb_softmax": 0,
+    "kb_binary": 1,
+    "kb_scale": 2,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 5,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level2/problem_003/model_new.py",
+   "level": 2,
+   "arm": "primary",
+   "sha256": "e987ecaa5ad705d460fe24c366fbfb5f489603099dbff66aa830b41cdf384c45",
+   "ok": true,
+   "counts": {
+    "kb_unary": 1,
+    "kb_batch_norm": 0,
+    "kb_softmax": 0,
+    "kb_binary": 1,
+    "kb_scale": 0,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 2,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level2/problem_004/model_new.py",
+   "level": 2,
+   "arm": "primary",
+   "sha256": "142e379c009aea8a1eece82661cbf5f1b9bd2f39c7a7d98dcd7330965d6190f6",
+   "ok": true,
+   "counts": {
+    "kb_unary": 2,
+    "kb_batch_norm": 0,
+    "kb_softmax": 0,
+    "kb_binary": 0,
+    "kb_scale": 0,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 2,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level2/problem_005/model_new.py",
+   "level": 2,
+   "arm": "primary",
+   "sha256": "f690ed93d41ffba83c55fc9528c8931bff1f26a729494918715aff16c25ecfc0",
+   "ok": true,
+   "counts": {
+    "kb_unary": 1,
+    "kb_batch_norm": 0,
+    "kb_softmax": 0,
+    "kb_binary": 1,
+    "kb_scale": 0,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 2,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level2/problem_006/model_new.py",
+   "level": 2,
+   "arm": "primary",
+   "sha256": "526d1ddd22d86435b6a119861be9f4affa570c5a3f34dd6b5536a764811c4994",
+   "ok": true,
+   "counts": {
+    "kb_unary": 0,
+    "kb_batch_norm": 0,
+    "kb_softmax": 1,
+    "kb_binary": 0,
+    "kb_scale": 0,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 1,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level2/problem_007/model_new.py",
+   "level": 2,
+   "arm": "primary",
+   "sha256": "27c5d8005a13d520378d654735734095dad1cfb7c8be1844e625004d2c10875d",
+   "ok": true,
+   "counts": {
+    "kb_unary": 4,
+    "kb_batch_norm": 0,
+    "kb_softmax": 0,
+    "kb_binary": 1,
+    "kb_scale": 0,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 5,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level2/problem_008/model_new.py",
+   "level": 2,
+   "arm": "primary",
+   "sha256": "516c09f225c29d8c81b0487d309fc2241604f7d370d07c7ca6d9cdaabdb5f2f9",
+   "ok": true,
+   "counts": {
+    "kb_unary": 0,
+    "kb_batch_norm": 0,
+    "kb_softmax": 0,
+    "kb_binary": 1,
+    "kb_scale": 1,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 2,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level2/problem_009/model_new.py",
+   "level": 2,
+   "arm": "primary",
+   "sha256": "12e80e7ae4330393fae010283e65db97a3fd19cdd60a7df0e05c475991d0d30f",
+   "ok": true,
+   "counts": {
+    "kb_unary": 1,
+    "kb_batch_norm": 0,
+    "kb_softmax": 0,
+    "kb_binary": 0,
+    "kb_scale": 2,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 3,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level2/problem_010/model_new.py",
+   "level": 2,
+   "arm": "primary",
+   "sha256": "a12a77006bf1eb4211cec5d47913bfa51970e52b2e9195704397bb601bc3c754",
+   "ok": true,
+   "counts": {
+    "kb_unary": 2,
+    "kb_batch_norm": 0,
+    "kb_softmax": 0,
+    "kb_binary": 0,
+    "kb_scale": 0,
+    "kb_reduce": 1,
+    "kb_logsumexp": 0
+   },
+   "total": 3,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level2/problem_011/model_new.py",
+   "level": 2,
+   "arm": "primary",
+   "sha256": "a31380cf4cdae984bb0cdc5ca0d48cafddf25647d15ebfde43f5d656a48eef1d",
+   "ok": true,
+   "counts": {
+    "kb_unary": 1,
+    "kb_batch_norm": 1,
+    "kb_softmax": 0,
+    "kb_binary": 0,
+    "kb_scale": 0,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 2,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level2/problem_012/model_new.py",
+   "level": 2,
+   "arm": "primary",
+   "sha256": "f3c8de167fdb9fd9cef02420ac7dbb574baae2f72b80dab43f50134dcfdb8f3b",
+   "ok": true,
+   "counts": {
+    "kb_unary": 1,
+    "kb_batch_norm": 0,
+    "kb_softmax": 0,
+    "kb_binary": 0,
+    "kb_scale": 1,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 2,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level2/problem_013/model_new.py",
+   "level": 2,
+   "arm": "primary",
+   "sha256": "28361e4571579cb5c171c594f6e8a183cbb2aced1348e24872f91d9bfa48dace",
+   "ok": true,
+   "counts": {
+    "kb_unary": 1,
+    "kb_batch_norm": 0,
+    "kb_softmax": 1,
+    "kb_binary": 1,
+    "kb_scale": 1,
+    "kb_reduce": 1,
+    "kb_logsumexp": 0
+   },
+   "total": 5,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level2/problem_014/model_new.py",
+   "level": 2,
+   "arm": "primary",
+   "sha256": "7d19749b2f1c2ab1de0db89f8bcf71e6887f3690df65c8efec3400de1e1cb1fb",
+   "ok": true,
+   "counts": {
+    "kb_unary": 0,
+    "kb_batch_norm": 0,
+    "kb_softmax": 0,
+    "kb_binary": 0,
+    "kb_scale": 2,
+    "kb_reduce": 1,
+    "kb_logsumexp": 0
+   },
+   "total": 3,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level2/problem_015/model_new.py",
+   "level": 2,
+   "arm": "primary",
+   "sha256": "cea27dea5d76f82668bc15feaa0c64a7ca49ee0d90fae224845bb27bece62544",
+   "ok": true,
+   "counts": {
+    "kb_unary": 0,
+    "kb_batch_norm": 1,
+    "kb_softmax": 0,
+    "kb_binary": 1,
+    "kb_scale": 0,
+    "kb_reduce": 1,
+    "kb_logsumexp": 0
+   },
+   "total": 3,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level2/problem_016/model_new.py",
+   "level": 2,
+   "arm": "primary",
+   "sha256": "4c660e135c08a99e515a9c3f3f62dff0b5eab1f8efff175de0c0ed43ef734291",
+   "ok": true,
+   "counts": {
+    "kb_unary": 2,
+    "kb_batch_norm": 0,
+    "kb_softmax": 0,
+    "kb_binary": 0,
+    "kb_scale": 2,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 4,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level2/problem_017/model_new.py",
+   "level": 2,
+   "arm": "primary",
+   "sha256": "2fd9194569eec4c322b3dc848f718501a528406b855c7ec15b626e6ffa5dea05",
+   "ok": true,
+   "counts": {
+    "kb_unary": 0,
+    "kb_batch_norm": 0,
+    "kb_softmax": 0,
+    "kb_binary": 0,
+    "kb_scale": 1,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 1,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level2/problem_018/model_new.py",
+   "level": 2,
+   "arm": "primary",
+   "sha256": "d906c150c29026ebdee8ec557293508bbaacc9d57dd4e0cfdce6c4927f891db0",
+   "ok": true,
+   "counts": {
+    "kb_unary": 0,
+    "kb_batch_norm": 0,
+    "kb_softmax": 0,
+    "kb_binary": 0,
+    "kb_scale": 0,
+    "kb_reduce": 3,
+    "kb_logsumexp": 2
+   },
+   "total": 5,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level2/problem_019/model_new.py",
+   "level": 2,
+   "arm": "primary",
+   "sha256": "8bbdaa81b2566f5140664321825d65c58e125b4ccdad4b065e510b3cedf83d81",
+   "ok": true,
+   "counts": {
+    "kb_unary": 1,
+    "kb_batch_norm": 0,
+    "kb_softmax": 0,
+    "kb_binary": 0,
+    "kb_scale": 0,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 1,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level2/problem_020/model_new.py",
+   "level": 2,
+   "arm": "primary",
+   "sha256": "f476312ea50e3dd4a4883c78824e1a44af2a41c5fcb9eb7702178969a6309163",
+   "ok": true,
+   "counts": {
+    "kb_unary": 0,
+    "kb_batch_norm": 0,
+    "kb_softmax": 0,
+    "kb_binary": 4,
+    "kb_scale": 0,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 4,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level2/problem_021/model_new.py",
+   "level": 2,
+   "arm": "primary",
+   "sha256": "aa64a689c6ca755edd2264d2cc641be29fb0061dcdfec2e4db9584878758624d",
+   "ok": true,
+   "counts": {
+    "kb_unary": 1,
+    "kb_batch_norm": 0,
+    "kb_softmax": 0,
+    "kb_binary": 2,
+    "kb_scale": 0,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 3,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level2/problem_022/model_new.py",
+   "level": 2,
+   "arm": "primary",
+   "sha256": "833f8409208122b9ff0436f79afb5c926f068d3982da40a3a65d70a5a0b55a68",
+   "ok": true,
+   "counts": {
+    "kb_unary": 2,
+    "kb_batch_norm": 0,
+    "kb_softmax": 0,
+    "kb_binary": 2,
+    "kb_scale": 1,
+    "kb_reduce": 0,
+    "kb_logsumexp": 1
+   },
+   "total": 6,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level2/problem_023/model_new.py",
+   "level": 2,
+   "arm": "primary",
+   "sha256": "7c9feaf00737cabcf901988bc5e671e850d6609736ad85ba6ae179820be2d8ba",
+   "ok": true,
+   "counts": {
+    "kb_unary": 0,
+    "kb_batch_norm": 0,
+    "kb_softmax": 0,
+    "kb_binary": 0,
+    "kb_scale": 0,
+    "kb_reduce": 1,
+    "kb_logsumexp": 0
+   },
+   "total": 1,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level2/problem_024/model_new.py",
+   "level": 2,
+   "arm": "primary",
+   "sha256": "75ab06e3d4db10221410cc3921780e9af845cab1097aa92e71982794659cbddf",
+   "ok": true,
+   "counts": {
+    "kb_unary": 0,
+    "kb_batch_norm": 0,
+    "kb_softmax": 1,
+    "kb_binary": 0,
+    "kb_scale": 0,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 1,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level2/problem_025/model_new.py",
+   "level": 2,
+   "arm": "primary",
+   "sha256": "22e16b917c180a236bc4be8b8b951a722ae0ea5b840c0f8ee99d980fbb7a20fd",
+   "ok": true,
+   "counts": {
+    "kb_unary": 2,
+    "kb_batch_norm": 0,
+    "kb_softmax": 0,
+    "kb_binary": 0,
+    "kb_scale": 0,
+    "kb_reduce": 1,
+    "kb_logsumexp": 0
+   },
+   "total": 3,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level2/problem_026/model_new.py",
+   "level": 2,
+   "arm": "primary",
+   "sha256": "11da363e46e13cd2dfa64505c3f3a96a8d85d59ed49e8a37ed535030e671cade",
+   "ok": true,
+   "counts": {
+    "kb_unary": 1,
+    "kb_batch_norm": 0,
+    "kb_softmax": 0,
+    "kb_binary": 2,
+    "kb_scale": 0,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 3,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level2/problem_027/model_new.py",
+   "level": 2,
+   "arm": "primary",
+   "sha256": "c90547e8a303fa6c7b6f320a7f94fd265632e22ed459e173678959d020eef00f",
+   "ok": true,
+   "counts": {
+    "kb_unary": 1,
+    "kb_batch_norm": 0,
+    "kb_softmax": 0,
+    "kb_binary": 0,
+    "kb_scale": 0,
+    "kb_reduce": 1,
+    "kb_logsumexp": 0
+   },
+   "total": 2,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level2/problem_028/model_new.py",
+   "level": 2,
+   "arm": "primary",
+   "sha256": "b6c47829aa331c440b6f9ceac7d4050b02ff63e71ea6df1cdf5590f34718b07a",
+   "ok": true,
+   "counts": {
+    "kb_unary": 0,
+    "kb_batch_norm": 0,
+    "kb_softmax": 0,
+    "kb_binary": 2,
+    "kb_scale": 0,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 2,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level2/problem_029/model_new.py",
+   "level": 2,
+   "arm": "primary",
+   "sha256": "0088217f06618275c21973a289f1c5039d983bbc78672e35ef8895e52d8fc195",
+   "ok": true,
+   "counts": {
+    "kb_unary": 2,
+    "kb_batch_norm": 0,
+    "kb_softmax": 0,
+    "kb_binary": 0,
+    "kb_scale": 0,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 2,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level2/problem_030/model_new.py",
+   "level": 2,
+   "arm": "primary",
+   "sha256": "b2e7a4afb229df52c8769659f49ed529fbf1071fa696b854dcaf063a12f988fc",
+   "ok": true,
+   "counts": {
+    "kb_unary": 1,
+    "kb_batch_norm": 0,
+    "kb_softmax": 0,
+    "kb_binary": 0,
+    "kb_scale": 0,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 1,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level2/problem_031/model_new.py",
+   "level": 2,
+   "arm": "primary",
+   "sha256": "5ad38d230db3aaeb8b5935dd5b4f50be560e8d4aa813b5abadd2650ea2c5f802",
+   "ok": true,
+   "counts": {
+    "kb_unary": 0,
+    "kb_batch_norm": 0,
+    "kb_softmax": 0,
+    "kb_binary": 2,
+    "kb_scale": 1,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 3,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level2/problem_032/model_new.py",
+   "level": 2,
+   "arm": "primary",
+   "sha256": "81c72c0b8d764deac9368f9f21984432359dda2c35da419e94833caa1d3e7af7",
+   "ok": true,
+   "counts": {
+    "kb_unary": 0,
+    "kb_batch_norm": 0,
+    "kb_softmax": 0,
+    "kb_binary": 0,
+    "kb_scale": 1,
+    "kb_reduce": 1,
+    "kb_logsumexp": 0
+   },
+   "total": 2,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level2/problem_033/model_new.py",
+   "level": 2,
+   "arm": "primary",
+   "sha256": "04e595ecdcefede9292139cfcc42a20b2e6f76c3046539cd397de0d5c67b3d41",
+   "ok": true,
+   "counts": {
+    "kb_unary": 0,
+    "kb_batch_norm": 1,
+    "kb_softmax": 0,
+    "kb_binary": 1,
+    "kb_scale": 0,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 2,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level2/problem_034/model_new.py",
+   "level": 2,
+   "arm": "primary",
+   "sha256": "c6d2ac2a98273489d2c7b2b7038793ce55abf2fe47b2070eefcdbfc23eb73f12",
+   "ok": true,
+   "counts": {
+    "kb_unary": 1,
+    "kb_batch_norm": 0,
+    "kb_softmax": 0,
+    "kb_binary": 0,
+    "kb_scale": 1,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 2,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level2/problem_035/model_new.py",
+   "level": 2,
+   "arm": "primary",
+   "sha256": "f8babefc5c70cb0885d4f616026def875d5c69e3ad651b19650cae10ed11102c",
+   "ok": true,
+   "counts": {
+    "kb_unary": 2,
+    "kb_batch_norm": 0,
+    "kb_softmax": 0,
+    "kb_binary": 0,
+    "kb_scale": 1,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 3,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level2/problem_036/model_new.py",
+   "level": 2,
+   "arm": "primary",
+   "sha256": "fb26849786d3a465aef7fb854457963256fd6d6bf3ca4be60c28e48a27c27e2a",
+   "ok": true,
+   "counts": {
+    "kb_unary": 1,
+    "kb_batch_norm": 0,
+    "kb_softmax": 0,
+    "kb_binary": 1,
+    "kb_scale": 0,
+    "kb_reduce": 2,
+    "kb_logsumexp": 0
+   },
+   "total": 4,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level2/problem_037/model_new.py",
+   "level": 2,
+   "arm": "primary",
+   "sha256": "c2dbcf68513505c3feaf406cee523b9f18ac825601624870d83a53e061068c98",
+   "ok": true,
+   "counts": {
+    "kb_unary": 1,
+    "kb_batch_norm": 0,
+    "kb_softmax": 0,
+    "kb_binary": 2,
+    "kb_scale": 0,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 3,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level2/problem_038/model_new.py",
+   "level": 2,
+   "arm": "primary",
+   "sha256": "68e29cef16a56448324f077560939197934d03c6715395fe12d6edc32730cfb7",
+   "ok": true,
+   "counts": {
+    "kb_unary": 1,
+    "kb_batch_norm": 0,
+    "kb_softmax": 1,
+    "kb_binary": 1,
+    "kb_scale": 0,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 3,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level2/problem_039/model_new.py",
+   "level": 2,
+   "arm": "primary",
+   "sha256": "32823570f05cba1f61fa8c9495e655522ab935f0cc35ca4d61fe1ecfb44b29db",
+   "ok": true,
+   "counts": {
+    "kb_unary": 0,
+    "kb_batch_norm": 1,
+    "kb_softmax": 0,
+    "kb_binary": 1,
+    "kb_scale": 0,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 2,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level2/problem_040/model_new.py",
+   "level": 2,
+   "arm": "primary",
+   "sha256": "0f179fca4b4cd6f0363952a7f0eeb3d784f969ea0fa92d9cd682c7f25167386a",
+   "ok": true,
+   "counts": {
+    "kb_unary": 0,
+    "kb_batch_norm": 0,
+    "kb_softmax": 0,
+    "kb_binary": 1,
+    "kb_scale": 1,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 2,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level2/problem_041/model_new.py",
+   "level": 2,
+   "arm": "primary",
+   "sha256": "f412674bfc5d13a58a0ed73a90df2cca9b8ef205ac0e4737825562d89454863c",
+   "ok": true,
+   "counts": {
+    "kb_unary": 2,
+    "kb_batch_norm": 1,
+    "kb_softmax": 0,
+    "kb_binary": 0,
+    "kb_scale": 0,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 3,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level2/problem_042/model_new.py",
+   "level": 2,
+   "arm": "primary",
+   "sha256": "705fa7a347ff5d9fd75df715661f18176a136ca3694298323da3686fa9b4acd3",
+   "ok": true,
+   "counts": {
+    "kb_unary": 0,
+    "kb_batch_norm": 0,
+    "kb_softmax": 0,
+    "kb_binary": 1,
+    "kb_scale": 1,
+    "kb_reduce": 2,
+    "kb_logsumexp": 1
+   },
+   "total": 5,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level2/problem_043/model_new.py",
+   "level": 2,
+   "arm": "primary",
+   "sha256": "ccdf46b81063f242a92d9c99aa0359d8538c00a5877907452d050fd2a682a11e",
+   "ok": true,
+   "counts": {
+    "kb_unary": 1,
+    "kb_batch_norm": 0,
+    "kb_softmax": 0,
+    "kb_binary": 0,
+    "kb_scale": 0,
+    "kb_reduce": 0,
+    "kb_logsumexp": 1
+   },
+   "total": 2,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level2/problem_044/model_new.py",
+   "level": 2,
+   "arm": "primary",
+   "sha256": "5e542449331a1c87653460b7fab569607a61356a383043af8c34dec79e9113b2",
+   "ok": true,
+   "counts": {
+    "kb_unary": 0,
+    "kb_batch_norm": 0,
+    "kb_softmax": 0,
+    "kb_binary": 0,
+    "kb_scale": 1,
+    "kb_reduce": 2,
+    "kb_logsumexp": 0
+   },
+   "total": 3,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level2/problem_045/model_new.py",
+   "level": 2,
+   "arm": "primary",
+   "sha256": "2bd91357ee7c0cf9630df28752067cbd56c1e2ca2536024a607e7e079affacc5",
+   "ok": true,
+   "counts": {
+    "kb_unary": 1,
+    "kb_batch_norm": 0,
+    "kb_softmax": 0,
+    "kb_binary": 0,
+    "kb_scale": 0,
+    "kb_reduce": 0,
+    "kb_logsumexp": 1
+   },
+   "total": 2,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level2/problem_046/model_new.py",
+   "level": 2,
+   "arm": "primary",
+   "sha256": "fb7bb7127988bbd353c06d3702697724d0fd1fdcab3a67eb874309f7275ec72f",
+   "ok": true,
+   "counts": {
+    "kb_unary": 1,
+    "kb_batch_norm": 0,
+    "kb_softmax": 0,
+    "kb_binary": 0,
+    "kb_scale": 2,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 3,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level2/problem_047/model_new.py",
+   "level": 2,
+   "arm": "primary",
+   "sha256": "2aca16ffc4940c02d3367c548ed897afdd3e0a6434f5ed4443d7490ad0b750d8",
+   "ok": true,
+   "counts": {
+    "kb_unary": 2,
+    "kb_batch_norm": 0,
+    "kb_softmax": 0,
+    "kb_binary": 0,
+    "kb_scale": 0,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 2,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level2/problem_048/model_new.py",
+   "level": 2,
+   "arm": "primary",
+   "sha256": "06981462feb0d42f54c15da66dc88cc8d05cc3d5c73d3faa8c42547e9650c82e",
+   "ok": true,
+   "counts": {
+    "kb_unary": 2,
+    "kb_batch_norm": 0,
+    "kb_softmax": 0,
+    "kb_binary": 2,
+    "kb_scale": 0,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 4,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level2/problem_049/model_new.py",
+   "level": 2,
+   "arm": "primary",
+   "sha256": "c3fbac1b23e622efc22e579efed0122754c765fcdcf2a973e445fb69de234943",
+   "ok": true,
+   "counts": {
+    "kb_unary": 1,
+    "kb_batch_norm": 0,
+    "kb_softmax": 0,
+    "kb_binary": 0,
+    "kb_scale": 0,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 1,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level2/problem_050/model_new.py",
+   "level": 2,
+   "arm": "primary",
+   "sha256": "f240e1a925999d8662026a76abbc65f1037f82ddb0b182ea20339a5993331b31",
+   "ok": true,
+   "counts": {
+    "kb_unary": 0,
+    "kb_batch_norm": 0,
+    "kb_softmax": 0,
+    "kb_binary": 3,
+    "kb_scale": 0,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 3,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level2/problem_051/model_new.py",
+   "level": 2,
+   "arm": "primary",
+   "sha256": "f3f104a7477c5029366626e4a131a31b567dd0f713cd152167ab01d0b259bb01",
+   "ok": true,
+   "counts": {
+    "kb_unary": 1,
+    "kb_batch_norm": 0,
+    "kb_softmax": 0,
+    "kb_binary": 2,
+    "kb_scale": 0,
+    "kb_reduce": 1,
+    "kb_logsumexp": 1
+   },
+   "total": 5,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level2/problem_052/model_new.py",
+   "level": 2,
+   "arm": "primary",
+   "sha256": "6effa96ffaf29f11ddee6448629b6618442e18e0fd78cc48f4bf962d5c108349",
+   "ok": true,
+   "counts": {
+    "kb_unary": 2,
+    "kb_batch_norm": 1,
+    "kb_softmax": 0,
+    "kb_binary": 1,
+    "kb_scale": 0,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 4,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level2/problem_053/model_new.py",
+   "level": 2,
+   "arm": "primary",
+   "sha256": "0737cc05fe4ab191bbb9c91a345428a6d399343091a0c4ae718093c5735f620d",
+   "ok": true,
+   "counts": {
+    "kb_unary": 2,
+    "kb_batch_norm": 0,
+    "kb_softmax": 0,
+    "kb_binary": 0,
+    "kb_scale": 1,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 3,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level2/problem_054/model_new.py",
+   "level": 2,
+   "arm": "primary",
+   "sha256": "c537ff7bca7e3a87654f99a1ec6145695829810d853b6973830cd290d850d992",
+   "ok": true,
+   "counts": {
+    "kb_unary": 2,
+    "kb_batch_norm": 0,
+    "kb_softmax": 0,
+    "kb_binary": 1,
+    "kb_scale": 0,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 3,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level2/problem_055/model_new.py",
+   "level": 2,
+   "arm": "primary",
+   "sha256": "b7f6919611aa6225d5601283d852e0dd2b5c625cd148b2fd2c9c0bbf1a7338d1",
+   "ok": true,
+   "counts": {
+    "kb_unary": 0,
+    "kb_batch_norm": 0,
+    "kb_softmax": 0,
+    "kb_binary": 0,
+    "kb_scale": 1,
+    "kb_reduce": 1,
+    "kb_logsumexp": 0
+   },
+   "total": 2,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level2/problem_056/model_new.py",
+   "level": 2,
+   "arm": "primary",
+   "sha256": "3f142282386522a5fb9d66414b2d2cf87381c46053e448db98fb6ab50ae5f5de",
+   "ok": true,
+   "counts": {
+    "kb_unary": 1,
+    "kb_batch_norm": 0,
+    "kb_softmax": 0,
+    "kb_binary": 0,
+    "kb_scale": 0,
+    "kb_reduce": 1,
+    "kb_logsumexp": 0
+   },
+   "total": 2,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level2/problem_057/model_new.py",
+   "level": 2,
+   "arm": "primary",
+   "sha256": "d95394e8ff568f5919b8c78d8b85797a21377fb01ef79a908f5c065db371909f",
+   "ok": true,
+   "counts": {
+    "kb_unary": 2,
+    "kb_batch_norm": 0,
+    "kb_softmax": 0,
+    "kb_binary": 1,
+    "kb_scale": 2,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 5,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level2/problem_058/model_new.py",
+   "level": 2,
+   "arm": "primary",
+   "sha256": "59b594bc57a7936647e45177cf23ecf2ecf3e9254227ddea9c8d43a7bffe725f",
+   "ok": true,
+   "counts": {
+    "kb_unary": 2,
+    "kb_batch_norm": 0,
+    "kb_softmax": 0,
+    "kb_binary": 2,
+    "kb_scale": 2,
+    "kb_reduce": 0,
+    "kb_logsumexp": 1
+   },
+   "total": 7,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level2/problem_059/model_new.py",
+   "level": 2,
+   "arm": "primary",
+   "sha256": "eddd9d0fea86dbda1e29a397fee08e7ca992c6a33e889ca0ab0b6ab80d02b768",
+   "ok": true,
+   "counts": {
+    "kb_unary": 1,
+    "kb_batch_norm": 0,
+    "kb_softmax": 0,
+    "kb_binary": 1,
+    "kb_scale": 1,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 3,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level2/problem_060/model_new.py",
+   "level": 2,
+   "arm": "primary",
+   "sha256": "6e84a5bb690bd7caa45523e8b878976bdef3bc7acb1c4f268adfb0c1bd3c3e15",
+   "ok": true,
+   "counts": {
+    "kb_unary": 2,
+    "kb_batch_norm": 0,
+    "kb_softmax": 0,
+    "kb_binary": 1,
+    "kb_scale": 0,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 3,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level2/problem_061/model_new.py",
+   "level": 2,
+   "arm": "primary",
+   "sha256": "e93943f794290f09939980e3540a7dbbf73fc21a986437087fefcbb5123d0507",
+   "ok": true,
+   "counts": {
+    "kb_unary": 1,
+    "kb_batch_norm": 0,
+    "kb_softmax": 0,
+    "kb_binary": 0,
+    "kb_scale": 0,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 1,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level2/problem_062/model_new.py",
+   "level": 2,
+   "arm": "primary",
+   "sha256": "6e6bf3b08d81c7f15c989e2fc245f091f1be51ce93e97292c0f24ce80a333589",
+   "ok": true,
+   "counts": {
+    "kb_unary": 1,
+    "kb_batch_norm": 0,
+    "kb_softmax": 0,
+    "kb_binary": 1,
+    "kb_scale": 0,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 2,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level2/problem_063/model_new.py",
+   "level": 2,
+   "arm": "primary",
+   "sha256": "ffe1383f3a8f931f5f18efbfb6cd1e87262e1887951c79b71e5e5c6a53d5c272",
+   "ok": true,
+   "counts": {
+    "kb_unary": 1,
+    "kb_batch_norm": 0,
+    "kb_softmax": 0,
+    "kb_binary": 0,
+    "kb_scale": 1,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 2,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level2/problem_064/model_new.py",
+   "level": 2,
+   "arm": "primary",
+   "sha256": "60aa67ca02d000053f1883f4936c6fe8522baafae880942d0c4062de32c53db2",
+   "ok": true,
+   "counts": {
+    "kb_unary": 4,
+    "kb_batch_norm": 0,
+    "kb_softmax": 0,
+    "kb_binary": 0,
+    "kb_scale": 0,
+    "kb_reduce": 0,
+    "kb_logsumexp": 1
+   },
+   "total": 5,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level2/problem_065/model_new.py",
+   "level": 2,
+   "arm": "primary",
+   "sha256": "bee01b4b05c62ff68dbbfee1d8276a30079de77f10ae8705a2b233a81677b32c",
+   "ok": true,
+   "counts": {
+    "kb_unary": 1,
+    "kb_batch_norm": 0,
+    "kb_softmax": 0,
+    "kb_binary": 0,
+    "kb_scale": 0,
+    "kb_reduce": 1,
+    "kb_logsumexp": 0
+   },
+   "total": 2,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level2/problem_066/model_new.py",
+   "level": 2,
+   "arm": "primary",
+   "sha256": "51abcb5dc539550c2af251dbc5ecffdf19536758acbd081daf55efcbd65bb415",
+   "ok": true,
+   "counts": {
+    "kb_unary": 0,
+    "kb_batch_norm": 0,
+    "kb_softmax": 1,
+    "kb_binary": 0,
+    "kb_scale": 0,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 1,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level2/problem_067/model_new.py",
+   "level": 2,
+   "arm": "primary",
+   "sha256": "64d9acf9b652c8e14a63ff9dcfb493659b321dc50218f62797c3c624fffc6ba5",
+   "ok": true,
+   "counts": {
+    "kb_unary": 1,
+    "kb_batch_norm": 0,
+    "kb_softmax": 0,
+    "kb_binary": 0,
+    "kb_scale": 0,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 1,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level2/problem_068/model_new.py",
+   "level": 2,
+   "arm": "primary",
+   "sha256": "6b7e98ec3ec928285f9b76e314a483b445ffd482eb7a0a897eba7d7db7ff35dd",
+   "ok": true,
+   "counts": {
+    "kb_unary": 0,
+    "kb_batch_norm": 0,
+    "kb_softmax": 0,
+    "kb_binary": 2,
+    "kb_scale": 0,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 2,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level2/problem_069/model_new.py",
+   "level": 2,
+   "arm": "primary",
+   "sha256": "e2178ade91d2e9b43537bf531689e7ddda85831733ded4a2e3a9c94ff8e996c1",
+   "ok": true,
+   "counts": {
+    "kb_unary": 2,
+    "kb_batch_norm": 0,
+    "kb_softmax": 0,
+    "kb_binary": 0,
+    "kb_scale": 0,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 2,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level2/problem_070/model_new.py",
+   "level": 2,
+   "arm": "primary",
+   "sha256": "852504511f2628480a9ee8e77663fb8fd8ff6eface93ac0e27e30abdc8d74cbe",
+   "ok": true,
+   "counts": {
+    "kb_unary": 1,
+    "kb_batch_norm": 0,
+    "kb_softmax": 0,
+    "kb_binary": 1,
+    "kb_scale": 1,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 3,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level2/problem_071/model_new.py",
+   "level": 2,
+   "arm": "primary",
+   "sha256": "325bf992c48c2a56bce0adebccfe697e6fd33221cdfa093333bb7c0b64c1da0e",
+   "ok": true,
+   "counts": {
+    "kb_unary": 1,
+    "kb_batch_norm": 0,
+    "kb_softmax": 0,
+    "kb_binary": 0,
+    "kb_scale": 1,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 2,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level2/problem_072/model_new.py",
+   "level": 2,
+   "arm": "primary",
+   "sha256": "be54ac93ab802b6b6294446ffa88af7d8c4300be53ddd6f99a496b51ff8fcc60",
+   "ok": true,
+   "counts": {
+    "kb_unary": 0,
+    "kb_batch_norm": 1,
+    "kb_softmax": 0,
+    "kb_binary": 0,
+    "kb_scale": 0,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 1,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level2/problem_073/model_new.py",
+   "level": 2,
+   "arm": "primary",
+   "sha256": "73bb1f99a37c569390367c65f1d776f7b1ced6a26688ce757f25126b2904d81d",
+   "ok": true,
+   "counts": {
+    "kb_unary": 0,
+    "kb_batch_norm": 1,
+    "kb_softmax": 0,
+    "kb_binary": 0,
+    "kb_scale": 1,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 2,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level2/problem_074/model_new.py",
+   "level": 2,
+   "arm": "primary",
+   "sha256": "e69b581d45972fa7c4c0f5c09cb51647242d3fb34bec614918f08ae707846677",
+   "ok": true,
+   "counts": {
+    "kb_unary": 2,
+    "kb_batch_norm": 0,
+    "kb_softmax": 0,
+    "kb_binary": 1,
+    "kb_scale": 0,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 3,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level2/problem_075/model_new.py",
+   "level": 2,
+   "arm": "primary",
+   "sha256": "8c6cc1730ddd792513a618e084a2da5253d957cccf93e57bf6ba08a2db8ba680",
+   "ok": true,
+   "counts": {
+    "kb_unary": 0,
+    "kb_batch_norm": 0,
+    "kb_softmax": 0,
+    "kb_binary": 1,
+    "kb_scale": 0,
+    "kb_reduce": 1,
+    "kb_logsumexp": 0
+   },
+   "total": 2,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level2/problem_076/model_new.py",
+   "level": 2,
+   "arm": "primary",
+   "sha256": "e103bffa25dc74b641620ed7ad181d099e8d88aa86ced5180e060c0eeb92c57a",
+   "ok": true,
+   "counts": {
+    "kb_unary": 1,
+    "kb_batch_norm": 0,
+    "kb_softmax": 0,
+    "kb_binary": 1,
+    "kb_scale": 0,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 2,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level2/problem_077/model_new.py",
+   "level": 2,
+   "arm": "primary",
+   "sha256": "0398f365e01ba5bbecd7eee3811c85859ace73cbb318437c65f3ab88955be754",
+   "ok": true,
+   "counts": {
+    "kb_unary": 0,
+    "kb_batch_norm": 1,
+    "kb_softmax": 0,
+    "kb_binary": 0,
+    "kb_scale": 1,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 2,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level2/problem_078/model_new.py",
+   "level": 2,
+   "arm": "primary",
+   "sha256": "db61d1709fd966a6bdf98d33879eb50dfa5c326c7cef0cf22c3e6abae68af064",
+   "ok": true,
+   "counts": {
+    "kb_unary": 0,
+    "kb_batch_norm": 0,
+    "kb_softmax": 0,
+    "kb_binary": 0,
+    "kb_scale": 0,
+    "kb_reduce": 1,
+    "kb_logsumexp": 0
+   },
+   "total": 1,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level2/problem_079/model_new.py",
+   "level": 2,
+   "arm": "primary",
+   "sha256": "d872fd69ab303d462a7649ab09604d82a91a1c9e63553c2eb409754958e057e1",
+   "ok": true,
+   "counts": {
+    "kb_unary": 1,
+    "kb_batch_norm": 0,
+    "kb_softmax": 0,
+    "kb_binary": 2,
+    "kb_scale": 0,
+    "kb_reduce": 1,
+    "kb_logsumexp": 0
+   },
+   "total": 4,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level2/problem_080/model_new.py",
+   "level": 2,
+   "arm": "primary",
+   "sha256": "62e9c94a7c64e1e6c5f908661b1519b5cb9290ef071125a98430b368b4fce5b5",
+   "ok": true,
+   "counts": {
+    "kb_unary": 1,
+    "kb_batch_norm": 0,
+    "kb_softmax": 0,
+    "kb_binary": 1,
+    "kb_scale": 0,
+    "kb_reduce": 1,
+    "kb_logsumexp": 0
+   },
+   "total": 3,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level2/problem_081/model_new.py",
+   "level": 2,
+   "arm": "primary",
+   "sha256": "da6ae69a662956b4a7b27d0f9a8ee6f3add6f7fddd8191e49147a1a417e05e1d",
+   "ok": true,
+   "counts": {
+    "kb_unary": 4,
+    "kb_batch_norm": 0,
+    "kb_softmax": 0,
+    "kb_binary": 1,
+    "kb_scale": 1,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 6,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level2/problem_082/model_new.py",
+   "level": 2,
+   "arm": "primary",
+   "sha256": "b3d8cc4dbb1e7832716960c5a04c470a510f7e4b8d2bfa87a793e3f67669db4d",
+   "ok": true,
+   "counts": {
+    "kb_unary": 1,
+    "kb_batch_norm": 0,
+    "kb_softmax": 0,
+    "kb_binary": 1,
+    "kb_scale": 1,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 3,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level2/problem_083/model_new.py",
+   "level": 2,
+   "arm": "primary",
+   "sha256": "20a4309a94e64adb6ed146020a9b037fb253eeab2d4d63241af360c644221cc3",
+   "ok": true,
+   "counts": {
+    "kb_unary": 1,
+    "kb_batch_norm": 0,
+    "kb_softmax": 0,
+    "kb_binary": 1,
+    "kb_scale": 0,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 2,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level2/problem_084/model_new.py",
+   "level": 2,
+   "arm": "primary",
+   "sha256": "5f7a20cba2f8f9571e1b2b6052362a6b19259946e9842fcb237a552e9adb8c70",
+   "ok": true,
+   "counts": {
+    "kb_unary": 0,
+    "kb_batch_norm": 1,
+    "kb_softmax": 0,
+    "kb_binary": 1,
+    "kb_scale": 0,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 2,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level2/problem_085/model_new.py",
+   "level": 2,
+   "arm": "primary",
+   "sha256": "c2e00123dc41cd313e939d703c06f739b9a929fc3469aff256bb262c38451d15",
+   "ok": true,
+   "counts": {
+    "kb_unary": 1,
+    "kb_batch_norm": 0,
+    "kb_softmax": 0,
+    "kb_binary": 1,
+    "kb_scale": 0,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 2,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level2/problem_086/model_new.py",
+   "level": 2,
+   "arm": "primary",
+   "sha256": "d8f4198e4286ed57d9f80b02a952124fa283ac8c838882c0dfc0f4230e190864",
+   "ok": true,
+   "counts": {
+    "kb_unary": 1,
+    "kb_batch_norm": 0,
+    "kb_softmax": 0,
+    "kb_binary": 0,
+    "kb_scale": 1,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 2,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level2/problem_087/model_new.py",
+   "level": 2,
+   "arm": "primary",
+   "sha256": "ec751190d5bdc23214dfdfac7345456f6dad01505671dbd9c1f6e312a7ddb04c",
+   "ok": true,
+   "counts": {
+    "kb_unary": 1,
+    "kb_batch_norm": 0,
+    "kb_softmax": 0,
+    "kb_binary": 0,
+    "kb_scale": 2,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 3,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level2/problem_088/model_new.py",
+   "level": 2,
+   "arm": "primary",
+   "sha256": "c8d18c087aff5e6d6872634e61cd8164f54ec1807e5445a186d84b991fe2ded3",
+   "ok": true,
+   "counts": {
+    "kb_unary": 2,
+    "kb_batch_norm": 0,
+    "kb_softmax": 0,
+    "kb_binary": 3,
+    "kb_scale": 0,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 5,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level2/problem_089/model_new.py",
+   "level": 2,
+   "arm": "primary",
+   "sha256": "7e4f358436fdb87357ea5ebb5ca279d8295868141923b148610b769c66bc9fc2",
+   "ok": true,
+   "counts": {
+    "kb_unary": 1,
+    "kb_batch_norm": 0,
+    "kb_softmax": 1,
+    "kb_binary": 2,
+    "kb_scale": 0,
+    "kb_reduce": 1,
+    "kb_logsumexp": 0
+   },
+   "total": 5,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level2/problem_090/model_new.py",
+   "level": 2,
+   "arm": "primary",
+   "sha256": "0afba580d2bdef8509ef7cbf7197da0d0e59cabf9c88681229088f44e372931c",
+   "ok": true,
+   "counts": {
+    "kb_unary": 3,
+    "kb_batch_norm": 0,
+    "kb_softmax": 0,
+    "kb_binary": 1,
+    "kb_scale": 0,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 4,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level2/problem_091/model_new.py",
+   "level": 2,
+   "arm": "primary",
+   "sha256": "da95da005a1ab61a4302678c4f71a00c1536e3ada1a7461e2b9e711762b1f799",
+   "ok": true,
+   "counts": {
+    "kb_unary": 1,
+    "kb_batch_norm": 0,
+    "kb_softmax": 1,
+    "kb_binary": 1,
+    "kb_scale": 1,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 4,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level2/problem_092/model_new.py",
+   "level": 2,
+   "arm": "primary",
+   "sha256": "38a9c3b7513083dc2db0c9d57cf5dc513810e496e1e21a1dafce215ce91a3a33",
+   "ok": true,
+   "counts": {
+    "kb_unary": 2,
+    "kb_batch_norm": 0,
+    "kb_softmax": 0,
+    "kb_binary": 1,
+    "kb_scale": 0,
+    "kb_reduce": 0,
+    "kb_logsumexp": 1
+   },
+   "total": 4,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level2/problem_093/model_new.py",
+   "level": 2,
+   "arm": "primary",
+   "sha256": "8b3d7e80195a49526523a1a6b53e95d00091dc51e9f387e2bcbb6c201f1ec82e",
+   "ok": true,
+   "counts": {
+    "kb_unary": 1,
+    "kb_batch_norm": 0,
+    "kb_softmax": 0,
+    "kb_binary": 1,
+    "kb_scale": 2,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 4,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level2/problem_094/model_new.py",
+   "level": 2,
+   "arm": "primary",
+   "sha256": "d423a55e0219ed5abea977960c4209609aa0f72292f52226de242532fcd71a3e",
+   "ok": true,
+   "counts": {
+    "kb_unary": 2,
+    "kb_batch_norm": 0,
+    "kb_softmax": 0,
+    "kb_binary": 1,
+    "kb_scale": 0,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 3,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level2/problem_095/model_new.py",
+   "level": 2,
+   "arm": "primary",
+   "sha256": "b0ec28d0ed7b16c726acf4b6a793c18df948ae79144e8f03fd0d78a2dcef48db",
+   "ok": true,
+   "counts": {
+    "kb_unary": 4,
+    "kb_batch_norm": 0,
+    "kb_softmax": 0,
+    "kb_binary": 2,
+    "kb_scale": 0,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 6,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level2/problem_096/model_new.py",
+   "level": 2,
+   "arm": "primary",
+   "sha256": "2f1f6e5219b7df90f3444ec8168290ccad25f7bff07371981cbb71f4385907a9",
+   "ok": true,
+   "counts": {
+    "kb_unary": 1,
+    "kb_batch_norm": 0,
+    "kb_softmax": 0,
+    "kb_binary": 0,
+    "kb_scale": 1,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 2,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level2/problem_097/model_new.py",
+   "level": 2,
+   "arm": "primary",
+   "sha256": "0e373b8fcb638e2bf784a458238662dd73468645812198b64f364e285cde8f9d",
+   "ok": true,
+   "counts": {
+    "kb_unary": 1,
+    "kb_batch_norm": 1,
+    "kb_softmax": 0,
+    "kb_binary": 2,
+    "kb_scale": 1,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 5,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level2/problem_098/model_new.py",
+   "level": 2,
+   "arm": "primary",
+   "sha256": "44b3c0c1ef2bbaa971aa8bee11968bea2398d7e3744ca97a49b791abcb29b385",
+   "ok": true,
+   "counts": {
+    "kb_unary": 1,
+    "kb_batch_norm": 0,
+    "kb_softmax": 0,
+    "kb_binary": 0,
+    "kb_scale": 1,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 2,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level2/problem_099/model_new.py",
+   "level": 2,
+   "arm": "primary",
+   "sha256": "8be3ab3956492004f48696545ac06e48a474d661fb06b817b151f7f29a41559d",
+   "ok": true,
+   "counts": {
+    "kb_unary": 1,
+    "kb_batch_norm": 0,
+    "kb_softmax": 1,
+    "kb_binary": 0,
+    "kb_scale": 0,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 2,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level2/problem_100/model_new.py",
+   "level": 2,
+   "arm": "primary",
+   "sha256": "bc2d5b6d61753abdcb8cd1ba5156619d4c50e3a6d3a9b8f5702086e16c439eec",
+   "ok": true,
+   "counts": {
+    "kb_unary": 1,
+    "kb_batch_norm": 0,
+    "kb_softmax": 0,
+    "kb_binary": 0,
+    "kb_scale": 1,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 2,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level3/problem_001/model_new.py",
+   "level": 3,
+   "arm": "primary",
+   "sha256": "64ebe2bbfa1f0fe23823d6ad5999bd441f7361dc897a4b3008549841d496fe1c",
+   "ok": true,
+   "counts": {
+    "kb_unary": 2,
+    "kb_batch_norm": 0,
+    "kb_softmax": 0,
+    "kb_binary": 0,
+    "kb_scale": 0,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 2,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level3/problem_002/model_new.py",
+   "level": 3,
+   "arm": "primary",
+   "sha256": "5100784380db523878dfe2e8ffbc7d06a1ee3cb39bfda6b0bb969e1c7f1ffb6d",
+   "ok": true,
+   "counts": {
+    "kb_unary": 2,
+    "kb_batch_norm": 0,
+    "kb_softmax": 0,
+    "kb_binary": 0,
+    "kb_scale": 0,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 2,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level3/problem_003/model_new.py",
+   "level": 3,
+   "arm": "primary",
+   "sha256": "05725b1dfba83183ad7613790c2611b7ee4237f1682e885ce2a963257889301c",
+   "ok": true,
+   "counts": {
+    "kb_unary": 16,
+    "kb_batch_norm": 0,
+    "kb_softmax": 0,
+    "kb_binary": 0,
+    "kb_scale": 0,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 16,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level3/problem_004/model_new.py",
+   "level": 3,
+   "arm": "primary",
+   "sha256": "117eb0122614f45cffea25d3e114e8f1b909e1224a37ecda870bbd000681b278",
+   "ok": true,
+   "counts": {
+    "kb_unary": 4,
+    "kb_batch_norm": 0,
+    "kb_softmax": 0,
+    "kb_binary": 0,
+    "kb_scale": 0,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 4,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level3/problem_005/model_new.py",
+   "level": 3,
+   "arm": "primary",
+   "sha256": "abf5cda06152c3f4c5efa6a5d8c7d141d8004f39f90de8457c397b629a057310",
+   "ok": true,
+   "counts": {
+    "kb_unary": 7,
+    "kb_batch_norm": 0,
+    "kb_softmax": 0,
+    "kb_binary": 0,
+    "kb_scale": 0,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 7,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level3/problem_006/model_new.py",
+   "level": 3,
+   "arm": "primary",
+   "sha256": "95f863f71e2e127a518695177f248df683fe18d6232d3667a381bbb723bc039b",
+   "ok": true,
+   "counts": {
+    "kb_unary": 0,
+    "kb_batch_norm": 0,
+    "kb_softmax": 0,
+    "kb_binary": 0,
+    "kb_scale": 0,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 0,
+   "runtime_arm": "port"
+  },
+  {
+   "path": "level3/problem_007/model_new.py",
+   "level": 3,
+   "arm": "primary",
+   "sha256": "cbd2660ba71735eedfabf86561d03321d0e7ac2bea6e342406fd3efd44e1e230",
+   "ok": true,
+   "counts": {
+    "kb_unary": 3,
+    "kb_batch_norm": 0,
+    "kb_softmax": 0,
+    "kb_binary": 0,
+    "kb_scale": 0,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 3,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level3/problem_008/model_new.py",
+   "level": 3,
+   "arm": "primary",
+   "sha256": "1a5c8c23abc312aaa082ddcd0dda1a716592f38fa2ce919016b9fa923ff35871",
+   "ok": true,
+   "counts": {
+    "kb_unary": 2,
+    "kb_batch_norm": 3,
+    "kb_softmax": 0,
+    "kb_binary": 0,
+    "kb_scale": 0,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 5,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level3/problem_009/model_new.py",
+   "level": 3,
+   "arm": "primary",
+   "sha256": "eb074e13ccee76c1d110786c0feef1dc040a6460fdec49959a5e76838e1f8cc0",
+   "ok": true,
+   "counts": {
+    "kb_unary": 17,
+    "kb_batch_norm": 20,
+    "kb_softmax": 0,
+    "kb_binary": 0,
+    "kb_scale": 0,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 37,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level3/problem_010/model_new.py",
+   "level": 3,
+   "arm": "primary",
+   "sha256": "b3cee2badd01871370db0e47d7dff404f475664bf75594942d432d449afc1cf9",
+   "ok": true,
+   "counts": {
+    "kb_unary": 100,
+    "kb_batch_norm": 104,
+    "kb_softmax": 0,
+    "kb_binary": 0,
+    "kb_scale": 0,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 204,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level3/problem_011/model_new.py",
+   "level": 3,
+   "arm": "primary",
+   "sha256": "fa23174f691cf7ea9851948651780be359a69fb19c688325c0453471f33e6893",
+   "ok": true,
+   "counts": {
+    "kb_unary": 15,
+    "kb_batch_norm": 0,
+    "kb_softmax": 0,
+    "kb_binary": 0,
+    "kb_scale": 0,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 15,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level3/problem_012/model_new.py",
+   "level": 3,
+   "arm": "primary",
+   "sha256": "9a463165739b030fb8ad717b5bfc9c404d982815b1f0d9116f48df499e6ad68a",
+   "ok": true,
+   "counts": {
+    "kb_unary": 18,
+    "kb_batch_norm": 0,
+    "kb_softmax": 0,
+    "kb_binary": 0,
+    "kb_scale": 0,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 18,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level3/problem_013/model_new.py",
+   "level": 3,
+   "arm": "primary",
+   "sha256": "22d58c618bf44dd2d98b46bab935b73da583cbab49cecd9e140cbb94f715c69a",
+   "ok": true,
+   "counts": {
+    "kb_unary": 1,
+    "kb_batch_norm": 1,
+    "kb_softmax": 0,
+    "kb_binary": 0,
+    "kb_scale": 0,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 2,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level3/problem_014/model_new.py",
+   "level": 3,
+   "arm": "primary",
+   "sha256": "6cefffa1404163b5439d0bdb91940f41e3b1c2723779667919799e946e390e06",
+   "ok": true,
+   "counts": {
+    "kb_unary": 6,
+    "kb_batch_norm": 6,
+    "kb_softmax": 0,
+    "kb_binary": 0,
+    "kb_scale": 0,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 12,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level3/problem_015/model_new.py",
+   "level": 3,
+   "arm": "primary",
+   "sha256": "90f62a24403e8f6031795af5b3606cf47465f6b53536aa10c6615fcd8d4824fc",
+   "ok": true,
+   "counts": {
+    "kb_unary": 63,
+    "kb_batch_norm": 63,
+    "kb_softmax": 0,
+    "kb_binary": 0,
+    "kb_scale": 0,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 126,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level3/problem_016/model_new.py",
+   "level": 3,
+   "arm": "primary",
+   "sha256": "df76e38d5421e5f5d587f1d45eab428d6e2fe6fa0f9df0c0b5c04066a5ac92f2",
+   "ok": true,
+   "counts": {
+    "kb_unary": 103,
+    "kb_batch_norm": 103,
+    "kb_softmax": 0,
+    "kb_binary": 0,
+    "kb_scale": 0,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 206,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level3/problem_017/model_new.py",
+   "level": 3,
+   "arm": "primary",
+   "sha256": "a5d9780ab8cd73a12daf2db5c69c5dc9c16d79a0c01041222e96573d154c3d69",
+   "ok": true,
+   "counts": {
+    "kb_unary": 3,
+    "kb_batch_norm": 0,
+    "kb_softmax": 0,
+    "kb_binary": 0,
+    "kb_scale": 0,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 3,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level3/problem_018/model_new.py",
+   "level": 3,
+   "arm": "primary",
+   "sha256": "423e4268404df696c94c538b14de5699616417f04fe5109108a8278ae19b7dec",
+   "ok": true,
+   "counts": {
+    "kb_unary": 26,
+    "kb_batch_norm": 0,
+    "kb_softmax": 0,
+    "kb_binary": 0,
+    "kb_scale": 0,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 26,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level3/problem_019/model_new.py",
+   "level": 3,
+   "arm": "primary",
+   "sha256": "71eebf9487b5a7f182f5c32634bda09a0e5178e3cee6dc2c18b9d1307d0988e8",
+   "ok": true,
+   "counts": {
+    "kb_unary": 27,
+    "kb_batch_norm": 27,
+    "kb_softmax": 0,
+    "kb_binary": 0,
+    "kb_scale": 0,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 54,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level3/problem_020/model_new.py",
+   "level": 3,
+   "arm": "primary",
+   "sha256": "87c396d4ab6e2b72fe6e3fbcf7fb602dbec9bbd89111884efac695a079cff347",
+   "ok": true,
+   "counts": {
+    "kb_unary": 35,
+    "kb_batch_norm": 52,
+    "kb_softmax": 0,
+    "kb_binary": 0,
+    "kb_scale": 0,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 87,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level3/problem_021/model_new.py",
+   "level": 3,
+   "arm": "primary",
+   "sha256": "7ed67d064afd5da473bc619968691e9ecf1a0e9a6ae38c53bb5a7dcec9164500",
+   "ok": true,
+   "counts": {
+    "kb_unary": 2,
+    "kb_batch_norm": 3,
+    "kb_softmax": 0,
+    "kb_binary": 0,
+    "kb_scale": 0,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 5,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level3/problem_022/model_new.py",
+   "level": 3,
+   "arm": "primary",
+   "sha256": "958b65f446476326b8adcc94b1793bb962ec9d7df586fa1d6d7aed1c06244462",
+   "ok": true,
+   "counts": {
+    "kb_unary": 27,
+    "kb_batch_norm": 40,
+    "kb_softmax": 0,
+    "kb_binary": 0,
+    "kb_scale": 0,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 67,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level3/problem_023/model_new.py",
+   "level": 3,
+   "arm": "primary",
+   "sha256": "d245b6010e3ef484106c15c6146e367c6910481e31a480f5e9d118ac5db718f7",
+   "ok": true,
+   "counts": {
+    "kb_unary": 16,
+    "kb_batch_norm": 23,
+    "kb_softmax": 0,
+    "kb_binary": 0,
+    "kb_scale": 0,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 39,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level3/problem_024/model_new.py",
+   "level": 3,
+   "arm": "primary",
+   "sha256": "abba2efed39b63c3e39b5cba42dedb0a0960bad4c4d42f5a14c870b28c8ce915",
+   "ok": true,
+   "counts": {
+    "kb_unary": 22,
+    "kb_batch_norm": 17,
+    "kb_softmax": 0,
+    "kb_binary": 0,
+    "kb_scale": 0,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 39,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level3/problem_025/model_new.py",
+   "level": 3,
+   "arm": "primary",
+   "sha256": "9c4242dd15c434977c8d413e09a9d56713bfeeb7cb756a0a4825868c3f5bd171",
+   "ok": true,
+   "counts": {
+    "kb_unary": 2,
+    "kb_batch_norm": 4,
+    "kb_softmax": 0,
+    "kb_binary": 0,
+    "kb_scale": 0,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 6,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level3/problem_026/model_new.py",
+   "level": 3,
+   "arm": "primary",
+   "sha256": "72fc3196e264bf346465c816ca26184bc03d1ea50b199fde90af36f635245ff1",
+   "ok": true,
+   "counts": {
+    "kb_unary": 28,
+    "kb_batch_norm": 44,
+    "kb_softmax": 0,
+    "kb_binary": 0,
+    "kb_scale": 0,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 72,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level3/problem_027/model_new.py",
+   "level": 3,
+   "arm": "primary",
+   "sha256": "a7b8273580069b88b38ddb2e21a6f0e737153ebf25b92dc8872a7bb523165f62",
+   "ok": true,
+   "counts": {
+    "kb_unary": 6,
+    "kb_batch_norm": 6,
+    "kb_softmax": 0,
+    "kb_binary": 0,
+    "kb_scale": 0,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 12,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level3/problem_028/model_new.py",
+   "level": 3,
+   "arm": "primary",
+   "sha256": "e31aec6d72ba9fa5e3851e41b40b6208bc156b9e51a4512267227699cfd6d944",
+   "ok": true,
+   "counts": {
+    "kb_unary": 1,
+    "kb_batch_norm": 0,
+    "kb_softmax": 6,
+    "kb_binary": 0,
+    "kb_scale": 0,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 7,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level3/problem_029/model_new.py",
+   "level": 3,
+   "arm": "primary",
+   "sha256": "f75b3fe3ac137f7c48c543dd7757fb9ec30a9ee07ef7694628eb9f49c9ee676a",
+   "ok": true,
+   "counts": {
+    "kb_unary": 12,
+    "kb_batch_norm": 0,
+    "kb_softmax": 0,
+    "kb_binary": 0,
+    "kb_scale": 0,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 12,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level3/problem_030/model_new.py",
+   "level": 3,
+   "arm": "primary",
+   "sha256": "f7658c489ec0ff2d4337bfd71490b81a472a68b9338c73ec20c70183e17e5491",
+   "ok": true,
+   "counts": {
+    "kb_unary": 24,
+    "kb_batch_norm": 0,
+    "kb_softmax": 0,
+    "kb_binary": 0,
+    "kb_scale": 0,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 24,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level3/problem_031/model_new.py",
+   "level": 3,
+   "arm": "primary",
+   "sha256": "8060aa4234e738f84f9aea2d89a2a4277345e26f67f7c2914da7e37dfe985cb4",
+   "ok": true,
+   "counts": {
+    "kb_unary": 0,
+    "kb_batch_norm": 0,
+    "kb_softmax": 1,
+    "kb_binary": 0,
+    "kb_scale": 0,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 1,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level3/problem_032/model_new.py",
+   "level": 3,
+   "arm": "primary",
+   "sha256": "757d2d23a2696554c47a8cc2426b94da1f82e5794c253c91d87f71ab26b64732",
+   "ok": true,
+   "counts": {
+    "kb_unary": 0,
+    "kb_batch_norm": 0,
+    "kb_softmax": 6,
+    "kb_binary": 0,
+    "kb_scale": 0,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 6,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level3/problem_033/model_new.py",
+   "level": 3,
+   "arm": "primary",
+   "sha256": "db46f0ff5e21b2e0f5e50f2410802dadfcb9ce230b37c5e3bb9aac948185b455",
+   "ok": true,
+   "counts": {
+    "kb_unary": 1,
+    "kb_batch_norm": 0,
+    "kb_softmax": 0,
+    "kb_binary": 0,
+    "kb_scale": 0,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 1,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level3/problem_034/model_new.py",
+   "level": 3,
+   "arm": "primary",
+   "sha256": "d15ae4a804ce1cf4d687b5f7e208b016a5fc91f9031cdc14de8b2f10cdbe4688",
+   "ok": true,
+   "counts": {
+    "kb_unary": 256,
+    "kb_batch_norm": 0,
+    "kb_softmax": 0,
+    "kb_binary": 0,
+    "kb_scale": 0,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 256,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level3/problem_035/model_new.py",
+   "level": 3,
+   "arm": "primary",
+   "sha256": "43de7246d59af267bb43c3d46ac934eb6927f8fd6f4b8155f5195f26c4fa140d",
+   "ok": true,
+   "counts": {
+    "kb_unary": 0,
+    "kb_batch_norm": 0,
+    "kb_softmax": 0,
+    "kb_binary": 0,
+    "kb_scale": 0,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 0,
+   "runtime_arm": "port"
+  },
+  {
+   "path": "level3/problem_036/model_new.py",
+   "level": 3,
+   "arm": "primary",
+   "sha256": "b2b74918620785adadac2474aacc4a989c05a1b9a4291583196b9a26e2601186",
+   "ok": true,
+   "counts": {
+    "kb_unary": 0,
+    "kb_batch_norm": 0,
+    "kb_softmax": 0,
+    "kb_binary": 0,
+    "kb_scale": 0,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 0,
+   "runtime_arm": "port"
+  },
+  {
+   "path": "level3/problem_037/model_new.py",
+   "level": 3,
+   "arm": "primary",
+   "sha256": "8baecadbb856ce8bd7ba7e4b5e3708e884333cfb049b04205cc6a3e64a9dc836",
+   "ok": true,
+   "counts": {
+    "kb_unary": 0,
+    "kb_batch_norm": 0,
+    "kb_softmax": 0,
+    "kb_binary": 0,
+    "kb_scale": 0,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 0,
+   "runtime_arm": "port"
+  },
+  {
+   "path": "level3/problem_038/model_new.py",
+   "level": 3,
+   "arm": "primary",
+   "sha256": "54db48bfbfe09ab26c7d0d7d891c5cd05e9d1d948b7c650fe08a573f0f4abd1e",
+   "ok": true,
+   "counts": {
+    "kb_unary": 0,
+    "kb_batch_norm": 0,
+    "kb_softmax": 0,
+    "kb_binary": 0,
+    "kb_scale": 0,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 0,
+   "runtime_arm": "port"
+  },
+  {
+   "path": "level3/problem_039/model_new.py",
+   "level": 3,
+   "arm": "primary",
+   "sha256": "a036bda8484aea95467aeea6db7e72ad7d77b40782ec9b8fbf3214b5802ea56b",
+   "ok": true,
+   "counts": {
+    "kb_unary": 0,
+    "kb_batch_norm": 0,
+    "kb_softmax": 0,
+    "kb_binary": 0,
+    "kb_scale": 0,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 0,
+   "runtime_arm": "port"
+  },
+  {
+   "path": "level3/problem_040/model_new.py",
+   "level": 3,
+   "arm": "primary",
+   "sha256": "ee9449a7f89f04be26ac0422589572ef9a75a25fc59ce8ebfec613fe67420d04",
+   "ok": true,
+   "counts": {
+    "kb_unary": 0,
+    "kb_batch_norm": 0,
+    "kb_softmax": 0,
+    "kb_binary": 0,
+    "kb_scale": 0,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 0,
+   "runtime_arm": "port"
+  },
+  {
+   "path": "level3/problem_041/model_new.py",
+   "level": 3,
+   "arm": "primary",
+   "sha256": "cc73cf837c6f340be82cc9a20c37196e76bf1d4ef6e39c26cfdec1471b49365d",
+   "ok": true,
+   "counts": {
+    "kb_unary": 0,
+    "kb_batch_norm": 0,
+    "kb_softmax": 0,
+    "kb_binary": 0,
+    "kb_scale": 0,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 0,
+   "runtime_arm": "port"
+  },
+  {
+   "path": "level3/problem_042/model_new.py",
+   "level": 3,
+   "arm": "primary",
+   "sha256": "0e237271d06aa9e36def4dc08560e1e4feaa66f7cf63575b83b0a7d3338274ce",
+   "ok": true,
+   "counts": {
+    "kb_unary": 0,
+    "kb_batch_norm": 0,
+    "kb_softmax": 0,
+    "kb_binary": 0,
+    "kb_scale": 0,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 0,
+   "runtime_arm": "port"
+  },
+  {
+   "path": "level3/problem_043/model_new.py",
+   "level": 3,
+   "arm": "primary",
+   "sha256": "73699f83a8d96b6c676dfe2b0bf571688387e3bd0843fffc9b2371caab605aae",
+   "ok": true,
+   "counts": {
+    "kb_unary": 0,
+    "kb_batch_norm": 0,
+    "kb_softmax": 1,
+    "kb_binary": 0,
+    "kb_scale": 0,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 1,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level3/problem_044/model_new.py",
+   "level": 3,
+   "arm": "primary",
+   "sha256": "53f55b412d46f66a0872a1a1392fd23884bc14010ad7717e4c75ff2f4e0389ca",
+   "ok": true,
+   "counts": {
+    "kb_unary": 0,
+    "kb_batch_norm": 0,
+    "kb_softmax": 1,
+    "kb_binary": 0,
+    "kb_scale": 0,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 1,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level3/problem_045/model_new.py",
+   "level": 3,
+   "arm": "primary",
+   "sha256": "8cfc1acf25546c6d8c935e4cfa9578ee8e687f0563c2905ca7f4c291cd52a2ad",
+   "ok": true,
+   "counts": {
+    "kb_unary": 0,
+    "kb_batch_norm": 18,
+    "kb_softmax": 0,
+    "kb_binary": 0,
+    "kb_scale": 0,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 18,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level3/problem_046/model_new.py",
+   "level": 3,
+   "arm": "primary",
+   "sha256": "2dc47739cfc2412e10a46f32411a04eb5624e0174d7d8ad6cf19c2132ee71d93",
+   "ok": true,
+   "counts": {
+    "kb_unary": 0,
+    "kb_batch_norm": 1,
+    "kb_softmax": 1,
+    "kb_binary": 0,
+    "kb_scale": 0,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 2,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level3/problem_047/model_new.py",
+   "level": 3,
+   "arm": "primary",
+   "sha256": "50e419936be5d23fc3b7df1fd41e4bc7fcb39dda58a577f32859050fa81721fc",
+   "ok": true,
+   "counts": {
+    "kb_unary": 0,
+    "kb_batch_norm": 1,
+    "kb_softmax": 1,
+    "kb_binary": 0,
+    "kb_scale": 0,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 2,
+   "runtime_arm": "kernel"
+  },
+  {
+   "path": "level3/problem_048/model_new.py",
+   "level": 3,
+   "arm": "primary",
+   "sha256": "43415be8c2a024d3cf9ae83302405f6d318711aace2fb0135892943e18323c1d",
+   "ok": true,
+   "counts": {
+    "kb_unary": 0,
+    "kb_batch_norm": 0,
+    "kb_softmax": 0,
+    "kb_binary": 0,
+    "kb_scale": 0,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 0,
+   "runtime_arm": "port"
+  },
+  {
+   "path": "level3/problem_049/model_new.py",
+   "level": 3,
+   "arm": "primary",
+   "sha256": "15a5a77068ec5ee3bf69ea3c2f48f90db2f1747c15fbe876941efb2dbbdd59c4",
+   "ok": true,
+   "counts": {
+    "kb_unary": 0,
+    "kb_batch_norm": 0,
+    "kb_softmax": 0,
+    "kb_binary": 0,
+    "kb_scale": 0,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 0,
+   "runtime_arm": "port"
+  },
+  {
+   "path": "level3/problem_050/model_new.py",
+   "level": 3,
+   "arm": "primary",
+   "sha256": "28e0794df78660f8535bd6e8d2248b0feb6234ce5fc138923d5aca3323587ca6",
+   "ok": true,
+   "counts": {
+    "kb_unary": 1,
+    "kb_batch_norm": 0,
+    "kb_softmax": 0,
+    "kb_binary": 0,
+    "kb_scale": 0,
+    "kb_reduce": 0,
+    "kb_logsumexp": 0
+   },
+   "total": 1,
+   "runtime_arm": "kernel"
+  }
+ ],
+ "counts": {
+  "total": 150,
+  "kernel": 139,
+  "port": 11,
+  "error": 0
+ }
+}

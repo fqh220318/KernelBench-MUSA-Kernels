@@ -104,7 +104,6 @@ class ModelNew(nn.Module):
         x = _t3
         _t4 = _KB.kb_scale(x, self.scale_factor, 0.0)
         x = _t4
-        _t5 = torch.max(x, dim=1)
         x = torch.max(x, dim=1).values
         return x
 

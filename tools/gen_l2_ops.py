@@ -400,13 +400,16 @@ class Gen:
                 target = stmt.targets[0].id
                 if isinstance(stmt.value, ast.Constant) and isinstance(stmt.value.value, str):
                     continue  # docstring
+                snap = (len(c.lines), c.n, c.kernels)
                 try:
                     expr, is_t = self.compile(stmt.value)
                     c.emit(f"{target} = {expr}")
                     if is_t:
                         self.tensors.add(target)
                     continue
-                except Exception:  # noqa: BLE001 - fall back to library statement
+                except Exception:  # noqa: BLE001 - roll back partial output, keep library statement
+                    del c.lines[snap[0]:]
+                    c.n, c.kernels = snap[1], snap[2]
                     seg = ast.get_source_segment(self.src, stmt)
                     c.emit(seg)
                     self.tensors.add(target)
@@ -415,10 +418,13 @@ class Gen:
                 if stmt.value is None:
                     c.emit("return")
                     continue
+                snap = (len(c.lines), c.n, c.kernels)
                 try:
                     expr, _ = self.compile(stmt.value)
                     c.emit(f"return {expr}")
                 except Exception:  # noqa: BLE001
+                    del c.lines[snap[0]:]
+                    c.n, c.kernels = snap[1], snap[2]
                     c.emit(f"return {ast.unparse(stmt.value)}")
                 continue
             seg = ast.get_source_segment(self.src, stmt)

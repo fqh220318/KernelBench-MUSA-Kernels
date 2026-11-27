@@ -89,21 +89,25 @@ static void kb_fill_strides(const torch::Tensor& t, const std::vector<int64_t>& 
 }
 
 torch::Tensor kb_binary(torch::Tensor x, torch::Tensor y, int64_t op) {
-    TORCH_CHECK(y.scalar_type() == torch::kFloat32, "kb_binary: float32 required");TORCH_CHECK(x.scalar_type() == torch::kFloat32, "kb_binary: float32 required");
+    TORCH_CHECK(x.scalar_type() == torch::kFloat32 && y.scalar_type() == torch::kFloat32,
+                "kb_binary: float32 required");
+    TORCH_CHECK(op >= 0 && op <= 5, "kb_binary: invalid op");
+    if (y.device() != x.device()) y = y.to(x.device());
     auto bt = torch::broadcast_tensors({x, y});
     auto osz = bt[0].sizes().vec();
-    auto a = bt[0].contiguous();
-    auto b = bt[1].contiguous();
-    if (b.device() != a.device()) b = b.to(a.device());
     TORCH_CHECK(osz.size() <= 8, "kb_binary: too many dims");
     KBShape s;
     s.ndim = (long long)osz.size();
     for (long long d = 0; d < s.ndim; ++d) s.shape[d] = osz[d];
-    kb_fill_strides(a, osz, s.as, s.ndim);
-    kb_fill_strides(b, osz, s.bs, s.ndim);
-    auto o = torch::empty(osz, a.options());
+    // stride-based broadcast: never materialize the expanded inputs
+    kb_fill_strides(x, osz, s.as, s.ndim);
+    kb_fill_strides(y, osz, s.bs, s.ndim);
+    for (long long d = 0; d < s.ndim; ++d) {
+        TORCH_CHECK(s.as[d] >= 0 && s.bs[d] >= 0, "kb_binary: negative strides are not supported");
+    }
+    auto o = torch::empty(osz, x.options());
     long long n = (long long)o.numel();
-    kb_binary_kernel<<<kb_blocks(n), 256>>>(a.data_ptr<float>(), b.data_ptr<float>(), o.data_ptr<float>(),
+    kb_binary_kernel<<<kb_blocks(n), 256>>>(x.data_ptr<float>(), y.data_ptr<float>(), o.data_ptr<float>(),
                                             n, s, (int)op);
     kb_check_launch();
     return o;

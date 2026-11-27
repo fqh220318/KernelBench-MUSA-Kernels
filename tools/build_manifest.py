@@ -275,8 +275,12 @@ def main() -> int:
     control = [SPEC_REL, "release/selected_candidates.json", "release/provenance.json",
                "verification/matrix.json", "verification/status.json",
                "schemas/candidate_evidence.schema.json", "schemas/release_status.schema.json",
-               "tools/verify_candidate.py", "tools/build_manifest.py", "tools/gen_provenance.py",
-               "tools/validate_release.py", "tools/kb_ops_lib.py", "tools/gen_l2_ops.py", "tools/gen_l3.py"]
+               "tools/verify_candidate.py", "tools/run_verify.py", "tools/build_manifest.py",
+               "tools/gen_provenance.py", "tools/validate_release.py", "tools/kb_ops_lib.py",
+               "tools/gen_l2_ops.py", "tools/gen_l3.py", "tools/numeric_report.py",
+               "tools/audit_products.py", "tools/runtime_kernel_coverage.py",
+               "tools/gen_evidence_index.py", "tools/update_arms_from_coverage.py",
+               "tools/same_device_check.py", "tests/test_validate_release.py"]
     tools = [{"path": rel, "sha256": sha256(os.path.join(root, rel))} for rel in control
              if os.path.isfile(os.path.join(root, rel))]
     manifest = {

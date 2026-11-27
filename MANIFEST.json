@@ -2151,8 +2151,12 @@
    "sha256": "7a1bf6809bb44867b3e351d855245b3d17317cc81fe944e4575cc727bbd914a2"
   },
   {
+   "path": "tools/run_verify.py",
+   "sha256": "cc6a588f197dd1d65b083b3a09277e1a643596a562ee1a65dedb35009cf77c22"
+  },
+  {
    "path": "tools/build_manifest.py",
-   "sha256": "109c6984b8e53b38e4e40253618116a44d000cd0fc1e65acb036d9b10007f2d6"
+   "sha256": "746dd64f2e223803914f45d0283df8dc95294d77055730adc8b4831463f28132"
   },
   {
    "path": "tools/gen_provenance.py",
@@ -2173,11 +2177,39 @@
   {
    "path": "tools/gen_l3.py",
    "sha256": "1bb517f1c7b3fa9ccdaea116c346b11e337d2da5a3d9b1199af688a24ad31745"
+  },
+  {
+   "path": "tools/numeric_report.py",
+   "sha256": "ae4117c57e119808943af3e1821e688306895ee464a3d78961953d385413438b"
+  },
+  {
+   "path": "tools/audit_products.py",
+   "sha256": "4c1aa6237b969f55a171620aecc57df323790e2f99b3a06dd845ebb2f60e2eeb"
+  },
+  {
+   "path": "tools/runtime_kernel_coverage.py",
+   "sha256": "e5e00ca4ad988a1b3cc4cfba259668242761a4ce885ae83fc5a01f485a55c366"
+  },
+  {
+   "path": "tools/gen_evidence_index.py",
+   "sha256": "52885b638a37c4b55164fd3c242a3a8dde3bfa94786502e27c5f635c5b882cb7"
+  },
+  {
+   "path": "tools/update_arms_from_coverage.py",
+   "sha256": "bfbe3c58c4f093d5ad4aef4f631329def51fe3307037844f026cacf7fecd23f0"
+  },
+  {
+   "path": "tools/same_device_check.py",
+   "sha256": "f706148d1a9736eab80cd6a257230b09d55e30a729a01765a70bee297acdfaf6"
+  },
+  {
+   "path": "tests/test_validate_release.py",
+   "sha256": "f8c11b2c655ff963e6ccbe8397ec69be7fa505b4b65121af34eb6db5fe1886d3"
   }
  ],
  "counts": {
   "objects": 302,
-  "control": 14,
+  "control": 22,
   "primary_candidate": 250,
   "repair_candidate": 2,
   "library_baseline": 50,

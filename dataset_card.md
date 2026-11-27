@@ -57,9 +57,9 @@ deterministic verification matrix (`verification/matrix.json`) and a fail-closed
 
 ## Known limitations
 
-- L1 legacy candidates have unknown generation provenance; their historical records used
-  older runner versions and are classified `legacy_unreproducible` until re-verified with
-  the frozen runner.
+- L1 legacy candidates have unknown generation provenance. They were re-verified with the
+  frozen v1 runner (seed0 + seed1 + repair seeds); historical records from older runners
+  are kept as history only.
 - L3 48/49 are numerically unstable (chaotic amplification); parity-only.
 - Heavy operators remain on library paths (hybrid implementations).
 - Level 4 is out of scope.

@@ -33,8 +33,9 @@
 
 - `candidate_correctness_pass` 仅表示候选与 CPU fp32 参考在给定 seed/输入下通过
   `atol=rtol=1e-2`；**不等于** `ported_verified`，不含性能结论。
-- L1 的 302 条历史标准记录使用旧 runner（`89a86e40…`/`bd201efe…` 等），在发布矩阵中
-  标为 `legacy_unreproducible`；需按 KB-06 用当前 runner 重跑后才能进入正式通过统计。
+- L1 已按 KB-06 用**冻结的 v1 runner**（`7a1bf680…`）全量重跑：seed0 + seed1 +
+  27/33 修复解两 seed；当前矩阵 L1 共 200 格全部 `candidate_correctness_pass`。
+  更早 runner 产生的历史记录保留在私有 evidence 历史中，不进入当前矩阵。
 - L3 48/49（Mamba2）输出量级 ~1e20，CPU 与 MUSA 不可比；仅记录同设备 parity
   （`same_device_parity_pass`，`reference=musa_upstream`），**不计入** candidate pass。
 - L3 的 arm 属性（kernel/port/port_same_device）以运行期证据为准；本草案中由

@@ -117,7 +117,7 @@ class Fixture:
                 else "solutions/l3_library/problem_001/model_new.py",
                 "candidate_sha256": csha, "runner_sha256": self.runner_sha, "runner_current": True,
                 "device_instance_id": DEV, "snapshot_id": SNAP, "max_abs_diff": 1e-6,
-                "evidence_path": ev, "run_id": run_id}
+                "dtype_match": True, "evidence_path": ev, "run_id": run_id}
 
     def validate(self):
         return vr.validate(self.root, [])
@@ -200,6 +200,14 @@ class TestValidateRelease(unittest.TestCase):
         ok, errors, _ = self.fx.validate()
         self.assertFalse(ok)
         self.assertTrue(any("provenance" in e for e in errors))
+
+    def test_dtype_gate(self):
+        def fn(d):
+            d["cells"][0]["dtype_match"] = False
+        self._mutate("verification/matrix.json", fn)
+        ok, errors, _ = self.fx.validate()
+        self.assertFalse(ok)
+        self.assertTrue(any("dtype_match" in e for e in errors))
 
     def test_status_count_mismatch(self):
         self._mutate("verification/status.json",

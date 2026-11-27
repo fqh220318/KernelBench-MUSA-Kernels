@@ -78,6 +78,7 @@ def main() -> int:
     ap.add_argument("--out", required=True)
     ap.add_argument("--upstream-root", default="/root/MUSA_Operator_Compliance/KernelBench/level3")
     ap.add_argument("--snapshot", default="musa-5f9d7b9dd1233a68")
+    ap.add_argument("--seed", type=int, default=0)
     args = ap.parse_args()
     cand_root = os.path.abspath(args.candidate_root)
     os.makedirs(args.out, exist_ok=True)
@@ -90,12 +91,12 @@ def main() -> int:
         cand = os.path.join(cand_root, f"problem_{pid:03d}", "model_new.py")
         ref_mod = load(problem, f"ref{pid}")
         cand_mod = load(cand, f"cand{tag}{pid}")
-        torch.manual_seed(0)
+        torch.manual_seed(args.seed)
         init = ref_mod.get_init_inputs()
         ref = ref_mod.Model(*init).eval().to("musa")
-        torch.manual_seed(0)
+        torch.manual_seed(args.seed)
         candidate = cand_mod.ModelNew(*init).eval().to("musa")
-        torch.manual_seed(0)
+        torch.manual_seed(args.seed)
         inputs = [t.to("musa") for t in ref_mod.get_inputs()]
         started = time.strftime("%Y-%m-%dT%H:%M:%S%z")
         with torch.no_grad():
@@ -126,7 +127,7 @@ def main() -> int:
             "python": platform.python_version(),
             "torch": torch.__version__,
             "torch_musa": getattr(torch, "musa", None) and getattr(torch.musa, "__version__", None) or "unknown",
-            "seed": 0,
+            "seed": args.seed,
             "tolerance": {"atol": 1e-2, "rtol": 1e-2},
             "max_abs_diff": float(d.max()) if torch.isfinite(d.max()) else None,
             "allclose": ok,
@@ -135,7 +136,8 @@ def main() -> int:
             "note": ("model outputs ~1e20; CPU-vs-MUSA comparison is not meaningful "
                      "(chaotic amplification); parity_only, not counted as candidate_correctness_pass"),
         }
-        path = os.path.join(args.out, f"l3_same_device_{tag}_{pid:03d}.json")
+        suffix = "" if args.seed == 0 else f"_s{args.seed}"
+        path = os.path.join(args.out, f"l3_same_device_{tag}_{pid:03d}{suffix}.json")
         with open(path, "w", encoding="utf-8") as fh:
             json.dump(rec, fh, ensure_ascii=False, indent=1)
             fh.write("\n")

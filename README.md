@@ -1,62 +1,78 @@
 # KernelBench-MUSA-Kernels
 
-> **私有仓库**：存放 KernelBench 题目的 **MUSA 实现候选（kernel candidates）**。
-> 上游 KernelBench 题面（`KernelBench/level1|2|3`）**不在本仓库**，也不得复制进来。
-> 每个候选的验证状态来自**已绑定**的目标设备证据；**`candidate_correctness_pass` ≠ `ported_verified`**。
+MUSA (MTT S4000) implementations for **KernelBench Level 1–3**, packaged as a candidate
+dataset with machine-readable provenance, a frozen verification matrix and a fail-closed
+validator.
 
-## 1. 目录结构
+> Status: **v1 release candidate (draft)**. `candidate_correctness_pass` is not
+> `ported_verified`; this repository makes **no performance/ranking claims**.
 
-```text
-level1/problem_001..100/model_new.py   旧参考实现（legacy reference，来源见 docs/PROVENANCE.md）
-level2/problem_001..100/model_new.py   L2 移植树（2026-11-27 最终：100 题统一 op-kernel — softmax/reduce/lse/norm/binary/scale/unary 走自定义 MUSA kernel，conv/linear/pool 走库；全部含 launch 错误检查与 dtype 守卫，见 docs/L2_AUDIT.md）
-level3/problem_001..050/model_new.py   L3 全量移植（39 kernel + 9 port + 2 same-device；库基线在 solutions/l3_library/，见 docs/L3_AUDIT.md）
-solutions/level1/problem_027/          新写/修复实现（RW-07，修复 MUSA selu 平台缺陷）
-tools/verify_candidate.py              候选验证器（绑定哈希/设备/版本/seed/tolerance）
-tools/build_manifest.py                重建 MANIFEST.json 与 verification/status.json
-MANIFEST.json                          每文件 sha256 / bytes / provenance
-verification/status.json               绑定验证快照（权威证据在私有评测仓）
-docs/PROVENANCE.md                     来源、证据边界与"已验证什么/没验证什么"
-```
+## Scope
 
-## 2. 状态语义（必读）
+- 250 tasks: L1 100, L2 100, L3 50.
+- 302 candidate/baseline files:
+  - 250 `primary_candidate` (`level1/`, `level2/`, `level3/`);
+  - 2 `repair_candidate` (`solutions/level1/problem_027|033`, selected for L1 27/33);
+  - 50 `library_baseline` (`solutions/l3_library/`, L3 library-dispatch arm).
+- FP32, eval mode, MTT S4000. Level 4, training, dynamic shapes and multi-GPU are out of scope.
 
-- `candidate_correctness_pass`：候选在**指定 target device** 上跑通，且与上游 `Model` 的 CPU fp32 参考
-  在**该次**容差合同下一致；只说明这一次绑定运行。
-- `ported_verified`：**本仓库不自行授予**。它要求明确的 MUSA candidate + 正式 correctness 合同
-  （逐题 tolerance/精度、独占锁、完整 binding），由评测仓的评审流程决定。
-- 本仓库**不发布性能结论**：`verification/status.json` 里的 timing 只作运行观测，不是 benchmark。
+## Implementation kinds
 
-## 3. 运行依赖
+- L1: 100 MUSA kernels (legacy DeepSeek-API candidates + 2 repaired implementations).
+- L2: op-kernel candidates — activations/norms/softmax/reductions/binary ops are custom
+  MUSA kernels; conv/linear/pool use torch_musa library paths.
+- L3: full-model ports; activation/BatchNorm modules and inline `F.*`/softmax are MUSA
+  kernels; transformer/MHA fused fast paths without MUSA kernels are bypassed with an
+  equivalent Python reference path; conv/linear/pool/LSTM/GRU stay on library paths.
+  L3 48/49 are numerically unstable and are **parity-only**.
 
-- MUSA 容器（本机验证环境：Python 3.10.8 / torch 2.2.0 / torch_musa 1.3.0+81caf0a / MTT S4000）。
-- 评测仓的 `src`（提供 `kernelbench.musa_extension` 的 mcc 加载器）：
+## Release control plane
 
-```bash
-export KB_EVAL_REPO=/root/MUSA_Operator_Compliance
-export PYTHONPATH=$KB_EVAL_REPO/src
-```
+| File | Purpose |
+|---|---|
+| `release/release_spec.json` | frozen scope, protocol version, matrix requirements |
+| `release/selected_candidates.json` | selected candidate per task + library baselines |
+| `release/provenance.json` | per-file upstream commit/path/sha256, generator, license |
+| `release/correctness_contract.json` | tolerance, dtype/shape/device gates, references |
+| `MANIFEST.json` | all 302 objects + control files, SHA-256 |
+| `verification/matrix.json` | 554 cells (2 seeds primary/repair, seed0 library, parity) |
+| `verification/status.json` | deterministic summary of the matrix (strict JSON) |
+| `schemas/` | JSON schemas for evidence and status |
+| `tools/validate_release.py` | fail-closed validation of the whole control plane |
+| `tools/build_manifest.py` | deterministic regeneration of the control plane |
+| `tools/verify_candidate.py` | the single official verification entry point |
 
-## 4. 验证一个候选（示例）
-
-```bash
-PYTHONDONTWRITEBYTECODE=1 /root/miniconda3/envs/musa-phase25-musa/bin/python -B \
-  /root/MUSA_Operator_Compliance/KernelBench/musa/tools/verify_candidate.py \
-  --level 1 --ids 27 \
-  --candidate-root /root/KernelBench-MUSA-Kernels/solutions/level1 \
-  --out /root/MUSA_Operator_Eval_Private/evidence/kb_musa_v2/solutions/l1 \
-  --snapshot musa-5f9d7b9dd1233a68 --trials 20
-```
-
-证据写入私有评测仓（不写入本仓库）；随后运行：
+## Quick start
 
 ```bash
-python3 tools/build_manifest.py --root . --evidence /root/MUSA_Operator_Eval_Private/evidence/kb_musa_v2
+python3 tools/validate_release.py --root . \
+  --evidence /path/to/evidence/kb_musa_v2 --audit-evidence /path/to/evidence/kb_musa_audit
+python3 -m unittest discover -s tests -p 'test_*.py'
 ```
 
-## 5. 边界
+Full reproduction (environment, device binding, evidence) is in `docs/REPRODUCE.md`.
 
-- 本仓库**不含**上游题面、隐藏数据、正式 baseline、排名或 GM；
-- 不同 `device_instance_id` / snapshot 的证据**不得混表**；
-- legacy reference 的 provenance 与已知限制见 `docs/PROVENANCE.md`；
-- `level1/`、`level3/` 是旧参考，**不要修改**；L2 新实现位于 `level2/`，修复/替代实现放
-  `solutions/level{1,3}/problem_<3 位>/model_new.py`；每题当前 arm 见 `level2/arms.json`。
+## Documentation
+
+- `dataset_card.md` — composition, construction, intended use, limitations.
+- `docs/CORRECTNESS_CONTRACT.md` — correctness protocol and gates.
+- `docs/NUMERIC_ERRORS.md` — generated numeric error report.
+- `docs/PROVENANCE.md` — source/license/evidence boundaries.
+- `docs/REPRODUCE.md`, `docs/EVIDENCE_RELEASE.md` — reproduction and private evidence.
+- `docs/L1_AUDIT.md`, `docs/L2_AUDIT.md`, `docs/L3_AUDIT.md` — per-level implementation notes.
+- `docs/history/` — superseded audit reports.
+
+## Licensing
+
+Repository code: MIT (`LICENSE`). Third-party: KernelBench (MIT), Swin Transformer (MIT),
+minGPT (MIT), NetVLAD (Apache-2.0). See `NOTICE` and `THIRD_PARTY_NOTICES.md`.
+
+## Access
+
+The repository is private during review. Reviewers are granted read access by the
+maintainers; the code and shareable data are released publicly at camera-ready. Hidden
+assets and private evidence remain under controlled access.
+
+## Citation
+
+See `CITATION.cff`.

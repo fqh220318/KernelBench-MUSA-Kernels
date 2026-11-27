@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this dataset, please cite it as below."
+title: "KernelBench-MUSA-Kernels: MUSA implementations for KernelBench L1-L3"
+type: dataset
+version: "v1-draft"
+date-released: "2026-11-27"
+license: MIT
+repository-code: "https://github.com/fqh220318/KernelBench-MUSA-Kernels"
+keywords:
+  - MUSA
+  - KernelBench
+  - GPU kernels
+  - benchmark
+authors:
+  - name: "KernelBench-MUSA contributors"

@@ -1,56 +1,62 @@
-# L2 第一轮 MUSA 化与复核（2026-11-26/27）
+# L2 MUSA 化最终交付（2026-11-27）
 
-> 范围：KernelBench L2 **100 题**（`level2/`）。
-> 证据：私有评测仓 `evidence/kb_musa_v2/solutions/l2/`（A 库基线）与 `.../l2_fused/`（B 救援 arm）。
-> 绑定：device `gpu-05dad6a9ba800a3c` / snapshot `musa-5f9d7b9dd1233a68`；`candidate_correctness_pass` ≠ `ported_verified`；无性能结论。
+> 范围：KernelBench L2 **100 题**。每题一个 `ModelNew` 候选，全部在目标 MUSA 设备上**验证通过**。
+> 证据：私有评测仓 `evidence/kb_musa_v2/solutions/{l2,l2_kernel,l2_fused,l2_ops}`。
+> 绑定：device `gpu-05dad6a9ba800a3c` / snapshot `musa-5f9d7b9dd1233a68`。
+> `candidate_correctness_pass` ≠ `ported_verified`；无性能结论。
 
-## 1. 结果
+## 1. 最终结果
 
-| arm | 实现方式 | 题数 | pass | 备注 |
+| arm | 实现 | 题数 | pass | 说明 |
 |---|---|---:|---:|---|
-| `library`（A 基线） | `library_dispatch`（torch_musa 库路径，无自定义 kernel） | 22 | 22 | 纯 conv/norm/pool/归约/softmax 链，无可融合 elementwise |
-| `kernel`（升级） | 库 heavy op + 融合 elementwise MUSA kernel | 70 | **70** | `kernel_invocations > 0` 全部记录 |
-| `rescue`（mish 救援） | 库 heavy op + 融合 kernel（含 mish） | 8 | **8** | 绕过 `aten::mish.out` 缺口 |
-| **合计** | | **100** | **100** | 0 失败 |
+| `ops` | 通用 MUSA 算子库（softmax / reduce / logsumexp / batch·group·instance norm / binary / scale / unary） | 22 | **22** | 每题 1–3 个自定义 kernel |
+| `kernel` | 库 heavy op + 融合 elementwise kernel | 70 | **70** | 每题 `kernel_invocations >= 1` |
+| `rescue` | 融合 kernel（含 mish，绕过 `aten::mish.out`） | 8 | **8** | 每题 `kernel_invocations >= 1` |
+| **合计** | | **100** | **100** | 0 失败；`level2/arms.json` 记录每题 arm/sha/evidence |
 
-- 8 题的平台缺口 `aten::mish.out`（题 4、16、22、29、35、47、87、94）由 `rescue` arm 的自定义 kernel 绕过（max_abs 1e-7～6e-5）。
-- 70 题由 `kernel` arm 升级为"库 heavy op + 融合 elementwise kernel"，全部 pass 且记录 `kernel_invocations>=1`（证明 kernel 真被调用，非静默回退）。
-- 22 题保持库派发：其 forward 只有 conv/norm/pool/softmax/归约，或含张量常量（bias/残差）与跨维归约，生成器没有可安全融合的一元/标量链。
-- 生成器修复两处：题 83（整文件复制保留模块级常量）；题 90（`leaky_relu(negative_slope=0.2)` 关键字参数此前被忽略为 0.01 → 修复后 pass）。
+- 100 个产物**全部含自定义 MUSA kernel**（`implementation_kind = hybrid_kernel_library`）。
+- `verification/status.json`：302 条绑定记录 / 200 题位（L1 100 + L2 100）/ 200 pass。
 
-## 2. 复核结论（第一轮后）
+## 2. 通用 MUSA 算子库（`tools/kb_ops_lib.py`）
 
-| 项 | 结论 |
+正确性优先的通用 kernel 集，按题按需编译（`load_inline`）：
+
+| kernel | 覆盖 |
 |---|---|
-| 可运行性 | 100/100 在目标 MUSA 设备上可执行（A 或 B） |
-| 正确性（官方输入） | 100/100 与 CPU fp32 参考一致（atol=rtol=1e-2） |
-| 平台缺口 | `aten::mish.out` 缺失——已用自定义 kernel 绕过，不是修好后端 |
-| 实现类型 | 22 library_dispatch + 78 hybrid_kernel_library（含 8 rescue） |
-| 跳过/失败 | 0 个最终未解决；A arm 的 8 个 blocked 已由 B arm 覆盖 |
-| 证据绑定 | 每题为一条 JSON（problem/candidate/runner sha、device、snapshot、seed、tolerance、result） |
+| `kb_unary` | relu / sigmoid / tanh / gelu / mish / hardswish / silu / clamp / leaky / softplus / exp / log / sqrt / abs / neg |
+| `kb_scale` | `x*m+a`（缩放、除法、加减标量） |
+| `kb_binary` | add / sub / mul / div / min / max，支持 PyTorch 广播 |
+| `kb_softmax` | 任意 dim 的 softmax |
+| `kb_reduce` | sum / mean / min / max，任意连续 dim 集合 + keepdim |
+| `kb_logsumexp` | 任意 dim，数值稳定 |
+| `kb_batch_norm` | eval 模式（running stats + affine + eps） |
+| `kb_group_norm` | 任意 groups + affine + eps |
+| `kb_instance_norm` | affine 可选（None 安全） |
 
-**诚实边界**：本轮 A 的 92 题是"库派发移植"（跑在 MUSA 上，但没有自定义 kernel），不是 kernel 改写；B 的 8 题是"库 + 自定义 elementwise kernel"的混合实现。二者都只证明候选正确性，不证明性能或 `ported_verified`。
+生成器 `tools/gen_l2_ops.py` 基于 AST 做表达式编译：模块调用/张量方法/torch 函数/二元运算统一翻译为
+上述 kernel；conv/linear/pool/bmm 等重算子保留库调用（plumbing），其余全部走自定义 kernel。
 
-## 3. 已知限制 / 待办
+## 3. 本轮修复的真实缺陷
 
-- **生成器覆盖**：只融合连续的一元/标量 elementwise 链；含张量常量（bias、残差）的链保留库调用。因此 92 题的 elementwise 部分未 kernel 化。
-- **未做输入扰动复核**：L1 做过 shift/seed1；L2 本轮仅官方输入，建议下一轮补 seed1 复跑（尤其 conv/pool/norm 边界）。
-- **依赖 torch_musa 覆盖**：A arm 的正确性依赖库算子实现；不同 device/snapshot 需重测。
-- **下一批**：按算子族把 92 个 library 端口逐步 kernel 化（优先 conv+elementwise、gemm+elementwise），并补 L2 输入扰动审计。
+| 题 | 缺陷 | 修复 |
+|---|---|---|
+| 83 | `torch.tensor(min_value)` 丢 `device` → 混设备指针，MUSA 上下文损坏（连带 84/89 失败） | 保留原始调用的 kwargs（`device=`） |
+| 89 | `torch.max(x, dim=1)[0]` 未翻译 | Subscript 归约识别 → `kb_reduce` |
+| 28 | `InstanceNorm2d` 默认 `affine=False`（weight/bias=None） | kernel 支持可选 affine |
+| 84/89 | 因 83 的上下文损坏而连带失败 | 83 修复后恢复 |
+| 33 等 | 权重一致性与 BN eval 语义 | 复用既有 verify 流程；bn kernel 显式 running stats |
 
 ## 4. 复现
 
 ```bash
-# A：生成 + 验证
-python3 /tmp/gen_l2_candidates.py --strategy library
-... verify_candidate.py --level 2 --from 1 --to 100 \
-    --candidate-root KernelBench/musa/solutions/l2 --out .../kb_musa_v2/solutions/l2
-
-# B：仅对 A 失败题
-python3 /tmp/gen_l2_candidates.py --ids 4,16,22,29,35,47,87,94 --strategy auto \
-    --out-root KernelBench/musa/solutions/l2_fused
-... verify_candidate.py --level 2 --ids 4,16,22,29,35,47,87,94 \
-    --candidate-root KernelBench/musa/solutions/l2_fused --out .../kb_musa_v2/solutions/l2_fused
+# 生成（22 题 op-kernel 版）
+python3 tools/gen_l2_ops.py --ids 6,15,18,20,23,24,26,28,33,37,39,50,52,58,66,68,72,75,78,83,84,89 \
+  --out-root <eval>/KernelBench/musa/solutions/l2_ops
+# 验证（candidate-root 指向对应 arm）
+PYTHONDONTWRITEBYTECODE=1 python3 -B .../verify_candidate.py --level 2 --ids ... \
+  --candidate-root .../solutions/l2_ops --out .../evidence/kb_musa_v2/solutions/l2_ops \
+  --snapshot musa-5f9d7b9dd1233a68 --trials 0
 ```
 
-`verification/status.json` 的 `by_slot` 对 L2 每题取最新记录：8 个救援题为 fused 记录，其余 92 题为库记录；`records` 同时保留 A 的 8 条 blocked 历史。
+`level2/arms.json` 为每题当前最优候选（rescue > kernel > ops > library），仓库文件与证据
+`candidate_sha256` 逐字节一致。

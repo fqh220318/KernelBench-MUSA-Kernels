@@ -1,10 +1,10 @@
 {
  "schema": "kb_musa_kernels_verification/1.0.0",
- "generated_at": "2026-11-27T08:39:36+0800",
+ "generated_at": "2026-11-27T10:40:27+0800",
  "evidence_root": "private evaluation repo: evidence/kb_musa_v2 (not duplicated here)",
  "note": "Snapshot of bound candidate-correctness records. Authoritative evidence lives in the private evaluation repository; this file is a derived index. 'by_slot' is the latest record per (level, problem_id); 'records' keeps every observed record.",
  "counts": {
-  "records": 280,
+  "records": 302,
   "slots": 200,
   "pass": 200
  },
@@ -2746,7 +2746,7 @@
    "result": "candidate_correctness_pass",
    "max_abs_diff": 1.7881393432617188e-07,
    "allclose": true,
-   "candidate_sha256": "83bb3d1c3c7e4b417ee0abbb19124a1512275f4b30c62b3caa10bfe50c6a8a74",
+   "candidate_sha256": "6669be59820fa16c358577305236b58e262c65627d02c2b792f5e338da69a653",
    "problem_sha256": "55322b483d9bf27e0fefcdfd0e25f53172c194da6b47154d40bd39f781c60a46",
    "device_name": "MTT S4000",
    "device_instance_id": "gpu-05dad6a9ba800a3c",
@@ -2761,9 +2761,9 @@
     "max_abs_error": Infinity,
     "source": "pilot-compat-atol-rtol"
    },
-   "started_at": "2026-11-27T08:38:36+0800",
-   "finished_at": "2026-11-27T08:38:37+0800",
-   "evidence_path": "solutions/l2/l2_cand_006.json"
+   "started_at": "2026-11-27T10:39:26+0800",
+   "finished_at": "2026-11-27T10:39:27+0800",
+   "evidence_path": "solutions/l2_ops/l2_cand_006.json"
   },
   {
    "group": "solutions",
@@ -2978,9 +2978,9 @@
    "level": 2,
    "problem_id": 15,
    "result": "candidate_correctness_pass",
-   "max_abs_diff": 3.5762786865234375e-07,
+   "max_abs_diff": 7.301568984985352e-07,
    "allclose": true,
-   "candidate_sha256": "536b47dfb32dc785e62993a3472b6bc1581a722bf2b6d5d78ffad99cfbe4560b",
+   "candidate_sha256": "07b4dfcfb355fbcd33cb3833f489c608ce35a690d338d29a95811c8eed2c23a7",
    "problem_sha256": "43f63a8c7edfdde89349af7fb8c8820a73586cb28d6057c46d5e562f374cef6a",
    "device_name": "MTT S4000",
    "device_instance_id": "gpu-05dad6a9ba800a3c",
@@ -2995,9 +2995,9 @@
     "max_abs_error": Infinity,
     "source": "pilot-compat-atol-rtol"
    },
-   "started_at": "2026-11-27T08:38:37+0800",
-   "finished_at": "2026-11-27T08:38:38+0800",
-   "evidence_path": "solutions/l2/l2_cand_015.json"
+   "started_at": "2026-11-27T10:39:27+0800",
+   "finished_at": "2026-11-27T10:39:27+0800",
+   "evidence_path": "solutions/l2_ops/l2_cand_015.json"
   },
   {
    "group": "solutions",
@@ -3056,9 +3056,9 @@
    "level": 2,
    "problem_id": 18,
    "result": "candidate_correctness_pass",
-   "max_abs_diff": 0.00018310546875,
+   "max_abs_diff": 0.000331878662109375,
    "allclose": true,
-   "candidate_sha256": "b07ba458fd4ded13aaad530bf27f8548c987a9f66d22a0e34a39d0107dedda30",
+   "candidate_sha256": "c0ecd87178dc1e2427a00e37bff1298eeb5c7c29dfecf31dd7be4c7cce666465",
    "problem_sha256": "0a7391a12a0c88164045b68580b57f51efee843465aa0060d86fbb5f00f65861",
    "device_name": "MTT S4000",
    "device_instance_id": "gpu-05dad6a9ba800a3c",
@@ -3073,9 +3073,9 @@
     "max_abs_error": Infinity,
     "source": "pilot-compat-atol-rtol"
    },
-   "started_at": "2026-11-27T08:38:38+0800",
-   "finished_at": "2026-11-27T08:38:40+0800",
-   "evidence_path": "solutions/l2/l2_cand_018.json"
+   "started_at": "2026-11-27T10:39:27+0800",
+   "finished_at": "2026-11-27T10:39:29+0800",
+   "evidence_path": "solutions/l2_ops/l2_cand_018.json"
   },
   {
    "group": "solutions",
@@ -3110,7 +3110,7 @@
    "result": "candidate_correctness_pass",
    "max_abs_diff": 1.6689300537109375e-06,
    "allclose": true,
-   "candidate_sha256": "e4b4b3b259ff5cb4aabc6baf90fd6ec41a7703b70975c45ca260ef2e67d3f105",
+   "candidate_sha256": "68158bff902b7407c2448493d0b08e05035568669b4818daf9e6fa6ee282d615",
    "problem_sha256": "d5977ca8e549aac43aa5b4fd78dcbfc11784961891668ed5008fb0978d3e4a61",
    "device_name": "MTT S4000",
    "device_instance_id": "gpu-05dad6a9ba800a3c",
@@ -3125,9 +3125,9 @@
     "max_abs_error": Infinity,
     "source": "pilot-compat-atol-rtol"
    },
-   "started_at": "2026-11-27T08:38:40+0800",
-   "finished_at": "2026-11-27T08:38:42+0800",
-   "evidence_path": "solutions/l2/l2_cand_020.json"
+   "started_at": "2026-11-27T10:39:29+0800",
+   "finished_at": "2026-11-27T10:39:31+0800",
+   "evidence_path": "solutions/l2_ops/l2_cand_020.json"
   },
   {
    "group": "solutions",
@@ -3186,9 +3186,9 @@
    "level": 2,
    "problem_id": 23,
    "result": "candidate_correctness_pass",
-   "max_abs_diff": 5.516540113603696e-08,
+   "max_abs_diff": 1.0229617828372284e-06,
    "allclose": true,
-   "candidate_sha256": "12b27728bb724d86fed1a763cd3fd963a310e56c5f3bf4a25e0b660c70b58b9d",
+   "candidate_sha256": "ab643cf662d7796831390e59733525cd5ee9ccf028b64262b9dbc988bfd6cce7",
    "problem_sha256": "9677116401cf1ec4ac00eb19cb6f08762d63b87b137e6ed10f2c8ec3741310fb",
    "device_name": "MTT S4000",
    "device_instance_id": "gpu-05dad6a9ba800a3c",
@@ -3203,9 +3203,9 @@
     "max_abs_error": Infinity,
     "source": "pilot-compat-atol-rtol"
    },
-   "started_at": "2026-11-27T08:38:42+0800",
-   "finished_at": "2026-11-27T08:38:42+0800",
-   "evidence_path": "solutions/l2/l2_cand_023.json"
+   "started_at": "2026-11-27T10:39:31+0800",
+   "finished_at": "2026-11-27T10:39:31+0800",
+   "evidence_path": "solutions/l2_ops/l2_cand_023.json"
   },
   {
    "group": "solutions",
@@ -3214,7 +3214,7 @@
    "result": "candidate_correctness_pass",
    "max_abs_diff": 7.450580596923828e-08,
    "allclose": true,
-   "candidate_sha256": "42226f5a36127908d1fea003242ce419fd20cc38dab06198ea7741c47342b01b",
+   "candidate_sha256": "7293012a3ac7d4b54986ba5c5f18f3084b49959233f55a8f733c9592e679d043",
    "problem_sha256": "1aad5ff832f3cd5ec353df0d9c040daea4fcddd1bcd6391189a81b94e3fba19a",
    "device_name": "MTT S4000",
    "device_instance_id": "gpu-05dad6a9ba800a3c",
@@ -3229,9 +3229,9 @@
     "max_abs_error": Infinity,
     "source": "pilot-compat-atol-rtol"
    },
-   "started_at": "2026-11-27T08:38:42+0800",
-   "finished_at": "2026-11-27T08:38:43+0800",
-   "evidence_path": "solutions/l2/l2_cand_024.json"
+   "started_at": "2026-11-27T10:39:31+0800",
+   "finished_at": "2026-11-27T10:39:31+0800",
+   "evidence_path": "solutions/l2_ops/l2_cand_024.json"
   },
   {
    "group": "solutions",
@@ -3266,7 +3266,7 @@
    "result": "candidate_correctness_pass",
    "max_abs_diff": 1.1920928955078125e-06,
    "allclose": true,
-   "candidate_sha256": "1dc55465016a45df9345523ca9ff632394b86d9ccd0d4743b2496a35bc9510d8",
+   "candidate_sha256": "7694320217b8fd8cedcffb23be506ce2655d5fadf2f0c73904d10a41bb28b3e5",
    "problem_sha256": "807660889baed4d0c4abade85efaec7f9c1c0c2897b812a281c6f8d0d3748852",
    "device_name": "MTT S4000",
    "device_instance_id": "gpu-05dad6a9ba800a3c",
@@ -3281,9 +3281,9 @@
     "max_abs_error": Infinity,
     "source": "pilot-compat-atol-rtol"
    },
-   "started_at": "2026-11-27T08:38:43+0800",
-   "finished_at": "2026-11-27T08:38:48+0800",
-   "evidence_path": "solutions/l2/l2_cand_026.json"
+   "started_at": "2026-11-27T10:39:32+0800",
+   "finished_at": "2026-11-27T10:39:37+0800",
+   "evidence_path": "solutions/l2_ops/l2_cand_026.json"
   },
   {
    "group": "solutions",
@@ -3318,7 +3318,7 @@
    "result": "candidate_correctness_pass",
    "max_abs_diff": 0.000102996826171875,
    "allclose": true,
-   "candidate_sha256": "865801ec38244c2ec5f0ea1340a2731f3745b36ee7affbd91ea5bc496bb0bc11",
+   "candidate_sha256": "97225e66356f23fdb69d8fbef65cc7e5281152fb45ba23fd1e1a15a2a3f08557",
    "problem_sha256": "5ed41cc50c8b2dfe65d03e642cc471dc3ad7cf6858608c65b911c235946ef00e",
    "device_name": "MTT S4000",
    "device_instance_id": "gpu-05dad6a9ba800a3c",
@@ -3333,9 +3333,9 @@
     "max_abs_error": Infinity,
     "source": "pilot-compat-atol-rtol"
    },
-   "started_at": "2026-11-27T08:38:48+0800",
-   "finished_at": "2026-11-27T08:38:50+0800",
-   "evidence_path": "solutions/l2/l2_cand_028.json"
+   "started_at": "2026-11-27T10:39:37+0800",
+   "finished_at": "2026-11-27T10:39:38+0800",
+   "evidence_path": "solutions/l2_ops/l2_cand_028.json"
   },
   {
    "group": "solutions",
@@ -3448,7 +3448,7 @@
    "result": "candidate_correctness_pass",
    "max_abs_diff": 0.000152587890625,
    "allclose": true,
-   "candidate_sha256": "1b27f001fbdf1b58770b130c918f50099a6a7cc5e784c9c97ca9b370da18d804",
+   "candidate_sha256": "f83fdde051dab3408c9dee5772705dbd851648afab4482973000966bec0b853e",
    "problem_sha256": "50f77c555d65b3cfc908bce9ee4e13fdf2f1ee82f5bbb3c34d9e544e92b1509b",
    "device_name": "MTT S4000",
    "device_instance_id": "gpu-05dad6a9ba800a3c",
@@ -3463,9 +3463,9 @@
     "max_abs_error": Infinity,
     "source": "pilot-compat-atol-rtol"
    },
-   "started_at": "2026-11-27T08:38:50+0800",
-   "finished_at": "2026-11-27T08:38:51+0800",
-   "evidence_path": "solutions/l2/l2_cand_033.json"
+   "started_at": "2026-11-27T10:39:38+0800",
+   "finished_at": "2026-11-27T10:39:40+0800",
+   "evidence_path": "solutions/l2_ops/l2_cand_033.json"
   },
   {
    "group": "solutions",
@@ -3550,9 +3550,9 @@
    "level": 2,
    "problem_id": 37,
    "result": "candidate_correctness_pass",
-   "max_abs_diff": 7.3909759521484375e-06,
+   "max_abs_diff": 7.152557373046875e-06,
    "allclose": true,
-   "candidate_sha256": "98297146087540ab1081e85a44bb0a9acdecf5a7925137c579a0462a34029574",
+   "candidate_sha256": "f329077e1784b485ad9426966d44ec6244dc8479e218ee3e594a4f168c808e7b",
    "problem_sha256": "fe2e8dc5418f1549cb3b6e34535b6f3dee0fc37ecce1b6be19a57ed8733156d4",
    "device_name": "MTT S4000",
    "device_instance_id": "gpu-05dad6a9ba800a3c",
@@ -3567,9 +3567,9 @@
     "max_abs_error": Infinity,
     "source": "pilot-compat-atol-rtol"
    },
-   "started_at": "2026-11-27T08:38:51+0800",
-   "finished_at": "2026-11-27T08:38:53+0800",
-   "evidence_path": "solutions/l2/l2_cand_037.json"
+   "started_at": "2026-11-27T10:39:40+0800",
+   "finished_at": "2026-11-27T10:39:42+0800",
+   "evidence_path": "solutions/l2_ops/l2_cand_037.json"
   },
   {
    "group": "solutions",
@@ -3604,7 +3604,7 @@
    "result": "candidate_correctness_pass",
    "max_abs_diff": 8.58306884765625e-05,
    "allclose": true,
-   "candidate_sha256": "77ef4ba02b56b75bcc60697a44d8db369247343dc8be2cd89cd16db7a457bc71",
+   "candidate_sha256": "c5bf3b028769fb121438fd0f683bbdceadf176baae84ca554639d30fd4bdd8c2",
    "problem_sha256": "6f7733e04363f470d27a26eadc7c8ab7b94e9c9a4efc3066e42c4e0df4e53e6f",
    "device_name": "MTT S4000",
    "device_instance_id": "gpu-05dad6a9ba800a3c",
@@ -3619,9 +3619,9 @@
     "max_abs_error": Infinity,
     "source": "pilot-compat-atol-rtol"
    },
-   "started_at": "2026-11-27T08:38:53+0800",
-   "finished_at": "2026-11-27T08:38:55+0800",
-   "evidence_path": "solutions/l2/l2_cand_039.json"
+   "started_at": "2026-11-27T10:39:42+0800",
+   "finished_at": "2026-11-27T10:39:44+0800",
+   "evidence_path": "solutions/l2_ops/l2_cand_039.json"
   },
   {
    "group": "solutions",
@@ -3890,7 +3890,7 @@
    "result": "candidate_correctness_pass",
    "max_abs_diff": 1.1920928955078125e-07,
    "allclose": true,
-   "candidate_sha256": "64cde811d19e17c728e3d9d4d574dc79dceaab83f2f66da81d5bc44e72d9a5df",
+   "candidate_sha256": "9a19bbf15ada5ca0fe1ec906aab42b226b4ccb4ed0172d7d2045f228b1652218",
    "problem_sha256": "c094d9151eed193c99c1854706203e33d32c7a0e536abf04c81790f873763765",
    "device_name": "MTT S4000",
    "device_instance_id": "gpu-05dad6a9ba800a3c",
@@ -3905,9 +3905,9 @@
     "max_abs_error": Infinity,
     "source": "pilot-compat-atol-rtol"
    },
-   "started_at": "2026-11-27T08:38:55+0800",
-   "finished_at": "2026-11-27T08:38:56+0800",
-   "evidence_path": "solutions/l2/l2_cand_050.json"
+   "started_at": "2026-11-27T10:39:44+0800",
+   "finished_at": "2026-11-27T10:39:45+0800",
+   "evidence_path": "solutions/l2_ops/l2_cand_050.json"
   },
   {
    "group": "solutions",
@@ -3942,7 +3942,7 @@
    "result": "candidate_correctness_pass",
    "max_abs_diff": 2.2649765014648438e-06,
    "allclose": true,
-   "candidate_sha256": "dd632d547fffe2ec5224ac442492b797fd8f85427a568561c2e00ee63e1febea",
+   "candidate_sha256": "184594780f4c5acdd36eef47575a147c3a7cd7ae4427b5f5cd9c2d6bbe64126a",
    "problem_sha256": "e9b0070822d17b3ba2e80c05f20e8bfd70bcde2f92a21d6d6ef811d8f4ddc898",
    "device_name": "MTT S4000",
    "device_instance_id": "gpu-05dad6a9ba800a3c",
@@ -3957,9 +3957,9 @@
     "max_abs_error": Infinity,
     "source": "pilot-compat-atol-rtol"
    },
-   "started_at": "2026-11-27T08:38:56+0800",
-   "finished_at": "2026-11-27T08:38:59+0800",
-   "evidence_path": "solutions/l2/l2_cand_052.json"
+   "started_at": "2026-11-27T10:39:45+0800",
+   "finished_at": "2026-11-27T10:39:47+0800",
+   "evidence_path": "solutions/l2_ops/l2_cand_052.json"
   },
   {
    "group": "solutions",
@@ -4096,9 +4096,9 @@
    "level": 2,
    "problem_id": 58,
    "result": "candidate_correctness_pass",
-   "max_abs_diff": 1.7881393432617188e-07,
+   "max_abs_diff": 2.086162567138672e-07,
    "allclose": true,
-   "candidate_sha256": "998478d61bc971a36cbcbed6ffab25103a00cb2ab1c9538a5e331d7074fd303b",
+   "candidate_sha256": "33820a16b72db81fce2871cf09ec4670c098e36b456c1b4acfa24b03d6943860",
    "problem_sha256": "d89693a52be9080caf580e0a21691a19d1cf9ef44c31a9466b6df97178ac9c21",
    "device_name": "MTT S4000",
    "device_instance_id": "gpu-05dad6a9ba800a3c",
@@ -4113,9 +4113,9 @@
     "max_abs_error": Infinity,
     "source": "pilot-compat-atol-rtol"
    },
-   "started_at": "2026-11-27T08:38:59+0800",
-   "finished_at": "2026-11-27T08:39:00+0800",
-   "evidence_path": "solutions/l2/l2_cand_058.json"
+   "started_at": "2026-11-27T10:39:47+0800",
+   "finished_at": "2026-11-27T10:39:48+0800",
+   "evidence_path": "solutions/l2_ops/l2_cand_058.json"
   },
   {
    "group": "solutions",
@@ -4304,9 +4304,9 @@
    "level": 2,
    "problem_id": 66,
    "result": "candidate_correctness_pass",
-   "max_abs_diff": 1.1920928955078125e-06,
+   "max_abs_diff": 1.704692840576172e-05,
    "allclose": true,
-   "candidate_sha256": "a705862c22dd58285913a53cc8659fbe1a0fdb7889dfccdec98048c1ee850887",
+   "candidate_sha256": "9c4d5e2becc4a96c947b9dc16cefadae3f56db52d0934ec7126708970244e92d",
    "problem_sha256": "7a8bcefb75586bbf0acfcdeb0e8391c8881548fe9b55844c0033a96e9f898a29",
    "device_name": "MTT S4000",
    "device_instance_id": "gpu-05dad6a9ba800a3c",
@@ -4321,9 +4321,9 @@
     "max_abs_error": Infinity,
     "source": "pilot-compat-atol-rtol"
    },
-   "started_at": "2026-11-27T08:39:00+0800",
-   "finished_at": "2026-11-27T08:39:04+0800",
-   "evidence_path": "solutions/l2/l2_cand_066.json"
+   "started_at": "2026-11-27T10:39:48+0800",
+   "finished_at": "2026-11-27T10:39:53+0800",
+   "evidence_path": "solutions/l2_ops/l2_cand_066.json"
   },
   {
    "group": "solutions",
@@ -4358,7 +4358,7 @@
    "result": "candidate_correctness_pass",
    "max_abs_diff": 8.821487426757812e-06,
    "allclose": true,
-   "candidate_sha256": "bdf3a179a1248b2c8c05e01a8f66511afd16e13f94edf749c24c17245d5882ce",
+   "candidate_sha256": "5301f24e29d6709129d8e0c43e190677da266f49558b9d22832077722f5456d4",
    "problem_sha256": "89b99c3df1d7d0fa49981c9f5aae7755df1d7dfd1e49b85b09d166e486d2670a",
    "device_name": "MTT S4000",
    "device_instance_id": "gpu-05dad6a9ba800a3c",
@@ -4373,9 +4373,9 @@
     "max_abs_error": Infinity,
     "source": "pilot-compat-atol-rtol"
    },
-   "started_at": "2026-11-27T08:39:04+0800",
-   "finished_at": "2026-11-27T08:39:08+0800",
-   "evidence_path": "solutions/l2/l2_cand_068.json"
+   "started_at": "2026-11-27T10:39:53+0800",
+   "finished_at": "2026-11-27T10:39:57+0800",
+   "evidence_path": "solutions/l2_ops/l2_cand_068.json"
   },
   {
    "group": "solutions",
@@ -4462,7 +4462,7 @@
    "result": "candidate_correctness_pass",
    "max_abs_diff": 2.2351741790771484e-08,
    "allclose": true,
-   "candidate_sha256": "b61faf3b563d9a2aab77b5e8fe0c0790c1dd3eede298c7627c58bb756b466afb",
+   "candidate_sha256": "6407dee17233033cde3e3f9f2bbb50ba56af84c781a8b087d27b9bb181c00ef8",
    "problem_sha256": "cc65e3beca217d11df994ed6beb6476909c234b5b5282a1cbfee0c5312908ea6",
    "device_name": "MTT S4000",
    "device_instance_id": "gpu-05dad6a9ba800a3c",
@@ -4477,9 +4477,9 @@
     "max_abs_error": Infinity,
     "source": "pilot-compat-atol-rtol"
    },
-   "started_at": "2026-11-27T08:39:09+0800",
-   "finished_at": "2026-11-27T08:39:10+0800",
-   "evidence_path": "solutions/l2/l2_cand_072.json"
+   "started_at": "2026-11-27T10:39:57+0800",
+   "finished_at": "2026-11-27T10:39:58+0800",
+   "evidence_path": "solutions/l2_ops/l2_cand_072.json"
   },
   {
    "group": "solutions",
@@ -4538,9 +4538,9 @@
    "level": 2,
    "problem_id": 75,
    "result": "candidate_correctness_pass",
-   "max_abs_diff": 6.67572021484375e-06,
+   "max_abs_diff": 7.152557373046875e-06,
    "allclose": true,
-   "candidate_sha256": "a4ab2fcbab323770d6fe11027ec4f47ab2a8d34360ba7022784057521d92ac00",
+   "candidate_sha256": "9cf8172bf29835b5d08c789315e85b7656276afaccf16f4fff95bdafa31aae8d",
    "problem_sha256": "5485a335508d1a92464b644e2be1d166a9072bb0f62d3e2c3426dd4768e06342",
    "device_name": "MTT S4000",
    "device_instance_id": "gpu-05dad6a9ba800a3c",
@@ -4555,9 +4555,9 @@
     "max_abs_error": Infinity,
     "source": "pilot-compat-atol-rtol"
    },
-   "started_at": "2026-11-27T08:39:10+0800",
-   "finished_at": "2026-11-27T08:39:11+0800",
-   "evidence_path": "solutions/l2/l2_cand_075.json"
+   "started_at": "2026-11-27T10:39:58+0800",
+   "finished_at": "2026-11-27T10:39:59+0800",
+   "evidence_path": "solutions/l2_ops/l2_cand_075.json"
   },
   {
    "group": "solutions",
@@ -4616,9 +4616,9 @@
    "level": 2,
    "problem_id": 78,
    "result": "candidate_correctness_pass",
-   "max_abs_diff": 3.814697265625e-06,
+   "max_abs_diff": 6.67572021484375e-06,
    "allclose": true,
-   "candidate_sha256": "f920551693816a349cd4d1242a6231c95bcdd64709bd19362c33155ea2ba9643",
+   "candidate_sha256": "1c302cecb8499384c725ea7c9234a1a3238a9ec954e65afe6bcc33f5e590f507",
    "problem_sha256": "72724f4f417c8e598702d327ecb7f22356bde897235b2ac93f0f303b6d9bfefe",
    "device_name": "MTT S4000",
    "device_instance_id": "gpu-05dad6a9ba800a3c",
@@ -4633,9 +4633,9 @@
     "max_abs_error": Infinity,
     "source": "pilot-compat-atol-rtol"
    },
-   "started_at": "2026-11-27T08:39:11+0800",
-   "finished_at": "2026-11-27T08:39:14+0800",
-   "evidence_path": "solutions/l2/l2_cand_078.json"
+   "started_at": "2026-11-27T10:40:00+0800",
+   "finished_at": "2026-11-27T10:40:02+0800",
+   "evidence_path": "solutions/l2_ops/l2_cand_078.json"
   },
   {
    "group": "solutions",
@@ -4748,7 +4748,7 @@
    "result": "candidate_correctness_pass",
    "max_abs_diff": 0.0,
    "allclose": true,
-   "candidate_sha256": "117450c0a951db0d98b63fe13fd46e06b0262544f4acb569a1d9b142e43ac0b2",
+   "candidate_sha256": "e3fce91fc43ce6574ad2036ed64514ae35cd4eef96b309fe4b03ad74afbf681a",
    "problem_sha256": "223d45d8423c55369bd0b1277abca1d358a28ad77cf7661f1c6e602c856a694a",
    "device_name": "MTT S4000",
    "device_instance_id": "gpu-05dad6a9ba800a3c",
@@ -4763,9 +4763,9 @@
     "max_abs_error": Infinity,
     "source": "pilot-compat-atol-rtol"
    },
-   "started_at": "2026-11-27T08:39:14+0800",
-   "finished_at": "2026-11-27T08:39:15+0800",
-   "evidence_path": "solutions/l2/l2_cand_083.json"
+   "started_at": "2026-11-27T10:40:02+0800",
+   "finished_at": "2026-11-27T10:40:04+0800",
+   "evidence_path": "solutions/l2_ops/l2_cand_083.json"
   },
   {
    "group": "solutions",
@@ -4774,7 +4774,7 @@
    "result": "candidate_correctness_pass",
    "max_abs_diff": 5.7220458984375e-06,
    "allclose": true,
-   "candidate_sha256": "4c73edea74f2e80363d1e18f90a8f0d2b18f8cf498f58d8fdb75c5364b215236",
+   "candidate_sha256": "abb3b5b2ba07a087f19f103898e4c3ecd9ca802c2b35155b0e670ceb1b0102aa",
    "problem_sha256": "e6f588ca44598dc81bbd2d626d3c40bda2287a1d1cc644f8afe01b288f1babfe",
    "device_name": "MTT S4000",
    "device_instance_id": "gpu-05dad6a9ba800a3c",
@@ -4789,9 +4789,9 @@
     "max_abs_error": Infinity,
     "source": "pilot-compat-atol-rtol"
    },
-   "started_at": "2026-11-27T08:39:15+0800",
-   "finished_at": "2026-11-27T08:39:17+0800",
-   "evidence_path": "solutions/l2/l2_cand_084.json"
+   "started_at": "2026-11-27T10:40:04+0800",
+   "finished_at": "2026-11-27T10:40:05+0800",
+   "evidence_path": "solutions/l2_ops/l2_cand_084.json"
   },
   {
    "group": "solutions",
@@ -4904,7 +4904,7 @@
    "result": "candidate_correctness_pass",
    "max_abs_diff": 3.5762786865234375e-07,
    "allclose": true,
-   "candidate_sha256": "838d29beba81aac80657a0c55613337e9d694f5d87549be22fcbd2a116c1a6f3",
+   "candidate_sha256": "776a90a9b318674121c2af41197bd0e0e0ea9ca1f0f32f70a0f771bc80f6eaef",
    "problem_sha256": "300030609984e750550fcf6b263c5fe8bba73389cb644cd48085c30be109b0df",
    "device_name": "MTT S4000",
    "device_instance_id": "gpu-05dad6a9ba800a3c",
@@ -4919,9 +4919,9 @@
     "max_abs_error": Infinity,
     "source": "pilot-compat-atol-rtol"
    },
-   "started_at": "2026-11-27T08:39:17+0800",
-   "finished_at": "2026-11-27T08:39:18+0800",
-   "evidence_path": "solutions/l2/l2_cand_089.json"
+   "started_at": "2026-11-27T10:40:05+0800",
+   "finished_at": "2026-11-27T10:40:06+0800",
+   "evidence_path": "solutions/l2_ops/l2_cand_089.json"
   },
   {
    "group": "solutions",
@@ -8152,6 +8152,32 @@
   {
    "group": "solutions",
    "level": 2,
+   "problem_id": 6,
+   "result": "candidate_correctness_pass",
+   "max_abs_diff": 1.7881393432617188e-07,
+   "allclose": true,
+   "candidate_sha256": "6669be59820fa16c358577305236b58e262c65627d02c2b792f5e338da69a653",
+   "problem_sha256": "55322b483d9bf27e0fefcdfd0e25f53172c194da6b47154d40bd39f781c60a46",
+   "device_name": "MTT S4000",
+   "device_instance_id": "gpu-05dad6a9ba800a3c",
+   "snapshot_id": "musa-5f9d7b9dd1233a68",
+   "python": "3.10.8",
+   "torch": "2.2.0",
+   "torch_musa": "1.3.0+81caf0a",
+   "seed": 0,
+   "tolerance": {
+    "atol": 0.01,
+    "rtol": 0.01,
+    "max_abs_error": Infinity,
+    "source": "pilot-compat-atol-rtol"
+   },
+   "started_at": "2026-11-27T10:39:26+0800",
+   "finished_at": "2026-11-27T10:39:27+0800",
+   "evidence_path": "solutions/l2_ops/l2_cand_006.json"
+  },
+  {
+   "group": "solutions",
+   "level": 2,
    "problem_id": 7,
    "result": "candidate_correctness_pass",
    "max_abs_diff": 4.76837158203125e-07,
@@ -8594,6 +8620,32 @@
   {
    "group": "solutions",
    "level": 2,
+   "problem_id": 15,
+   "result": "candidate_correctness_pass",
+   "max_abs_diff": 7.301568984985352e-07,
+   "allclose": true,
+   "candidate_sha256": "07b4dfcfb355fbcd33cb3833f489c608ce35a690d338d29a95811c8eed2c23a7",
+   "problem_sha256": "43f63a8c7edfdde89349af7fb8c8820a73586cb28d6057c46d5e562f374cef6a",
+   "device_name": "MTT S4000",
+   "device_instance_id": "gpu-05dad6a9ba800a3c",
+   "snapshot_id": "musa-5f9d7b9dd1233a68",
+   "python": "3.10.8",
+   "torch": "2.2.0",
+   "torch_musa": "1.3.0+81caf0a",
+   "seed": 0,
+   "tolerance": {
+    "atol": 0.01,
+    "rtol": 0.01,
+    "max_abs_error": Infinity,
+    "source": "pilot-compat-atol-rtol"
+   },
+   "started_at": "2026-11-27T10:39:27+0800",
+   "finished_at": "2026-11-27T10:39:27+0800",
+   "evidence_path": "solutions/l2_ops/l2_cand_015.json"
+  },
+  {
+   "group": "solutions",
+   "level": 2,
    "problem_id": 16,
    "result": "blocked",
    "max_abs_diff": null,
@@ -8724,6 +8776,32 @@
   {
    "group": "solutions",
    "level": 2,
+   "problem_id": 18,
+   "result": "candidate_correctness_pass",
+   "max_abs_diff": 0.000331878662109375,
+   "allclose": true,
+   "candidate_sha256": "c0ecd87178dc1e2427a00e37bff1298eeb5c7c29dfecf31dd7be4c7cce666465",
+   "problem_sha256": "0a7391a12a0c88164045b68580b57f51efee843465aa0060d86fbb5f00f65861",
+   "device_name": "MTT S4000",
+   "device_instance_id": "gpu-05dad6a9ba800a3c",
+   "snapshot_id": "musa-5f9d7b9dd1233a68",
+   "python": "3.10.8",
+   "torch": "2.2.0",
+   "torch_musa": "1.3.0+81caf0a",
+   "seed": 0,
+   "tolerance": {
+    "atol": 0.01,
+    "rtol": 0.01,
+    "max_abs_error": Infinity,
+    "source": "pilot-compat-atol-rtol"
+   },
+   "started_at": "2026-11-27T10:39:27+0800",
+   "finished_at": "2026-11-27T10:39:29+0800",
+   "evidence_path": "solutions/l2_ops/l2_cand_018.json"
+  },
+  {
+   "group": "solutions",
+   "level": 2,
    "problem_id": 19,
    "result": "candidate_correctness_pass",
    "max_abs_diff": 1.3828277587890625e-05,
@@ -8798,6 +8876,32 @@
    "started_at": "2026-11-27T08:38:40+0800",
    "finished_at": "2026-11-27T08:38:42+0800",
    "evidence_path": "solutions/l2/l2_cand_020.json"
+  },
+  {
+   "group": "solutions",
+   "level": 2,
+   "problem_id": 20,
+   "result": "candidate_correctness_pass",
+   "max_abs_diff": 1.6689300537109375e-06,
+   "allclose": true,
+   "candidate_sha256": "68158bff902b7407c2448493d0b08e05035568669b4818daf9e6fa6ee282d615",
+   "problem_sha256": "d5977ca8e549aac43aa5b4fd78dcbfc11784961891668ed5008fb0978d3e4a61",
+   "device_name": "MTT S4000",
+   "device_instance_id": "gpu-05dad6a9ba800a3c",
+   "snapshot_id": "musa-5f9d7b9dd1233a68",
+   "python": "3.10.8",
+   "torch": "2.2.0",
+   "torch_musa": "1.3.0+81caf0a",
+   "seed": 0,
+   "tolerance": {
+    "atol": 0.01,
+    "rtol": 0.01,
+    "max_abs_error": Infinity,
+    "source": "pilot-compat-atol-rtol"
+   },
+   "started_at": "2026-11-27T10:39:29+0800",
+   "finished_at": "2026-11-27T10:39:31+0800",
+   "evidence_path": "solutions/l2_ops/l2_cand_020.json"
   },
   {
    "group": "solutions",
@@ -8932,6 +9036,32 @@
   {
    "group": "solutions",
    "level": 2,
+   "problem_id": 23,
+   "result": "candidate_correctness_pass",
+   "max_abs_diff": 1.0229617828372284e-06,
+   "allclose": true,
+   "candidate_sha256": "ab643cf662d7796831390e59733525cd5ee9ccf028b64262b9dbc988bfd6cce7",
+   "problem_sha256": "9677116401cf1ec4ac00eb19cb6f08762d63b87b137e6ed10f2c8ec3741310fb",
+   "device_name": "MTT S4000",
+   "device_instance_id": "gpu-05dad6a9ba800a3c",
+   "snapshot_id": "musa-5f9d7b9dd1233a68",
+   "python": "3.10.8",
+   "torch": "2.2.0",
+   "torch_musa": "1.3.0+81caf0a",
+   "seed": 0,
+   "tolerance": {
+    "atol": 0.01,
+    "rtol": 0.01,
+    "max_abs_error": Infinity,
+    "source": "pilot-compat-atol-rtol"
+   },
+   "started_at": "2026-11-27T10:39:31+0800",
+   "finished_at": "2026-11-27T10:39:31+0800",
+   "evidence_path": "solutions/l2_ops/l2_cand_023.json"
+  },
+  {
+   "group": "solutions",
+   "level": 2,
    "problem_id": 24,
    "result": "candidate_correctness_pass",
    "max_abs_diff": 7.450580596923828e-08,
@@ -8954,6 +9084,32 @@
    "started_at": "2026-11-27T08:38:42+0800",
    "finished_at": "2026-11-27T08:38:43+0800",
    "evidence_path": "solutions/l2/l2_cand_024.json"
+  },
+  {
+   "group": "solutions",
+   "level": 2,
+   "problem_id": 24,
+   "result": "candidate_correctness_pass",
+   "max_abs_diff": 7.450580596923828e-08,
+   "allclose": true,
+   "candidate_sha256": "7293012a3ac7d4b54986ba5c5f18f3084b49959233f55a8f733c9592e679d043",
+   "problem_sha256": "1aad5ff832f3cd5ec353df0d9c040daea4fcddd1bcd6391189a81b94e3fba19a",
+   "device_name": "MTT S4000",
+   "device_instance_id": "gpu-05dad6a9ba800a3c",
+   "snapshot_id": "musa-5f9d7b9dd1233a68",
+   "python": "3.10.8",
+   "torch": "2.2.0",
+   "torch_musa": "1.3.0+81caf0a",
+   "seed": 0,
+   "tolerance": {
+    "atol": 0.01,
+    "rtol": 0.01,
+    "max_abs_error": Infinity,
+    "source": "pilot-compat-atol-rtol"
+   },
+   "started_at": "2026-11-27T10:39:31+0800",
+   "finished_at": "2026-11-27T10:39:31+0800",
+   "evidence_path": "solutions/l2_ops/l2_cand_024.json"
   },
   {
    "group": "solutions",
@@ -9036,6 +9192,32 @@
   {
    "group": "solutions",
    "level": 2,
+   "problem_id": 26,
+   "result": "candidate_correctness_pass",
+   "max_abs_diff": 1.1920928955078125e-06,
+   "allclose": true,
+   "candidate_sha256": "7694320217b8fd8cedcffb23be506ce2655d5fadf2f0c73904d10a41bb28b3e5",
+   "problem_sha256": "807660889baed4d0c4abade85efaec7f9c1c0c2897b812a281c6f8d0d3748852",
+   "device_name": "MTT S4000",
+   "device_instance_id": "gpu-05dad6a9ba800a3c",
+   "snapshot_id": "musa-5f9d7b9dd1233a68",
+   "python": "3.10.8",
+   "torch": "2.2.0",
+   "torch_musa": "1.3.0+81caf0a",
+   "seed": 0,
+   "tolerance": {
+    "atol": 0.01,
+    "rtol": 0.01,
+    "max_abs_error": Infinity,
+    "source": "pilot-compat-atol-rtol"
+   },
+   "started_at": "2026-11-27T10:39:32+0800",
+   "finished_at": "2026-11-27T10:39:37+0800",
+   "evidence_path": "solutions/l2_ops/l2_cand_026.json"
+  },
+  {
+   "group": "solutions",
+   "level": 2,
    "problem_id": 27,
    "result": "candidate_correctness_pass",
    "max_abs_diff": 5.960464477539062e-07,
@@ -9110,6 +9292,32 @@
    "started_at": "2026-11-27T08:38:48+0800",
    "finished_at": "2026-11-27T08:38:50+0800",
    "evidence_path": "solutions/l2/l2_cand_028.json"
+  },
+  {
+   "group": "solutions",
+   "level": 2,
+   "problem_id": 28,
+   "result": "candidate_correctness_pass",
+   "max_abs_diff": 0.000102996826171875,
+   "allclose": true,
+   "candidate_sha256": "97225e66356f23fdb69d8fbef65cc7e5281152fb45ba23fd1e1a15a2a3f08557",
+   "problem_sha256": "5ed41cc50c8b2dfe65d03e642cc471dc3ad7cf6858608c65b911c235946ef00e",
+   "device_name": "MTT S4000",
+   "device_instance_id": "gpu-05dad6a9ba800a3c",
+   "snapshot_id": "musa-5f9d7b9dd1233a68",
+   "python": "3.10.8",
+   "torch": "2.2.0",
+   "torch_musa": "1.3.0+81caf0a",
+   "seed": 0,
+   "tolerance": {
+    "atol": 0.01,
+    "rtol": 0.01,
+    "max_abs_error": Infinity,
+    "source": "pilot-compat-atol-rtol"
+   },
+   "started_at": "2026-11-27T10:39:37+0800",
+   "finished_at": "2026-11-27T10:39:38+0800",
+   "evidence_path": "solutions/l2_ops/l2_cand_028.json"
   },
   {
    "group": "solutions",
@@ -9348,6 +9556,32 @@
   {
    "group": "solutions",
    "level": 2,
+   "problem_id": 33,
+   "result": "candidate_correctness_pass",
+   "max_abs_diff": 0.000152587890625,
+   "allclose": true,
+   "candidate_sha256": "f83fdde051dab3408c9dee5772705dbd851648afab4482973000966bec0b853e",
+   "problem_sha256": "50f77c555d65b3cfc908bce9ee4e13fdf2f1ee82f5bbb3c34d9e544e92b1509b",
+   "device_name": "MTT S4000",
+   "device_instance_id": "gpu-05dad6a9ba800a3c",
+   "snapshot_id": "musa-5f9d7b9dd1233a68",
+   "python": "3.10.8",
+   "torch": "2.2.0",
+   "torch_musa": "1.3.0+81caf0a",
+   "seed": 0,
+   "tolerance": {
+    "atol": 0.01,
+    "rtol": 0.01,
+    "max_abs_error": Infinity,
+    "source": "pilot-compat-atol-rtol"
+   },
+   "started_at": "2026-11-27T10:39:38+0800",
+   "finished_at": "2026-11-27T10:39:40+0800",
+   "evidence_path": "solutions/l2_ops/l2_cand_033.json"
+  },
+  {
+   "group": "solutions",
+   "level": 2,
    "problem_id": 34,
    "result": "candidate_correctness_pass",
    "max_abs_diff": 7.3909759521484375e-06,
@@ -9530,6 +9764,32 @@
   {
    "group": "solutions",
    "level": 2,
+   "problem_id": 37,
+   "result": "candidate_correctness_pass",
+   "max_abs_diff": 7.152557373046875e-06,
+   "allclose": true,
+   "candidate_sha256": "f329077e1784b485ad9426966d44ec6244dc8479e218ee3e594a4f168c808e7b",
+   "problem_sha256": "fe2e8dc5418f1549cb3b6e34535b6f3dee0fc37ecce1b6be19a57ed8733156d4",
+   "device_name": "MTT S4000",
+   "device_instance_id": "gpu-05dad6a9ba800a3c",
+   "snapshot_id": "musa-5f9d7b9dd1233a68",
+   "python": "3.10.8",
+   "torch": "2.2.0",
+   "torch_musa": "1.3.0+81caf0a",
+   "seed": 0,
+   "tolerance": {
+    "atol": 0.01,
+    "rtol": 0.01,
+    "max_abs_error": Infinity,
+    "source": "pilot-compat-atol-rtol"
+   },
+   "started_at": "2026-11-27T10:39:40+0800",
+   "finished_at": "2026-11-27T10:39:42+0800",
+   "evidence_path": "solutions/l2_ops/l2_cand_037.json"
+  },
+  {
+   "group": "solutions",
+   "level": 2,
    "problem_id": 38,
    "result": "candidate_correctness_pass",
    "max_abs_diff": 8.11269273981452e-10,
@@ -9604,6 +9864,32 @@
    "started_at": "2026-11-27T08:38:53+0800",
    "finished_at": "2026-11-27T08:38:55+0800",
    "evidence_path": "solutions/l2/l2_cand_039.json"
+  },
+  {
+   "group": "solutions",
+   "level": 2,
+   "problem_id": 39,
+   "result": "candidate_correctness_pass",
+   "max_abs_diff": 8.58306884765625e-05,
+   "allclose": true,
+   "candidate_sha256": "c5bf3b028769fb121438fd0f683bbdceadf176baae84ca554639d30fd4bdd8c2",
+   "problem_sha256": "6f7733e04363f470d27a26eadc7c8ab7b94e9c9a4efc3066e42c4e0df4e53e6f",
+   "device_name": "MTT S4000",
+   "device_instance_id": "gpu-05dad6a9ba800a3c",
+   "snapshot_id": "musa-5f9d7b9dd1233a68",
+   "python": "3.10.8",
+   "torch": "2.2.0",
+   "torch_musa": "1.3.0+81caf0a",
+   "seed": 0,
+   "tolerance": {
+    "atol": 0.01,
+    "rtol": 0.01,
+    "max_abs_error": Infinity,
+    "source": "pilot-compat-atol-rtol"
+   },
+   "started_at": "2026-11-27T10:39:42+0800",
+   "finished_at": "2026-11-27T10:39:44+0800",
+   "evidence_path": "solutions/l2_ops/l2_cand_039.json"
   },
   {
    "group": "solutions",
@@ -10154,6 +10440,32 @@
   {
    "group": "solutions",
    "level": 2,
+   "problem_id": 50,
+   "result": "candidate_correctness_pass",
+   "max_abs_diff": 1.1920928955078125e-07,
+   "allclose": true,
+   "candidate_sha256": "9a19bbf15ada5ca0fe1ec906aab42b226b4ccb4ed0172d7d2045f228b1652218",
+   "problem_sha256": "c094d9151eed193c99c1854706203e33d32c7a0e536abf04c81790f873763765",
+   "device_name": "MTT S4000",
+   "device_instance_id": "gpu-05dad6a9ba800a3c",
+   "snapshot_id": "musa-5f9d7b9dd1233a68",
+   "python": "3.10.8",
+   "torch": "2.2.0",
+   "torch_musa": "1.3.0+81caf0a",
+   "seed": 0,
+   "tolerance": {
+    "atol": 0.01,
+    "rtol": 0.01,
+    "max_abs_error": Infinity,
+    "source": "pilot-compat-atol-rtol"
+   },
+   "started_at": "2026-11-27T10:39:44+0800",
+   "finished_at": "2026-11-27T10:39:45+0800",
+   "evidence_path": "solutions/l2_ops/l2_cand_050.json"
+  },
+  {
+   "group": "solutions",
+   "level": 2,
    "problem_id": 51,
    "result": "candidate_correctness_pass",
    "max_abs_diff": 1.1920928955078125e-07,
@@ -10228,6 +10540,32 @@
    "started_at": "2026-11-27T08:38:56+0800",
    "finished_at": "2026-11-27T08:38:59+0800",
    "evidence_path": "solutions/l2/l2_cand_052.json"
+  },
+  {
+   "group": "solutions",
+   "level": 2,
+   "problem_id": 52,
+   "result": "candidate_correctness_pass",
+   "max_abs_diff": 2.2649765014648438e-06,
+   "allclose": true,
+   "candidate_sha256": "184594780f4c5acdd36eef47575a147c3a7cd7ae4427b5f5cd9c2d6bbe64126a",
+   "problem_sha256": "e9b0070822d17b3ba2e80c05f20e8bfd70bcde2f92a21d6d6ef811d8f4ddc898",
+   "device_name": "MTT S4000",
+   "device_instance_id": "gpu-05dad6a9ba800a3c",
+   "snapshot_id": "musa-5f9d7b9dd1233a68",
+   "python": "3.10.8",
+   "torch": "2.2.0",
+   "torch_musa": "1.3.0+81caf0a",
+   "seed": 0,
+   "tolerance": {
+    "atol": 0.01,
+    "rtol": 0.01,
+    "max_abs_error": Infinity,
+    "source": "pilot-compat-atol-rtol"
+   },
+   "started_at": "2026-11-27T10:39:45+0800",
+   "finished_at": "2026-11-27T10:39:47+0800",
+   "evidence_path": "solutions/l2_ops/l2_cand_052.json"
   },
   {
    "group": "solutions",
@@ -10514,6 +10852,32 @@
    "started_at": "2026-11-27T08:38:59+0800",
    "finished_at": "2026-11-27T08:39:00+0800",
    "evidence_path": "solutions/l2/l2_cand_058.json"
+  },
+  {
+   "group": "solutions",
+   "level": 2,
+   "problem_id": 58,
+   "result": "candidate_correctness_pass",
+   "max_abs_diff": 2.086162567138672e-07,
+   "allclose": true,
+   "candidate_sha256": "33820a16b72db81fce2871cf09ec4670c098e36b456c1b4acfa24b03d6943860",
+   "problem_sha256": "d89693a52be9080caf580e0a21691a19d1cf9ef44c31a9466b6df97178ac9c21",
+   "device_name": "MTT S4000",
+   "device_instance_id": "gpu-05dad6a9ba800a3c",
+   "snapshot_id": "musa-5f9d7b9dd1233a68",
+   "python": "3.10.8",
+   "torch": "2.2.0",
+   "torch_musa": "1.3.0+81caf0a",
+   "seed": 0,
+   "tolerance": {
+    "atol": 0.01,
+    "rtol": 0.01,
+    "max_abs_error": Infinity,
+    "source": "pilot-compat-atol-rtol"
+   },
+   "started_at": "2026-11-27T10:39:47+0800",
+   "finished_at": "2026-11-27T10:39:48+0800",
+   "evidence_path": "solutions/l2_ops/l2_cand_058.json"
   },
   {
    "group": "solutions",
@@ -10908,6 +11272,32 @@
   {
    "group": "solutions",
    "level": 2,
+   "problem_id": 66,
+   "result": "candidate_correctness_pass",
+   "max_abs_diff": 1.704692840576172e-05,
+   "allclose": true,
+   "candidate_sha256": "9c4d5e2becc4a96c947b9dc16cefadae3f56db52d0934ec7126708970244e92d",
+   "problem_sha256": "7a8bcefb75586bbf0acfcdeb0e8391c8881548fe9b55844c0033a96e9f898a29",
+   "device_name": "MTT S4000",
+   "device_instance_id": "gpu-05dad6a9ba800a3c",
+   "snapshot_id": "musa-5f9d7b9dd1233a68",
+   "python": "3.10.8",
+   "torch": "2.2.0",
+   "torch_musa": "1.3.0+81caf0a",
+   "seed": 0,
+   "tolerance": {
+    "atol": 0.01,
+    "rtol": 0.01,
+    "max_abs_error": Infinity,
+    "source": "pilot-compat-atol-rtol"
+   },
+   "started_at": "2026-11-27T10:39:48+0800",
+   "finished_at": "2026-11-27T10:39:53+0800",
+   "evidence_path": "solutions/l2_ops/l2_cand_066.json"
+  },
+  {
+   "group": "solutions",
+   "level": 2,
    "problem_id": 67,
    "result": "candidate_correctness_pass",
    "max_abs_diff": 8.940696716308594e-08,
@@ -10982,6 +11372,32 @@
    "started_at": "2026-11-27T08:39:04+0800",
    "finished_at": "2026-11-27T08:39:08+0800",
    "evidence_path": "solutions/l2/l2_cand_068.json"
+  },
+  {
+   "group": "solutions",
+   "level": 2,
+   "problem_id": 68,
+   "result": "candidate_correctness_pass",
+   "max_abs_diff": 8.821487426757812e-06,
+   "allclose": true,
+   "candidate_sha256": "5301f24e29d6709129d8e0c43e190677da266f49558b9d22832077722f5456d4",
+   "problem_sha256": "89b99c3df1d7d0fa49981c9f5aae7755df1d7dfd1e49b85b09d166e486d2670a",
+   "device_name": "MTT S4000",
+   "device_instance_id": "gpu-05dad6a9ba800a3c",
+   "snapshot_id": "musa-5f9d7b9dd1233a68",
+   "python": "3.10.8",
+   "torch": "2.2.0",
+   "torch_musa": "1.3.0+81caf0a",
+   "seed": 0,
+   "tolerance": {
+    "atol": 0.01,
+    "rtol": 0.01,
+    "max_abs_error": Infinity,
+    "source": "pilot-compat-atol-rtol"
+   },
+   "started_at": "2026-11-27T10:39:53+0800",
+   "finished_at": "2026-11-27T10:39:57+0800",
+   "evidence_path": "solutions/l2_ops/l2_cand_068.json"
   },
   {
    "group": "solutions",
@@ -11168,6 +11584,32 @@
   {
    "group": "solutions",
    "level": 2,
+   "problem_id": 72,
+   "result": "candidate_correctness_pass",
+   "max_abs_diff": 2.2351741790771484e-08,
+   "allclose": true,
+   "candidate_sha256": "6407dee17233033cde3e3f9f2bbb50ba56af84c781a8b087d27b9bb181c00ef8",
+   "problem_sha256": "cc65e3beca217d11df994ed6beb6476909c234b5b5282a1cbfee0c5312908ea6",
+   "device_name": "MTT S4000",
+   "device_instance_id": "gpu-05dad6a9ba800a3c",
+   "snapshot_id": "musa-5f9d7b9dd1233a68",
+   "python": "3.10.8",
+   "torch": "2.2.0",
+   "torch_musa": "1.3.0+81caf0a",
+   "seed": 0,
+   "tolerance": {
+    "atol": 0.01,
+    "rtol": 0.01,
+    "max_abs_error": Infinity,
+    "source": "pilot-compat-atol-rtol"
+   },
+   "started_at": "2026-11-27T10:39:57+0800",
+   "finished_at": "2026-11-27T10:39:58+0800",
+   "evidence_path": "solutions/l2_ops/l2_cand_072.json"
+  },
+  {
+   "group": "solutions",
+   "level": 2,
    "problem_id": 73,
    "result": "candidate_correctness_pass",
    "max_abs_diff": 2.1457672119140625e-06,
@@ -11298,6 +11740,32 @@
   {
    "group": "solutions",
    "level": 2,
+   "problem_id": 75,
+   "result": "candidate_correctness_pass",
+   "max_abs_diff": 7.152557373046875e-06,
+   "allclose": true,
+   "candidate_sha256": "9cf8172bf29835b5d08c789315e85b7656276afaccf16f4fff95bdafa31aae8d",
+   "problem_sha256": "5485a335508d1a92464b644e2be1d166a9072bb0f62d3e2c3426dd4768e06342",
+   "device_name": "MTT S4000",
+   "device_instance_id": "gpu-05dad6a9ba800a3c",
+   "snapshot_id": "musa-5f9d7b9dd1233a68",
+   "python": "3.10.8",
+   "torch": "2.2.0",
+   "torch_musa": "1.3.0+81caf0a",
+   "seed": 0,
+   "tolerance": {
+    "atol": 0.01,
+    "rtol": 0.01,
+    "max_abs_error": Infinity,
+    "source": "pilot-compat-atol-rtol"
+   },
+   "started_at": "2026-11-27T10:39:58+0800",
+   "finished_at": "2026-11-27T10:39:59+0800",
+   "evidence_path": "solutions/l2_ops/l2_cand_075.json"
+  },
+  {
+   "group": "solutions",
+   "level": 2,
    "problem_id": 76,
    "result": "candidate_correctness_pass",
    "max_abs_diff": 6.008148193359375e-05,
@@ -11424,6 +11892,32 @@
    "started_at": "2026-11-27T08:39:11+0800",
    "finished_at": "2026-11-27T08:39:14+0800",
    "evidence_path": "solutions/l2/l2_cand_078.json"
+  },
+  {
+   "group": "solutions",
+   "level": 2,
+   "problem_id": 78,
+   "result": "candidate_correctness_pass",
+   "max_abs_diff": 6.67572021484375e-06,
+   "allclose": true,
+   "candidate_sha256": "1c302cecb8499384c725ea7c9234a1a3238a9ec954e65afe6bcc33f5e590f507",
+   "problem_sha256": "72724f4f417c8e598702d327ecb7f22356bde897235b2ac93f0f303b6d9bfefe",
+   "device_name": "MTT S4000",
+   "device_instance_id": "gpu-05dad6a9ba800a3c",
+   "snapshot_id": "musa-5f9d7b9dd1233a68",
+   "python": "3.10.8",
+   "torch": "2.2.0",
+   "torch_musa": "1.3.0+81caf0a",
+   "seed": 0,
+   "tolerance": {
+    "atol": 0.01,
+    "rtol": 0.01,
+    "max_abs_error": Infinity,
+    "source": "pilot-compat-atol-rtol"
+   },
+   "started_at": "2026-11-27T10:40:00+0800",
+   "finished_at": "2026-11-27T10:40:02+0800",
+   "evidence_path": "solutions/l2_ops/l2_cand_078.json"
   },
   {
    "group": "solutions",
@@ -11662,6 +12156,32 @@
   {
    "group": "solutions",
    "level": 2,
+   "problem_id": 83,
+   "result": "candidate_correctness_pass",
+   "max_abs_diff": 0.0,
+   "allclose": true,
+   "candidate_sha256": "e3fce91fc43ce6574ad2036ed64514ae35cd4eef96b309fe4b03ad74afbf681a",
+   "problem_sha256": "223d45d8423c55369bd0b1277abca1d358a28ad77cf7661f1c6e602c856a694a",
+   "device_name": "MTT S4000",
+   "device_instance_id": "gpu-05dad6a9ba800a3c",
+   "snapshot_id": "musa-5f9d7b9dd1233a68",
+   "python": "3.10.8",
+   "torch": "2.2.0",
+   "torch_musa": "1.3.0+81caf0a",
+   "seed": 0,
+   "tolerance": {
+    "atol": 0.01,
+    "rtol": 0.01,
+    "max_abs_error": Infinity,
+    "source": "pilot-compat-atol-rtol"
+   },
+   "started_at": "2026-11-27T10:40:02+0800",
+   "finished_at": "2026-11-27T10:40:04+0800",
+   "evidence_path": "solutions/l2_ops/l2_cand_083.json"
+  },
+  {
+   "group": "solutions",
+   "level": 2,
    "problem_id": 84,
    "result": "candidate_correctness_pass",
    "max_abs_diff": 5.7220458984375e-06,
@@ -11684,6 +12204,32 @@
    "started_at": "2026-11-27T08:39:15+0800",
    "finished_at": "2026-11-27T08:39:17+0800",
    "evidence_path": "solutions/l2/l2_cand_084.json"
+  },
+  {
+   "group": "solutions",
+   "level": 2,
+   "problem_id": 84,
+   "result": "candidate_correctness_pass",
+   "max_abs_diff": 5.7220458984375e-06,
+   "allclose": true,
+   "candidate_sha256": "abb3b5b2ba07a087f19f103898e4c3ecd9ca802c2b35155b0e670ceb1b0102aa",
+   "problem_sha256": "e6f588ca44598dc81bbd2d626d3c40bda2287a1d1cc644f8afe01b288f1babfe",
+   "device_name": "MTT S4000",
+   "device_instance_id": "gpu-05dad6a9ba800a3c",
+   "snapshot_id": "musa-5f9d7b9dd1233a68",
+   "python": "3.10.8",
+   "torch": "2.2.0",
+   "torch_musa": "1.3.0+81caf0a",
+   "seed": 0,
+   "tolerance": {
+    "atol": 0.01,
+    "rtol": 0.01,
+    "max_abs_error": Infinity,
+    "source": "pilot-compat-atol-rtol"
+   },
+   "started_at": "2026-11-27T10:40:04+0800",
+   "finished_at": "2026-11-27T10:40:05+0800",
+   "evidence_path": "solutions/l2_ops/l2_cand_084.json"
   },
   {
    "group": "solutions",
@@ -11918,6 +12464,32 @@
    "started_at": "2026-11-27T08:39:17+0800",
    "finished_at": "2026-11-27T08:39:18+0800",
    "evidence_path": "solutions/l2/l2_cand_089.json"
+  },
+  {
+   "group": "solutions",
+   "level": 2,
+   "problem_id": 89,
+   "result": "candidate_correctness_pass",
+   "max_abs_diff": 3.5762786865234375e-07,
+   "allclose": true,
+   "candidate_sha256": "776a90a9b318674121c2af41197bd0e0e0ea9ca1f0f32f70a0f771bc80f6eaef",
+   "problem_sha256": "300030609984e750550fcf6b263c5fe8bba73389cb644cd48085c30be109b0df",
+   "device_name": "MTT S4000",
+   "device_instance_id": "gpu-05dad6a9ba800a3c",
+   "snapshot_id": "musa-5f9d7b9dd1233a68",
+   "python": "3.10.8",
+   "torch": "2.2.0",
+   "torch_musa": "1.3.0+81caf0a",
+   "seed": 0,
+   "tolerance": {
+    "atol": 0.01,
+    "rtol": 0.01,
+    "max_abs_error": Infinity,
+    "source": "pilot-compat-atol-rtol"
+   },
+   "started_at": "2026-11-27T10:40:05+0800",
+   "finished_at": "2026-11-27T10:40:06+0800",
+   "evidence_path": "solutions/l2_ops/l2_cand_089.json"
   },
   {
    "group": "solutions",

@@ -1,40 +1,122 @@
-from kernelbench.musa_extension import load_inline
-_KB_EW_COUNTS = {"n": 0}
-
 import torch
 import torch.nn as nn
+from kernelbench.musa_extension import load_inline
 
-_KB_EW_SRC_0 = r"""
+_KB_SRC = r"""
 #include <torch/extension.h>
 #include <musa_runtime.h>
+#include <cmath>
+#include <vector>
+#include <algorithm>
 
-__global__ void kb_ew_kernel(const float* x, float* out, long long n) {
-    long long i = (long long)blockIdx.x * blockDim.x + threadIdx.x;
-    if (i < n) {
-        float X = x[i];
-        out[i] = (0.5f * (X) * (1.0f + erff((X) * 0.70710678118f)));
-    }
+static int kb_blocks(long long n) { return (int)((n + 255) / 256); }
+
+static void kb_check_launch() {
+    musaError_t err = musaGetLastError();
+    TORCH_CHECK(err == musaSuccess, "MUSA kernel launch failed: ", musaGetErrorString(err));
 }
 
-torch::Tensor kb_ew(torch::Tensor x) {
-    TORCH_CHECK(x.scalar_type() == torch::kFloat32, "kb_ew: float32 required");
-    TORCH_CHECK(x.is_contiguous(), "kb_ew: contiguous required");
-    auto out = torch::empty_like(x);
-    long long n = (long long)x.numel();
-    const int block = 256;
-    long long grid = (n + block - 1) / block;
-    kb_ew_kernel<<<(unsigned int)grid, block>>>(x.data_ptr<float>(), out.data_ptr<float>(), n);
-    return out;
+__global__ void kb_gn_stats_kernel(const float* x, float* mean, float* rstd, long long N, long long C,
+                                   long long spatial, long long groups, float eps) {
+    long long ng = (long long)blockIdx.x * blockDim.x + threadIdx.x;
+    if (ng >= N * groups) return;
+    long long n = ng / groups;
+    long long g = ng % groups;
+    long long cg = C / groups;
+    double sum = 0.0, sq = 0.0;
+    long long cnt = cg * spatial;
+    for (long long c = 0; c < cg; ++c) {
+        const float* base = x + ((n * C) + g * cg + c) * spatial;
+        for (long long i = 0; i < spatial; ++i) {
+            double v = (double)base[i];
+            sum += v; sq += v * v;
+        }
+    }
+    double m = sum / (double)cnt;
+    double v = sq / (double)cnt - m * m;
+    mean[ng] = (float)m;
+    rstd[ng] = (float)(1.0 / sqrt(v + eps));
+}
+
+__global__ void kb_gn_apply_kernel(const float* x, const float* w, const float* b, const float* mean,
+                                   const float* rstd, float* o, long long n, long long spatial,
+                                   long long channels, long long groups) {
+    long long i = (long long)blockIdx.x * blockDim.x + threadIdx.x;
+    if (i >= n) return;
+    long long c = (i / spatial) % channels;
+    long long nc = i / (spatial * channels);
+    long long g = c / (channels / groups);
+    o[i] = (x[i] - mean[nc * groups + g]) * rstd[nc * groups + g] * w[c] + b[c];
+}
+
+torch::Tensor kb_group_norm(torch::Tensor x, torch::Tensor w, torch::Tensor b, int64_t groups, double eps) {
+    TORCH_CHECK(x.scalar_type() == torch::kFloat32, "kb_group_norm: float32 required");
+    auto xc = x.contiguous();
+    long long N = xc.size(0), C = xc.size(1);
+    long long spatial = 1;
+    for (int64_t i = 2; i < xc.dim(); ++i) spatial *= xc.size(i);
+    auto mean = torch::zeros({N * groups}, xc.options());
+    auto rstd = torch::zeros({N * groups}, xc.options());
+    long long ng = N * groups;
+    kb_gn_stats_kernel<<<kb_blocks(ng), 256>>>(xc.data_ptr<float>(), mean.data_ptr<float>(),
+                                               rstd.data_ptr<float>(), N, C, spatial, groups, (float)eps);
+    kb_check_launch();
+    auto o = torch::empty_like(xc);
+    long long n = (long long)xc.numel();
+    auto wc = w.contiguous(); auto bc = b.contiguous();
+    kb_gn_apply_kernel<<<kb_blocks(n), 256>>>(xc.data_ptr<float>(), wc.data_ptr<float>(), bc.data_ptr<float>(),
+                                              mean.data_ptr<float>(), rstd.data_ptr<float>(),
+                                              o.data_ptr<float>(), n, spatial, C, groups);
+    kb_check_launch();
+    return o;
+}
+
+__global__ void kb_unary_kernel(const float* x, float* o, long long n, int op, float p0, float p1) {
+    long long i = (long long)blockIdx.x * blockDim.x + threadIdx.x;
+    if (i >= n) return;
+    float v = x[i];
+    float r = v;
+    switch (op) {
+        case 0: r = fmaxf(v, 0.0f); break;
+        case 1: r = 1.0f / (1.0f + expf(-v)); break;
+        case 2: r = tanhf(v); break;
+        case 3: r = 0.5f * v * (1.0f + erff(v * 0.70710678f)); break;
+        case 4: r = v * tanhf(v > 20.0f ? v : log1pf(expf(v))); break;
+        case 5: r = v * fminf(fmaxf(v + 3.0f, 0.0f), 6.0f) / 6.0f; break;
+        case 6: r = v / (1.0f + expf(-v)); break;
+        case 7: r = fminf(fmaxf(v, p0), p1); break;
+        case 8: r = v > 0.0f ? v : p0 * v; break;
+        case 9: r = v > 20.0f ? v : log1pf(expf(v)); break;
+        case 10: r = expf(v); break;
+        case 11: r = logf(v); break;
+        case 12: r = sqrtf(v); break;
+        case 13: r = fabsf(v); break;
+        case 14: r = -v; break;
+    }
+    o[i] = r;
+}
+
+torch::Tensor kb_unary(torch::Tensor x, int64_t op, double p0, double p1) {
+    TORCH_CHECK(x.scalar_type() == torch::kFloat32, "float32 only");
+    auto xc = x.contiguous();
+    auto o = torch::empty_like(xc);
+    long long n = (long long)xc.numel();
+    kb_unary_kernel<<<kb_blocks(n), 256>>>(xc.data_ptr<float>(), o.data_ptr<float>(), n, (int)op,
+                                           (float)p0, (float)p1);
+    kb_check_launch();
+    return o;
 }
 """
 
-_KB_EW_EXT_0 = load_inline(
-    name="kb_l2_p019_ew0",
-    cpp_sources=_KB_EW_SRC_0,
-    functions=["kb_ew"],
+_KB = load_inline(
+    name="kb_l2ops_p019",
+    cpp_sources=_KB_SRC,
+    functions=['kb_group_norm', 'kb_unary'],
     verbose=False,
 )
 
+import torch
+import torch.nn as nn
 
 class ModelNew(nn.Module):
     """
@@ -46,10 +128,12 @@ class ModelNew(nn.Module):
         self.group_norm = nn.GroupNorm(num_groups=num_groups, num_channels=out_channels)
 
     def forward(self, x):
-        x = self.conv_transpose(x)
-        x = _KB_EW_EXT_0.kb_ew(x)
-        _KB_EW_COUNTS["n"] += 1
-        x = self.group_norm(x)
+        _t1 = self.conv_transpose(x)
+        x = _t1
+        _t2 = _KB.kb_unary(x, 3, 0.0, 0.0)
+        x = _t2
+        _t3 = _KB.kb_group_norm(x, self.group_norm.weight, self.group_norm.bias, self.group_norm.num_groups, self.group_norm.eps)
+        x = _t3
         return x
 
 batch_size   = 128  

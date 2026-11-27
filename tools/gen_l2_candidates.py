@@ -51,6 +51,8 @@ torch::Tensor kb_ew(torch::Tensor x{carms}) {{
     const int block = 256;
     long long grid = (n + block - 1) / block;
     kb_ew_kernel<<<(unsigned int)grid, block>>>(x.data_ptr<float>(), out.data_ptr<float>(), n{cexprs});
+    musaError_t err = musaGetLastError();
+    TORCH_CHECK(err == musaSuccess, "kb_ew launch failed: ", musaGetErrorString(err));
     return out;
 }}
 """

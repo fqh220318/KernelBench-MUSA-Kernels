@@ -15,7 +15,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from kb_ops_lib import SRC as KB_SRC, FUNCTIONS as KB_FUNCTIONS  # noqa: E402
+from kb_ops_lib import HEADER as KB_HEADER, BLOCKS as KB_BLOCKS  # noqa: E402
 
 UNARY = {"relu": 0, "sigmoid": 1, "tanh": 2, "gelu": 3, "mish": 4, "hardswish": 5, "silu": 6,
          "swish": 6, "softplus": 9, "exp": 10, "log": 11, "sqrt": 12, "abs": 13}
@@ -349,8 +349,8 @@ class Gen:
             else:
                 lo = node.args[1] if len(node.args) > 1 else _kw(node, "min_val")
                 hi = node.args[2] if len(node.args) > 2 else _kw(node, "max_val")
-            p0 = self._scalar_arg(lo) if lo is not None else "-inf"
-            p1 = self._scalar_arg(hi) if hi is not None else "inf"
+            p0 = self._scalar_arg(lo) if lo is not None else "float('-inf')"
+            p1 = self._scalar_arg(hi) if hi is not None else "float('inf')"
             t = c.temp(); c.emit(f"{t} = {c.kernel('_KB.kb_unary')}({x}, 7, {p0}, {p1})"); return t, True
         if name == "leaky_relu":
             x, _ = self._arg(node.args[0])
@@ -443,7 +443,14 @@ class Gen:
             extra += "import torch.nn.functional as F\n"
         header = "import torch\nimport torch.nn as nn\n" + extra + \
                  "from kernelbench.musa_extension import load_inline\n\n"
-        kernel_src = f'_KB_SRC = r"""{KB_SRC}"""\n\n_KB = load_inline(\n    name="kb_l2ops_p{self.pid:03d}",\n    cpp_sources=_KB_SRC,\n    functions={KB_FUNCTIONS!r},\n    verbose=False,\n)\n\n'
+        body_text = "\n".join(c.lines)
+        used = sorted(set(re.findall(r"_KB\.(kb_[a-z_]+)\(", body_text)))
+        if not used:
+            return None
+        src = KB_HEADER + "".join(KB_BLOCKS[name] for name in used)
+        kernel_src = ('_KB_SRC = r"""' + src + '"""\n\n_KB = load_inline(\n'
+                      f'    name="kb_l2ops_p{self.pid:03d}",\n    cpp_sources=_KB_SRC,\n'
+                      f'    functions={used!r},\n    verbose=False,\n)\n\n')
         return header + kernel_src + pre + "\n" + new_cls + "\n" + post + "\n"
 
 

@@ -1,40 +1,111 @@
-from kernelbench.musa_extension import load_inline
-_KB_EW_COUNTS = {"n": 0}
-
 import torch
 import torch.nn as nn
+from kernelbench.musa_extension import load_inline
 
-_KB_EW_SRC_0 = r"""
+_KB_SRC = r"""
 #include <torch/extension.h>
 #include <musa_runtime.h>
+#include <cmath>
+#include <vector>
+#include <algorithm>
 
-__global__ void kb_ew_kernel(const float* x, float* out, long long n) {
-    long long i = (long long)blockIdx.x * blockDim.x + threadIdx.x;
-    if (i < n) {
-        float X = x[i];
-        out[i] = (1.0f / (1.0f + expf(-(X))));
-    }
+static int kb_blocks(long long n) { return (int)((n + 255) / 256); }
+
+static void kb_check_launch() {
+    musaError_t err = musaGetLastError();
+    TORCH_CHECK(err == musaSuccess, "MUSA kernel launch failed: ", musaGetErrorString(err));
 }
 
-torch::Tensor kb_ew(torch::Tensor x) {
-    TORCH_CHECK(x.scalar_type() == torch::kFloat32, "kb_ew: float32 required");
-    TORCH_CHECK(x.is_contiguous(), "kb_ew: contiguous required");
-    auto out = torch::empty_like(x);
-    long long n = (long long)x.numel();
-    const int block = 256;
-    long long grid = (n + block - 1) / block;
-    kb_ew_kernel<<<(unsigned int)grid, block>>>(x.data_ptr<float>(), out.data_ptr<float>(), n);
-    return out;
+__global__ void kb_reduce_kernel(const float* x, float* o, long long pre, long long n, long long post, int op) {
+    long long idx = (long long)blockIdx.x * blockDim.x + threadIdx.x;
+    if (idx >= pre * post) return;
+    long long p = idx / post;
+    long long q = idx % post;
+    const float* base = x + (p * n) * post + q;
+    float acc = base[0];
+    for (long long k = 1; k < n; ++k) {
+        float v = base[k * post];
+        if (op == 0) acc += v;
+        else if (op == 2) acc = fminf(acc, v);
+        else if (op == 3) acc = fmaxf(acc, v);
+        else acc += v;
+    }
+    if (op == 1 || op == 4) acc /= (float)n;
+    o[idx] = acc;
+}
+
+torch::Tensor kb_reduce(torch::Tensor x, std::vector<int64_t> dims, bool keepdim, int64_t op) {
+    TORCH_CHECK(x.scalar_type() == torch::kFloat32, "kb_reduce: float32 required");
+    auto xc = x.contiguous();
+    long long nd = xc.dim();
+    std::vector<int64_t> s = xc.sizes().vec();
+    std::vector<int64_t> ds;
+    for (auto d : dims) ds.push_back(d < 0 ? d + nd : d);
+    std::sort(ds.begin(), ds.end());
+    TORCH_CHECK(!ds.empty(), "reduce needs dims");
+    long long pre = 1, n = 1, post = 1;
+    for (int64_t i = 0; i < ds.front(); ++i) pre *= s[i];
+    for (auto d : ds) n *= s[d];
+    for (int64_t i = ds.back() + 1; i < nd; ++i) post *= s[i];
+    auto o = torch::empty({pre, post}, xc.options());
+    kb_reduce_kernel<<<kb_blocks(pre * post), 256>>>(xc.data_ptr<float>(), o.data_ptr<float>(), pre, n, post, (int)op);
+    kb_check_launch();
+    std::vector<int64_t> os;
+    std::vector<char> red(nd, 0);
+    for (auto d : ds) red[d] = 1;
+    for (int64_t i = 0; i < nd; ++i) {
+        if (red[i]) { if (keepdim) os.push_back(1); }
+        else os.push_back(s[i]);
+    }
+    return o.reshape(os);
+}
+
+__global__ void kb_unary_kernel(const float* x, float* o, long long n, int op, float p0, float p1) {
+    long long i = (long long)blockIdx.x * blockDim.x + threadIdx.x;
+    if (i >= n) return;
+    float v = x[i];
+    float r = v;
+    switch (op) {
+        case 0: r = fmaxf(v, 0.0f); break;
+        case 1: r = 1.0f / (1.0f + expf(-v)); break;
+        case 2: r = tanhf(v); break;
+        case 3: r = 0.5f * v * (1.0f + erff(v * 0.70710678f)); break;
+        case 4: r = v * tanhf(v > 20.0f ? v : log1pf(expf(v))); break;
+        case 5: r = v * fminf(fmaxf(v + 3.0f, 0.0f), 6.0f) / 6.0f; break;
+        case 6: r = v / (1.0f + expf(-v)); break;
+        case 7: r = fminf(fmaxf(v, p0), p1); break;
+        case 8: r = v > 0.0f ? v : p0 * v; break;
+        case 9: r = v > 20.0f ? v : log1pf(expf(v)); break;
+        case 10: r = expf(v); break;
+        case 11: r = logf(v); break;
+        case 12: r = sqrtf(v); break;
+        case 13: r = fabsf(v); break;
+        case 14: r = -v; break;
+    }
+    o[i] = r;
+}
+
+torch::Tensor kb_unary(torch::Tensor x, int64_t op, double p0, double p1) {
+    TORCH_CHECK(x.scalar_type() == torch::kFloat32, "float32 only");
+    auto xc = x.contiguous();
+    auto o = torch::empty_like(xc);
+    long long n = (long long)xc.numel();
+    kb_unary_kernel<<<kb_blocks(n), 256>>>(xc.data_ptr<float>(), o.data_ptr<float>(), n, (int)op,
+                                           (float)p0, (float)p1);
+    kb_check_launch();
+    return o;
 }
 """
 
-_KB_EW_EXT_0 = load_inline(
-    name="kb_l2_p056_ew0",
-    cpp_sources=_KB_EW_SRC_0,
-    functions=["kb_ew"],
+_KB = load_inline(
+    name="kb_l2ops_p056",
+    cpp_sources=_KB_SRC,
+    functions=['kb_reduce', 'kb_unary'],
     verbose=False,
 )
 
+import torch
+import torch.nn as nn
 
 class ModelNew(nn.Module):
     """
@@ -47,15 +118,17 @@ class ModelNew(nn.Module):
     def forward(self, x):
         """
         Args:
-        x: Input tensor of shape (batch_size, input_size).
-        
+            x: Input tensor of shape (batch_size, input_size).
+
         Returns:
-        Output tensor of shape (batch_size, 1).
+            Output tensor of shape (batch_size, 1).
         """
-        x = self.linear(x)
-        x = _KB_EW_EXT_0.kb_ew(x)
-        _KB_EW_COUNTS["n"] += 1
-        x = torch.sum(x, dim=1, keepdim=True)
+        _t1 = self.linear(x)
+        x = _t1
+        _t2 = _KB.kb_unary(x, 1, 0.0, 0.0)
+        x = _t2
+        _t3 = _KB.kb_reduce(x, (1,), True, 0)
+        x = _t3
         return x
 
 batch_size = 128

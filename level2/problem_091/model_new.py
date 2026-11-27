@@ -1,40 +1,177 @@
-from kernelbench.musa_extension import load_inline
-_KB_EW_COUNTS = {"n": 0}
-
 import torch
 import torch.nn as nn
+from kernelbench.musa_extension import load_inline
 
-_KB_EW_SRC_0 = r"""
+_KB_SRC = r"""
 #include <torch/extension.h>
 #include <musa_runtime.h>
+#include <cmath>
+#include <vector>
+#include <algorithm>
 
-__global__ void kb_ew_kernel(const float* x, float* out, long long n, float p0) {
-    long long i = (long long)blockIdx.x * blockDim.x + threadIdx.x;
-    if (i < n) {
-        float X = x[i];
-        out[i] = (1.0f / (1.0f + expf(-(((X) * p0)))));
+static int kb_blocks(long long n) { return (int)((n + 255) / 256); }
+
+static void kb_check_launch() {
+    musaError_t err = musaGetLastError();
+    TORCH_CHECK(err == musaSuccess, "MUSA kernel launch failed: ", musaGetErrorString(err));
+}
+
+struct KBShape {
+    long long ndim;
+    long long shape[8];
+    long long as[8];
+    long long bs[8];
+};
+
+__global__ void kb_binary_kernel(const float* a, const float* b, float* o, long long n,
+                                 KBShape s, int op) {
+    long long idx = (long long)blockIdx.x * blockDim.x + threadIdx.x;
+    if (idx >= n) return;
+    long long rem = idx, ao = 0, bo = 0;
+    for (long long d = s.ndim - 1; d >= 0; --d) {
+        long long i = rem % s.shape[d];
+        rem /= s.shape[d];
+        ao += i * s.as[d];
+        bo += i * s.bs[d];
+    }
+    float x = a[ao], y = b[bo], r = x;
+    switch (op) {
+        case 0: r = x + y; break;
+        case 1: r = x - y; break;
+        case 2: r = x * y; break;
+        case 3: r = x / y; break;
+        case 4: r = fminf(x, y); break;
+        case 5: r = fmaxf(x, y); break;
+    }
+    o[idx] = r;
+}
+
+static void kb_fill_strides(const torch::Tensor& t, const std::vector<int64_t>& osz,
+                            long long* out, long long ndim) {
+    long long td = (long long)t.dim();
+    for (long long d = 0; d < ndim; ++d) {
+        long long src = td - (ndim - d);
+        if (src < 0 || t.size(src) == 1) {
+            out[d] = 0;
+        } else {
+            out[d] = t.stride(src);
+        }
     }
 }
 
-torch::Tensor kb_ew(torch::Tensor x, double p0) {
-    TORCH_CHECK(x.scalar_type() == torch::kFloat32, "kb_ew: float32 required");
-    TORCH_CHECK(x.is_contiguous(), "kb_ew: contiguous required");
-    auto out = torch::empty_like(x);
-    long long n = (long long)x.numel();
-    const int block = 256;
-    long long grid = (n + block - 1) / block;
-    kb_ew_kernel<<<(unsigned int)grid, block>>>(x.data_ptr<float>(), out.data_ptr<float>(), n, (float)p0);
-    return out;
+torch::Tensor kb_binary(torch::Tensor x, torch::Tensor y, int64_t op) {
+    TORCH_CHECK(y.scalar_type() == torch::kFloat32, "kb_binary: float32 required");TORCH_CHECK(x.scalar_type() == torch::kFloat32, "kb_binary: float32 required");
+    auto bt = torch::broadcast_tensors({x, y});
+    auto osz = bt[0].sizes().vec();
+    auto a = bt[0].contiguous();
+    auto b = bt[1].contiguous();
+    if (b.device() != a.device()) b = b.to(a.device());
+    TORCH_CHECK(osz.size() <= 8, "kb_binary: too many dims");
+    KBShape s;
+    s.ndim = (long long)osz.size();
+    for (long long d = 0; d < s.ndim; ++d) s.shape[d] = osz[d];
+    kb_fill_strides(a, osz, s.as, s.ndim);
+    kb_fill_strides(b, osz, s.bs, s.ndim);
+    auto o = torch::empty(osz, a.options());
+    long long n = (long long)o.numel();
+    kb_binary_kernel<<<kb_blocks(n), 256>>>(a.data_ptr<float>(), b.data_ptr<float>(), o.data_ptr<float>(),
+                                            n, s, (int)op);
+    kb_check_launch();
+    return o;
+}
+
+__global__ void kb_scale_kernel(const float* x, float* o, long long n, float m, float a) {
+    long long i = (long long)blockIdx.x * blockDim.x + threadIdx.x;
+    if (i < n) o[i] = x[i] * m + a;
+}
+
+torch::Tensor kb_scale(torch::Tensor x, double m, double a) {
+    TORCH_CHECK(x.scalar_type() == torch::kFloat32, "kb_scale: float32 required");
+    auto xc = x.contiguous();
+    auto o = torch::empty_like(xc);
+    long long n = (long long)xc.numel();
+    kb_scale_kernel<<<kb_blocks(n), 256>>>(xc.data_ptr<float>(), o.data_ptr<float>(), n, (float)m, (float)a);
+    kb_check_launch();
+    return o;
+}
+
+__global__ void kb_softmax_kernel(const float* x, float* o, long long pre, long long n, long long post) {
+    long long idx = (long long)blockIdx.x * blockDim.x + threadIdx.x;
+    long long total = pre * post;
+    if (idx >= total) return;
+    long long p = idx / post;
+    long long q = idx % post;
+    const float* base = x + (p * n) * post + q;
+    float m = -INFINITY;
+    for (long long k = 0; k < n; ++k) m = fmaxf(m, base[k * post]);
+    float s = 0.0f;
+    for (long long k = 0; k < n; ++k) s += expf(base[k * post] - m);
+    float* ob = o + (p * n) * post + q;
+    for (long long k = 0; k < n; ++k) ob[k * post] = expf(base[k * post] - m) / s;
+}
+
+torch::Tensor kb_softmax(torch::Tensor x, int64_t dim) {
+    TORCH_CHECK(x.scalar_type() == torch::kFloat32, "kb_softmax: float32 required");
+    auto xc = x.contiguous();
+    long long nd = xc.dim();
+    int64_t d = dim < 0 ? dim + nd : dim;
+    TORCH_CHECK(d >= 0 && d < nd, "bad softmax dim");
+    std::vector<int64_t> s = xc.sizes().vec();
+    long long pre = 1, n = s[d], post = 1;
+    for (int64_t i = 0; i < d; ++i) pre *= s[i];
+    for (int64_t i = d + 1; i < nd; ++i) post *= s[i];
+    auto o = torch::empty_like(xc);
+    kb_softmax_kernel<<<kb_blocks(pre * post), 256>>>(xc.data_ptr<float>(), o.data_ptr<float>(), pre, n, post);
+    kb_check_launch();
+    return o;
+}
+
+__global__ void kb_unary_kernel(const float* x, float* o, long long n, int op, float p0, float p1) {
+    long long i = (long long)blockIdx.x * blockDim.x + threadIdx.x;
+    if (i >= n) return;
+    float v = x[i];
+    float r = v;
+    switch (op) {
+        case 0: r = fmaxf(v, 0.0f); break;
+        case 1: r = 1.0f / (1.0f + expf(-v)); break;
+        case 2: r = tanhf(v); break;
+        case 3: r = 0.5f * v * (1.0f + erff(v * 0.70710678f)); break;
+        case 4: r = v * tanhf(v > 20.0f ? v : log1pf(expf(v))); break;
+        case 5: r = v * fminf(fmaxf(v + 3.0f, 0.0f), 6.0f) / 6.0f; break;
+        case 6: r = v / (1.0f + expf(-v)); break;
+        case 7: r = fminf(fmaxf(v, p0), p1); break;
+        case 8: r = v > 0.0f ? v : p0 * v; break;
+        case 9: r = v > 20.0f ? v : log1pf(expf(v)); break;
+        case 10: r = expf(v); break;
+        case 11: r = logf(v); break;
+        case 12: r = sqrtf(v); break;
+        case 13: r = fabsf(v); break;
+        case 14: r = -v; break;
+    }
+    o[i] = r;
+}
+
+torch::Tensor kb_unary(torch::Tensor x, int64_t op, double p0, double p1) {
+    TORCH_CHECK(x.scalar_type() == torch::kFloat32, "float32 only");
+    auto xc = x.contiguous();
+    auto o = torch::empty_like(xc);
+    long long n = (long long)xc.numel();
+    kb_unary_kernel<<<kb_blocks(n), 256>>>(xc.data_ptr<float>(), o.data_ptr<float>(), n, (int)op,
+                                           (float)p0, (float)p1);
+    kb_check_launch();
+    return o;
 }
 """
 
-_KB_EW_EXT_0 = load_inline(
-    name="kb_l2_p091_ew0",
-    cpp_sources=_KB_EW_SRC_0,
-    functions=["kb_ew"],
+_KB = load_inline(
+    name="kb_l2ops_p091",
+    cpp_sources=_KB_SRC,
+    functions=['kb_binary', 'kb_scale', 'kb_softmax', 'kb_unary'],
     verbose=False,
 )
 
+import torch
+import torch.nn as nn
 
 class ModelNew(nn.Module):
     """
@@ -47,11 +184,16 @@ class ModelNew(nn.Module):
         self.scaling_factor = scaling_factor
 
     def forward(self, x):
-        x = self.conv_transpose(x)
-        x = torch.softmax(x, dim=1)
-        x = x + self.bias
-        x = _KB_EW_EXT_0.kb_ew(x, self.scaling_factor)
-        _KB_EW_COUNTS["n"] += 1
+        _t1 = self.conv_transpose(x)
+        x = _t1
+        _t2 = _KB.kb_softmax(x, 1)
+        x = _t2
+        _t3 = _KB.kb_binary(x, self.bias, 0)
+        x = _t3
+        _t4 = _KB.kb_scale(x, self.scaling_factor, 0.0)
+        x = _t4
+        _t5 = _KB.kb_unary(x, 1, 0.0, 0.0)
+        x = _t5
         return x
 
 batch_size = 128

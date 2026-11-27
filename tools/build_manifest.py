@@ -176,10 +176,15 @@ def main() -> int:
             path = r.get("_path") or ""
             return ("l3_library" in path) if library_arm else ("l3_library" not in path)
         hits = [r for r in records if hit(r)]
-        return hits[-1] if hits else None
+        primary = [r for r in hits if r.get("seed") == 0]
+        pool = primary or hits
+        return pool[-1] if pool else None
 
     cells = []
     def add_cell(sel, seed, transform, reference, result, rec, note=""):
+        dtype_match = (rec or {}).get("dtype_match")
+        if result == "candidate_correctness_pass" and dtype_match is False:
+            result = "blocked"  # dtype mismatch is a gate, never a pass
         status = result if result else "missing"
         cells.append({
             "cell_id": f"L{sel['level']}-P{sel['problem_id']:03d}-{sel['arm']}-s{seed}-{transform}-{reference}",
@@ -192,6 +197,7 @@ def main() -> int:
             "device_instance_id": (rec or {}).get("device_instance_id"),
             "snapshot_id": (rec or {}).get("snapshot_id"),
             "max_abs_diff": finite_or_none((rec or {}).get("max_abs_diff")),
+            "dtype_match": (rec or {}).get("dtype_match"),
             "evidence_path": (rec or {}).get("_path"),
             "run_id": (rec or {}).get("run_id"),
             "note": note,

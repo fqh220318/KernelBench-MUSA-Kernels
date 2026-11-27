@@ -1,0 +1,45 @@
+{
+ "schema": "kb_musa_correctness_contract/1.0.0",
+ "release": "v1-draft",
+ "protocol_version": "kb-musa-v1",
+ "global": {
+  "tolerance": {"atol": 0.01, "rtol": 0.01},
+  "max_abs_error_policy": "unbounded",
+  "max_abs_error_note": "max_abs_diff is reported; unbounded absolute policy is pilot-level and every large-absolute-error pass must be reviewed (see docs/NUMERIC_ERRORS.md)",
+  "dtype_gate": true,
+  "shape_gate": true,
+  "device_gate": true,
+  "snapshot_gate": true,
+  "runner_gate": true,
+  "seeds": {"official": 0, "independent": 1},
+  "input_transforms": ["none"],
+  "dtype": "float32",
+  "mode": "eval"
+ },
+ "references": {
+  "cpu_fp32": {"levels": [1, 2, 3], "counted_as_candidate_pass": true},
+  "musa_upstream_parity": {
+   "levels": [3],
+   "problems": [48, 49],
+   "counted_as_candidate_pass": false,
+   "note": "Mamba2 outputs ~1e20; CPU-vs-MUSA is not meaningful. Parity-only, reported separately."
+  }
+ },
+ "per_problem_overrides": [
+  {"level": 2, "problem_id": 65, "note": "large absolute error record; reviewed under relative tolerance, see docs/NUMERIC_ERRORS.md"},
+  {"level": 1, "problem_id": 4, "note": "large absolute error record; reviewed under relative tolerance, see docs/NUMERIC_ERRORS.md"},
+  {"level": 1, "problem_id": 27, "note": "selected repair candidate (solutions/level1); legacy level1/ file remains superseded"},
+  {"level": 1, "problem_id": 33, "note": "selected repair candidate (solutions/level1); legacy level1/ file remains superseded"}
+ ],
+ "exclusions": [
+  {"kind": "level", "value": 4, "note": "Level 4 is out of scope for v1"},
+  {"kind": "dtype", "value": "non-float32", "note": "only FP32 is supported; non-float32 is explicitly rejected by the kernels"},
+  {"kind": "mode", "value": "training", "note": "eval-mode only"},
+  {"kind": "hardware", "value": "non-MTT-S4000", "note": "evidence bound to MTT S4000 / gpu-05dad6a9ba800a3c"}
+ ],
+ "change_policy": {
+  "any_change_invalidates": ["tolerance", "reference_type", "seeds", "input_transforms", "dtype_gate"],
+  "requires_review": true,
+  "protocol_bump_required": true
+ }
+}

@@ -150,6 +150,8 @@ def validate(root: str, evidence_dirs: list[str]) -> tuple[bool, list[str], dict
         ep = c.get("evidence_path")
         if ep and not os.path.isfile(ep):
             errors.append(f"cell evidence missing: {ep}")
+        if c.get("status") == "candidate_correctness_pass" and c.get("dtype_match") is not True:
+            errors.append(f"pass cell without dtype_match=true: {cid}")
         if c.get("status") in ("candidate_correctness_pass", "candidate_correctness_mismatch",
                                "same_device_parity_pass", "same_device_parity_mismatch"):
             if not c.get("device_instance_id") or not c.get("snapshot_id"):

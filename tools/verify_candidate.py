@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Verify an existing MUSA candidate (``model_new.py``) against the upstream KernelBench problem.
 
-RW-07 prerequisite tool (see reports/2026-11-25_DSH_KB_MUSA_CONCENTRATED_REWORK_GUIDE.md §KB-RW-07):
+RW-07 prerequisite tool (see reports/2026-11-25_DSH_KB_MUSA_CONCENTRATED_REWORK_GUIDE.md 搂KB-RW-07):
 
   * loads the upstream problem file and the candidate ``model_new.py``;
   * builds the CPU fp32 reference from the upstream ``Model`` + ``get_inputs``;
@@ -40,7 +40,12 @@ sys.path.insert(0, os.path.join(REPO, "src"))
 
 import torchada  # noqa: E402,F401  (routes torch.cuda -> torch.musa)
 
-from kernelbench.correctness import compare_outputs  # noqa: E402
+try:
+    from kernelbench.correctness import compare_outputs  # noqa: E402
+    _IMPORT_ERR = None
+except Exception as _exc:  # noqa: BLE001
+    compare_outputs = None
+    _IMPORT_ERR = _exc
 
 SCHEMA = "kb_musa_candidate/1.0.0"
 
@@ -259,7 +264,19 @@ def main() -> int:
     ap.add_argument("--trials", type=int, default=20)
     ap.add_argument("--flush-mb", type=int, default=0)
     ap.add_argument("--cpu-timeout", type=int, default=600)
+    ap.add_argument("--eval-repo", default=None,
+                    help="path to the evaluation repository (overrides KB_EVAL_REPO); re-execs with the env set")
     args = ap.parse_args()
+
+    if args.eval_repo:
+        target = os.path.abspath(args.eval_repo)
+        if target != os.path.abspath(REPO):
+            env = dict(os.environ, KB_EVAL_REPO=target)
+            os.execvpe(sys.executable, [sys.executable, os.path.abspath(__file__)] + sys.argv[1:], env)
+    if compare_outputs is None:
+        raise SystemExit(
+            f"cannot import kernelbench.correctness from {os.path.join(REPO, 'src')} ({_IMPORT_ERR}); "
+            "pass --eval-repo <path> or set KB_EVAL_REPO")
 
     args.candidate_root = args.candidate_root or os.path.join(REPO, "KernelBench", f"level{args.level}_musa")
     out_dir = os.path.abspath(args.out)

@@ -13,7 +13,7 @@
  "driver": "2.7.0",
  "mthreads_gmi": "1.14.0",
  "hostname": "autodl-container-3dc442bf15-870126ff",
- "conda_env": "/root/miniconda3/envs/musa-phase25-musa",
+ "conda_env": "musa-phase25-musa",
  "einops": "0.8.2",
  "jsonschema": "4.23.0",
  "recovery": {

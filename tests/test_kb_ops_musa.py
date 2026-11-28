@@ -19,8 +19,9 @@ import torch.nn.functional as F
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(ROOT, "tools"))
-EVAL_REPO = os.environ.get("KB_EVAL_REPO", "/root/eval-v2")
-sys.path.insert(0, os.path.join(EVAL_REPO, "src"))
+EVAL_REPO = os.environ.get("KB_EVAL_REPO", "")
+if EVAL_REPO:
+    sys.path.insert(0, os.path.join(EVAL_REPO, "src"))
 
 try:
     import torchada  # noqa: F401

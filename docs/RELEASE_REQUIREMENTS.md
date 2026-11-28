@@ -23,7 +23,7 @@ text makes no metadata-compliance claim while the venue is undecided.
 ## Reviewer access
 
 The formal evidence is in the private repository
-`fqh220318/MUSA_Operator_Eval_Private` under tag `kb-musa-v2-evidence`. Reviewer
+`fqh220318/MUSA_Operator_Compliance_Private_2026` under tag `kb-musa-v2-evidence`. Reviewer
 access is by maintainer-created read-only invitation. Do not share deploy keys or
 personal SSH keys; the maintainer must create the invitation under the chosen
 venue's anonymity rules and record a live access test before submission.

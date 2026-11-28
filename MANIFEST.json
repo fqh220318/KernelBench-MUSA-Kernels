@@ -2258,11 +2258,11 @@
   },
   {
    "path": "tools/gen_l2_ops.py",
-   "sha256": "e2fbb8df32a1c2621c365cfc6796420eaf7a6d209c876aa4b1694e414f93822d"
+   "sha256": "7a57b0701870caf79c4ffb76930c9629ac442a94076d67417b05a3b9ba5f29d3"
   },
   {
    "path": "tools/gen_l3.py",
-   "sha256": "1bb517f1c7b3fa9ccdaea116c346b11e337d2da5a3d9b1199af688a24ad31745"
+   "sha256": "2b79d997ec6297f379813eca2e445f02482de0e876b63bfb7a9fcff60909cdca"
   },
   {
    "path": "tests/test_control_plane.py",
@@ -2274,11 +2274,11 @@
   },
   {
    "path": "tests/test_kb_ops_musa.py",
-   "sha256": "51555ae45d271d9ca611230b71bb0bf78cf047c7e5955350f3a520abefd179ab"
+   "sha256": "54be6a218643a64b9089db38227317721d108e9fe4286f68a6e73721203a2240"
   },
   {
    "path": "environment.lock.json",
-   "sha256": "58719308a2acb8cf367d4d62bf991aac52deed734d1af02406a2050224c2c4a2"
+   "sha256": "7bf5115db77224e5c44e92be3def572cb9c95c276d4c33957984819a61fd4496"
   },
   {
    "path": "environment.conda-explicit.txt",
@@ -2290,11 +2290,11 @@
   },
   {
    "path": "tools/gen_environment_lock.py",
-   "sha256": "39376db077b3630c04d314c17becb99b337f4bd029667d9224001de7af7454ed"
+   "sha256": "16dc45eb3db8e2fac6bf9bcd26514afdb4fc98d08639e49fbd29685364caf6f4"
   },
   {
    "path": "tools/gen_release_docs.py",
-   "sha256": "f7de90d25f6fb3a17eea569b82125a09476427e9051099f5c3160e5492bcc0b2"
+   "sha256": "a94c6981ae1d8bba61533dedb3c5bedf287d3189f7c2ae789401aa9067bdbb69"
   }
  ],
  "counts": {

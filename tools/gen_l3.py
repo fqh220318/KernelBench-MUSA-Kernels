@@ -285,7 +285,7 @@ def build(src: str, pid: int, variant: str) -> str | None:
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--level3-dir", default="/root/MUSA_Operator_Compliance/KernelBench/level3")
+    ap.add_argument("--level3-dir", default=None)
     ap.add_argument("--out-root", required=True)
     ap.add_argument("--variant", default="kernel", choices=["kernel", "library"])
     ap.add_argument("--ids", default="all")

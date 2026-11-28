@@ -25,9 +25,13 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", default=".")
     ap.add_argument("--eval-repo", required=True)
-    ap.add_argument("--conda-env", default="/root/miniconda3/envs/musa-phase25-musa")
+    ap.add_argument("--conda-env", default=None)
     ap.add_argument("--out", default=None)
     args = ap.parse_args()
+    if not args.conda_env:
+        args.conda_env = os.environ.get("CONDA_PREFIX", "")
+    if not args.conda_env:
+        raise SystemExit("--conda-env or CONDA_PREFIX is required")
     root = os.path.abspath(args.root)
     identity = strictjson.load(os.path.join(root, "release", "release_identity.json"))
     spec = strictjson.load(os.path.join(root, "release", "release_spec.json"))
@@ -52,7 +56,7 @@ def main() -> int:
         "driver": identity["environment"]["driver"],
         "mthreads_gmi": identity["environment"]["mthreads_gmi"],
         "hostname": identity["environment"]["hostname"],
-        "conda_env": args.conda_env,
+        "conda_env": os.path.basename(args.conda_env.rstrip("/")),
         "einops": run([os.path.join(args.conda_env, "bin", "python"), "-c",
                        "import einops; print(einops.__version__)"]) or "unknown",
         "jsonschema": run([os.path.join(args.conda_env, "bin", "python"), "-c",

@@ -34,4 +34,4 @@ this release. Not intended for performance comparisons or as evidence of `ported
 ## Maintenance
 
 The private evidence release is tagged `kb-musa-v2-evidence` in
-`fqh220318/MUSA_Operator_Eval_Private`; public code and schemas are in this repository.
+`fqh220318/MUSA_Operator_Compliance_Private_2026`; public code and schemas are in this repository.

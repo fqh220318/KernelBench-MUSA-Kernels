@@ -3,7 +3,7 @@
 Command (approved MUSA window, MTT S4000):
 
 ```bash
-KB_EVAL_REPO=/root/eval-v2 PYTHONPATH=/root/eval-v2/src \
+KB_EVAL_REPO=/path/to/eval-checkout PYTHONPATH=/path/to/eval-checkout/src \
 python -m unittest tests.test_kb_ops_musa -v
 ```
 

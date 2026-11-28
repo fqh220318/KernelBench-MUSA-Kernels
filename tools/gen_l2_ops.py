@@ -484,7 +484,7 @@ def _kw(node, name):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--level2-dir", default="/root/MUSA_Operator_Compliance/KernelBench/level2")
+    ap.add_argument("--level2-dir", default=None)
     ap.add_argument("--out-root", required=True)
     ap.add_argument("--ids", required=True)
     args = ap.parse_args()

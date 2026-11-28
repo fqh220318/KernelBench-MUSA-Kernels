@@ -1,8 +1,8 @@
-"""Strict JSON helpers for the KB-MUSA v2 release control plane.
+"""Strict JSON helpers for the KB-MUSA v3 release control plane.
 
-Rules: reject NaN/Infinity/-Infinity and duplicate object keys on input; reject
-non-finite floats recursively and use allow_nan=False on output; write atomically
-with UTF-8 and explicit newline.
+Input: reject duplicate keys, NaN/Infinity/-Infinity constants, and recursively
+non-finite floats produced by overflow (e.g. 1e9999). Output: atomic UTF-8 writes
+with allow_nan=False.
 """
 from __future__ import annotations
 
@@ -28,15 +28,6 @@ def _pairs(pairs):
     return out
 
 
-def loads(text: str):
-    return json.loads(text, parse_constant=_reject_constant, object_pairs_hook=_pairs)
-
-
-def load(path: str):
-    with open(path, encoding="utf-8") as fh:
-        return loads(fh.read())
-
-
 def check_finite(obj, path: str = "$"):
     if isinstance(obj, float):
         if not math.isfinite(obj):
@@ -47,6 +38,17 @@ def check_finite(obj, path: str = "$"):
     elif isinstance(obj, (list, tuple)):
         for i, value in enumerate(obj):
             check_finite(value, f"{path}[{i}]")
+
+
+def loads(text: str):
+    data = json.loads(text, parse_constant=_reject_constant, object_pairs_hook=_pairs)
+    check_finite(data)
+    return data
+
+
+def load(path: str):
+    with open(path, encoding="utf-8") as fh:
+        return loads(fh.read())
 
 
 def dumps(obj) -> str:

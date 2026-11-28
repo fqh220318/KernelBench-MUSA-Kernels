@@ -56,7 +56,7 @@ def main() -> int:
     ap.add_argument("--root", default=".")
     ap.add_argument("--eval-repo", required=True)
     ap.add_argument("--upstream-commit", required=True)
-    ap.add_argument("--evidence-release", default="kb-musa-v2-evidence")
+    ap.add_argument("--evidence-release", default="kb-musa-v3-evidence")
     ap.add_argument("--out", default=None)
     ap.add_argument("--kb-commit", default=None)
     args = ap.parse_args()
@@ -93,8 +93,8 @@ def main() -> int:
     kb_commit = args.kb_commit or run(["git", "-C", root, "rev-parse", "HEAD"]).strip()
     eval_commit = run(["git", "-C", eval_repo, "rev-parse", "HEAD"]).strip()
     identity = {
-        "schema": "kb_musa_release_identity/2.0.0",
-        "protocol_version": "kb-musa-v2",
+        "schema": "kb_musa_release_identity/3.0.0",
+        "protocol_version": "kb-musa-v3",
         "kb_commit": kb_commit,
         "eval_source_commit": eval_commit,
         "upstream_source_commit": args.upstream_commit,

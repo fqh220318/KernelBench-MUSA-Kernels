@@ -16,7 +16,8 @@
   "candidate_sha256",
   "problem_file",
   "problem_sha256",
-  "kb_source_commit",
+  "evidence_code_commit",
+  "formal",
   "eval_source_commit",
   "upstream_source_commit",
   "runner_sha256",
@@ -35,6 +36,12 @@
   "dirty",
   "allow_dirty",
   "output_count",
+  "output_structure",
+  "reference_output_structure",
+  "raw_dtypes",
+  "reference_raw_dtypes",
+  "structure_match",
+  "count_match",
   "outputs",
   "dtype_match",
   "shape_match",
@@ -48,10 +55,10 @@
  ],
  "properties": {
   "schema": {
-   "const": "kb_musa_run/2.0.0"
+   "const": "kb_musa_run/3.0.0"
   },
   "protocol_version": {
-   "const": "kb-musa-v2"
+   "const": "kb-musa-v3"
   },
   "run_id": {
    "type": "string",
@@ -107,9 +114,12 @@
    "type": "string",
    "pattern": "^[0-9a-f]{64}$"
   },
-  "kb_source_commit": {
+  "evidence_code_commit": {
    "type": "string",
-   "pattern": "^[0-9a-f]{7,40}$"
+   "pattern": "^[0-9a-f]{40}$"
+  },
+  "formal": {
+   "const": true
   },
   "eval_source_commit": {
    "type": "string",
@@ -205,6 +215,38 @@
    "type": "integer",
    "minimum": 0
   },
+  "output_structure": {
+   "enum": [
+    "tensor",
+    "list",
+    "tuple"
+   ]
+  },
+  "reference_output_structure": {
+   "enum": [
+    "tensor",
+    "list",
+    "tuple"
+   ]
+  },
+  "raw_dtypes": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "reference_raw_dtypes": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "structure_match": {
+   "type": "boolean"
+  },
+  "count_match": {
+   "type": "boolean"
+  },
   "outputs": {
    "type": "array",
    "items": {
@@ -275,7 +317,8 @@
    "type": "object",
    "required": [
     "atol",
-    "rtol"
+    "rtol",
+    "contract_sha256"
    ]
   },
   "reason": {

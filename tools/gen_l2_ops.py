@@ -13,6 +13,7 @@ import json
 import os
 import re
 import sys
+import tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from kb_ops_lib import HEADER as KB_HEADER, BLOCKS as KB_BLOCKS  # noqa: E402
@@ -21,6 +22,8 @@ UNARY = {"relu": 0, "sigmoid": 1, "tanh": 2, "gelu": 3, "mish": 4, "hardswish": 
          "swish": 6, "softplus": 9, "exp": 10, "log": 11, "sqrt": 12, "abs": 13}
 MODULE_ACT = {"ReLU": 0, "Sigmoid": 1, "Tanh": 2, "GELU": 3, "Mish": 4, "Hardswish": 5, "SiLU": 6,
               "LeakyReLU": 8, "Hardtanh": 7}
+# Position of the `inplace` argument in the common activation constructors.
+INPLACE_ARG_POS = {"ReLU": 0, "ReLU6": 0, "SiLU": 0, "Hardswish": 0, "LeakyReLU": 1, "Hardtanh": 2}
 RED_OPS = {"sum": 0, "mean": 1, "min": 2, "max": 3}
 BIN_OPS = {ast.Add: 0, ast.Sub: 1, ast.Mult: 2, ast.Div: 3}
 PLUMBING = {"view", "reshape", "unsqueeze", "squeeze", "transpose", "permute", "clone", "detach",
@@ -83,7 +86,7 @@ class Gen:
                         value = node.value
                         if isinstance(value, ast.Call) and isinstance(value.func, ast.Attribute) \
                                 and isinstance(value.func.value, ast.Name) and value.func.value.id == "nn":
-                            self.modules[tgt.attr] = (value.func.attr, value.args)
+                            self.modules[tgt.attr] = (value.func.attr, value)
                         elif isinstance(value, ast.Name) or (isinstance(value, ast.Constant) and isinstance(value.value, (int, float))):
                             if num(value) is not None or isinstance(value, ast.Name):
                                 self.scalar_attrs.add(tgt.attr)
@@ -234,10 +237,10 @@ class Gen:
         # self.<module>(...)
         if isinstance(func, ast.Attribute) and isinstance(func.value, ast.Name) and func.value.id == "self" \
                 and func.attr in self.modules:
-            mtype, margs = self.modules[func.attr]
+            mtype, mcall = self.modules[func.attr]
             name = func.attr
             arg = node.args[0] if node.args else None
-            if mtype in MODULE_ACT and arg is not None:
+            if mtype in MODULE_ACT and arg is not None and not (mtype == "GELU" and not _exact_gelu_module(mcall)):
                 x, _ = self._arg(arg)
                 code = MODULE_ACT[mtype]
                 p0 = p1 = "0.0"
@@ -247,6 +250,16 @@ class Gen:
                     p0, p1 = f"self.{name}.min_val", f"self.{name}.max_val"
                 t = c.temp()
                 c.emit(f"{t} = {c.kernel('_KB.kb_unary')}({x}, {code}, {p0}, {p1})")
+                inplace = _module_inplace(mcall, mtype)
+                if inplace is None:
+                    raise ValueError("dynamic inplace flag on activation module")
+                if inplace:
+                    if not isinstance(arg, (ast.Name, ast.Attribute)):
+                        # Cannot alias a temporary safely; fall back to the real module
+                        # (build() keeps the original statement) instead of changing semantics.
+                        raise ValueError("inplace activation needs a name/attribute target")
+                    c.emit(f"{x}.copy_({t})")
+                    return x, True
                 return t, True
             if mtype in {"BatchNorm1d", "BatchNorm2d", "BatchNorm3d"}:
                 x, _ = self._arg(arg)
@@ -338,7 +351,14 @@ class Gen:
 
     def _function(self, name, node):
         c = self.ctx
-        if name in UNARY and len(node.args) == 1:
+        if _nontrivial_inplace(node):
+            # Preserve exact torch inplace semantics (alias + mutation) by keeping
+            # the library call instead of quietly rewriting it out of place.
+            expr = ast.unparse(node)
+            t = c.temp()
+            c.emit(f"{t} = {expr}")
+            return t, True
+        if name in UNARY and len(node.args) == 1 and not _unary_keyword_keeps_torch(node, name):
             x, _ = self._arg(node.args[0])
             t = c.temp(); c.emit(f"{t} = {c.kernel('_KB.kb_unary')}({x}, {UNARY[name]}, 0.0, 0.0)"); return t, True
         if name in {"clamp", "hardtanh"}:
@@ -482,42 +502,154 @@ def _kw(node, name):
     return None
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--level2-dir", default=None)
+def _exact_gelu_module(call):
+    """True only for nn.GELU() / nn.GELU(approximate='none'); everything else is kept."""
+    node = _kw(call, "approximate")
+    if node is None and call.args:
+        node = call.args[0]
+    return node is None or (isinstance(node, ast.Constant) and node.value in ("none", None))
+
+
+def _module_inplace(call, mtype):
+    """True/False for a statically known inplace flag, None when it is undecidable."""
+    node = _kw(call, "inplace")
+    if node is not None:
+        if isinstance(node, ast.Constant) and isinstance(node.value, bool):
+            return bool(node.value)
+        return None
+    index = INPLACE_ARG_POS.get(mtype)
+    if index is not None and len(call.args) > index:
+        node = call.args[index]
+        if isinstance(node, ast.Constant) and isinstance(node.value, bool):
+            return bool(node.value)
+        return None
+    return False
+
+
+def _unary_keyword_keeps_torch(node, name):
+    """An activation keyword that kb_unary cannot represent faithfully."""
+    if name == "gelu":
+        approx = _kw(node, "approximate")
+        if approx is not None and not (isinstance(approx, ast.Constant) and approx.value in ("none", None)):
+            return True
+    inplace = _kw(node, "inplace")
+    if inplace is not None and not (isinstance(inplace, ast.Constant) and inplace.value is False):
+        return True
+    return False
+
+
+def _nontrivial_inplace(node):
+    """Any inline inplace flag that is not statically False keeps the torch call."""
+    inplace = _kw(node, "inplace")
+    return inplace is not None and not (isinstance(inplace, ast.Constant) and inplace.value is False)
+
+
+def _fail(message, code=2):
+    print(f"gen_l2_ops: error: {message}", file=sys.stderr)
+    return code
+
+
+def _write_atomic(path, text):
+    """Write text next to path and atomically replace it; never leaves a partial file."""
+    directory = os.path.dirname(path) or "."
+    fd, tmp = tempfile.mkstemp(prefix=".gen_l2_ops-", suffix=".tmp", dir=directory)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as fh:
+            fh.write(text)
+            fh.flush()
+            os.fsync(fh.fileno())
+        os.replace(tmp, path)
+    except BaseException:
+        try:
+            os.unlink(tmp)
+        except OSError:
+            pass
+        raise
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description="Generate L2 MUSA candidates from a KernelBench level2 corpus.")
+    ap.add_argument("--level2-dir", required=True, help="directory with the upstream level2 <id>_<name>.py sources")
     ap.add_argument("--out-root", required=True)
     ap.add_argument("--ids", required=True)
-    args = ap.parse_args()
-    ids = [int(x) for x in args.ids.split(",")]
-    os.makedirs(args.out_root, exist_ok=True)
-    report = []
+    args = ap.parse_args(argv)
+
+    try:
+        ids = [int(x) for x in args.ids.split(",") if x.strip()]
+    except ValueError:
+        return _fail(f"--ids must be comma-separated ints, got {args.ids!r}")
+    if not ids:
+        return _fail("--ids is empty")
+    ids = list(dict.fromkeys(ids))
+
+    src_dir = os.path.abspath(args.level2_dir)
+    if not os.path.isdir(src_dir):
+        return _fail(f"--level2-dir is not a directory: {src_dir}")
+    by_pid = {}
+    for f in sorted(os.listdir(src_dir)):
+        if not f.endswith(".py"):
+            continue
+        head = f.split("_")[0]
+        if head.isdigit():
+            by_pid.setdefault(int(head), f)
+    if not by_pid:
+        return _fail(f"no <id>_<name>.py sources in --level2-dir: {src_dir}")
+
+    out_root = os.path.abspath(args.out_root)
+    if os.path.exists(out_root) and not os.path.isdir(out_root):
+        return _fail(f"--out-root is not a directory: {out_root}")
+    try:
+        os.makedirs(out_root, exist_ok=True)
+        probe = tempfile.NamedTemporaryFile(prefix=".gen_l2_ops-probe-", dir=out_root, delete=True)
+        probe.close()
+    except OSError as exc:
+        return _fail(f"--out-root is not writable: {out_root}: {exc}")
+
+    outputs, report, failures = [], [], []
     for pid in ids:
-        files = [f for f in os.listdir(args.level2_dir) if f.startswith(f"{pid}_") and f.endswith(".py")]
-        if not files:
-            report.append({"problem_id": pid, "strategy": "missing"})
+        f = by_pid.get(pid)
+        if f is None:
+            failures.append({"problem_id": pid, "strategy": "missing", "reason": "source file not found"})
             continue
-        path = os.path.join(args.level2_dir, files[0])
-        src = open(path, encoding="utf-8").read()
-        tree = ast.parse(src)
-        cls = next((n for n in tree.body if isinstance(n, ast.ClassDef) and n.name == "Model"), None)
-        if cls is None:
-            report.append({"problem_id": pid, "strategy": "failed", "reason": "no_model"})
+        try:
+            with open(os.path.join(src_dir, f), encoding="utf-8") as fh:
+                src = fh.read()
+            tree = ast.parse(src)
+            cls = next((n for n in tree.body if isinstance(n, ast.ClassDef) and n.name == "Model"), None)
+            if cls is None:
+                failures.append({"problem_id": pid, "strategy": "failed", "reason": "no_model"})
+                continue
+            gen = Gen(src, tree, cls, pid)
+            out = gen.build()
+        except Exception as exc:  # noqa: BLE001 - report every source, do not write a partial tree
+            failures.append({"problem_id": pid, "strategy": "failed",
+                             "reason": f"{type(exc).__name__}: {exc}"})
             continue
-        gen = Gen(src, tree, cls, pid)
-        out = gen.build()
         if out is None:
-            report.append({"problem_id": pid, "strategy": "failed", "reason": "no_kernel"})
+            failures.append({"problem_id": pid, "strategy": "failed", "reason": "no_kernel"})
             continue
-        d = os.path.join(args.out_root, f"problem_{pid:03d}")
-        os.makedirs(d, exist_ok=True)
-        open(os.path.join(d, "model_new.py"), "w", encoding="utf-8").write(out)
+        outputs.append((pid, out))
         report.append({"problem_id": pid, "strategy": "ops", "kernels": gen.ctx.kernels,
                        "bytes": len(out)})
-    json.dump(report, open(os.path.join(args.out_root, "gen_report_ops.json"), "w"), ensure_ascii=False, indent=1)
-    print(json.dumps({"count": len(report),
-                      "ok": sum(1 for r in report if r["strategy"] == "ops"),
-                      "failed": [r["problem_id"] for r in report if r["strategy"] != "ops"]}, ensure_ascii=False))
+
+    if failures:
+        print(json.dumps({"count": len(ids), "ok": len(outputs), "failed": failures},
+                         ensure_ascii=False), file=sys.stderr)
+        return _fail("generation failed; no output files were written", 1)
+
+    try:
+        for pid, out in outputs:
+            d = os.path.join(out_root, f"problem_{pid:03d}")
+            os.makedirs(d, exist_ok=True)
+            _write_atomic(os.path.join(d, "model_new.py"), out)
+        _write_atomic(os.path.join(out_root, "gen_report_ops.json"),
+                      json.dumps(report, ensure_ascii=False, indent=1) + "\n")
+    except OSError as exc:
+        return _fail(f"writing output failed: {exc}", 1)
+
+    print(json.dumps({"count": len(ids), "ok": len(outputs), "failed": []}, ensure_ascii=False))
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

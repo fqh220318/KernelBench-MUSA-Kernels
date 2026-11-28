@@ -8,7 +8,7 @@
  ],
  "properties": {
   "schema": {
-   "const": "kb_musa_problem_hashes/2.0.0"
+   "const": "kb_musa_problem_hashes/3.0.0"
   },
   "eval_source_commit": {
    "type": "string",

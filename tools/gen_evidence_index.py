@@ -27,19 +27,17 @@ def main() -> int:
     args = ap.parse_args()
     root = os.path.abspath(args.evidence_root)
     files = []
-    for base, _dirs, names in os.walk(os.path.join(root, "runs")):
+    for base, _dirs, names in os.walk(root):
         for name in sorted(names):
             path = os.path.join(base, name)
             rel = os.path.relpath(path, root).replace(os.sep, "/")
+            if rel == "EVIDENCE_INDEX.json":
+                continue
             files.append({"path": rel, "bytes": os.path.getsize(path), "sha256": sha256_file(path)})
-    selection = os.path.join(root, "EVIDENCE_SELECTION.json")
-    if os.path.isfile(selection):
-        files.append({"path": "EVIDENCE_SELECTION.json",
-                      "bytes": os.path.getsize(selection), "sha256": sha256_file(selection)})
     files.sort(key=lambda f: f["path"])
     out = args.out or os.path.join(root, "EVIDENCE_INDEX.json")
-    strictjson.dump(out, {"schema": "kb_musa_evidence_index/2.0.0",
-                          "protocol_version": "kb-musa-v2",
+    strictjson.dump(out, {"schema": "kb_musa_evidence_index/3.0.0",
+                          "protocol_version": "kb-musa-v3",
                           "files": files})
     print(f"files={len(files)} out={out}")
     return 0

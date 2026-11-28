@@ -1,16 +1,20 @@
 {
- "schema": "kb_musa_release_spec/2.0.0",
- "release": "v2-rc",
- "protocol_version": "kb-musa-v2",
+ "schema": "kb_musa_release_spec/3.0.0",
+ "release": "v3-rc",
+ "protocol_version": "kb-musa-v3",
  "paper_type": "candidate_dataset",
  "paper_type_decision": {
   "decided_by": "multi-agent council (dataset/benchmark/methods roles) + DSH",
   "date": "2026-11-28",
-  "record": "release/approvals/paper_type_20261128.md",
+  "record": "release/approvals/scope_protocol_20261128.md",
   "scope": "no performance leaderboard; correctness/coverage/reproducibility claims only"
  },
  "scope": {
-  "levels": [1, 2, 3],
+  "levels": [
+   1,
+   2,
+   3
+  ],
   "tasks": 250,
   "candidate_files": 302,
   "dtype": "float32",
@@ -30,10 +34,17 @@
  "identity": {
   "upstream_source_commit": "8d037710795d00fb23b58a8d43d033ea8f44038e",
   "eval_source_commit": "de3c1efa054fdafebeb294c48aff91b4322029d1",
-  "evidence_release": "kb-musa-v2-evidence",
-  "protocol_version": "kb-musa-v2",
-  "kb_commit_policy": "injected into release/release_identity.json by tools/build_manifest.py from git rev-parse HEAD",
-  "snapshot_policy": "computed by tools/env_probe.py from device UUID, driver, mthreads-gmi, python, torch and torch_musa; recorded in release/release_identity.json"
+  "evidence_release": "kb-musa-v3-evidence",
+  "protocol_version": "kb-musa-v3",
+  "evidence_code_commit_policy": "every record stores the full commit that existed when the run executed; the release identity file stores the same full commit",
+  "release_identity_policy": "the final release identity is bound by the maintainer's annotated tag or an external release manifest (code tree + evidence index/selection digests); the builder never injects the current HEAD into tracked files",
+  "approvals": [
+   "release/approvals/scope_protocol_20261128.md",
+   "release/approvals/license_legacy_20261128.md",
+   "release/approvals/parity_reference_v3_20261128.md",
+   "release/approvals/gpu_window_20261128.md",
+   "release/approvals/venue_20261128.md"
+  ]
  },
  "environment": {
   "device_model": "MTT S4000",
@@ -50,9 +61,17 @@
    {
     "id": "task",
     "source": "selected_candidates.selected",
-    "arms": ["primary", "repair"],
-    "seeds": [0, 1],
-    "input_transforms": ["none"],
+    "arms": [
+     "primary",
+     "repair"
+    ],
+    "seeds": [
+     0,
+     1
+    ],
+    "input_transforms": [
+     "none"
+    ],
     "reference": "cpu_fp32",
     "required": true,
     "expected_cells": 500,
@@ -61,9 +80,16 @@
    {
     "id": "library",
     "source": "selected_candidates.library",
-    "arms": ["library"],
-    "seeds": [0, 1],
-    "input_transforms": ["none"],
+    "arms": [
+     "library"
+    ],
+    "seeds": [
+     0,
+     1
+    ],
+    "input_transforms": [
+     "none"
+    ],
     "reference": "cpu_fp32",
     "required": true,
     "expected_cells": 100,
@@ -72,10 +98,20 @@
    {
     "id": "parity",
     "source": "selected_candidates.selected + selected_candidates.library",
-    "problems": [48, 49],
-    "arms": ["primary", "library"],
-    "seeds": [0],
-    "input_transforms": ["none"],
+    "problems": [
+     48,
+     49
+    ],
+    "arms": [
+     "primary",
+     "library"
+    ],
+    "seeds": [
+     0
+    ],
+    "input_transforms": [
+     "none"
+    ],
     "reference": "musa_upstream_parity",
     "required": true,
     "expected_cells": 4,
@@ -85,9 +121,18 @@
   "auxiliary": [
    {
     "id": "parity-stability",
-    "problems": [48, 49],
-    "arms": ["primary", "library"],
-    "seeds": [1, 2],
+    "problems": [
+     48,
+     49
+    ],
+    "arms": [
+     "primary",
+     "library"
+    ],
+    "seeds": [
+     1,
+     2
+    ],
     "reference": "musa_upstream_parity",
     "required": false,
     "rationale": "stability evidence only; never part of the required matrix"
@@ -98,7 +143,7 @@
  "claims": {
   "allowed": [
    "250 tasks / 302 candidate files are published with per-file provenance",
-   "604-cell verification matrix is derived from the frozen selection and evidence selection table",
+   "604-cell verification matrix is derived from the frozen spec and explicit evidence selection",
    "L1-L3 FP32 eval-mode MUSA candidate correctness for the frozen device/snapshot",
    "parity-only results for L3 48/49 are reported separately"
   ],
@@ -107,7 +152,7 @@
    "same_device_parity_pass counts as a CPU-reference candidate pass",
    "runtime kernel coverage implies correctness or performance",
    "coverage of non-FP32, training, dynamic-shape, multi-GPU or Level 4 tasks",
-   "any performance, ranking or speedup claim in v2-rc"
+   "any performance, ranking or speedup claim in v3-rc"
   ]
  },
  "cli_contract": {

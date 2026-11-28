@@ -67,8 +67,8 @@ def main() -> int:
                                "reason": r.get("reason") or r.get("error_type")})
     large.sort(key=lambda x: x["max_abs_diff"], reverse=True)
     payload = {
-        "schema": "kb_musa_numeric_report/2.0.0",
-        "protocol_version": "kb-musa-v2",
+        "schema": "kb_musa_numeric_report/3.0.0",
+        "protocol_version": "kb-musa-v3",
         "source_run_ids": sorted({e["run_id"] for e in selection["cells"]}),
         "levels": stats,
         "large_abs_errors": large[:100],

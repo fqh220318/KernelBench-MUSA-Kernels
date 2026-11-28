@@ -16,6 +16,7 @@ import json
 import os
 import re
 import sys
+import tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from kb_ops_lib import HEADER as KB_HEADER, BLOCKS as KB_BLOCKS  # noqa: E402
@@ -40,15 +41,22 @@ class _SlowMHA(nn.Module):
         self._qkv_same_embed_dim = getattr(mha, "_qkv_same_embed_dim", True)
         self.bias_k = getattr(mha, "bias_k", None)
         self.bias_v = getattr(mha, "bias_v", None)
+        self.add_zero_attn = getattr(mha, "add_zero_attn", False)
 
     def forward(self, query, key=None, value=None, key_padding_mask=None, need_weights=False,
                 attn_mask=None, average_attn_weights=True, is_causal=False):
-        if key is not None and key is not query:
+        # Only self-attention is implemented.  Everything that would silently need a
+        # different math path is rejected explicitly instead of being approximated.
+        if (key is not None and key is not query) or (value is not None and value is not query):
             raise NotImplementedError("_SlowMHA: cross-attention is not supported")
         if is_causal:
             raise NotImplementedError("_SlowMHA: is_causal is not supported")
         if self.bias_k is not None or self.bias_v is not None:
             raise NotImplementedError("_SlowMHA: bias_k/bias_v are not supported")
+        if self.add_zero_attn:
+            raise NotImplementedError("_SlowMHA: add_zero_attn is not supported")
+        if not self._qkv_same_embed_dim:
+            raise NotImplementedError("_SlowMHA: kdim/vdim different from embed_dim is not supported")
         bf = self.batch_first
         if not bf:
             query = query.transpose(0, 1)
@@ -69,6 +77,8 @@ class _SlowMHA(nn.Module):
         v = v.view(b, t, h, d).transpose(1, 2)
         scores = torch.matmul(q, k.transpose(-2, -1)) / (d ** 0.5)
         if attn_mask is not None:
+            if attn_mask.dim() == 3:
+                raise NotImplementedError("_SlowMHA: 3D attn_mask is not supported")
             if attn_mask.dtype == torch.bool:
                 scores = scores.masked_fill(attn_mask, float("-inf"))
             else:
@@ -103,14 +113,29 @@ def _kb_disable_transformer_fastpath(mod):
 
 KERNEL_HELPER = r'''
 class _KBUnary(nn.Module):
-    def __init__(self, op, p0=0.0, p1=0.0):
+    """MUSA unary activation; inplace=True keeps torch's alias + mutation semantics."""
+
+    def __init__(self, op, p0=0.0, p1=0.0, inplace=False):
         super().__init__()
         self.op = op
         self.p0 = p0
         self.p1 = p1
+        self.inplace = bool(inplace)
 
     def forward(self, x):
-        return _KB.kb_unary(x, self.op, self.p0, self.p1)
+        out = _KB.kb_unary(x, self.op, self.p0, self.p1)
+        if not self.inplace:
+            return out
+        # nn.ReLU(inplace=True) returns its input object and mutates it in place;
+        # reproduce both properties even though kb_unary allocates a fresh output.
+        x.copy_(out)
+        return x
+
+
+def _kb_unary_inplace(x, op, p0=0.0, p1=0.0):
+    out = _KB.kb_unary(x, op, p0, p1)
+    x.copy_(out)
+    return x
 
 
 class _KBBatchNorm(nn.Module):
@@ -129,21 +154,25 @@ class _KBBatchNorm(nn.Module):
 def _kb_patch(mod):
     for name, child in list(mod.named_children()):
         if isinstance(child, nn.ReLU):
-            setattr(mod, name, _KBUnary(0))
+            setattr(mod, name, _KBUnary(0, inplace=getattr(child, "inplace", False)))
         elif isinstance(child, nn.ReLU6):
-            setattr(mod, name, _KBUnary(7, 0.0, 6.0))
+            setattr(mod, name, _KBUnary(7, 0.0, 6.0, inplace=getattr(child, "inplace", False)))
         elif isinstance(child, nn.GELU):
-            setattr(mod, name, _KBUnary(3))
+            # kb_unary op 3 is the exact erf GELU.  The tanh approximation is a
+            # different function, so keep the torch module instead of changing it.
+            if getattr(child, "approximate", "none") == "none":
+                setattr(mod, name, _KBUnary(3))
         elif isinstance(child, nn.Tanh):
             setattr(mod, name, _KBUnary(2))
         elif isinstance(child, nn.Sigmoid):
             setattr(mod, name, _KBUnary(1))
         elif isinstance(child, nn.LeakyReLU):
-            setattr(mod, name, _KBUnary(8, float(child.negative_slope)))
+            setattr(mod, name, _KBUnary(8, float(child.negative_slope), 0.0,
+                                        inplace=getattr(child, "inplace", False)))
         elif isinstance(child, nn.Hardswish):
-            setattr(mod, name, _KBUnary(5))
+            setattr(mod, name, _KBUnary(5, inplace=getattr(child, "inplace", False)))
         elif isinstance(child, nn.SiLU):
-            setattr(mod, name, _KBUnary(6))
+            setattr(mod, name, _KBUnary(6, inplace=getattr(child, "inplace", False)))
         elif isinstance(child, (nn.BatchNorm1d, nn.BatchNorm2d, nn.BatchNorm3d)) and child.affine:
             setattr(mod, name, _KBBatchNorm(child))
         else:
@@ -203,8 +232,20 @@ def rewrite_calls(src: str) -> tuple[str, set[str]]:
             continue
         if name == "gelu":
             approx = next((kw.value for kw in node.keywords if kw.arg == "approximate"), None)
+            if approx is None and len(node.args) > 1:
+                approx = node.args[1]  # F.gelu(x, "tanh") positional form
             if approx is not None and not (isinstance(approx, ast.Constant) and approx.value in ("none", None)):
-                continue
+                continue  # tanh approximation / dynamic flag: keep the torch call
+        inplace = next((kw.value for kw in node.keywords if kw.arg == "inplace"), None)
+        if inplace is not None and not (isinstance(inplace, ast.Constant) and inplace.value is False):
+            if not (isinstance(inplace, ast.Constant) and inplace.value is True):
+                continue  # dynamic inplace flag: keep the torch call
+            if name == "softmax" or not isinstance(node.args[0], (ast.Name, ast.Attribute)):
+                continue  # cannot alias an rvalue; keep the torch call
+            repl = f"_kb_unary_inplace({arg}, {UNARY[name]}, 0.0, 0.0)"
+            used.add("kb_unary")
+            edits.append((node.lineno, node.col_offset, node.end_lineno, node.end_col_offset, repl))
+            continue
         if name == "softmax":
             if any(kw.arg == "dtype" for kw in node.keywords):
                 continue
@@ -283,33 +324,112 @@ def build(src: str, pid: int, variant: str) -> str | None:
     return header + body + "\n"
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--level3-dir", default=None)
+def _fail(message, code=2):
+    print(f"gen_l3: error: {message}", file=sys.stderr)
+    return code
+
+
+def _write_atomic(path, text):
+    """Write text next to path and atomically replace it; never leaves a partial file."""
+    directory = os.path.dirname(path) or "."
+    fd, tmp = tempfile.mkstemp(prefix=".gen_l3-", suffix=".tmp", dir=directory)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as fh:
+            fh.write(text)
+            fh.flush()
+            os.fsync(fh.fileno())
+        os.replace(tmp, path)
+    except BaseException:
+        try:
+            os.unlink(tmp)
+        except OSError:
+            pass
+        raise
+
+
+def _parse_ids(raw):
+    return [int(x) for x in raw.split(",") if x.strip()]
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description="Generate L3 MUSA candidates from a KernelBench level3 corpus.")
+    ap.add_argument("--level3-dir", required=True, help="directory with the upstream level3 <id>_<name>.py sources")
     ap.add_argument("--out-root", required=True)
     ap.add_argument("--variant", default="kernel", choices=["kernel", "library"])
     ap.add_argument("--ids", default="all")
-    args = ap.parse_args()
-    report = []
-    for f in sorted(os.listdir(args.level3_dir)):
+    args = ap.parse_args(argv)
+
+    src_dir = os.path.abspath(args.level3_dir)
+    if not os.path.isdir(src_dir):
+        return _fail(f"--level3-dir is not a directory: {src_dir}")
+    by_pid = {}
+    for f in sorted(os.listdir(src_dir)):
         if not f.endswith(".py"):
             continue
-        pid = int(f.split("_")[0])
-        if args.ids != "all" and pid not in [int(x) for x in args.ids.split(",")]:
+        try:
+            pid = int(f.split("_")[0])
+        except ValueError:
+            return _fail(f"cannot parse a numeric problem id from {f!r}")
+        by_pid.setdefault(pid, f)
+    if not by_pid:
+        return _fail(f"no *.py sources in --level3-dir: {src_dir}")
+    if args.ids == "all":
+        ids = sorted(by_pid)
+    else:
+        try:
+            ids = _parse_ids(args.ids)
+        except ValueError:
+            return _fail(f"--ids must be 'all' or comma-separated ints, got {args.ids!r}")
+        if not ids:
+            return _fail("--ids is empty")
+        unknown = [pid for pid in ids if pid not in by_pid]
+        if unknown:
+            return _fail(f"--ids not present in --level3-dir: {unknown}")
+
+    out_root = os.path.abspath(args.out_root)
+    if os.path.exists(out_root) and not os.path.isdir(out_root):
+        return _fail(f"--out-root is not a directory: {out_root}")
+    try:
+        os.makedirs(out_root, exist_ok=True)
+        probe = tempfile.NamedTemporaryFile(prefix=".gen_l3-probe-", dir=out_root, delete=True)
+        probe.close()
+    except OSError as exc:
+        return _fail(f"--out-root is not writable: {out_root}: {exc}")
+
+    outputs, report, failures = [], [], []
+    for pid in ids:
+        f = by_pid[pid]
+        try:
+            with open(os.path.join(src_dir, f), encoding="utf-8") as fh:
+                src = fh.read()
+            out = build(src, pid, args.variant)
+        except Exception as exc:  # noqa: BLE001 - report every source, do not write a partial tree
+            failures.append({"pid": pid, "status": "failed", "reason": f"{type(exc).__name__}: {exc}"})
             continue
-        src = open(os.path.join(args.level3_dir, f), encoding="utf-8").read()
-        out = build(src, pid, args.variant)
         if out is None:
-            report.append({"pid": pid, "status": "failed"})
+            failures.append({"pid": pid, "status": "failed", "reason": "no Model/__init__ in source"})
             continue
-        d = os.path.join(args.out_root, f"problem_{pid:03d}")
-        os.makedirs(d, exist_ok=True)
-        open(os.path.join(d, "model_new.py"), "w", encoding="utf-8").write(out)
+        outputs.append((pid, out))
         report.append({"pid": pid, "status": "ok", "bytes": len(out)})
-    json.dump(report, open(os.path.join(args.out_root, "gen_report.json"), "w"), ensure_ascii=False, indent=1)
-    print(json.dumps({"count": len(report), "ok": sum(1 for r in report if r["status"] == "ok"),
-                      "failed": [r["pid"] for r in report if r["status"] != "ok"]}, ensure_ascii=False))
+
+    if failures:
+        print(json.dumps({"count": len(ids), "ok": len(outputs), "failed": failures},
+                         ensure_ascii=False), file=sys.stderr)
+        return _fail("generation failed; no output files were written", 1)
+
+    try:
+        for pid, out in outputs:
+            d = os.path.join(out_root, f"problem_{pid:03d}")
+            os.makedirs(d, exist_ok=True)
+            _write_atomic(os.path.join(d, "model_new.py"), out)
+        _write_atomic(os.path.join(out_root, "gen_report.json"),
+                      json.dumps(report, ensure_ascii=False, indent=1) + "\n")
+    except OSError as exc:
+        return _fail(f"writing output failed: {exc}", 1)
+
+    print(json.dumps({"count": len(ids), "ok": len(outputs), "failed": []}, ensure_ascii=False))
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

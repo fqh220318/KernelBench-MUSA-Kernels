@@ -2,20 +2,25 @@ name: ci
 
 on:
   push:
-    branches: ["main", "rework/formal-v2"]
+    branches: ["main", "rework/formal-v2", "rework/formal-v3"]
   pull_request:
   workflow_dispatch:
 
 jobs:
   cpu-control-plane:
     runs-on: ubuntu-latest
+    env:
+      KB_TEST_CPU_ONLY: "1"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.10"
-      - name: Install validator dependency
-        run: python -m pip install --upgrade pip jsonschema==4.23.0
+      - name: Install CPU test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install --no-cache-dir "jsonschema==4.23.0"
+          python -m pip install --no-cache-dir "torch==2.2.0" --index-url https://download.pytorch.org/whl/cpu
       - name: Compile all Python files
         run: python -m compileall -q tools tests
       - name: Strict JSON check of release/verification files
@@ -24,7 +29,7 @@ jobs:
           import glob, sys
           sys.path.insert(0, "tools")
           import strictjson
-          files = glob.glob("release/*.json") + glob.glob("verification/*.json")
+          files = glob.glob("release/*.json") + glob.glob("verification/*.json") + ["environment.lock.json"]
           for path in sorted(files):
               strictjson.load(path)
               print("ok", path)
@@ -32,6 +37,78 @@ jobs:
               raise SystemExit("no release JSON found")
           PY
       - name: Static product audit
-        run: python tools/audit_products.py --root . --out /tmp/static_audit.json
+        run: |
+          python tools/audit_products.py --root . --out /tmp/static_audit.json
+          python - <<'PY'
+          import json
+          payload = json.load(open("/tmp/static_audit.json"))
+          summary = payload.get("summary", {})
+          print({k: len(v) if isinstance(v, list) else v for k, v in summary.items()})
+          if payload.get("syntax_bad") not in (0, []):
+              raise SystemExit("static audit found syntax errors")
+          PY
+      - name: Build and validate fixture
+        run: |
+          python - <<'PY'
+          import shutil, sys, tempfile
+          sys.path.insert(0, "tests")
+          import fixtures
+          base = tempfile.mkdtemp(prefix="kbv3-ci-fixture-")
+          try:
+              fx = fixtures.make_fixture(base)
+              built = fixtures.run_builder(fx)
+              if built.returncode != 0:
+                  raise SystemExit("fixture builder failed:\n" + built.stdout + built.stderr)
+              checked = fixtures.run_validator(fx)
+              if checked.returncode != 0:
+                  raise SystemExit("fixture validator failed:\n" + checked.stdout + checked.stderr)
+              print("fixture builder+validator: OK")
+          finally:
+              shutil.rmtree(base, ignore_errors=True)
+          PY
       - name: Control-plane tests (valid and invalid fixtures)
+        run: python -m unittest discover -s tests -p "test_control_plane_v3.py" -v
+      - name: Kernel tests (CPU-safe pass; MUSA device cases skip)
+        run: |
+          python - <<'PY'
+          import sys, unittest
+          sys.path.insert(0, "tests")
+
+          def flatten(suite):
+              for item in suite:
+                  if isinstance(item, unittest.TestSuite):
+                      yield from flatten(item)
+                  else:
+                      yield item
+
+          suite = unittest.TestLoader().discover("tests", pattern="test_kb_ops_musa.py")
+          hardware_cases = [t for t in flatten(suite) if type(t).__name__ == "TestKernelLibrary"]
+          result = unittest.TextTestRunner(verbosity=2).run(suite)
+          hardware_ids = {t.id() for t in hardware_cases}
+          skipped_ids = {t.id() for t, _ in result.skipped}
+          hardware_skipped = [t for t in hardware_cases if t.id() in skipped_ids]
+          non_hardware_skips = [t for t, _ in result.skipped if t.id() not in hardware_ids]
+          cpu_ran = result.testsRun - len(result.skipped)
+          print("kernel tests: ran=%d cpu_ran=%d hardware=%d skipped=%d failures=%d errors=%d" %
+                (result.testsRun, cpu_ran, len(hardware_cases),
+                 len(result.skipped), len(result.failures), len(result.errors)))
+          if result.failures or result.errors:
+              raise SystemExit("kernel test module failed unexpectedly")
+          if not hardware_cases:
+              raise SystemExit("no MUSA hardware test class found")
+          if non_hardware_skips:
+              raise SystemExit("CPU-safe kernel tests must not be skipped: %s" %
+                               [t.id() for t in non_hardware_skips])
+          if len(hardware_skipped) != len(hardware_cases):
+              raise SystemExit("a MUSA hardware test ran on this CPU runner; that is not valid evidence")
+          if cpu_ran <= 0:
+              raise SystemExit("no CPU-safe kernel tests ran")
+          print("MUSA device cases: %d/%d skipped (hardware_pending); %d CPU-safe tests ran; "
+                "this is NOT a MUSA pass." %
+                (len(hardware_skipped), len(hardware_cases), cpu_ran))
+          PY
+      - name: Full test discovery
         run: python -m unittest discover -s tests -p "test_*.py" -v
+      - name: Evidence boundary note
+        run: |
+          echo "CPU-only CI: MUSA kernel tests were skipped, not passed. Hardware evidence remains hardware_pending." >> "$GITHUB_STEP_SUMMARY"

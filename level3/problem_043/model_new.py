@@ -122,14 +122,29 @@ _KB = load_inline(
 )
 
 class _KBUnary(nn.Module):
-    def __init__(self, op, p0=0.0, p1=0.0):
+    """MUSA unary activation; inplace=True keeps torch's alias + mutation semantics."""
+
+    def __init__(self, op, p0=0.0, p1=0.0, inplace=False):
         super().__init__()
         self.op = op
         self.p0 = p0
         self.p1 = p1
+        self.inplace = bool(inplace)
 
     def forward(self, x):
-        return _KB.kb_unary(x, self.op, self.p0, self.p1)
+        out = _KB.kb_unary(x, self.op, self.p0, self.p1)
+        if not self.inplace:
+            return out
+        # nn.ReLU(inplace=True) returns its input object and mutates it in place;
+        # reproduce both properties even though kb_unary allocates a fresh output.
+        x.copy_(out)
+        return x
+
+
+def _kb_unary_inplace(x, op, p0=0.0, p1=0.0):
+    out = _KB.kb_unary(x, op, p0, p1)
+    x.copy_(out)
+    return x
 
 
 class _KBBatchNorm(nn.Module):
@@ -148,21 +163,25 @@ class _KBBatchNorm(nn.Module):
 def _kb_patch(mod):
     for name, child in list(mod.named_children()):
         if isinstance(child, nn.ReLU):
-            setattr(mod, name, _KBUnary(0))
+            setattr(mod, name, _KBUnary(0, inplace=getattr(child, "inplace", False)))
         elif isinstance(child, nn.ReLU6):
-            setattr(mod, name, _KBUnary(7, 0.0, 6.0))
+            setattr(mod, name, _KBUnary(7, 0.0, 6.0, inplace=getattr(child, "inplace", False)))
         elif isinstance(child, nn.GELU):
-            setattr(mod, name, _KBUnary(3))
+            # kb_unary op 3 is the exact erf GELU.  The tanh approximation is a
+            # different function, so keep the torch module instead of changing it.
+            if getattr(child, "approximate", "none") == "none":
+                setattr(mod, name, _KBUnary(3))
         elif isinstance(child, nn.Tanh):
             setattr(mod, name, _KBUnary(2))
         elif isinstance(child, nn.Sigmoid):
             setattr(mod, name, _KBUnary(1))
         elif isinstance(child, nn.LeakyReLU):
-            setattr(mod, name, _KBUnary(8, float(child.negative_slope)))
+            setattr(mod, name, _KBUnary(8, float(child.negative_slope), 0.0,
+                                        inplace=getattr(child, "inplace", False)))
         elif isinstance(child, nn.Hardswish):
-            setattr(mod, name, _KBUnary(5))
+            setattr(mod, name, _KBUnary(5, inplace=getattr(child, "inplace", False)))
         elif isinstance(child, nn.SiLU):
-            setattr(mod, name, _KBUnary(6))
+            setattr(mod, name, _KBUnary(6, inplace=getattr(child, "inplace", False)))
         elif isinstance(child, (nn.BatchNorm1d, nn.BatchNorm2d, nn.BatchNorm3d)) and child.affine:
             setattr(mod, name, _KBBatchNorm(child))
         else:
@@ -182,15 +201,22 @@ class _SlowMHA(nn.Module):
         self._qkv_same_embed_dim = getattr(mha, "_qkv_same_embed_dim", True)
         self.bias_k = getattr(mha, "bias_k", None)
         self.bias_v = getattr(mha, "bias_v", None)
+        self.add_zero_attn = getattr(mha, "add_zero_attn", False)
 
     def forward(self, query, key=None, value=None, key_padding_mask=None, need_weights=False,
                 attn_mask=None, average_attn_weights=True, is_causal=False):
-        if key is not None and key is not query:
+        # Only self-attention is implemented.  Everything that would silently need a
+        # different math path is rejected explicitly instead of being approximated.
+        if (key is not None and key is not query) or (value is not None and value is not query):
             raise NotImplementedError("_SlowMHA: cross-attention is not supported")
         if is_causal:
             raise NotImplementedError("_SlowMHA: is_causal is not supported")
         if self.bias_k is not None or self.bias_v is not None:
             raise NotImplementedError("_SlowMHA: bias_k/bias_v are not supported")
+        if self.add_zero_attn:
+            raise NotImplementedError("_SlowMHA: add_zero_attn is not supported")
+        if not self._qkv_same_embed_dim:
+            raise NotImplementedError("_SlowMHA: kdim/vdim different from embed_dim is not supported")
         bf = self.batch_first
         if not bf:
             query = query.transpose(0, 1)
@@ -211,6 +237,8 @@ class _SlowMHA(nn.Module):
         v = v.view(b, t, h, d).transpose(1, 2)
         scores = torch.matmul(q, k.transpose(-2, -1)) / (d ** 0.5)
         if attn_mask is not None:
+            if attn_mask.dim() == 3:
+                raise NotImplementedError("_SlowMHA: 3D attn_mask is not supported")
             if attn_mask.dtype == torch.bool:
                 scores = scores.masked_fill(attn_mask, float("-inf"))
             else:

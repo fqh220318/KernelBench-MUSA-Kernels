@@ -25,8 +25,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import strictjson  # noqa: E402
 
-SCHEMA = "kb_musa_run/2.0.0"
-PROTOCOL = "kb-musa-v2"
+SCHEMA = "kb_musa_run/3.0.0"
+PROTOCOL = "kb-musa-v3"
 PASS = "candidate_correctness_pass"
 MISMATCH = "candidate_correctness_mismatch"
 PARITY_PASS = "same_device_parity_pass"
@@ -161,22 +161,35 @@ def child_main(args) -> int:
             if device == "musa":
                 torch.musa.synchronize()
 
-        def as_list(out):
+        def collect(out):
             if torch.is_tensor(out):
-                return [out]
-            if isinstance(out, (tuple, list)):
-                return list(out)
-            raise TypeError(f"unsupported output type {type(out).__name__}")
+                return [out], "tensor"
+            if isinstance(out, (list, tuple)):
+                tensors = []
+                for item in out:
+                    if not torch.is_tensor(item):
+                        raise TypeError(f"unsupported output leaf type: {type(item).__name__}")
+                    tensors.append(item)
+                return tensors, ("list" if isinstance(out, list) else "tuple")
+            raise TypeError(f"unsupported output container: {type(out).__name__}")
 
-        ref_list = [t.detach().float().cpu() for t in as_list(ref_out)]
-        cand_list = [t.detach().float().cpu() for t in as_list(cand_out)]
-        output_count = len(cand_list)
-        outputs = [{"dtype": str(t.dtype), "shape": list(t.shape)} for t in as_list(cand_out)]
-        ref_outputs = [{"dtype": str(t.dtype), "shape": list(t.shape)} for t in as_list(ref_out)]
-        shape_match = len(ref_list) == len(cand_list) and all(
-            tuple(a.shape) == tuple(b.shape) for a, b in zip(ref_list, cand_list))
-        dtype_match = len(ref_list) == len(cand_list) and all(
-            a.dtype == b.dtype for a, b in zip(ref_list, cand_list))
+        raw_ref, ref_structure = collect(ref_out)
+        raw_cand, cand_structure = collect(cand_out)
+        output_count = len(raw_cand)
+        ref_raw_dtypes = [str(t.dtype) for t in raw_ref]
+        cand_raw_dtypes = [str(t.dtype) for t in raw_cand]
+        ref_raw_shapes = [list(t.shape) for t in raw_ref]
+        cand_raw_shapes = [list(t.shape) for t in raw_cand]
+        outputs = [{"dtype": d, "shape": sh} for d, sh in zip(cand_raw_dtypes, cand_raw_shapes)]
+        reference_outputs = [{"dtype": d, "shape": sh} for d, sh in zip(ref_raw_dtypes, ref_raw_shapes)]
+        structure_match = ref_structure == cand_structure
+        count_match = output_count == len(raw_ref) and output_count > 0
+        # RAW dtype/shape/structure gate: evaluated BEFORE any dtype-changing conversion.
+        dtype_match = count_match and structure_match and ref_raw_dtypes == cand_raw_dtypes
+        shape_match = count_match and structure_match and ref_raw_shapes == cand_raw_shapes
+        # Numeric analysis conversion only; the gate above is never recomputed from these tensors.
+        ref_list = [t.detach().float().cpu() for t in raw_ref]
+        cand_list = [t.detach().float().cpu() for t in raw_cand]
         import math
 
         def finite_max(t):
@@ -185,11 +198,14 @@ def child_main(args) -> int:
 
         max_abs = 0.0
         max_abs_bad = False
-        allclose = len(ref_list) == len(cand_list) and shape_match
         ref_scale = 0.0
         nan_counts = {"reference": 0, "candidate": 0}
         inf_counts = {"reference": 0, "candidate": 0}
-        for a, b in zip(ref_list, cand_list):
+        worst = {"output_index": None, "flat_index": None, "reference_value": None,
+                 "candidate_value": None, "abs_diff": None, "local_reference_abs": None,
+                 "tolerance": None, "min_tolerance_margin": None}
+        allclose = count_match and structure_match and shape_match
+        for oi, (a, b) in enumerate(zip(ref_list, cand_list)):
             if tuple(a.shape) != tuple(b.shape):
                 allclose = False
                 continue
@@ -208,13 +224,37 @@ def child_main(args) -> int:
                 allclose = allclose and bool(torch.allclose(a, b, atol=args.atol, rtol=args.rtol))
             except Exception:  # noqa: BLE001
                 allclose = False
-        if not shape_match:
-            allclose = False
+            if a.numel():
+                tol = args.atol + args.rtol * a.abs()
+                margin = tol - d
+                mm = float(margin.min())
+                if worst["min_tolerance_margin"] is None or mm < worst["min_tolerance_margin"]:
+                    flat = int(margin.flatten().argmin())
+                    if a.dim() == 0:
+                        av = float(a)
+                        bv = float(b)
+                        dv = float(d)
+                        tv = float(tol)
+                        refabs = abs(av)
+                    else:
+                        idx = torch.unravel_index(torch.tensor(flat), a.shape)
+                        av = float(a[tuple(int(i) for i in idx)])
+                        bv = float(b[tuple(int(i) for i in idx)])
+                        dv = float(d.flatten()[flat])
+                        tv = float(tol.flatten()[flat])
+                        refabs = abs(av)
+                    worst = {"output_index": oi, "flat_index": flat,
+                             "reference_value": av if math.isfinite(av) else None,
+                             "candidate_value": bv if math.isfinite(bv) else None,
+                             "abs_diff": dv if math.isfinite(dv) else None,
+                             "local_reference_abs": refabs if math.isfinite(refabs) else None,
+                             "tolerance": tv if math.isfinite(tv) else None,
+                             "min_tolerance_margin": mm if math.isfinite(mm) else None}
         if nan_counts["reference"] or nan_counts["candidate"] or inf_counts["reference"] or inf_counts["candidate"]:
             allclose = False
         relative_error = None if (max_abs_bad or max_abs is None) else max_abs / max(ref_scale, 1e-12)
         parity = args.reference == "musa_upstream_parity"
-        if shape_match and dtype_match and allclose and not max_abs_bad:
+        if count_match and structure_match and dtype_match and shape_match and allclose and not max_abs_bad:
             result = PARITY_PASS if parity else PASS
         else:
             result = PARITY_MISMATCH if parity else MISMATCH
@@ -222,8 +262,15 @@ def child_main(args) -> int:
             "ok": True,
             "result": result,
             "output_count": output_count,
+            "output_structure": cand_structure,
+            "reference_output_structure": ref_structure,
             "outputs": outputs,
-            "reference_outputs": ref_outputs,
+            "reference_outputs": reference_outputs,
+            "raw_dtypes": cand_raw_dtypes,
+            "reference_raw_dtypes": ref_raw_dtypes,
+            "dtype_conversion": "float() applied after raw dtype/shape gates",
+            "structure_match": structure_match,
+            "count_match": count_match,
             "dtype_match": dtype_match,
             "shape_match": shape_match,
             "max_abs_diff": None if max_abs_bad else max_abs,
@@ -232,6 +279,7 @@ def child_main(args) -> int:
             "nan_counts": nan_counts,
             "inf_counts": inf_counts,
             "allclose": allclose,
+            "worst_error": worst,
             "environment": {
                 "python": platform.python_version(),
                 "torch": torch.__version__,
@@ -272,34 +320,55 @@ def parent_main(args) -> int:
         return 2
     spec = strictjson.load(os.path.join(root, "release", "release_spec.json"))
     contract = strictjson.load(os.path.join(root, "release", "correctness_contract.json"))
+    contract_atol = float(contract["tolerance"]["atol"])
+    contract_rtol = float(contract["tolerance"]["rtol"])
+    formal = not args.diagnostic
+    if args.atol is not None and (args.atol != contract_atol or args.rtol != contract_rtol):
+        if formal:
+            print("atol/rtol must equal the frozen contract in formal mode", file=sys.stderr)
+            return 2
+    if formal and args.allow_eval_mismatch:
+        print("--allow-eval-mismatch is a diagnostic-only switch", file=sys.stderr)
+        return 2
+    if formal and args.allow_dirty:
+        print("--allow-dirty is a diagnostic-only switch", file=sys.stderr)
+        return 2
+    if formal and args.kb_commit:
+        print("--kb-commit is a diagnostic-only switch", file=sys.stderr)
+        return 2
     expected_upstream = spec["identity"]["upstream_source_commit"]
     expected_eval = spec["identity"]["eval_source_commit"]
     eval_commit = git_head(eval_repo)
-    if eval_commit != expected_eval and not args.allow_eval_mismatch:
+    if eval_commit != expected_eval and not (args.diagnostic and args.allow_eval_mismatch):
         print(f"eval commit {eval_commit} != spec {expected_eval}", file=sys.stderr)
         return 2
-    kb_commit = git_head(root) or args.kb_commit
+    identity_path = args.identity or os.path.join(root, "release", "release_identity.json")
+    identity = strictjson.load(identity_path) if os.path.isfile(identity_path) else None
+    kb_commit = git_head(root)
+    if not kb_commit and args.diagnostic:
+        kb_commit = args.kb_commit or ((identity or {}).get("kb_commit") or "0" * 40)
     if not kb_commit:
         print("cannot determine KB commit", file=sys.stderr)
         return 2
     kb_dirty = git_dirty(root)
     eval_dirty = git_dirty(eval_repo)
-    if (kb_dirty or eval_dirty) and not args.allow_dirty:
+    if (kb_dirty or eval_dirty) and not (args.diagnostic and args.allow_dirty):
         print(f"dirty tree: kb={kb_dirty} eval={eval_dirty} (pass --allow-dirty to override)",
               file=sys.stderr)
         return 2
-    identity_path = args.identity or os.path.join(root, "release", "release_identity.json")
-    identity = strictjson.load(identity_path) if os.path.isfile(identity_path) else None
     dev = device_info()
     runner_sha = sha256_file(os.path.abspath(__file__))
     contract_sha = sha256_file(os.path.join(root, "release", "correctness_contract.json"))
     deps = {
         "runner": runner_sha,
         "contract": contract_sha,
+        "spec": sha256_file(os.path.join(root, "release", "release_spec.json")),
         "eval_correctness": sha256_file(os.path.join(eval_repo, "src", "kernelbench", "correctness.py")),
         "eval_musa_extension": sha256_file(os.path.join(eval_repo, "src", "kernelbench", "musa_extension.py")),
     }
-    for rel in ("tools/kb_ops_lib.py", "tools/gen_l2_ops.py", "tools/gen_l3.py"):
+    for rel in ("tools/kb_ops_lib.py", "tools/gen_l2_ops.py", "tools/gen_l3.py",
+                "tools/cellid.py", "tools/strictjson.py", "tools/validate_release.py",
+                "tools/build_manifest.py", "release/problem_hashes.json"):
         path = os.path.join(root, rel)
         if os.path.isfile(path):
             deps[rel] = sha256_file(path)
@@ -323,7 +392,8 @@ def parent_main(args) -> int:
                "--candidate", candidate, "--problem", problem,
                "--seed", str(args.seed), "--device", args.device,
                "--reference", args.reference, "--result", child_path,
-               "--atol", str(args.atol), "--rtol", str(args.rtol)]
+               "--atol", str(contract_atol if formal else (args.atol if args.atol is not None else contract_atol)),
+               "--rtol", str(contract_rtol if formal else (args.rtol if args.rtol is not None else contract_rtol))]
         env = dict(os.environ, KB_EVAL_REPO=eval_repo)
         env["PYTHONPATH"] = os.path.join(eval_repo, "src") + (
             os.pathsep + env["PYTHONPATH"] if env.get("PYTHONPATH") else "")
@@ -381,6 +451,10 @@ def parent_main(args) -> int:
         snapshot = snapshot_of(material)
         if result not in RESULTS:
             result, reason, error_type = "unknown", f"unexpected child result {result!r}", "protocol"
+        if formal and result in (PASS, PARITY_PASS):
+            if not ((child or {}).get("dtype_match") is True and (child or {}).get("shape_match") is True
+                    and (child or {}).get("structure_match") is True and (child or {}).get("count_match") is True):
+                result, reason, error_type = "unknown", "pass without raw structure/dtype gates", "gate"
         if identity is not None:
             if identity.get("device_instance_id") != dev["device_instance_id"]:
                 result, reason = "blocked", f"device mismatch: {dev['device_instance_id']} != {identity.get('device_instance_id')}"
@@ -402,9 +476,10 @@ def parent_main(args) -> int:
             "candidate_sha256": sha256_file(candidate),
             "problem_file": os.path.basename(problem),
             "problem_sha256": sha256_file(problem),
-            "kb_source_commit": kb_commit,
+            "evidence_code_commit": kb_commit,
             "eval_source_commit": eval_commit,
             "upstream_source_commit": expected_upstream,
+            "formal": formal,
             "runner_sha256": runner_sha,
             "dependency_hashes": deps,
             "contract_sha256": contract_sha,
@@ -441,7 +516,15 @@ def parent_main(args) -> int:
             "nan_counts": (child or {}).get("nan_counts"),
             "inf_counts": (child or {}).get("inf_counts"),
             "allclose": (child or {}).get("allclose"),
-            "tolerance": {"atol": args.atol, "rtol": args.rtol},
+            "tolerance": {"atol": contract_atol, "rtol": contract_rtol,
+                          "contract_sha256": contract_sha},
+            "output_structure": (child or {}).get("output_structure"),
+            "reference_output_structure": (child or {}).get("reference_output_structure"),
+            "raw_dtypes": (child or {}).get("raw_dtypes"),
+            "reference_raw_dtypes": (child or {}).get("reference_raw_dtypes"),
+            "structure_match": (child or {}).get("structure_match"),
+            "count_match": (child or {}).get("count_match"),
+            "worst_error": (child or {}).get("worst_error"),
             "contract_id": contract.get("protocol_version", PROTOCOL),
             "device_mode": args.device,
             "child_exit_code": exit_code,
@@ -473,12 +556,15 @@ def main() -> int:
     ap.add_argument("--reference", choices=["cpu_fp32", "musa_upstream_parity"], default="cpu_fp32")
     ap.add_argument("--device", choices=["musa", "cpu"], default="musa")
     ap.add_argument("--timeout", type=int, default=1800)
-    ap.add_argument("--atol", type=float, default=0.01)
-    ap.add_argument("--rtol", type=float, default=0.01)
+    ap.add_argument("--atol", type=float, default=None)
+    ap.add_argument("--rtol", type=float, default=None)
+    ap.add_argument("--diagnostic", action="store_true",
+                    help="non-formal diagnostics only; records are marked formal=false")
     ap.add_argument("--allow-dirty", action="store_true")
     ap.add_argument("--allow-eval-mismatch", action="store_true")
     ap.add_argument("--identity", default=None)
-    ap.add_argument("--kb-commit", default=None)
+    ap.add_argument("--kb-commit", default=None,
+                    help="diagnostic-only override; formal mode requires git HEAD")
     ap.add_argument("--child", action="store_true")
     ap.add_argument("--candidate")
     ap.add_argument("--problem")

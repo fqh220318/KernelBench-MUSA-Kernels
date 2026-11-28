@@ -1,7 +1,7 @@
 {
- "schema": "kb_musa_correctness_contract/2.0.0",
- "protocol_version": "kb-musa-v2",
- "release": "v2-rc",
+ "schema": "kb_musa_correctness_contract/3.0.0",
+ "protocol_version": "kb-musa-v3",
+ "release": "v3-rc",
  "reference_types": {
   "cpu_fp32": {
    "description": "upstream Model executed on CPU in float32, eval mode",
@@ -10,18 +10,24 @@
   "musa_upstream_parity": {
    "description": "upstream Model executed on the same MUSA device as the candidate; parity only",
    "counted_as_candidate_pass": false,
-   "problems": [48, 49],
-   "approval": "release/approvals/parity_reference_20261128.md"
+   "problems": [
+    48,
+    49
+   ],
+   "approval": "release/approvals/parity_reference_v3_20261128.md"
   }
  },
  "gates": {
-  "dtype": "candidate and reference output dtypes must match exactly; dtype_match is a gate",
+  "dtype": "raw output dtype is compared BEFORE any float()/cpu() conversion; dtype_match is computed from the original output tensors and is a hard gate",
   "shape": "output count, per-output dtype and per-output shape must match",
   "device": "record.device_instance_id must equal release_identity.device_instance_id",
   "snapshot": "record.snapshot_id must equal release_identity.snapshot_id",
   "runner": "record.runner_sha256 must equal the frozen runner hash",
   "contract": "record.contract_sha256 must equal this contract hash",
-  "protocol": "record.protocol_version must equal kb-musa-v2"
+  "protocol": "record.protocol_version must equal kb-musa-v2",
+  "structure": "output container structure (tensor / list / tuple), output count, per-output raw dtype and per-output shape must all match",
+  "tolerance": "record tolerance must equal this contract (atol, rtol, contract_sha256)",
+  "formal": "only formal=true records may be selected into the release matrix"
  },
  "tolerance": {
   "atol": 0.01,
@@ -49,21 +55,153 @@
   "nan_inf": "counts of NaN/Inf are recorded per output; a NaN/Inf mismatch is a mismatch; matching NaN masks are still a mismatch unless both sides are equal under the declared policy"
  },
  "per_problem_reviews": [
-  {"level": 1, "problem_id": 4, "reason": "large reference scale; large absolute error is expected and reviewed under the relative metric"},
-  {"level": 2, "problem_id": 65, "reason": "large reference scale; observed |max_abs_diff| ~22-27; reviewed under the relative metric"},
-  {"level": 3, "problem_id": 48, "reason": "chaotic Mamba2 outputs ~1e20; CPU reference is not meaningful; parity-only"},
-  {"level": 3, "problem_id": 49, "reason": "chaotic Mamba2 outputs ~1e20; CPU reference is not meaningful; parity-only"}
+  {
+   "level": 1,
+   "problem_id": 4,
+   "reason": "large reference scale; large absolute error is expected and reviewed under the relative metric",
+   "reviewer": "DSH (maintainer sign-off pending)",
+   "contract_version": "kb-musa-v3",
+   "scope": "diagnostic report; does not change the recorded result"
+  },
+  {
+   "level": 2,
+   "problem_id": 65,
+   "reason": "large reference scale; observed |max_abs_diff| ~22-27; reviewed under the relative metric",
+   "reviewer": "DSH (maintainer sign-off pending)",
+   "contract_version": "kb-musa-v3",
+   "scope": "diagnostic report; does not change the recorded result"
+  },
+  {
+   "level": 3,
+   "problem_id": 48,
+   "reason": "chaotic Mamba2 outputs ~1e20; CPU reference is not meaningful; parity-only",
+   "reviewer": "DSH (maintainer sign-off pending)",
+   "contract_version": "kb-musa-v3",
+   "scope": "diagnostic report; does not change the recorded result"
+  },
+  {
+   "level": 3,
+   "problem_id": 49,
+   "reason": "chaotic Mamba2 outputs ~1e20; CPU reference is not meaningful; parity-only",
+   "reviewer": "DSH (maintainer sign-off pending)",
+   "contract_version": "kb-musa-v3",
+   "scope": "diagnostic report; does not change the recorded result"
+  }
  ],
  "unsupported": {
-  "dtypes": ["float64", "float16", "bfloat16", "integer dtypes"],
+  "dtypes": [
+   "float64",
+   "float16",
+   "bfloat16",
+   "integer dtypes"
+  ],
   "shapes": "non-official shapes are not part of v2-rc correctness; kernels may reject them",
   "policy": "unsupported dtype/shape/negative-stride inputs must fail closed (explicit rejection), not silently pass"
  },
- "seeds": {"official": 0, "independent": 1},
- "input_transforms": ["none"],
+ "seeds": {
+  "official": 0,
+  "independent": 1
+ },
+ "input_transforms": [
+  "none"
+ ],
  "change_policy": {
-  "invalidate_on": ["tolerance", "reference_type", "seeds", "input_transform", "gates", "dtype_policy"],
+  "invalidate_on": [
+   "tolerance",
+   "reference_type",
+   "seeds",
+   "input_transform",
+   "gates",
+   "dtype_policy"
+  ],
   "protocol_bump_required": true,
   "human_approval_required_for_pass": true
+ },
+ "families": {
+  "rules": [
+   {
+    "match": [
+     "conv",
+     "conv2d",
+     "conv3d",
+     "convtranspose"
+    ],
+    "family": "convolution"
+   },
+   {
+    "match": [
+     "matmul",
+     "linear",
+     "gemm",
+     "bmm",
+     "einsum"
+    ],
+    "family": "matmul"
+   },
+   {
+    "match": [
+     "norm",
+     "instancenorm",
+     "batchnorm",
+     "layernorm",
+     "groupnorm"
+    ],
+    "family": "normalization"
+   },
+   {
+    "match": [
+     "softmax",
+     "attention",
+     "mha",
+     "sdpa"
+    ],
+    "family": "softmax_attention"
+   },
+   {
+    "match": [
+     "lstm",
+     "gru",
+     "rnn",
+     "mamba",
+     "recurrence"
+    ],
+    "family": "recurrent"
+   },
+   {
+    "match": [
+     "sum",
+     "mean",
+     "max",
+     "min",
+     "prod",
+     "logsumexp",
+     "reduce"
+    ],
+    "family": "reduction"
+   },
+   {
+    "match": [
+     "pool",
+     "maxpool",
+     "avgpool"
+    ],
+    "family": "pooling"
+   }
+  ],
+  "default": "elementwise",
+  "note": "numeric_report derives family from the frozen problem file name; unknown names use elementwise and are listed for review"
+ },
+ "diagnostics": {
+  "worst_error_fields": [
+   "output_index",
+   "flat_index",
+   "reference_value",
+   "candidate_value",
+   "abs_diff",
+   "local_reference_abs",
+   "tolerance",
+   "min_tolerance_margin"
+  ],
+  "required": "every record stores worst_error; the numeric report lists local tolerance margins for every large-abs record"
  }
 }

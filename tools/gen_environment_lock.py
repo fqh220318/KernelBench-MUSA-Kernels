@@ -25,13 +25,9 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", default=".")
     ap.add_argument("--eval-repo", required=True)
-    ap.add_argument("--conda-env", default=None)
+    ap.add_argument("--conda-env", default="/root/miniconda3/envs/musa-phase25-musa")
     ap.add_argument("--out", default=None)
     args = ap.parse_args()
-    if not args.conda_env:
-        args.conda_env = os.environ.get("CONDA_PREFIX", "")
-    if not args.conda_env:
-        raise SystemExit("--conda-env or CONDA_PREFIX is required")
     root = os.path.abspath(args.root)
     identity = strictjson.load(os.path.join(root, "release", "release_identity.json"))
     spec = strictjson.load(os.path.join(root, "release", "release_spec.json"))
@@ -39,11 +35,16 @@ def main() -> int:
     pip_freeze = run([os.path.join(args.conda_env, "bin", "python"), "-m", "pip", "freeze"])
     with open(os.path.join(root, "environment.conda-explicit.txt"), "w", encoding="utf-8", newline="\n") as fh:
         fh.write(conda_explicit + "\n")
+    header = ("# ARCHIVAL FREEZE - NOT AN INSTALL RECIPE\n"
+              "# Some entries are local/private builds (torch MUSA, torch_musa, torchvision,\n"
+              "# conda build paths). See docs/ENVIRONMENT.md for the public/private\n"
+              "# reproducibility boundary; do not treat this file as pip-installable.\n")
     with open(os.path.join(root, "environment.pip-freeze.txt"), "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(header)
         fh.write(pip_freeze + "\n")
     lock = {
-        "schema": "kb_musa_environment_lock/2.0.0",
-        "protocol_version": "kb-musa-v2",
+        "schema": "kb_musa_environment_lock/3.0.0",
+        "protocol_version": "kb-musa-v3",
         "kb_commit": identity["kb_commit"],
         "eval_source_commit": identity["eval_source_commit"],
         "upstream_source_commit": identity["upstream_source_commit"],
@@ -62,9 +63,9 @@ def main() -> int:
         "jsonschema": run([os.path.join(args.conda_env, "bin", "python"), "-c",
                            "import importlib.metadata as m; print(m.version('jsonschema'))"]) or "unknown",
         "recovery": {
-            "conda": "conda create -p <env> --file environment.conda-explicit.txt (or conda install --file)",
-            "pip": "pip install -r environment.pip-freeze.txt",
-            "note": "container image digest is not exposed on this host; Python/torch/torch_musa/driver and conda explicit lists are the recoverable archive",
+            "conda": "conda create -p <env> --file environment.conda-explicit.txt (public conda packages only)",
+            "pip": "public CPU/PyPI packages only; MUSA wheels are private/local artifacts documented in docs/ENVIRONMENT.md",
+            "note": "container image digest is not exposed on this host; see docs/ENVIRONMENT.md for the public/private reproducibility boundary",
         },
         "files": ["environment.conda-explicit.txt", "environment.pip-freeze.txt"],
     }

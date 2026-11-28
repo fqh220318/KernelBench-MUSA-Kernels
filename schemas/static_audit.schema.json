@@ -1,0 +1,26 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "type": "object",
+ "required": [
+  "schema",
+  "protocol_version",
+  "objects",
+  "syntax_bad"
+ ],
+ "properties": {
+  "schema": {
+   "const": "kb_musa_static_audit/3.0.0"
+  },
+  "protocol_version": {
+   "const": "kb-musa-v3"
+  },
+  "objects": {
+   "type": "array",
+   "minItems": 302
+  },
+  "syntax_bad": {
+   "const": 0
+  }
+ },
+ "additionalProperties": true
+}

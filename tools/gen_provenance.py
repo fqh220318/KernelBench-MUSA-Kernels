@@ -139,7 +139,7 @@ def main() -> int:
             "class rename only; library-dispatch baseline arm",
             "MIT (KernelBench derivative)", "L3 library baseline arm (not a custom-kernel candidate)")
     payload = {
-        "schema": "kb_musa_provenance/1.0.0",
+        "schema": "kb_musa_provenance/3.0.0",
         "generated_by": "tools/gen_provenance.py",
         "source_commit": args.source_commit,
         "upstream": {

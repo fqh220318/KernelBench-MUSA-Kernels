@@ -69,8 +69,8 @@ def main() -> int:
                       "record_sha256": sha256_file(os.path.join(evidence_root, rel)),
                       "record_path": rel})
     out = args.out or os.path.join(evidence_root, "EVIDENCE_SELECTION.json")
-    strictjson.dump(out, {"schema": "kb_musa_evidence_selection/2.0.0",
-                          "protocol_version": "kb-musa-v2", "cells": cells})
+    strictjson.dump(out, {"schema": "kb_musa_evidence_selection/3.0.0",
+                          "protocol_version": "kb-musa-v3", "cells": cells})
     print(f"selected={len(cells)} required={len(required_ids)} problems={len(problems)}")
     if problems:
         for p in problems[:10]:

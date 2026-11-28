@@ -58,9 +58,10 @@ def main() -> int:
     }
     out = os.path.join(root, args.out)
     os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
+    payload = {"schema": "kb_musa_static_audit/3.0.0", "protocol_version": "kb-musa-v3",
+               "objects": rows, "syntax_bad": len(summary["syntax_bad"]), "summary": summary}
     with open(out + ".tmp", "w", encoding="utf-8") as fh:
-        json.dump({"schema": "kb_musa_static_audit/1.0.0", "summary": summary, "rows": rows},
-                  fh, ensure_ascii=False, indent=1)
+        json.dump(payload, fh, ensure_ascii=False, indent=1)
         fh.write("\n")
         fh.flush()
         os.fsync(fh.fileno())

@@ -231,11 +231,11 @@ def child_main(args) -> int:
                         flat = int(neq.nonzero()[0])
                         mismatch_count += int((~equal_mask).sum())
                         if first_diff is None:
-                            if a_cpu.dim() == 0:
+                            if a.dim() == 0:
                                 idx = ()
                             else:
                                 idx = torch.unravel_index(torch.tensor(flat), a.shape)
-                            av = a_cpu if a_cpu.dim() == 0 else a_cpu[tuple(int(i) for i in idx)]
+                            av = a_cpu if a.dim() == 0 else a_cpu[tuple(int(i) for i in idx)]
                             bv = b_cpu if b_cpu.dim() == 0 else b_cpu[tuple(int(i) for i in idx)]
                             first_diff = {"output_index": oi, "flat_index": flat,
                                           "reference_value": int(av),
@@ -283,7 +283,7 @@ def child_main(args) -> int:
                         mm = float(margin.min())
                         if worst["min_tolerance_margin"] is None or mm < worst["min_tolerance_margin"]:
                             flat = int(margin.flatten().argmin())
-                            if a_cpu.dim() == 0:
+                            if a.dim() == 0:
                                 av = float(a)
                                 bv = float(b)
                                 dv = float(d)

@@ -2150,11 +2150,11 @@
   },
   {
    "path": "release/approvals/paper_type_20261128.md",
-   "sha256": "d5b3ca0b1de5c117e6609f8494c54326cbf80e0b1edf5927642fe704ced4901f"
+   "sha256": "e8fdd6abd2cbd78cea4d750d52c8d7f33a3e81fd2420c7624fda02295a7db4f2"
   },
   {
    "path": "release/approvals/parity_reference_20261128.md",
-   "sha256": "f043e3e30114f8572c283a9069cbdf8a5118d0d75e5a18390b4c8d640854ef4a"
+   "sha256": "51d8e0a3ea2df5ba2802439adf85af4e0481fadf93d16104e5ff576104d44247"
   },
   {
    "path": "release/approvals/parity_reference_v3_20261128.md",

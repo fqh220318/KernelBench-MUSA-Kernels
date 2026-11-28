@@ -1,7 +1,7 @@
 # Paper type decision — candidate dataset (v2-rc)
 
 - Date: 2026-11-28
-- Protocol: kb-musa-v2
+- Protocol: kb-musa-v2 (historical first-round decision; v3 scope/protocol in scope_protocol_20261128.md)
 - Decision: **candidate_dataset**. No performance leaderboard or speedup claim is made in
   v2-rc; KB-11 (performance chain) is not applicable.
 - Decision process: the rework guide requires a paper-type choice before freezing the

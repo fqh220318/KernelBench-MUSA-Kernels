@@ -1,7 +1,7 @@
 # L3 48/49 reference decision (parity-only)
 
 - Date: 2026-11-28
-- Protocol: kb-musa-v2
+- Protocol: kb-musa-v2 (historical; v3 parity policy in parity_reference_v3_20261128.md)
 - Scope: L3 problem 48 (`Mamba2ReturnY`) and 49 (`Mamba2ReturnFinalState`)
 - Decision: **parity-only**. The upstream `Model` executed on the same MUSA device is the
   only reference for these two tasks. `same_device_parity_pass` is reported separately and

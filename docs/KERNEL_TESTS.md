@@ -149,7 +149,7 @@ corpus; anything else fails loudly.
 ## Broadcast memory evidence
 
 Inputs `a=(1,64,1,1,1)` and `b=(1,1,1,256,256)`, `dtype=float32`; the broadcast
-binary output is `[1, 64, 256, 256]` (the two 256 axes come from `b`, the
+binary output is `[1, 64, 1, 256, 256]` (the two 256 axes come from `b`, the
 64-channel axis from `a`). The theoretical output size is
 
 ```

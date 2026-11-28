@@ -137,7 +137,8 @@
   "tests/test_kb_ops_musa.py": "f5ddcc4d4cee1ac3cddaee526e746da5e3fcd22cf22195bfbad1cf14345705d7"
  },
  "code_sha": {
-  "git_head": "6be75a4e92f00ddca785265e2ee31bb756d3c9fc"
+  "git_head": "e715a43a7ee85d2c4618e44561f931bc81c60665",
+  "note": "measurement ran on the frozen working tree immediately before commit e715a43; the test file content is identical to that commit"
  },
  "environment": {
   "python_version": "3.10.8",

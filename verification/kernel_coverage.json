@@ -1,8 +1,8 @@
 {
- "schema": "kb_musa_kernel_coverage/3.0.0",
- "protocol_version": "kb-musa-v3",
- "tool_sha256": "a572fe92a6f60df8c6d2ef99c358611b9d692c75614777614d2b4384519c296e",
- "kb_commit": "6be75a4e92f00ddca785265e2ee31bb756d3c9fc",
+ "schema": "kb_musa_kernel_coverage/4.0.0",
+ "protocol_version": "kb-musa-v4",
+ "tool_sha256": "701d411871464cfffe1a1c4a019e860f5157d9d14e6b28b7a1e359507a8fe507",
+ "kb_commit": "be22bad9f3c29b06c46de4eedb83d6bd7b0d7af1",
  "eval_source_commit": "de3c1efa054fdafebeb294c48aff91b4322029d1",
  "device_instance_id": "gpu-05dad6a9ba800a3c",
  "snapshot_id": "msnap-37044f1ba114b322",
@@ -18,8 +18,8 @@
    "level": 2,
    "arm": "primary",
    "sha256": "31470b5697bde5b40065458f5ff3a2969b3117a2b380fd1d4e87b9e2e5674cc9",
-   "run_id": "580b998b926f465aaf07c0f9186ae7f3",
-   "started_at": "2026-11-28T19:02:05+0800",
+   "run_id": "9ba2950ee0bc48d1bc6dcdaea7831735",
+   "started_at": "2026-11-29T02:21:53+0800",
    "ok": true,
    "counts": {
     "kb_unary": 1,
@@ -33,7 +33,7 @@
    },
    "total": 2,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:02:15+0800",
+   "finished_at": "2026-11-29T02:22:22+0800",
    "correctness_cell_id": "2-001-primary-s0-none-cpu_fp32"
   },
   {
@@ -41,8 +41,8 @@
    "level": 2,
    "arm": "primary",
    "sha256": "ba6844d7414d13f841e428c6d5d1aedc27b28b3ae301c0d2a3b56999df28bbb8",
-   "run_id": "1b1cec6df11b4634be13f554d161dbb1",
-   "started_at": "2026-11-28T19:02:15+0800",
+   "run_id": "d293d22175224094a749208b6818dafe",
+   "started_at": "2026-11-29T02:22:22+0800",
    "ok": true,
    "counts": {
     "kb_unary": 2,
@@ -56,7 +56,7 @@
    },
    "total": 5,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:02:17+0800",
+   "finished_at": "2026-11-29T02:22:23+0800",
    "correctness_cell_id": "2-002-primary-s0-none-cpu_fp32"
   },
   {
@@ -64,8 +64,8 @@
    "level": 2,
    "arm": "primary",
    "sha256": "e987ecaa5ad705d460fe24c366fbfb5f489603099dbff66aa830b41cdf384c45",
-   "run_id": "b078f778d6134bdd8c61edeb5d1c9699",
-   "started_at": "2026-11-28T19:02:17+0800",
+   "run_id": "efb9c40a3818403a9c941aac62cf652a",
+   "started_at": "2026-11-29T02:22:23+0800",
    "ok": true,
    "counts": {
     "kb_unary": 1,
@@ -79,7 +79,7 @@
    },
    "total": 2,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:02:18+0800",
+   "finished_at": "2026-11-29T02:22:24+0800",
    "correctness_cell_id": "2-003-primary-s0-none-cpu_fp32"
   },
   {
@@ -87,8 +87,8 @@
    "level": 2,
    "arm": "primary",
    "sha256": "142e379c009aea8a1eece82661cbf5f1b9bd2f39c7a7d98dcd7330965d6190f6",
-   "run_id": "3450e87723ca4ec8af400a4a6fccccf9",
-   "started_at": "2026-11-28T19:02:18+0800",
+   "run_id": "daf9f7a4216b4df4aab20a912b1970b2",
+   "started_at": "2026-11-29T02:22:24+0800",
    "ok": true,
    "counts": {
     "kb_unary": 2,
@@ -102,7 +102,7 @@
    },
    "total": 2,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:02:20+0800",
+   "finished_at": "2026-11-29T02:22:26+0800",
    "correctness_cell_id": "2-004-primary-s0-none-cpu_fp32"
   },
   {
@@ -110,8 +110,8 @@
    "level": 2,
    "arm": "primary",
    "sha256": "f690ed93d41ffba83c55fc9528c8931bff1f26a729494918715aff16c25ecfc0",
-   "run_id": "cb28d3630406412b82a86bc743ad172c",
-   "started_at": "2026-11-28T19:02:20+0800",
+   "run_id": "5414e3aa042a4a708c08529e90e70f14",
+   "started_at": "2026-11-29T02:22:26+0800",
    "ok": true,
    "counts": {
     "kb_unary": 1,
@@ -125,7 +125,7 @@
    },
    "total": 2,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:02:21+0800",
+   "finished_at": "2026-11-29T02:22:28+0800",
    "correctness_cell_id": "2-005-primary-s0-none-cpu_fp32"
   },
   {
@@ -133,8 +133,8 @@
    "level": 2,
    "arm": "primary",
    "sha256": "526d1ddd22d86435b6a119861be9f4affa570c5a3f34dd6b5536a764811c4994",
-   "run_id": "708d165f950f44708ea5057cec727775",
-   "started_at": "2026-11-28T19:02:21+0800",
+   "run_id": "3c6ed5f4c479409fa943d646ccb5c350",
+   "started_at": "2026-11-29T02:22:28+0800",
    "ok": true,
    "counts": {
     "kb_unary": 0,
@@ -148,7 +148,7 @@
    },
    "total": 1,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:02:21+0800",
+   "finished_at": "2026-11-29T02:22:28+0800",
    "correctness_cell_id": "2-006-primary-s0-none-cpu_fp32"
   },
   {
@@ -156,8 +156,8 @@
    "level": 2,
    "arm": "primary",
    "sha256": "27c5d8005a13d520378d654735734095dad1cfb7c8be1844e625004d2c10875d",
-   "run_id": "93448702ac7f4264b6e34ad2ec4d6741",
-   "started_at": "2026-11-28T19:02:21+0800",
+   "run_id": "0ca530e515384bfc96eeb181927b64ee",
+   "started_at": "2026-11-29T02:22:28+0800",
    "ok": true,
    "counts": {
     "kb_unary": 4,
@@ -171,7 +171,7 @@
    },
    "total": 5,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:02:22+0800",
+   "finished_at": "2026-11-29T02:22:29+0800",
    "correctness_cell_id": "2-007-primary-s0-none-cpu_fp32"
   },
   {
@@ -179,8 +179,8 @@
    "level": 2,
    "arm": "primary",
    "sha256": "516c09f225c29d8c81b0487d309fc2241604f7d370d07c7ca6d9cdaabdb5f2f9",
-   "run_id": "75f9d90b397441ae9e48ea0f7584f457",
-   "started_at": "2026-11-28T19:02:22+0800",
+   "run_id": "73c3e71a2575495daaa82f726eb751bf",
+   "started_at": "2026-11-29T02:22:29+0800",
    "ok": true,
    "counts": {
     "kb_unary": 0,
@@ -194,7 +194,7 @@
    },
    "total": 2,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:02:23+0800",
+   "finished_at": "2026-11-29T02:22:30+0800",
    "correctness_cell_id": "2-008-primary-s0-none-cpu_fp32"
   },
   {
@@ -202,8 +202,8 @@
    "level": 2,
    "arm": "primary",
    "sha256": "12e80e7ae4330393fae010283e65db97a3fd19cdd60a7df0e05c475991d0d30f",
-   "run_id": "4be47d3baaba4b42bc4701348f59e044",
-   "started_at": "2026-11-28T19:02:23+0800",
+   "run_id": "e4fc5c7493d34eee8510dcdc1d2a4d2c",
+   "started_at": "2026-11-29T02:22:30+0800",
    "ok": true,
    "counts": {
     "kb_unary": 1,
@@ -217,7 +217,7 @@
    },
    "total": 3,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:02:24+0800",
+   "finished_at": "2026-11-29T02:22:30+0800",
    "correctness_cell_id": "2-009-primary-s0-none-cpu_fp32"
   },
   {
@@ -225,8 +225,8 @@
    "level": 2,
    "arm": "primary",
    "sha256": "a12a77006bf1eb4211cec5d47913bfa51970e52b2e9195704397bb601bc3c754",
-   "run_id": "60a8e976a26d4180abbf90fdd3b7c4fd",
-   "started_at": "2026-11-28T19:02:24+0800",
+   "run_id": "5362ad23e02b4351a215f0703db0f0c1",
+   "started_at": "2026-11-29T02:22:30+0800",
    "ok": true,
    "counts": {
     "kb_unary": 2,
@@ -240,7 +240,7 @@
    },
    "total": 3,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:02:28+0800",
+   "finished_at": "2026-11-29T02:22:35+0800",
    "correctness_cell_id": "2-010-primary-s0-none-cpu_fp32"
   },
   {
@@ -248,8 +248,8 @@
    "level": 2,
    "arm": "primary",
    "sha256": "a31380cf4cdae984bb0cdc5ca0d48cafddf25647d15ebfde43f5d656a48eef1d",
-   "run_id": "1fb7234db0ee404e83f8102f3a6c2bc5",
-   "started_at": "2026-11-28T19:02:28+0800",
+   "run_id": "ec6c4325c79f4ed0b6dbd320d3239512",
+   "started_at": "2026-11-29T02:22:35+0800",
    "ok": true,
    "counts": {
     "kb_unary": 1,
@@ -263,7 +263,7 @@
    },
    "total": 2,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:02:28+0800",
+   "finished_at": "2026-11-29T02:22:35+0800",
    "correctness_cell_id": "2-011-primary-s0-none-cpu_fp32"
   },
   {
@@ -271,8 +271,8 @@
    "level": 2,
    "arm": "primary",
    "sha256": "f3c8de167fdb9fd9cef02420ac7dbb574baae2f72b80dab43f50134dcfdb8f3b",
-   "run_id": "8dfb0523bc574361b186794c95305a4e",
-   "started_at": "2026-11-28T19:02:28+0800",
+   "run_id": "04cf5f05a94c4e7cb204f151657a8a04",
+   "started_at": "2026-11-29T02:22:35+0800",
    "ok": true,
    "counts": {
     "kb_unary": 1,
@@ -286,7 +286,7 @@
    },
    "total": 2,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:02:29+0800",
+   "finished_at": "2026-11-29T02:22:36+0800",
    "correctness_cell_id": "2-012-primary-s0-none-cpu_fp32"
   },
   {
@@ -294,8 +294,8 @@
    "level": 2,
    "arm": "primary",
    "sha256": "28361e4571579cb5c171c594f6e8a183cbb2aced1348e24872f91d9bfa48dace",
-   "run_id": "c4a6b71a5aef44a8a83dfb9e3440582c",
-   "started_at": "2026-11-28T19:02:29+0800",
+   "run_id": "89c02e0214a549e6ace89320b924ecb8",
+   "started_at": "2026-11-29T02:22:36+0800",
    "ok": true,
    "counts": {
     "kb_unary": 1,
@@ -309,7 +309,7 @@
    },
    "total": 5,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:02:30+0800",
+   "finished_at": "2026-11-29T02:22:37+0800",
    "correctness_cell_id": "2-013-primary-s0-none-cpu_fp32"
   },
   {
@@ -317,8 +317,8 @@
    "level": 2,
    "arm": "primary",
    "sha256": "7d19749b2f1c2ab1de0db89f8bcf71e6887f3690df65c8efec3400de1e1cb1fb",
-   "run_id": "c29ac2397b2848ca9321970612dc8b1f",
-   "started_at": "2026-11-28T19:02:30+0800",
+   "run_id": "5f68c85a92ed437da9f096bc2bc1aafb",
+   "started_at": "2026-11-29T02:22:37+0800",
    "ok": true,
    "counts": {
     "kb_unary": 0,
@@ -332,7 +332,7 @@
    },
    "total": 3,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:02:31+0800",
+   "finished_at": "2026-11-29T02:22:38+0800",
    "correctness_cell_id": "2-014-primary-s0-none-cpu_fp32"
   },
   {
@@ -340,8 +340,8 @@
    "level": 2,
    "arm": "primary",
    "sha256": "cea27dea5d76f82668bc15feaa0c64a7ca49ee0d90fae224845bb27bece62544",
-   "run_id": "2935a6d411254e38a844aa429ae8ae2b",
-   "started_at": "2026-11-28T19:02:31+0800",
+   "run_id": "5699052ddb084e2d9fc557bfb7cd892c",
+   "started_at": "2026-11-29T02:22:38+0800",
    "ok": true,
    "counts": {
     "kb_unary": 0,
@@ -355,7 +355,7 @@
    },
    "total": 3,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:02:31+0800",
+   "finished_at": "2026-11-29T02:22:38+0800",
    "correctness_cell_id": "2-015-primary-s0-none-cpu_fp32"
   },
   {
@@ -363,8 +363,8 @@
    "level": 2,
    "arm": "primary",
    "sha256": "4c660e135c08a99e515a9c3f3f62dff0b5eab1f8efff175de0c0ed43ef734291",
-   "run_id": "931ce83de21341afb2274d137b397996",
-   "started_at": "2026-11-28T19:02:31+0800",
+   "run_id": "78151a93a39a49b39678ee869ba5916b",
+   "started_at": "2026-11-29T02:22:38+0800",
    "ok": true,
    "counts": {
     "kb_unary": 2,
@@ -378,7 +378,7 @@
    },
    "total": 4,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:02:32+0800",
+   "finished_at": "2026-11-29T02:22:39+0800",
    "correctness_cell_id": "2-016-primary-s0-none-cpu_fp32"
   },
   {
@@ -386,8 +386,8 @@
    "level": 2,
    "arm": "primary",
    "sha256": "2fd9194569eec4c322b3dc848f718501a528406b855c7ec15b626e6ffa5dea05",
-   "run_id": "8014b961574d456692f7ea563d20536e",
-   "started_at": "2026-11-28T19:02:32+0800",
+   "run_id": "c92158381eee41499a50f70cb36a87ce",
+   "started_at": "2026-11-29T02:22:39+0800",
    "ok": true,
    "counts": {
     "kb_unary": 0,
@@ -401,7 +401,7 @@
    },
    "total": 1,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:02:34+0800",
+   "finished_at": "2026-11-29T02:22:40+0800",
    "correctness_cell_id": "2-017-primary-s0-none-cpu_fp32"
   },
   {
@@ -409,8 +409,8 @@
    "level": 2,
    "arm": "primary",
    "sha256": "d906c150c29026ebdee8ec557293508bbaacc9d57dd4e0cfdce6c4927f891db0",
-   "run_id": "b3611d91d70f432d8d8120925ee64cef",
-   "started_at": "2026-11-28T19:02:34+0800",
+   "run_id": "312fe4514729474cb6767818e30eff59",
+   "started_at": "2026-11-29T02:22:40+0800",
    "ok": true,
    "counts": {
     "kb_unary": 0,
@@ -424,7 +424,7 @@
    },
    "total": 5,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:02:34+0800",
+   "finished_at": "2026-11-29T02:22:41+0800",
    "correctness_cell_id": "2-018-primary-s0-none-cpu_fp32"
   },
   {
@@ -432,8 +432,8 @@
    "level": 2,
    "arm": "primary",
    "sha256": "8bbdaa81b2566f5140664321825d65c58e125b4ccdad4b065e510b3cedf83d81",
-   "run_id": "da8bc92124544df5b0d6fe6e11edf35c",
-   "started_at": "2026-11-28T19:02:34+0800",
+   "run_id": "9aed9ba7e12340789e895e0def32a698",
+   "started_at": "2026-11-29T02:22:41+0800",
    "ok": true,
    "counts": {
     "kb_unary": 1,
@@ -447,7 +447,7 @@
    },
    "total": 1,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:02:39+0800",
+   "finished_at": "2026-11-29T02:22:46+0800",
    "correctness_cell_id": "2-019-primary-s0-none-cpu_fp32"
   },
   {
@@ -455,8 +455,8 @@
    "level": 2,
    "arm": "primary",
    "sha256": "f476312ea50e3dd4a4883c78824e1a44af2a41c5fcb9eb7702178969a6309163",
-   "run_id": "9f2c1a10648547f18c87791bb6785170",
-   "started_at": "2026-11-28T19:02:39+0800",
+   "run_id": "d1f0c1a3123c4aa1ac533c679b0a6881",
+   "started_at": "2026-11-29T02:22:46+0800",
    "ok": true,
    "counts": {
     "kb_unary": 0,
@@ -470,7 +470,7 @@
    },
    "total": 4,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:02:39+0800",
+   "finished_at": "2026-11-29T02:22:46+0800",
    "correctness_cell_id": "2-020-primary-s0-none-cpu_fp32"
   },
   {
@@ -478,8 +478,8 @@
    "level": 2,
    "arm": "primary",
    "sha256": "aa64a689c6ca755edd2264d2cc641be29fb0061dcdfec2e4db9584878758624d",
-   "run_id": "b03d5b3310ba4221ba12996cfa9428c9",
-   "started_at": "2026-11-28T19:02:39+0800",
+   "run_id": "cb5265f618a1491e949bf6aec8524959",
+   "started_at": "2026-11-29T02:22:46+0800",
    "ok": true,
    "counts": {
     "kb_unary": 1,
@@ -493,7 +493,7 @@
    },
    "total": 3,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:02:40+0800",
+   "finished_at": "2026-11-29T02:22:47+0800",
    "correctness_cell_id": "2-021-primary-s0-none-cpu_fp32"
   },
   {
@@ -501,8 +501,8 @@
    "level": 2,
    "arm": "primary",
    "sha256": "833f8409208122b9ff0436f79afb5c926f068d3982da40a3a65d70a5a0b55a68",
-   "run_id": "48fde8cf534c4451aac9a419fd54dbc8",
-   "started_at": "2026-11-28T19:02:40+0800",
+   "run_id": "0ff041eb62f548e8b112e09b011c83d9",
+   "started_at": "2026-11-29T02:22:47+0800",
    "ok": true,
    "counts": {
     "kb_unary": 2,
@@ -516,7 +516,7 @@
    },
    "total": 6,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:02:41+0800",
+   "finished_at": "2026-11-29T02:22:48+0800",
    "correctness_cell_id": "2-022-primary-s0-none-cpu_fp32"
   },
   {
@@ -524,8 +524,8 @@
    "level": 2,
    "arm": "primary",
    "sha256": "7c9feaf00737cabcf901988bc5e671e850d6609736ad85ba6ae179820be2d8ba",
-   "run_id": "7846af065c4f46f8ad8bce0aecdabb39",
-   "started_at": "2026-11-28T19:02:41+0800",
+   "run_id": "7a12eae2de7f4e5d86d9f865983fa76d",
+   "started_at": "2026-11-29T02:22:48+0800",
    "ok": true,
    "counts": {
     "kb_unary": 0,
@@ -539,7 +539,7 @@
    },
    "total": 1,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:02:41+0800",
+   "finished_at": "2026-11-29T02:22:48+0800",
    "correctness_cell_id": "2-023-primary-s0-none-cpu_fp32"
   },
   {
@@ -547,8 +547,8 @@
    "level": 2,
    "arm": "primary",
    "sha256": "75ab06e3d4db10221410cc3921780e9af845cab1097aa92e71982794659cbddf",
-   "run_id": "a6a1e1c5d132407799d00604a0e25640",
-   "started_at": "2026-11-28T19:02:41+0800",
+   "run_id": "864c254032ab411aa763b7c2e5e8f440",
+   "started_at": "2026-11-29T02:22:48+0800",
    "ok": true,
    "counts": {
     "kb_unary": 0,
@@ -562,7 +562,7 @@
    },
    "total": 1,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:02:42+0800",
+   "finished_at": "2026-11-29T02:22:49+0800",
    "correctness_cell_id": "2-024-primary-s0-none-cpu_fp32"
   },
   {
@@ -570,8 +570,8 @@
    "level": 2,
    "arm": "primary",
    "sha256": "22e16b917c180a236bc4be8b8b951a722ae0ea5b840c0f8ee99d980fbb7a20fd",
-   "run_id": "a6793329006f4689b5b1be4498ca6a2c",
-   "started_at": "2026-11-28T19:02:42+0800",
+   "run_id": "ff68e577302f446db545025590fe87c3",
+   "started_at": "2026-11-29T02:22:49+0800",
    "ok": true,
    "counts": {
     "kb_unary": 2,
@@ -585,7 +585,7 @@
    },
    "total": 3,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:02:43+0800",
+   "finished_at": "2026-11-29T02:22:50+0800",
    "correctness_cell_id": "2-025-primary-s0-none-cpu_fp32"
   },
   {
@@ -593,8 +593,8 @@
    "level": 2,
    "arm": "primary",
    "sha256": "11da363e46e13cd2dfa64505c3f3a96a8d85d59ed49e8a37ed535030e671cade",
-   "run_id": "b6a425e50c23422fbf180b25186023fd",
-   "started_at": "2026-11-28T19:02:43+0800",
+   "run_id": "e77d4a5395df4795a87cf49183fce4a9",
+   "started_at": "2026-11-29T02:22:50+0800",
    "ok": true,
    "counts": {
     "kb_unary": 1,
@@ -608,7 +608,7 @@
    },
    "total": 3,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:02:46+0800",
+   "finished_at": "2026-11-29T02:22:53+0800",
    "correctness_cell_id": "2-026-primary-s0-none-cpu_fp32"
   },
   {
@@ -616,8 +616,8 @@
    "level": 2,
    "arm": "primary",
    "sha256": "c90547e8a303fa6c7b6f320a7f94fd265632e22ed459e173678959d020eef00f",
-   "run_id": "51d80be4bc1a4377ba8d99ef6cb98ed8",
-   "started_at": "2026-11-28T19:02:46+0800",
+   "run_id": "309bd93bf3d649debaa6532a14051b0d",
+   "started_at": "2026-11-29T02:22:53+0800",
    "ok": true,
    "counts": {
     "kb_unary": 1,
@@ -631,7 +631,7 @@
    },
    "total": 2,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:02:46+0800",
+   "finished_at": "2026-11-29T02:22:53+0800",
    "correctness_cell_id": "2-027-primary-s0-none-cpu_fp32"
   },
   {
@@ -639,8 +639,8 @@
    "level": 2,
    "arm": "primary",
    "sha256": "b6c47829aa331c440b6f9ceac7d4050b02ff63e71ea6df1cdf5590f34718b07a",
-   "run_id": "6fbffcf7e61d414ba58bc4a52d333a72",
-   "started_at": "2026-11-28T19:02:46+0800",
+   "run_id": "43e3aa3c3c77425193860a6ee7163d92",
+   "started_at": "2026-11-29T02:22:53+0800",
    "ok": true,
    "counts": {
     "kb_unary": 0,
@@ -654,7 +654,7 @@
    },
    "total": 2,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:02:47+0800",
+   "finished_at": "2026-11-29T02:22:54+0800",
    "correctness_cell_id": "2-028-primary-s0-none-cpu_fp32"
   },
   {
@@ -662,8 +662,8 @@
    "level": 2,
    "arm": "primary",
    "sha256": "0088217f06618275c21973a289f1c5039d983bbc78672e35ef8895e52d8fc195",
-   "run_id": "757045e53b4347a7850bfae35291d64e",
-   "started_at": "2026-11-28T19:02:47+0800",
+   "run_id": "c97720556ff74a16aba9bfa7039289de",
+   "started_at": "2026-11-29T02:22:54+0800",
    "ok": true,
    "counts": {
     "kb_unary": 2,
@@ -677,7 +677,7 @@
    },
    "total": 2,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:02:48+0800",
+   "finished_at": "2026-11-29T02:22:55+0800",
    "correctness_cell_id": "2-029-primary-s0-none-cpu_fp32"
   },
   {
@@ -685,8 +685,8 @@
    "level": 2,
    "arm": "primary",
    "sha256": "b2e7a4afb229df52c8769659f49ed529fbf1071fa696b854dcaf063a12f988fc",
-   "run_id": "1aca9717526f48f7b7ed5318dd042616",
-   "started_at": "2026-11-28T19:02:48+0800",
+   "run_id": "7e0dbc7085d74158b327ea7f9a441f37",
+   "started_at": "2026-11-29T02:22:55+0800",
    "ok": true,
    "counts": {
     "kb_unary": 1,
@@ -700,7 +700,7 @@
    },
    "total": 1,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:02:48+0800",
+   "finished_at": "2026-11-29T02:22:55+0800",
    "correctness_cell_id": "2-030-primary-s0-none-cpu_fp32"
   },
   {
@@ -708,8 +708,8 @@
    "level": 2,
    "arm": "primary",
    "sha256": "5ad38d230db3aaeb8b5935dd5b4f50be560e8d4aa813b5abadd2650ea2c5f802",
-   "run_id": "f36438ac21e64ae880246afa8065f008",
-   "started_at": "2026-11-28T19:02:48+0800",
+   "run_id": "45d4167eba694136af0fa2945be0f314",
+   "started_at": "2026-11-29T02:22:55+0800",
    "ok": true,
    "counts": {
     "kb_unary": 0,
@@ -723,7 +723,7 @@
    },
    "total": 3,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:02:50+0800",
+   "finished_at": "2026-11-29T02:22:57+0800",
    "correctness_cell_id": "2-031-primary-s0-none-cpu_fp32"
   },
   {
@@ -731,8 +731,8 @@
    "level": 2,
    "arm": "primary",
    "sha256": "81c72c0b8d764deac9368f9f21984432359dda2c35da419e94833caa1d3e7af7",
-   "run_id": "a1aa25c3d77644f8ab2595a291566ccc",
-   "started_at": "2026-11-28T19:02:50+0800",
+   "run_id": "0fd746e656914074a0d6cb7de574159a",
+   "started_at": "2026-11-29T02:22:57+0800",
    "ok": true,
    "counts": {
     "kb_unary": 0,
@@ -746,7 +746,7 @@
    },
    "total": 2,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:02:52+0800",
+   "finished_at": "2026-11-29T02:22:59+0800",
    "correctness_cell_id": "2-032-primary-s0-none-cpu_fp32"
   },
   {
@@ -754,8 +754,8 @@
    "level": 2,
    "arm": "primary",
    "sha256": "04e595ecdcefede9292139cfcc42a20b2e6f76c3046539cd397de0d5c67b3d41",
-   "run_id": "f69db8fb67ff43138fcd1c78472928bb",
-   "started_at": "2026-11-28T19:02:52+0800",
+   "run_id": "1c783e8983d1435b904639e655874d67",
+   "started_at": "2026-11-29T02:22:59+0800",
    "ok": true,
    "counts": {
     "kb_unary": 0,
@@ -769,7 +769,7 @@
    },
    "total": 2,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:02:52+0800",
+   "finished_at": "2026-11-29T02:22:59+0800",
    "correctness_cell_id": "2-033-primary-s0-none-cpu_fp32"
   },
   {
@@ -777,8 +777,8 @@
    "level": 2,
    "arm": "primary",
    "sha256": "c6d2ac2a98273489d2c7b2b7038793ce55abf2fe47b2070eefcdbfc23eb73f12",
-   "run_id": "30a33e4e85b74f0db5ce58df148aebf0",
-   "started_at": "2026-11-28T19:02:52+0800",
+   "run_id": "452c9b9370184225a363a11289043a6f",
+   "started_at": "2026-11-29T02:22:59+0800",
    "ok": true,
    "counts": {
     "kb_unary": 1,
@@ -792,7 +792,7 @@
    },
    "total": 2,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:02:53+0800",
+   "finished_at": "2026-11-29T02:23:01+0800",
    "correctness_cell_id": "2-034-primary-s0-none-cpu_fp32"
   },
   {
@@ -800,8 +800,8 @@
    "level": 2,
    "arm": "primary",
    "sha256": "f8babefc5c70cb0885d4f616026def875d5c69e3ad651b19650cae10ed11102c",
-   "run_id": "4b30d862c7b141b2b45a736c36e94436",
-   "started_at": "2026-11-28T19:02:53+0800",
+   "run_id": "51add2b101264000ad96914799560a7e",
+   "started_at": "2026-11-29T02:23:01+0800",
    "ok": true,
    "counts": {
     "kb_unary": 2,
@@ -815,7 +815,7 @@
    },
    "total": 3,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:02:55+0800",
+   "finished_at": "2026-11-29T02:23:02+0800",
    "correctness_cell_id": "2-035-primary-s0-none-cpu_fp32"
   },
   {
@@ -823,8 +823,8 @@
    "level": 2,
    "arm": "primary",
    "sha256": "fb26849786d3a465aef7fb854457963256fd6d6bf3ca4be60c28e48a27c27e2a",
-   "run_id": "46f838df0d954eadb6ed05f7d53fb9bf",
-   "started_at": "2026-11-28T19:02:55+0800",
+   "run_id": "17c5ded5005c4afd8e372b6bdb1a9745",
+   "started_at": "2026-11-29T02:23:02+0800",
    "ok": true,
    "counts": {
     "kb_unary": 1,
@@ -838,7 +838,7 @@
    },
    "total": 4,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:02:55+0800",
+   "finished_at": "2026-11-29T02:23:02+0800",
    "correctness_cell_id": "2-036-primary-s0-none-cpu_fp32"
   },
   {
@@ -846,8 +846,8 @@
    "level": 2,
    "arm": "primary",
    "sha256": "c2dbcf68513505c3feaf406cee523b9f18ac825601624870d83a53e061068c98",
-   "run_id": "3b2ee92f41d541c0b136634b249f191f",
-   "started_at": "2026-11-28T19:02:55+0800",
+   "run_id": "4e6193ffd3504741afe0d656d93dc9ac",
+   "started_at": "2026-11-29T02:23:02+0800",
    "ok": true,
    "counts": {
     "kb_unary": 1,
@@ -861,7 +861,7 @@
    },
    "total": 3,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:02:55+0800",
+   "finished_at": "2026-11-29T02:23:02+0800",
    "correctness_cell_id": "2-037-primary-s0-none-cpu_fp32"
   },
   {
@@ -869,8 +869,8 @@
    "level": 2,
    "arm": "primary",
    "sha256": "68e29cef16a56448324f077560939197934d03c6715395fe12d6edc32730cfb7",
-   "run_id": "eb20d46027ed46dc91d2547a8c91a456",
-   "started_at": "2026-11-28T19:02:55+0800",
+   "run_id": "d9502bc3c3964bf0b517df457b94fc78",
+   "started_at": "2026-11-29T02:23:02+0800",
    "ok": true,
    "counts": {
     "kb_unary": 1,
@@ -884,7 +884,7 @@
    },
    "total": 3,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:02:57+0800",
+   "finished_at": "2026-11-29T02:23:04+0800",
    "correctness_cell_id": "2-038-primary-s0-none-cpu_fp32"
   },
   {
@@ -892,8 +892,8 @@
    "level": 2,
    "arm": "primary",
    "sha256": "32823570f05cba1f61fa8c9495e655522ab935f0cc35ca4d61fe1ecfb44b29db",
-   "run_id": "b9764df57a874a409bb06ce45df6f780",
-   "started_at": "2026-11-28T19:02:57+0800",
+   "run_id": "4956aa43c4f84cfb9bf98a8ac78ea6a9",
+   "started_at": "2026-11-29T02:23:04+0800",
    "ok": true,
    "counts": {
     "kb_unary": 0,
@@ -907,7 +907,7 @@
    },
    "total": 2,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:02:58+0800",
+   "finished_at": "2026-11-29T02:23:05+0800",
    "correctness_cell_id": "2-039-primary-s0-none-cpu_fp32"
   },
   {
@@ -915,8 +915,8 @@
    "level": 2,
    "arm": "primary",
    "sha256": "0f179fca4b4cd6f0363952a7f0eeb3d784f969ea0fa92d9cd682c7f25167386a",
-   "run_id": "ee747be9aec642b091e38bc956b62301",
-   "started_at": "2026-11-28T19:02:58+0800",
+   "run_id": "73ce6614cfd543258a77fa1d04dfabca",
+   "started_at": "2026-11-29T02:23:05+0800",
    "ok": true,
    "counts": {
     "kb_unary": 0,
@@ -930,7 +930,7 @@
    },
    "total": 2,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:02:58+0800",
+   "finished_at": "2026-11-29T02:23:06+0800",
    "correctness_cell_id": "2-040-primary-s0-none-cpu_fp32"
   },
   {
@@ -938,8 +938,8 @@
    "level": 2,
    "arm": "primary",
    "sha256": "f412674bfc5d13a58a0ed73a90df2cca9b8ef205ac0e4737825562d89454863c",
-   "run_id": "1ebbf7fc10a442a9b5c278b0eeb5b3d3",
-   "started_at": "2026-11-28T19:02:58+0800",
+   "run_id": "4d3c448dd076442db103c9ff31e215f2",
+   "started_at": "2026-11-29T02:23:06+0800",
    "ok": true,
    "counts": {
     "kb_unary": 2,
@@ -953,7 +953,7 @@
    },
    "total": 3,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:02:59+0800",
+   "finished_at": "2026-11-29T02:23:06+0800",
    "correctness_cell_id": "2-041-primary-s0-none-cpu_fp32"
   },
   {
@@ -961,8 +961,8 @@
    "level": 2,
    "arm": "primary",
    "sha256": "705fa7a347ff5d9fd75df715661f18176a136ca3694298323da3686fa9b4acd3",
-   "run_id": "265e8cfddc7d4e47aa6e0b11eb2a9b00",
-   "started_at": "2026-11-28T19:02:59+0800",
+   "run_id": "19f9eded7c414941884c70a7b89ac964",
+   "started_at": "2026-11-29T02:23:06+0800",
    "ok": true,
    "counts": {
     "kb_unary": 0,
@@ -976,7 +976,7 @@
    },
    "total": 5,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:03:01+0800",
+   "finished_at": "2026-11-29T02:23:09+0800",
    "correctness_cell_id": "2-042-primary-s0-none-cpu_fp32"
   },
   {
@@ -984,8 +984,8 @@
    "level": 2,
    "arm": "primary",
    "sha256": "ccdf46b81063f242a92d9c99aa0359d8538c00a5877907452d050fd2a682a11e",
-   "run_id": "ab4382644a6a49e9bbff6a203f2821fd",
-   "started_at": "2026-11-28T19:03:01+0800",
+   "run_id": "8d1c06df9e9945608e355e5a0a72f590",
+   "started_at": "2026-11-29T02:23:09+0800",
    "ok": true,
    "counts": {
     "kb_unary": 1,
@@ -999,7 +999,7 @@
    },
    "total": 2,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:03:02+0800",
+   "finished_at": "2026-11-29T02:23:09+0800",
    "correctness_cell_id": "2-043-primary-s0-none-cpu_fp32"
   },
   {
@@ -1007,8 +1007,8 @@
    "level": 2,
    "arm": "primary",
    "sha256": "5e542449331a1c87653460b7fab569607a61356a383043af8c34dec79e9113b2",
-   "run_id": "5ba685ea55b14826bd5996c8a1d6d5a3",
-   "started_at": "2026-11-28T19:03:02+0800",
+   "run_id": "3360a811007742de8765a218a75f7dab",
+   "started_at": "2026-11-29T02:23:09+0800",
    "ok": true,
    "counts": {
     "kb_unary": 0,
@@ -1022,7 +1022,7 @@
    },
    "total": 3,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:03:02+0800",
+   "finished_at": "2026-11-29T02:23:09+0800",
    "correctness_cell_id": "2-044-primary-s0-none-cpu_fp32"
   },
   {
@@ -1030,8 +1030,8 @@
    "level": 2,
    "arm": "primary",
    "sha256": "2bd91357ee7c0cf9630df28752067cbd56c1e2ca2536024a607e7e079affacc5",
-   "run_id": "1ca6758476674827ac7a5c1b9c0ab4c9",
-   "started_at": "2026-11-28T19:03:02+0800",
+   "run_id": "17b84e993857482ba6424801aeebc1c1",
+   "started_at": "2026-11-29T02:23:09+0800",
    "ok": true,
    "counts": {
     "kb_unary": 1,
@@ -1045,7 +1045,7 @@
    },
    "total": 2,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:03:02+0800",
+   "finished_at": "2026-11-29T02:23:10+0800",
    "correctness_cell_id": "2-045-primary-s0-none-cpu_fp32"
   },
   {
@@ -1053,8 +1053,8 @@
    "level": 2,
    "arm": "primary",
    "sha256": "fb7bb7127988bbd353c06d3702697724d0fd1fdcab3a67eb874309f7275ec72f",
-   "run_id": "f905e2f2d63d420193191718bb8dc476",
-   "started_at": "2026-11-28T19:03:02+0800",
+   "run_id": "e739a702643f4da3b9d3d182b862cad3",
+   "started_at": "2026-11-29T02:23:10+0800",
    "ok": true,
    "counts": {
     "kb_unary": 1,
@@ -1068,7 +1068,7 @@
    },
    "total": 3,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:03:04+0800",
+   "finished_at": "2026-11-29T02:23:11+0800",
    "correctness_cell_id": "2-046-primary-s0-none-cpu_fp32"
   },
   {
@@ -1076,8 +1076,8 @@
    "level": 2,
    "arm": "primary",
    "sha256": "2aca16ffc4940c02d3367c548ed897afdd3e0a6434f5ed4443d7490ad0b750d8",
-   "run_id": "3b8f9ce83c1646c4b938a2886012d779",
-   "started_at": "2026-11-28T19:03:04+0800",
+   "run_id": "a52f657172b443c88ed4328510ae5fed",
+   "started_at": "2026-11-29T02:23:11+0800",
    "ok": true,
    "counts": {
     "kb_unary": 2,
@@ -1091,7 +1091,7 @@
    },
    "total": 2,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:03:04+0800",
+   "finished_at": "2026-11-29T02:23:11+0800",
    "correctness_cell_id": "2-047-primary-s0-none-cpu_fp32"
   },
   {
@@ -1099,8 +1099,8 @@
    "level": 2,
    "arm": "primary",
    "sha256": "06981462feb0d42f54c15da66dc88cc8d05cc3d5c73d3faa8c42547e9650c82e",
-   "run_id": "a2b16d050008447086a1bdfef01046c8",
-   "started_at": "2026-11-28T19:03:04+0800",
+   "run_id": "392063ea6a004bc3a8607d364c9177f3",
+   "started_at": "2026-11-29T02:23:11+0800",
    "ok": true,
    "counts": {
     "kb_unary": 2,
@@ -1114,7 +1114,7 @@
    },
    "total": 4,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:03:05+0800",
+   "finished_at": "2026-11-29T02:23:12+0800",
    "correctness_cell_id": "2-048-primary-s0-none-cpu_fp32"
   },
   {
@@ -1122,8 +1122,8 @@
    "level": 2,
    "arm": "primary",
    "sha256": "c3fbac1b23e622efc22e579efed0122754c765fcdcf2a973e445fb69de234943",
-   "run_id": "8e67f0cd4ab84b539ad4d80cf3a24ddf",
-   "started_at": "2026-11-28T19:03:05+0800",
+   "run_id": "f5ba500c9a3541a09e1b2cd72b58cdb8",
+   "started_at": "2026-11-29T02:23:12+0800",
    "ok": true,
    "counts": {
     "kb_unary": 1,
@@ -1137,7 +1137,7 @@
    },
    "total": 1,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:03:05+0800",
+   "finished_at": "2026-11-29T02:23:12+0800",
    "correctness_cell_id": "2-049-primary-s0-none-cpu_fp32"
   },
   {
@@ -1145,8 +1145,8 @@
    "level": 2,
    "arm": "primary",
    "sha256": "f240e1a925999d8662026a76abbc65f1037f82ddb0b182ea20339a5993331b31",
-   "run_id": "115cfeae0f3d43f3877091326b001395",
-   "started_at": "2026-11-28T19:03:05+0800",
+   "run_id": "5259f8559ff340c3b0d0daa22ba192ed",
+   "started_at": "2026-11-29T02:23:12+0800",
    "ok": true,
    "counts": {
     "kb_unary": 0,
@@ -1160,7 +1160,7 @@
    },
    "total": 3,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:03:05+0800",
+   "finished_at": "2026-11-29T02:23:13+0800",
    "correctness_cell_id": "2-050-primary-s0-none-cpu_fp32"
   },
   {
@@ -1168,8 +1168,8 @@
    "level": 2,
    "arm": "primary",
    "sha256": "f3f104a7477c5029366626e4a131a31b567dd0f713cd152167ab01d0b259bb01",
-   "run_id": "dc49f2c83e194b6680ea40b05275a440",
-   "started_at": "2026-11-28T19:03:05+0800",
+   "run_id": "00db03999fbe43c3a745a8693311e62e",
+   "started_at": "2026-11-29T02:23:13+0800",
    "ok": true,
    "counts": {
     "kb_unary": 1,
@@ -1183,7 +1183,7 @@
    },
    "total": 5,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:03:06+0800",
+   "finished_at": "2026-11-29T02:23:13+0800",
    "correctness_cell_id": "2-051-primary-s0-none-cpu_fp32"
   },
   {
@@ -1191,8 +1191,8 @@
    "level": 2,
    "arm": "primary",
    "sha256": "6effa96ffaf29f11ddee6448629b6618442e18e0fd78cc48f4bf962d5c108349",
-   "run_id": "16dad86ce6484b8e80d6d697fd81c538",
-   "started_at": "2026-11-28T19:03:06+0800",
+   "run_id": "f4deafad3aa44596bd1d6b1542e89e30",
+   "started_at": "2026-11-29T02:23:13+0800",
    "ok": true,
    "counts": {
     "kb_unary": 2,
@@ -1206,7 +1206,7 @@
    },
    "total": 4,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:03:07+0800",
+   "finished_at": "2026-11-29T02:23:14+0800",
    "correctness_cell_id": "2-052-primary-s0-none-cpu_fp32"
   },
   {
@@ -1214,8 +1214,8 @@
    "level": 2,
    "arm": "primary",
    "sha256": "0737cc05fe4ab191bbb9c91a345428a6d399343091a0c4ae718093c5735f620d",
-   "run_id": "f6bfd05ef259414d9bf21b5d3ea69487",
-   "started_at": "2026-11-28T19:03:07+0800",
+   "run_id": "a7abc5a1b0664031bd9ad0bb44afbc36",
+   "started_at": "2026-11-29T02:23:14+0800",
    "ok": true,
    "counts": {
     "kb_unary": 2,
@@ -1229,7 +1229,7 @@
    },
    "total": 3,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:03:07+0800",
+   "finished_at": "2026-11-29T02:23:15+0800",
    "correctness_cell_id": "2-053-primary-s0-none-cpu_fp32"
   },
   {
@@ -1237,8 +1237,8 @@
    "level": 2,
    "arm": "primary",
    "sha256": "c537ff7bca7e3a87654f99a1ec6145695829810d853b6973830cd290d850d992",
-   "run_id": "ff961139646c4e0daed528e9e038f7be",
-   "started_at": "2026-11-28T19:03:07+0800",
+   "run_id": "bc8f1b9031ea40b9b19f8da2dc410910",
+   "started_at": "2026-11-29T02:23:15+0800",
    "ok": true,
    "counts": {
     "kb_unary": 2,
@@ -1252,7 +1252,7 @@
    },
    "total": 3,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:03:10+0800",
+   "finished_at": "2026-11-29T02:23:17+0800",
    "correctness_cell_id": "2-054-primary-s0-none-cpu_fp32"
   },
   {
@@ -1260,8 +1260,8 @@
    "level": 2,
    "arm": "primary",
    "sha256": "b7f6919611aa6225d5601283d852e0dd2b5c625cd148b2fd2c9c0bbf1a7338d1",
-   "run_id": "5c93f827873146ccb9065a23c4dde1c1",
-   "started_at": "2026-11-28T19:03:10+0800",
+   "run_id": "5b9974db12a04b7a8936a5c65e30f2e1",
+   "started_at": "2026-11-29T02:23:17+0800",
    "ok": true,
    "counts": {
     "kb_unary": 0,
@@ -1275,7 +1275,7 @@
    },
    "total": 2,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:03:18+0800",
+   "finished_at": "2026-11-29T02:23:25+0800",
    "correctness_cell_id": "2-055-primary-s0-none-cpu_fp32"
   },
   {
@@ -1283,8 +1283,8 @@
    "level": 2,
    "arm": "primary",
    "sha256": "3f142282386522a5fb9d66414b2d2cf87381c46053e448db98fb6ab50ae5f5de",
-   "run_id": "dc9a40624d9344158d8e142222f2e409",
-   "started_at": "2026-11-28T19:03:18+0800",
+   "run_id": "29eabdc7dfeb4ec98ebb439fc7fdfe2e",
+   "started_at": "2026-11-29T02:23:25+0800",
    "ok": true,
    "counts": {
     "kb_unary": 1,
@@ -1298,7 +1298,7 @@
    },
    "total": 2,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:03:26+0800",
+   "finished_at": "2026-11-29T02:23:34+0800",
    "correctness_cell_id": "2-056-primary-s0-none-cpu_fp32"
   },
   {
@@ -1306,8 +1306,8 @@
    "level": 2,
    "arm": "primary",
    "sha256": "d95394e8ff568f5919b8c78d8b85797a21377fb01ef79a908f5c065db371909f",
-   "run_id": "8ec86ce30eb3412bafc6f07f16e45d6e",
-   "started_at": "2026-11-28T19:03:26+0800",
+   "run_id": "9babfcc9ec5842448ac2ceefaa250da7",
+   "started_at": "2026-11-29T02:23:34+0800",
    "ok": true,
    "counts": {
     "kb_unary": 2,
@@ -1321,7 +1321,7 @@
    },
    "total": 5,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:03:26+0800",
+   "finished_at": "2026-11-29T02:23:34+0800",
    "correctness_cell_id": "2-057-primary-s0-none-cpu_fp32"
   },
   {
@@ -1329,8 +1329,8 @@
    "level": 2,
    "arm": "primary",
    "sha256": "59b594bc57a7936647e45177cf23ecf2ecf3e9254227ddea9c8d43a7bffe725f",
-   "run_id": "48ecba9717e54721b3633f0d975cb3c1",
-   "started_at": "2026-11-28T19:03:26+0800",
+   "run_id": "f0ca3eb6e911463586628d4dc7760793",
+   "started_at": "2026-11-29T02:23:34+0800",
    "ok": true,
    "counts": {
     "kb_unary": 2,
@@ -1344,7 +1344,7 @@
    },
    "total": 7,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:03:27+0800",
+   "finished_at": "2026-11-29T02:23:34+0800",
    "correctness_cell_id": "2-058-primary-s0-none-cpu_fp32"
   },
   {
@@ -1352,8 +1352,8 @@
    "level": 2,
    "arm": "primary",
    "sha256": "eddd9d0fea86dbda1e29a397fee08e7ca992c6a33e889ca0ab0b6ab80d02b768",
-   "run_id": "41668e77684b4178aebed4b968177682",
-   "started_at": "2026-11-28T19:03:27+0800",
+   "run_id": "36921be17720495fa442e484419ef33c",
+   "started_at": "2026-11-29T02:23:34+0800",
    "ok": true,
    "counts": {
     "kb_unary": 1,
@@ -1367,7 +1367,7 @@
    },
    "total": 3,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:03:35+0800",
+   "finished_at": "2026-11-29T02:23:42+0800",
    "correctness_cell_id": "2-059-primary-s0-none-cpu_fp32"
   },
   {
@@ -1375,8 +1375,8 @@
    "level": 2,
    "arm": "primary",
    "sha256": "6e84a5bb690bd7caa45523e8b878976bdef3bc7acb1c4f268adfb0c1bd3c3e15",
-   "run_id": "a52f34aac6e1472484f2bf019a2c84e1",
-   "started_at": "2026-11-28T19:03:35+0800",
+   "run_id": "6ab363761db94eb7818bfdc9fe5df120",
+   "started_at": "2026-11-29T02:23:42+0800",
    "ok": true,
    "counts": {
     "kb_unary": 2,
@@ -1390,7 +1390,7 @@
    },
    "total": 3,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:03:36+0800",
+   "finished_at": "2026-11-29T02:23:43+0800",
    "correctness_cell_id": "2-060-primary-s0-none-cpu_fp32"
   },
   {
@@ -1398,8 +1398,8 @@
    "level": 2,
    "arm": "primary",
    "sha256": "e93943f794290f09939980e3540a7dbbf73fc21a986437087fefcbb5123d0507",
-   "run_id": "a0e9705d323c46b5ba48580d9add0748",
-   "started_at": "2026-11-28T19:03:36+0800",
+   "run_id": "1ef990dfb2984c0f98c2f277fbd09353",
+   "started_at": "2026-11-29T02:23:43+0800",
    "ok": true,
    "counts": {
     "kb_unary": 1,
@@ -1413,7 +1413,7 @@
    },
    "total": 1,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:03:36+0800",
+   "finished_at": "2026-11-29T02:23:44+0800",
    "correctness_cell_id": "2-061-primary-s0-none-cpu_fp32"
   },
   {
@@ -1421,8 +1421,8 @@
    "level": 2,
    "arm": "primary",
    "sha256": "6e6bf3b08d81c7f15c989e2fc245f091f1be51ce93e97292c0f24ce80a333589",
-   "run_id": "d043c5e5f7364cdbba4eb2bf5d8e6193",
-   "started_at": "2026-11-28T19:03:36+0800",
+   "run_id": "664898c6eab0466497b030093c7e1679",
+   "started_at": "2026-11-29T02:23:44+0800",
    "ok": true,
    "counts": {
     "kb_unary": 1,
@@ -1436,7 +1436,7 @@
    },
    "total": 2,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:03:37+0800",
+   "finished_at": "2026-11-29T02:23:45+0800",
    "correctness_cell_id": "2-062-primary-s0-none-cpu_fp32"
   },
   {
@@ -1444,8 +1444,8 @@
    "level": 2,
    "arm": "primary",
    "sha256": "ffe1383f3a8f931f5f18efbfb6cd1e87262e1887951c79b71e5e5c6a53d5c272",
-   "run_id": "08cfcb7c1ca44ac5b609a470b23ebf03",
-   "started_at": "2026-11-28T19:03:37+0800",
+   "run_id": "37e5b3cc65a4497abc9e2b771222b8a7",
+   "started_at": "2026-11-29T02:23:45+0800",
    "ok": true,
    "counts": {
     "kb_unary": 1,
@@ -1459,7 +1459,7 @@
    },
    "total": 2,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:03:37+0800",
+   "finished_at": "2026-11-29T02:23:45+0800",
    "correctness_cell_id": "2-063-primary-s0-none-cpu_fp32"
   },
   {
@@ -1467,8 +1467,8 @@
    "level": 2,
    "arm": "primary",
    "sha256": "60aa67ca02d000053f1883f4936c6fe8522baafae880942d0c4062de32c53db2",
-   "run_id": "7c3fbfa4d18942a688be77e8f50e62d0",
-   "started_at": "2026-11-28T19:03:37+0800",
+   "run_id": "97ef72e541c04d09a728ab6bde8920f4",
+   "started_at": "2026-11-29T02:23:45+0800",
    "ok": true,
    "counts": {
     "kb_unary": 4,
@@ -1482,7 +1482,7 @@
    },
    "total": 5,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:03:38+0800",
+   "finished_at": "2026-11-29T02:23:46+0800",
    "correctness_cell_id": "2-064-primary-s0-none-cpu_fp32"
   },
   {
@@ -1490,8 +1490,8 @@
    "level": 2,
    "arm": "primary",
    "sha256": "bee01b4b05c62ff68dbbfee1d8276a30079de77f10ae8705a2b233a81677b32c",
-   "run_id": "f58ca35d761243ffa105c9ba94583164",
-   "started_at": "2026-11-28T19:03:38+0800",
+   "run_id": "5ea04ad728b74c578ed3100e3c1e9c29",
+   "started_at": "2026-11-29T02:23:46+0800",
    "ok": true,
    "counts": {
     "kb_unary": 1,
@@ -1505,7 +1505,7 @@
    },
    "total": 2,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:03:39+0800",
+   "finished_at": "2026-11-29T02:23:47+0800",
    "correctness_cell_id": "2-065-primary-s0-none-cpu_fp32"
   },
   {
@@ -1513,8 +1513,8 @@
    "level": 2,
    "arm": "primary",
    "sha256": "51abcb5dc539550c2af251dbc5ecffdf19536758acbd081daf55efcbd65bb415",
-   "run_id": "aea9832b20284e00927c6f612963f624",
-   "started_at": "2026-11-28T19:03:39+0800",
+   "run_id": "4c710862c73a402a870ec0297950f735",
+   "started_at": "2026-11-29T02:23:47+0800",
    "ok": true,
    "counts": {
     "kb_unary": 0,
@@ -1528,7 +1528,7 @@
    },
    "total": 1,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:03:42+0800",
+   "finished_at": "2026-11-29T02:23:49+0800",
    "correctness_cell_id": "2-066-primary-s0-none-cpu_fp32"
   },
   {
@@ -1536,8 +1536,8 @@
    "level": 2,
    "arm": "primary",
    "sha256": "64d9acf9b652c8e14a63ff9dcfb493659b321dc50218f62797c3c624fffc6ba5",
-   "run_id": "5ff77ea60e8c4e88b426feae86accfc2",
-   "started_at": "2026-11-28T19:03:42+0800",
+   "run_id": "8bd4fd5400f6415f9cd6161c6a82afbb",
+   "started_at": "2026-11-29T02:23:49+0800",
    "ok": true,
    "counts": {
     "kb_unary": 1,
@@ -1551,7 +1551,7 @@
    },
    "total": 1,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:03:42+0800",
+   "finished_at": "2026-11-29T02:23:50+0800",
    "correctness_cell_id": "2-067-primary-s0-none-cpu_fp32"
   },
   {
@@ -1559,8 +1559,8 @@
    "level": 2,
    "arm": "primary",
    "sha256": "6b7e98ec3ec928285f9b76e314a483b445ffd482eb7a0a897eba7d7db7ff35dd",
-   "run_id": "c9a29746b3864ca8a5e914dad390e43d",
-   "started_at": "2026-11-28T19:03:42+0800",
+   "run_id": "139ff1c9c7f743c9aa845bc69fd23ebf",
+   "started_at": "2026-11-29T02:23:50+0800",
    "ok": true,
    "counts": {
     "kb_unary": 0,
@@ -1574,7 +1574,7 @@
    },
    "total": 2,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:03:44+0800",
+   "finished_at": "2026-11-29T02:23:52+0800",
    "correctness_cell_id": "2-068-primary-s0-none-cpu_fp32"
   },
   {
@@ -1582,8 +1582,8 @@
    "level": 2,
    "arm": "primary",
    "sha256": "e2178ade91d2e9b43537bf531689e7ddda85831733ded4a2e3a9c94ff8e996c1",
-   "run_id": "77a302db0f0440df9113dd43f913d504",
-   "started_at": "2026-11-28T19:03:44+0800",
+   "run_id": "a1f640634f0744f7b89b96bfd6275bf5",
+   "started_at": "2026-11-29T02:23:52+0800",
    "ok": true,
    "counts": {
     "kb_unary": 2,
@@ -1597,7 +1597,7 @@
    },
    "total": 2,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:03:44+0800",
+   "finished_at": "2026-11-29T02:23:52+0800",
    "correctness_cell_id": "2-069-primary-s0-none-cpu_fp32"
   },
   {
@@ -1605,8 +1605,8 @@
    "level": 2,
    "arm": "primary",
    "sha256": "852504511f2628480a9ee8e77663fb8fd8ff6eface93ac0e27e30abdc8d74cbe",
-   "run_id": "aac39242dfd2478b8f11f6d0d4cff820",
-   "started_at": "2026-11-28T19:03:44+0800",
+   "run_id": "81b53386f149408e92c2545fdb5ae4f8",
+   "started_at": "2026-11-29T02:23:52+0800",
    "ok": true,
    "counts": {
     "kb_unary": 1,
@@ -1620,7 +1620,7 @@
    },
    "total": 3,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:03:45+0800",
+   "finished_at": "2026-11-29T02:23:53+0800",
    "correctness_cell_id": "2-070-primary-s0-none-cpu_fp32"
   },
   {
@@ -1628,8 +1628,8 @@
    "level": 2,
    "arm": "primary",
    "sha256": "325bf992c48c2a56bce0adebccfe697e6fd33221cdfa093333bb7c0b64c1da0e",
-   "run_id": "2088280cfa964f0b9c7a5ea10787d3be",
-   "started_at": "2026-11-28T19:03:45+0800",
+   "run_id": "0da3d0ea215b41cb8de173c1e8fbef53",
+   "started_at": "2026-11-29T02:23:53+0800",
    "ok": true,
    "counts": {
     "kb_unary": 1,
@@ -1643,7 +1643,7 @@
    },
    "total": 2,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:03:45+0800",
+   "finished_at": "2026-11-29T02:23:53+0800",
    "correctness_cell_id": "2-071-primary-s0-none-cpu_fp32"
   },
   {
@@ -1651,8 +1651,8 @@
    "level": 2,
    "arm": "primary",
    "sha256": "be54ac93ab802b6b6294446ffa88af7d8c4300be53ddd6f99a496b51ff8fcc60",
-   "run_id": "1f4d52566ed740c4a07e8aa2e4dcab29",
-   "started_at": "2026-11-28T19:03:45+0800",
+   "run_id": "94fa1b342192436299aaedf157085efe",
+   "started_at": "2026-11-29T02:23:53+0800",
    "ok": true,
    "counts": {
     "kb_unary": 0,
@@ -1666,7 +1666,7 @@
    },
    "total": 1,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:03:45+0800",
+   "finished_at": "2026-11-29T02:23:53+0800",
    "correctness_cell_id": "2-072-primary-s0-none-cpu_fp32"
   },
   {
@@ -1674,8 +1674,8 @@
    "level": 2,
    "arm": "primary",
    "sha256": "73bb1f99a37c569390367c65f1d776f7b1ced6a26688ce757f25126b2904d81d",
-   "run_id": "4b9fafc7fe724fab83d4c2a2b19a0219",
-   "started_at": "2026-11-28T19:03:45+0800",
+   "run_id": "8d2ab19a8d66402eab9e22fda968d502",
+   "started_at": "2026-11-29T02:23:53+0800",
    "ok": true,
    "counts": {
     "kb_unary": 0,
@@ -1689,7 +1689,7 @@
    },
    "total": 2,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:03:45+0800",
+   "finished_at": "2026-11-29T02:23:53+0800",
    "correctness_cell_id": "2-073-primary-s0-none-cpu_fp32"
   },
   {
@@ -1697,8 +1697,8 @@
    "level": 2,
    "arm": "primary",
    "sha256": "e69b581d45972fa7c4c0f5c09cb51647242d3fb34bec614918f08ae707846677",
-   "run_id": "d2cc8270b07c4546912f5d1873a72ddc",
-   "started_at": "2026-11-28T19:03:45+0800",
+   "run_id": "8454760aaa4148f897a7d8fd1e227ac3",
+   "started_at": "2026-11-29T02:23:53+0800",
    "ok": true,
    "counts": {
     "kb_unary": 2,
@@ -1712,7 +1712,7 @@
    },
    "total": 3,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:03:46+0800",
+   "finished_at": "2026-11-29T02:23:53+0800",
    "correctness_cell_id": "2-074-primary-s0-none-cpu_fp32"
   },
   {
@@ -1720,8 +1720,8 @@
    "level": 2,
    "arm": "primary",
    "sha256": "8c6cc1730ddd792513a618e084a2da5253d957cccf93e57bf6ba08a2db8ba680",
-   "run_id": "bbfc6fdbcc524ed5a21f1797b90be00c",
-   "started_at": "2026-11-28T19:03:46+0800",
+   "run_id": "a47937d0ed334eef899b9f67042896e7",
+   "started_at": "2026-11-29T02:23:53+0800",
    "ok": true,
    "counts": {
     "kb_unary": 0,
@@ -1735,7 +1735,7 @@
    },
    "total": 2,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:03:46+0800",
+   "finished_at": "2026-11-29T02:23:54+0800",
    "correctness_cell_id": "2-075-primary-s0-none-cpu_fp32"
   },
   {
@@ -1743,8 +1743,8 @@
    "level": 2,
    "arm": "primary",
    "sha256": "e103bffa25dc74b641620ed7ad181d099e8d88aa86ced5180e060c0eeb92c57a",
-   "run_id": "62f1e218531c4754aa7da350d1c7696e",
-   "started_at": "2026-11-28T19:03:46+0800",
+   "run_id": "3dcd3e2bd7de464ca32f3c0f161cfb49",
+   "started_at": "2026-11-29T02:23:54+0800",
    "ok": true,
    "counts": {
     "kb_unary": 1,
@@ -1758,7 +1758,7 @@
    },
    "total": 2,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:03:47+0800",
+   "finished_at": "2026-11-29T02:23:55+0800",
    "correctness_cell_id": "2-076-primary-s0-none-cpu_fp32"
   },
   {
@@ -1766,8 +1766,8 @@
    "level": 2,
    "arm": "primary",
    "sha256": "0398f365e01ba5bbecd7eee3811c85859ace73cbb318437c65f3ab88955be754",
-   "run_id": "9565d697b0874c8fa8669e7b53230a99",
-   "started_at": "2026-11-28T19:03:47+0800",
+   "run_id": "7569863644b74032bad1fa3d17a88671",
+   "started_at": "2026-11-29T02:23:55+0800",
    "ok": true,
    "counts": {
     "kb_unary": 0,
@@ -1781,7 +1781,7 @@
    },
    "total": 2,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:03:47+0800",
+   "finished_at": "2026-11-29T02:23:55+0800",
    "correctness_cell_id": "2-077-primary-s0-none-cpu_fp32"
   },
   {
@@ -1789,8 +1789,8 @@
    "level": 2,
    "arm": "primary",
    "sha256": "db61d1709fd966a6bdf98d33879eb50dfa5c326c7cef0cf22c3e6abae68af064",
-   "run_id": "9d1deff4b4ec47dea5d810d76712b20a",
-   "started_at": "2026-11-28T19:03:47+0800",
+   "run_id": "f950102201e047c99c44a4dd5128ca71",
+   "started_at": "2026-11-29T02:23:55+0800",
    "ok": true,
    "counts": {
     "kb_unary": 0,
@@ -1804,7 +1804,7 @@
    },
    "total": 1,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:03:49+0800",
+   "finished_at": "2026-11-29T02:23:57+0800",
    "correctness_cell_id": "2-078-primary-s0-none-cpu_fp32"
   },
   {
@@ -1812,8 +1812,8 @@
    "level": 2,
    "arm": "primary",
    "sha256": "d872fd69ab303d462a7649ab09604d82a91a1c9e63553c2eb409754958e057e1",
-   "run_id": "9397784349fe4d6094ecb6fe49ecc2f8",
-   "started_at": "2026-11-28T19:03:49+0800",
+   "run_id": "837e7c8c17414ad988a5b036045c02b6",
+   "started_at": "2026-11-29T02:23:57+0800",
    "ok": true,
    "counts": {
     "kb_unary": 1,
@@ -1827,7 +1827,7 @@
    },
    "total": 4,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:03:49+0800",
+   "finished_at": "2026-11-29T02:23:57+0800",
    "correctness_cell_id": "2-079-primary-s0-none-cpu_fp32"
   },
   {
@@ -1835,8 +1835,8 @@
    "level": 2,
    "arm": "primary",
    "sha256": "62e9c94a7c64e1e6c5f908661b1519b5cb9290ef071125a98430b368b4fce5b5",
-   "run_id": "8f5f8eb3a58a40628a87422f27177a49",
-   "started_at": "2026-11-28T19:03:49+0800",
+   "run_id": "2f4f2f47093d4c85a2be1e3e8b52e7f7",
+   "started_at": "2026-11-29T02:23:57+0800",
    "ok": true,
    "counts": {
     "kb_unary": 1,
@@ -1850,7 +1850,7 @@
    },
    "total": 3,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:03:50+0800",
+   "finished_at": "2026-11-29T02:23:58+0800",
    "correctness_cell_id": "2-080-primary-s0-none-cpu_fp32"
   },
   {
@@ -1858,8 +1858,8 @@
    "level": 2,
    "arm": "primary",
    "sha256": "da6ae69a662956b4a7b27d0f9a8ee6f3add6f7fddd8191e49147a1a417e05e1d",
-   "run_id": "f3658af33a9f4202b32eddcddde56cd9",
-   "started_at": "2026-11-28T19:03:50+0800",
+   "run_id": "2e35b5a9df17486aa6d731cebf86c213",
+   "started_at": "2026-11-29T02:23:58+0800",
    "ok": true,
    "counts": {
     "kb_unary": 4,
@@ -1873,7 +1873,7 @@
    },
    "total": 6,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:03:51+0800",
+   "finished_at": "2026-11-29T02:23:59+0800",
    "correctness_cell_id": "2-081-primary-s0-none-cpu_fp32"
   },
   {
@@ -1881,8 +1881,8 @@
    "level": 2,
    "arm": "primary",
    "sha256": "b3d8cc4dbb1e7832716960c5a04c470a510f7e4b8d2bfa87a793e3f67669db4d",
-   "run_id": "07fc34cdcf804644993f5aa5c89e9fd3",
-   "started_at": "2026-11-28T19:03:51+0800",
+   "run_id": "a29dcebcc48f4893913b471584533391",
+   "started_at": "2026-11-29T02:23:59+0800",
    "ok": true,
    "counts": {
     "kb_unary": 1,
@@ -1896,7 +1896,7 @@
    },
    "total": 3,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:03:52+0800",
+   "finished_at": "2026-11-29T02:23:59+0800",
    "correctness_cell_id": "2-082-primary-s0-none-cpu_fp32"
   },
   {
@@ -1904,8 +1904,8 @@
    "level": 2,
    "arm": "primary",
    "sha256": "20a4309a94e64adb6ed146020a9b037fb253eeab2d4d63241af360c644221cc3",
-   "run_id": "c72b6cd306fb4cd9b40d9bee4339f815",
-   "started_at": "2026-11-28T19:03:52+0800",
+   "run_id": "3e74e3f57e1e4de884ecf25b7dd995f1",
+   "started_at": "2026-11-29T02:23:59+0800",
    "ok": true,
    "counts": {
     "kb_unary": 1,
@@ -1919,7 +1919,7 @@
    },
    "total": 2,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:03:52+0800",
+   "finished_at": "2026-11-29T02:24:00+0800",
    "correctness_cell_id": "2-083-primary-s0-none-cpu_fp32"
   },
   {
@@ -1927,8 +1927,8 @@
    "level": 2,
    "arm": "primary",
    "sha256": "5f7a20cba2f8f9571e1b2b6052362a6b19259946e9842fcb237a552e9adb8c70",
-   "run_id": "515744ecf31d477da92b8b034b49551f",
-   "started_at": "2026-11-28T19:03:52+0800",
+   "run_id": "964cc0675cea40bcb56aa66a4139d50f",
+   "started_at": "2026-11-29T02:24:00+0800",
    "ok": true,
    "counts": {
     "kb_unary": 0,
@@ -1942,7 +1942,7 @@
    },
    "total": 2,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:03:53+0800",
+   "finished_at": "2026-11-29T02:24:00+0800",
    "correctness_cell_id": "2-084-primary-s0-none-cpu_fp32"
   },
   {
@@ -1950,8 +1950,8 @@
    "level": 2,
    "arm": "primary",
    "sha256": "c2e00123dc41cd313e939d703c06f739b9a929fc3469aff256bb262c38451d15",
-   "run_id": "3aa251edc40d40d5a75071929c6a315f",
-   "started_at": "2026-11-28T19:03:53+0800",
+   "run_id": "1afeb6a032e54bdf83eabb167746a74d",
+   "started_at": "2026-11-29T02:24:00+0800",
    "ok": true,
    "counts": {
     "kb_unary": 1,
@@ -1965,7 +1965,7 @@
    },
    "total": 2,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:03:53+0800",
+   "finished_at": "2026-11-29T02:24:01+0800",
    "correctness_cell_id": "2-085-primary-s0-none-cpu_fp32"
   },
   {
@@ -1973,8 +1973,8 @@
    "level": 2,
    "arm": "primary",
    "sha256": "d8f4198e4286ed57d9f80b02a952124fa283ac8c838882c0dfc0f4230e190864",
-   "run_id": "910fbca3f34f40a8b60c7f7421fdc29f",
-   "started_at": "2026-11-28T19:03:53+0800",
+   "run_id": "f422103b3d584f30b4c1455689d96c67",
+   "started_at": "2026-11-29T02:24:01+0800",
    "ok": true,
    "counts": {
     "kb_unary": 1,
@@ -1988,7 +1988,7 @@
    },
    "total": 2,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:03:54+0800",
+   "finished_at": "2026-11-29T02:24:01+0800",
    "correctness_cell_id": "2-086-primary-s0-none-cpu_fp32"
   },
   {
@@ -1996,8 +1996,8 @@
    "level": 2,
    "arm": "primary",
    "sha256": "ec751190d5bdc23214dfdfac7345456f6dad01505671dbd9c1f6e312a7ddb04c",
-   "run_id": "d392c06eeb2c42ca87b0bd454f01315c",
-   "started_at": "2026-11-28T19:03:54+0800",
+   "run_id": "10187832f1b24217b49418546b1ac962",
+   "started_at": "2026-11-29T02:24:01+0800",
    "ok": true,
    "counts": {
     "kb_unary": 1,
@@ -2011,7 +2011,7 @@
    },
    "total": 3,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:03:54+0800",
+   "finished_at": "2026-11-29T02:24:02+0800",
    "correctness_cell_id": "2-087-primary-s0-none-cpu_fp32"
   },
   {
@@ -2019,8 +2019,8 @@
    "level": 2,
    "arm": "primary",
    "sha256": "c8d18c087aff5e6d6872634e61cd8164f54ec1807e5445a186d84b991fe2ded3",
-   "run_id": "50d84f325e5340b28fa3eb20e0a5f85b",
-   "started_at": "2026-11-28T19:03:54+0800",
+   "run_id": "db1bc5ff952d4a00bafcb40f456ab307",
+   "started_at": "2026-11-29T02:24:02+0800",
    "ok": true,
    "counts": {
     "kb_unary": 2,
@@ -2034,7 +2034,7 @@
    },
    "total": 5,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:03:55+0800",
+   "finished_at": "2026-11-29T02:24:03+0800",
    "correctness_cell_id": "2-088-primary-s0-none-cpu_fp32"
   },
   {
@@ -2042,8 +2042,8 @@
    "level": 2,
    "arm": "primary",
    "sha256": "7e4f358436fdb87357ea5ebb5ca279d8295868141923b148610b769c66bc9fc2",
-   "run_id": "201ac5d09c63438d870ca258f223b56f",
-   "started_at": "2026-11-28T19:03:55+0800",
+   "run_id": "5d801134246940b681bc63e55e7a0bf2",
+   "started_at": "2026-11-29T02:24:03+0800",
    "ok": true,
    "counts": {
     "kb_unary": 1,
@@ -2057,7 +2057,7 @@
    },
    "total": 5,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:03:55+0800",
+   "finished_at": "2026-11-29T02:24:03+0800",
    "correctness_cell_id": "2-089-primary-s0-none-cpu_fp32"
   },
   {
@@ -2065,8 +2065,8 @@
    "level": 2,
    "arm": "primary",
    "sha256": "0afba580d2bdef8509ef7cbf7197da0d0e59cabf9c88681229088f44e372931c",
-   "run_id": "656b8f2a5c9d4c0fa3911e3875f8816e",
-   "started_at": "2026-11-28T19:03:55+0800",
+   "run_id": "1a48fe27fb4b4182a504f5c55c0e0b3e",
+   "started_at": "2026-11-29T02:24:03+0800",
    "ok": true,
    "counts": {
     "kb_unary": 3,
@@ -2080,7 +2080,7 @@
    },
    "total": 4,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:03:56+0800",
+   "finished_at": "2026-11-29T02:24:04+0800",
    "correctness_cell_id": "2-090-primary-s0-none-cpu_fp32"
   },
   {
@@ -2088,8 +2088,8 @@
    "level": 2,
    "arm": "primary",
    "sha256": "da95da005a1ab61a4302678c4f71a00c1536e3ada1a7461e2b9e711762b1f799",
-   "run_id": "cad32052a833459da7816df167d3948d",
-   "started_at": "2026-11-28T19:03:56+0800",
+   "run_id": "6021377f7a854e82a162274ec600bf90",
+   "started_at": "2026-11-29T02:24:04+0800",
    "ok": true,
    "counts": {
     "kb_unary": 1,
@@ -2103,7 +2103,7 @@
    },
    "total": 4,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:03:56+0800",
+   "finished_at": "2026-11-29T02:24:04+0800",
    "correctness_cell_id": "2-091-primary-s0-none-cpu_fp32"
   },
   {
@@ -2111,8 +2111,8 @@
    "level": 2,
    "arm": "primary",
    "sha256": "38a9c3b7513083dc2db0c9d57cf5dc513810e496e1e21a1dafce215ce91a3a33",
-   "run_id": "8b58eeebac0143909d0b54e2b3523738",
-   "started_at": "2026-11-28T19:03:56+0800",
+   "run_id": "81752e44353849eb856bec0175ae24ab",
+   "started_at": "2026-11-29T02:24:04+0800",
    "ok": true,
    "counts": {
     "kb_unary": 2,
@@ -2126,7 +2126,7 @@
    },
    "total": 4,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:03:57+0800",
+   "finished_at": "2026-11-29T02:24:05+0800",
    "correctness_cell_id": "2-092-primary-s0-none-cpu_fp32"
   },
   {
@@ -2134,8 +2134,8 @@
    "level": 2,
    "arm": "primary",
    "sha256": "8b3d7e80195a49526523a1a6b53e95d00091dc51e9f387e2bcbb6c201f1ec82e",
-   "run_id": "d1ba08e59ea04530bcbabcdf27264320",
-   "started_at": "2026-11-28T19:03:57+0800",
+   "run_id": "df2f3e06fe00410e89097a403335479a",
+   "started_at": "2026-11-29T02:24:05+0800",
    "ok": true,
    "counts": {
     "kb_unary": 1,
@@ -2149,7 +2149,7 @@
    },
    "total": 4,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:03:57+0800",
+   "finished_at": "2026-11-29T02:24:05+0800",
    "correctness_cell_id": "2-093-primary-s0-none-cpu_fp32"
   },
   {
@@ -2157,8 +2157,8 @@
    "level": 2,
    "arm": "primary",
    "sha256": "d423a55e0219ed5abea977960c4209609aa0f72292f52226de242532fcd71a3e",
-   "run_id": "116ce0bbe23e48b2a3ba77b34ad6fdc5",
-   "started_at": "2026-11-28T19:03:57+0800",
+   "run_id": "91c257292df045a4a3fa6868301c3cad",
+   "started_at": "2026-11-29T02:24:05+0800",
    "ok": true,
    "counts": {
     "kb_unary": 2,
@@ -2172,7 +2172,7 @@
    },
    "total": 3,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:03:58+0800",
+   "finished_at": "2026-11-29T02:24:06+0800",
    "correctness_cell_id": "2-094-primary-s0-none-cpu_fp32"
   },
   {
@@ -2180,8 +2180,8 @@
    "level": 2,
    "arm": "primary",
    "sha256": "b0ec28d0ed7b16c726acf4b6a793c18df948ae79144e8f03fd0d78a2dcef48db",
-   "run_id": "e63ef37c791e489aa310548eadc66b1c",
-   "started_at": "2026-11-28T19:03:58+0800",
+   "run_id": "f9a47102bf1b4ad997742a524da1d6ad",
+   "started_at": "2026-11-29T02:24:06+0800",
    "ok": true,
    "counts": {
     "kb_unary": 4,
@@ -2195,7 +2195,7 @@
    },
    "total": 6,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:03:58+0800",
+   "finished_at": "2026-11-29T02:24:06+0800",
    "correctness_cell_id": "2-095-primary-s0-none-cpu_fp32"
   },
   {
@@ -2203,8 +2203,8 @@
    "level": 2,
    "arm": "primary",
    "sha256": "2f1f6e5219b7df90f3444ec8168290ccad25f7bff07371981cbb71f4385907a9",
-   "run_id": "deda38b4da2b420481767ad0b1e9056a",
-   "started_at": "2026-11-28T19:03:58+0800",
+   "run_id": "9b6ee2ce812e4bacb08ad6e8ce0c407d",
+   "started_at": "2026-11-29T02:24:06+0800",
    "ok": true,
    "counts": {
     "kb_unary": 1,
@@ -2218,7 +2218,7 @@
    },
    "total": 2,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:03:59+0800",
+   "finished_at": "2026-11-29T02:24:07+0800",
    "correctness_cell_id": "2-096-primary-s0-none-cpu_fp32"
   },
   {
@@ -2226,8 +2226,8 @@
    "level": 2,
    "arm": "primary",
    "sha256": "0e373b8fcb638e2bf784a458238662dd73468645812198b64f364e285cde8f9d",
-   "run_id": "89eb0a2ada1f40429be49f8d160439bd",
-   "started_at": "2026-11-28T19:03:59+0800",
+   "run_id": "9e780ffeecb443ad9321eaf7dd776989",
+   "started_at": "2026-11-29T02:24:07+0800",
    "ok": true,
    "counts": {
     "kb_unary": 1,
@@ -2241,7 +2241,7 @@
    },
    "total": 5,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:03:59+0800",
+   "finished_at": "2026-11-29T02:24:07+0800",
    "correctness_cell_id": "2-097-primary-s0-none-cpu_fp32"
   },
   {
@@ -2249,8 +2249,8 @@
    "level": 2,
    "arm": "primary",
    "sha256": "44b3c0c1ef2bbaa971aa8bee11968bea2398d7e3744ca97a49b791abcb29b385",
-   "run_id": "8b52d2c2933346f6b31c193107cbfb9b",
-   "started_at": "2026-11-28T19:03:59+0800",
+   "run_id": "48683a03b32c41d387911a4fe31aa0d2",
+   "started_at": "2026-11-29T02:24:07+0800",
    "ok": true,
    "counts": {
     "kb_unary": 1,
@@ -2264,7 +2264,7 @@
    },
    "total": 2,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:04:00+0800",
+   "finished_at": "2026-11-29T02:24:08+0800",
    "correctness_cell_id": "2-098-primary-s0-none-cpu_fp32"
   },
   {
@@ -2272,8 +2272,8 @@
    "level": 2,
    "arm": "primary",
    "sha256": "8be3ab3956492004f48696545ac06e48a474d661fb06b817b151f7f29a41559d",
-   "run_id": "f34e0194642f4e59aed129676e296559",
-   "started_at": "2026-11-28T19:04:00+0800",
+   "run_id": "3e810f37a21440e5ad786788482c1bf8",
+   "started_at": "2026-11-29T02:24:08+0800",
    "ok": true,
    "counts": {
     "kb_unary": 1,
@@ -2287,7 +2287,7 @@
    },
    "total": 2,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:04:00+0800",
+   "finished_at": "2026-11-29T02:24:09+0800",
    "correctness_cell_id": "2-099-primary-s0-none-cpu_fp32"
   },
   {
@@ -2295,8 +2295,8 @@
    "level": 2,
    "arm": "primary",
    "sha256": "bc2d5b6d61753abdcb8cd1ba5156619d4c50e3a6d3a9b8f5702086e16c439eec",
-   "run_id": "9ebc5f9c353743989c2abdceb54feb16",
-   "started_at": "2026-11-28T19:04:00+0800",
+   "run_id": "d4fcf9c9bee34cbeb8a2f9f8d6ec0bf7",
+   "started_at": "2026-11-29T02:24:09+0800",
    "ok": true,
    "counts": {
     "kb_unary": 1,
@@ -2310,7 +2310,7 @@
    },
    "total": 2,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:04:02+0800",
+   "finished_at": "2026-11-29T02:24:10+0800",
    "correctness_cell_id": "2-100-primary-s0-none-cpu_fp32"
   },
   {
@@ -2318,8 +2318,8 @@
    "level": 3,
    "arm": "primary",
    "sha256": "d43ff52dc598747f2980a1ea4d153a248ad7e74876be72b7d33d9fe85fb0a676",
-   "run_id": "f411cbed45bd4cb0a5cf37a174d26d56",
-   "started_at": "2026-11-28T19:04:02+0800",
+   "run_id": "a3ef585878f34ec3a5ad125db45d8180",
+   "started_at": "2026-11-29T02:24:10+0800",
    "ok": true,
    "counts": {
     "kb_unary": 2,
@@ -2333,7 +2333,7 @@
    },
    "total": 2,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:04:07+0800",
+   "finished_at": "2026-11-29T02:24:16+0800",
    "correctness_cell_id": "3-001-primary-s0-none-cpu_fp32"
   },
   {
@@ -2341,8 +2341,8 @@
    "level": 3,
    "arm": "primary",
    "sha256": "0e2a74c7fd8a701d68c5a66dad90ca7ac7ce4b73290556fd063d23f3f1628950",
-   "run_id": "d4a991106197406283515e85842b9e9f",
-   "started_at": "2026-11-28T19:04:07+0800",
+   "run_id": "4b6a70a2bda74996abe43931bc0baac1",
+   "started_at": "2026-11-29T02:24:16+0800",
    "ok": true,
    "counts": {
     "kb_unary": 2,
@@ -2356,7 +2356,7 @@
    },
    "total": 2,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:04:24+0800",
+   "finished_at": "2026-11-29T02:24:32+0800",
    "correctness_cell_id": "3-002-primary-s0-none-cpu_fp32"
   },
   {
@@ -2364,8 +2364,8 @@
    "level": 3,
    "arm": "primary",
    "sha256": "ceab782d945bfb3125757d4732dc9f0915de4ea9a0af48703cc4be6c2365365a",
-   "run_id": "6a349490ba3c4baebc7b61deea51d2dd",
-   "started_at": "2026-11-28T19:04:24+0800",
+   "run_id": "08e4404ee5534d5fb003cdc7a4606d0b",
+   "started_at": "2026-11-29T02:24:32+0800",
    "ok": true,
    "counts": {
     "kb_unary": 16,
@@ -2379,7 +2379,7 @@
    },
    "total": 16,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:04:24+0800",
+   "finished_at": "2026-11-29T02:24:33+0800",
    "correctness_cell_id": "3-003-primary-s0-none-cpu_fp32"
   },
   {
@@ -2387,8 +2387,8 @@
    "level": 3,
    "arm": "primary",
    "sha256": "1d21de08f0d493559244f45a8d58155bd8ca51fbff50fdfff6593325d6f5dadd",
-   "run_id": "8e0aa98b336e4166a3c7ac953ce9fd2b",
-   "started_at": "2026-11-28T19:04:24+0800",
+   "run_id": "1d38632a5b0149d4aea0fbeaa0d87a1e",
+   "started_at": "2026-11-29T02:24:33+0800",
    "ok": true,
    "counts": {
     "kb_unary": 4,
@@ -2402,7 +2402,7 @@
    },
    "total": 4,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:04:24+0800",
+   "finished_at": "2026-11-29T02:24:33+0800",
    "correctness_cell_id": "3-004-primary-s0-none-cpu_fp32"
   },
   {
@@ -2410,8 +2410,8 @@
    "level": 3,
    "arm": "primary",
    "sha256": "17a3d0b179b66b5a7ca0de0c04df92c39917b9f91507ee0a7ce541a4380189fc",
-   "run_id": "035f8483de6a4b13b5fbfecadd5319d1",
-   "started_at": "2026-11-28T19:04:24+0800",
+   "run_id": "da1840900a2646d6a343e38b570acbd1",
+   "started_at": "2026-11-29T02:24:33+0800",
    "ok": true,
    "counts": {
     "kb_unary": 7,
@@ -2425,7 +2425,7 @@
    },
    "total": 7,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:04:26+0800",
+   "finished_at": "2026-11-29T02:24:34+0800",
    "correctness_cell_id": "3-005-primary-s0-none-cpu_fp32"
   },
   {
@@ -2433,8 +2433,8 @@
    "level": 3,
    "arm": "primary",
    "sha256": "4b749c014213f98bbd6dc7e0008f15d59ce1362c65dc52869bc81968a09b43f3",
-   "run_id": "5087c4642c774f81bb6a8fb30218f4e6",
-   "started_at": "2026-11-28T19:04:26+0800",
+   "run_id": "985fc2edc91046b1b1e28d256b5a9b60",
+   "started_at": "2026-11-29T02:24:34+0800",
    "ok": true,
    "counts": {
     "kb_unary": 0,
@@ -2448,7 +2448,7 @@
    },
    "total": 0,
    "runtime_arm": "port",
-   "finished_at": "2026-11-28T19:04:28+0800",
+   "finished_at": "2026-11-29T02:24:36+0800",
    "correctness_cell_id": "3-006-primary-s0-none-cpu_fp32"
   },
   {
@@ -2456,8 +2456,8 @@
    "level": 3,
    "arm": "primary",
    "sha256": "a2c3a943b9bf1c1625b35a8269a09374f21e26452eec68eb83cf719577726397",
-   "run_id": "a8a34d9f68e64b6ab75efb75618cb528",
-   "started_at": "2026-11-28T19:04:28+0800",
+   "run_id": "d2869ab4c3bb4548b354c53ddcf54608",
+   "started_at": "2026-11-29T02:24:36+0800",
    "ok": true,
    "counts": {
     "kb_unary": 3,
@@ -2471,7 +2471,7 @@
    },
    "total": 3,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:04:28+0800",
+   "finished_at": "2026-11-29T02:24:37+0800",
    "correctness_cell_id": "3-007-primary-s0-none-cpu_fp32"
   },
   {
@@ -2479,8 +2479,8 @@
    "level": 3,
    "arm": "primary",
    "sha256": "c4b4bf544689719c24328a9b994a3d29908a6ac2bac71380f02b3226d74ca443",
-   "run_id": "1becd8653edb4f35b1c530733788f458",
-   "started_at": "2026-11-28T19:04:28+0800",
+   "run_id": "8c23edd7a0744f7f8f679a128c7ece74",
+   "started_at": "2026-11-29T02:24:37+0800",
    "ok": true,
    "counts": {
     "kb_unary": 2,
@@ -2494,7 +2494,7 @@
    },
    "total": 5,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:04:28+0800",
+   "finished_at": "2026-11-29T02:24:37+0800",
    "correctness_cell_id": "3-008-primary-s0-none-cpu_fp32"
   },
   {
@@ -2502,8 +2502,8 @@
    "level": 3,
    "arm": "primary",
    "sha256": "d6653e027fa2a22e67a0c12bbf9ccde664544bd5a932a0ae15a23cedf82c942f",
-   "run_id": "af1c1e3c667e40c6bd46c968a8b02a08",
-   "started_at": "2026-11-28T19:04:28+0800",
+   "run_id": "c0438f4312bd48ba9fec243e431d4402",
+   "started_at": "2026-11-29T02:24:37+0800",
    "ok": true,
    "counts": {
     "kb_unary": 17,
@@ -2517,7 +2517,7 @@
    },
    "total": 37,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:04:29+0800",
+   "finished_at": "2026-11-29T02:24:37+0800",
    "correctness_cell_id": "3-009-primary-s0-none-cpu_fp32"
   },
   {
@@ -2525,8 +2525,8 @@
    "level": 3,
    "arm": "primary",
    "sha256": "6a1ea653fb03a79b5b12e413dee88163bdd4bbda768b6c0bbc465f08cc56f606",
-   "run_id": "a14f04940df942669ee6824499bdfebe",
-   "started_at": "2026-11-28T19:04:29+0800",
+   "run_id": "8516320e3f5841d682c6b61ca55ad669",
+   "started_at": "2026-11-29T02:24:37+0800",
    "ok": true,
    "counts": {
     "kb_unary": 100,
@@ -2540,7 +2540,7 @@
    },
    "total": 204,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:04:29+0800",
+   "finished_at": "2026-11-29T02:24:37+0800",
    "correctness_cell_id": "3-010-primary-s0-none-cpu_fp32"
   },
   {
@@ -2548,8 +2548,8 @@
    "level": 3,
    "arm": "primary",
    "sha256": "ee84195f85361edbb4b8b17eb51795f4dde4919e22dbf3789cf0e263c0084c7f",
-   "run_id": "08b4a83b69b746df9aa81573c21ff0c2",
-   "started_at": "2026-11-28T19:04:29+0800",
+   "run_id": "49b3d32e38044400bcff16442ce4ede5",
+   "started_at": "2026-11-29T02:24:37+0800",
    "ok": true,
    "counts": {
     "kb_unary": 15,
@@ -2563,7 +2563,7 @@
    },
    "total": 15,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:04:30+0800",
+   "finished_at": "2026-11-29T02:24:38+0800",
    "correctness_cell_id": "3-011-primary-s0-none-cpu_fp32"
   },
   {
@@ -2571,8 +2571,8 @@
    "level": 3,
    "arm": "primary",
    "sha256": "205d47567bddecc31aeed743873747f471968987ffedb9c869997aa19f8bd6bc",
-   "run_id": "ef128b305b41432c974485284952956c",
-   "started_at": "2026-11-28T19:04:30+0800",
+   "run_id": "f472b23f4ed5493ca971a612597680ed",
+   "started_at": "2026-11-29T02:24:38+0800",
    "ok": true,
    "counts": {
     "kb_unary": 18,
@@ -2586,7 +2586,7 @@
    },
    "total": 18,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:04:31+0800",
+   "finished_at": "2026-11-29T02:24:40+0800",
    "correctness_cell_id": "3-012-primary-s0-none-cpu_fp32"
   },
   {
@@ -2594,8 +2594,8 @@
    "level": 3,
    "arm": "primary",
    "sha256": "7290070133cf25e7e7fd2587ce5854645f49f8c25c10fea42b717f9fa6d7930e",
-   "run_id": "e7e09a0df0934b228266cf3349bf6f62",
-   "started_at": "2026-11-28T19:04:31+0800",
+   "run_id": "0c8e909a300546a0aed651f503a2f723",
+   "started_at": "2026-11-29T02:24:40+0800",
    "ok": true,
    "counts": {
     "kb_unary": 1,
@@ -2609,7 +2609,7 @@
    },
    "total": 2,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:04:34+0800",
+   "finished_at": "2026-11-29T02:24:42+0800",
    "correctness_cell_id": "3-013-primary-s0-none-cpu_fp32"
   },
   {
@@ -2617,8 +2617,8 @@
    "level": 3,
    "arm": "primary",
    "sha256": "a45fa14545932e32ea5e0f2334132e294e58ac068e1a29dea02fc98d069b8eb8",
-   "run_id": "51c3460406cf4a24be8abc76df3d52f3",
-   "started_at": "2026-11-28T19:04:34+0800",
+   "run_id": "77167cd4ebf14ace86c59f5a9e1f7e12",
+   "started_at": "2026-11-29T02:24:42+0800",
    "ok": true,
    "counts": {
     "kb_unary": 6,
@@ -2632,7 +2632,7 @@
    },
    "total": 12,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:04:34+0800",
+   "finished_at": "2026-11-29T02:24:42+0800",
    "correctness_cell_id": "3-014-primary-s0-none-cpu_fp32"
   },
   {
@@ -2640,8 +2640,8 @@
    "level": 3,
    "arm": "primary",
    "sha256": "d7798a77ba5fcd183a7f16924d83f634f3d52626641401a819b11550a03ae158",
-   "run_id": "382fe06edfdc42638e0cf13ec0bbbdcd",
-   "started_at": "2026-11-28T19:04:34+0800",
+   "run_id": "75cdf943df3d47d0b21b7bb2cb236805",
+   "started_at": "2026-11-29T02:24:42+0800",
    "ok": true,
    "counts": {
     "kb_unary": 63,
@@ -2655,7 +2655,7 @@
    },
    "total": 126,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:04:34+0800",
+   "finished_at": "2026-11-29T02:24:42+0800",
    "correctness_cell_id": "3-015-primary-s0-none-cpu_fp32"
   },
   {
@@ -2663,8 +2663,8 @@
    "level": 3,
    "arm": "primary",
    "sha256": "681f2d2d3bbb6a04e145e7c976ac11c1270033b1c4d1086038f5157c731fabcd",
-   "run_id": "8b586a42751e4e4faf1e451ac7e791de",
-   "started_at": "2026-11-28T19:04:34+0800",
+   "run_id": "94dac586c91a4269945669949132e3cb",
+   "started_at": "2026-11-29T02:24:42+0800",
    "ok": true,
    "counts": {
     "kb_unary": 103,
@@ -2678,7 +2678,7 @@
    },
    "total": 206,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:04:35+0800",
+   "finished_at": "2026-11-29T02:24:43+0800",
    "correctness_cell_id": "3-016-primary-s0-none-cpu_fp32"
   },
   {
@@ -2686,8 +2686,8 @@
    "level": 3,
    "arm": "primary",
    "sha256": "080e110a96e9104d139bacb189350de2cebfb7f1ed11992b4b92eec516ae00a6",
-   "run_id": "3b62a7df1d65477ab13105a821950d81",
-   "started_at": "2026-11-28T19:04:35+0800",
+   "run_id": "db2a8f105f0d4c738ae67f9160004350",
+   "started_at": "2026-11-29T02:24:43+0800",
    "ok": true,
    "counts": {
     "kb_unary": 3,
@@ -2701,7 +2701,7 @@
    },
    "total": 3,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:04:35+0800",
+   "finished_at": "2026-11-29T02:24:43+0800",
    "correctness_cell_id": "3-017-primary-s0-none-cpu_fp32"
   },
   {
@@ -2709,8 +2709,8 @@
    "level": 3,
    "arm": "primary",
    "sha256": "4c41d6b2b37c9d43ef127bf243e5f53ac53b297821c2928cb89f93b4a2c8c59b",
-   "run_id": "a87db038ce144eb2a7b16ce6b076d9dc",
-   "started_at": "2026-11-28T19:04:35+0800",
+   "run_id": "0ff8f51e7c504231ac10dd711960a5f3",
+   "started_at": "2026-11-29T02:24:43+0800",
    "ok": true,
    "counts": {
     "kb_unary": 26,
@@ -2724,7 +2724,7 @@
    },
    "total": 26,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:04:35+0800",
+   "finished_at": "2026-11-29T02:24:44+0800",
    "correctness_cell_id": "3-018-primary-s0-none-cpu_fp32"
   },
   {
@@ -2732,8 +2732,8 @@
    "level": 3,
    "arm": "primary",
    "sha256": "857545e078b17f681845429c57f27c56ef97832c573d732756c60577d41be362",
-   "run_id": "f2fccd92d19749159f858b91cd28bd7f",
-   "started_at": "2026-11-28T19:04:35+0800",
+   "run_id": "f8925026f84f47068a894caba5ce4962",
+   "started_at": "2026-11-29T02:24:44+0800",
    "ok": true,
    "counts": {
     "kb_unary": 27,
@@ -2747,7 +2747,7 @@
    },
    "total": 54,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:04:36+0800",
+   "finished_at": "2026-11-29T02:24:44+0800",
    "correctness_cell_id": "3-019-primary-s0-none-cpu_fp32"
   },
   {
@@ -2755,8 +2755,8 @@
    "level": 3,
    "arm": "primary",
    "sha256": "6e77b386e380b14eec043c70a6f6db28582a0729aa389786ad150831bd08d2dc",
-   "run_id": "618f3f0e84a64b98bc9729b4b0db1f5f",
-   "started_at": "2026-11-28T19:04:36+0800",
+   "run_id": "106dd9613b9d49079a4eb3aae29f74d6",
+   "started_at": "2026-11-29T02:24:44+0800",
    "ok": true,
    "counts": {
     "kb_unary": 35,
@@ -2770,7 +2770,7 @@
    },
    "total": 87,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:04:36+0800",
+   "finished_at": "2026-11-29T02:24:44+0800",
    "correctness_cell_id": "3-020-primary-s0-none-cpu_fp32"
   },
   {
@@ -2778,8 +2778,8 @@
    "level": 3,
    "arm": "primary",
    "sha256": "e482e22f8efaf9acc9e727e248ebefb94fb079ccebcfbc6e1093b1d1617f5928",
-   "run_id": "fd3793febee64ac8884c5f8ba5b66311",
-   "started_at": "2026-11-28T19:04:36+0800",
+   "run_id": "5731af05868c44f18b2ccc6b412c1410",
+   "started_at": "2026-11-29T02:24:44+0800",
    "ok": true,
    "counts": {
     "kb_unary": 2,
@@ -2793,7 +2793,7 @@
    },
    "total": 5,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:04:36+0800",
+   "finished_at": "2026-11-29T02:24:44+0800",
    "correctness_cell_id": "3-021-primary-s0-none-cpu_fp32"
   },
   {
@@ -2801,8 +2801,8 @@
    "level": 3,
    "arm": "primary",
    "sha256": "b8e655a831db74f8ec636e7955bb5530c29e4364aae104a4b139cd2594ac8e0d",
-   "run_id": "946040755c5f41a4957d1a904e85a4ad",
-   "started_at": "2026-11-28T19:04:36+0800",
+   "run_id": "6844d057dfd24ad0ac5cb0e6c09483af",
+   "started_at": "2026-11-29T02:24:44+0800",
    "ok": true,
    "counts": {
     "kb_unary": 27,
@@ -2816,7 +2816,7 @@
    },
    "total": 67,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:04:36+0800",
+   "finished_at": "2026-11-29T02:24:45+0800",
    "correctness_cell_id": "3-022-primary-s0-none-cpu_fp32"
   },
   {
@@ -2824,8 +2824,8 @@
    "level": 3,
    "arm": "primary",
    "sha256": "c48f24733320ce0c88fb9a2c545156f06353fc0fa95a35563313dacf6709034b",
-   "run_id": "785681d377814e6bafa11fff420a435b",
-   "started_at": "2026-11-28T19:04:36+0800",
+   "run_id": "134c9c3a058e48b0ab30a78db4dc55b4",
+   "started_at": "2026-11-29T02:24:45+0800",
    "ok": true,
    "counts": {
     "kb_unary": 16,
@@ -2839,7 +2839,7 @@
    },
    "total": 39,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:04:37+0800",
+   "finished_at": "2026-11-29T02:24:45+0800",
    "correctness_cell_id": "3-023-primary-s0-none-cpu_fp32"
   },
   {
@@ -2847,8 +2847,8 @@
    "level": 3,
    "arm": "primary",
    "sha256": "7100aff38a7966a31a8c84c2582e9276860d4dc8c3f6dfdc3e4e6cb37db5169a",
-   "run_id": "f71f34b6624740b9bd42ee77af8dcee2",
-   "started_at": "2026-11-28T19:04:37+0800",
+   "run_id": "ecced04aed9545169ac523ac1d022ae9",
+   "started_at": "2026-11-29T02:24:45+0800",
    "ok": true,
    "counts": {
     "kb_unary": 22,
@@ -2862,7 +2862,7 @@
    },
    "total": 39,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:04:37+0800",
+   "finished_at": "2026-11-29T02:24:45+0800",
    "correctness_cell_id": "3-024-primary-s0-none-cpu_fp32"
   },
   {
@@ -2870,8 +2870,8 @@
    "level": 3,
    "arm": "primary",
    "sha256": "1e6fa02cde4f107208fd86cc9d1c96b98759a9e57b40bcffb342dfdc794d950b",
-   "run_id": "abfed206d85e45a6b655b529ebdecd92",
-   "started_at": "2026-11-28T19:04:37+0800",
+   "run_id": "d54e855980ad4b19a5b7787eb2573f6d",
+   "started_at": "2026-11-29T02:24:45+0800",
    "ok": true,
    "counts": {
     "kb_unary": 2,
@@ -2885,7 +2885,7 @@
    },
    "total": 6,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:04:38+0800",
+   "finished_at": "2026-11-29T02:24:46+0800",
    "correctness_cell_id": "3-025-primary-s0-none-cpu_fp32"
   },
   {
@@ -2893,8 +2893,8 @@
    "level": 3,
    "arm": "primary",
    "sha256": "a81c552141562adf76d427e32aa4209b7ffaa38bc41d44d267629efc6bcbb2f1",
-   "run_id": "0d7ab16c428d47dc8249fac0cd47b352",
-   "started_at": "2026-11-28T19:04:38+0800",
+   "run_id": "f344fdfae2614b90a6dc33a66fce60b5",
+   "started_at": "2026-11-29T02:24:46+0800",
    "ok": true,
    "counts": {
     "kb_unary": 28,
@@ -2908,7 +2908,7 @@
    },
    "total": 72,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:04:38+0800",
+   "finished_at": "2026-11-29T02:24:46+0800",
    "correctness_cell_id": "3-026-primary-s0-none-cpu_fp32"
   },
   {
@@ -2916,8 +2916,8 @@
    "level": 3,
    "arm": "primary",
    "sha256": "4a7afa4f9f90151888b688f4ad7ee189d7fa6e1874635e74d617fb8655a5f37c",
-   "run_id": "69444f7cc5464d6580fb5d4b5924e55c",
-   "started_at": "2026-11-28T19:04:38+0800",
+   "run_id": "6d6e0e56e6ce4799b6ee7af4a7444de5",
+   "started_at": "2026-11-29T02:24:46+0800",
    "ok": true,
    "counts": {
     "kb_unary": 6,
@@ -2931,7 +2931,7 @@
    },
    "total": 12,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:04:38+0800",
+   "finished_at": "2026-11-29T02:24:46+0800",
    "correctness_cell_id": "3-027-primary-s0-none-cpu_fp32"
   },
   {
@@ -2939,8 +2939,8 @@
    "level": 3,
    "arm": "primary",
    "sha256": "99728ef4a9c41f4f0900bd5dc70626da297e18e8d6b3e327a102842f2734c43f",
-   "run_id": "1a5deb6c7a02472ea2335e9428c54ac2",
-   "started_at": "2026-11-28T19:04:38+0800",
+   "run_id": "9a737bdae60440fc849e3c9237af8d4a",
+   "started_at": "2026-11-29T02:24:46+0800",
    "ok": true,
    "counts": {
     "kb_unary": 1,
@@ -2954,7 +2954,7 @@
    },
    "total": 7,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:04:39+0800",
+   "finished_at": "2026-11-29T02:24:48+0800",
    "correctness_cell_id": "3-028-primary-s0-none-cpu_fp32"
   },
   {
@@ -2962,8 +2962,8 @@
    "level": 3,
    "arm": "primary",
    "sha256": "2fcddff36436237115cd406acb50a7c48eb6bfcaecd527b20ee325f72cc70909",
-   "run_id": "485c164ef3324681a2ad6d4e4d8e8698",
-   "started_at": "2026-11-28T19:04:39+0800",
+   "run_id": "0241269a052046e09dcdcbf3a0edd850",
+   "started_at": "2026-11-29T02:24:48+0800",
    "ok": true,
    "counts": {
     "kb_unary": 12,
@@ -2977,7 +2977,7 @@
    },
    "total": 12,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:04:40+0800",
+   "finished_at": "2026-11-29T02:24:48+0800",
    "correctness_cell_id": "3-029-primary-s0-none-cpu_fp32"
   },
   {
@@ -2985,8 +2985,8 @@
    "level": 3,
    "arm": "primary",
    "sha256": "9bd6029469d09495e6e63d08bad2579c745f733c0beeeef6633e9db9a8e6364e",
-   "run_id": "5e6675eca1c44ce6be201fea9be69d5d",
-   "started_at": "2026-11-28T19:04:40+0800",
+   "run_id": "3b84f09b40b744aabfc6ddcc7a9843c0",
+   "started_at": "2026-11-29T02:24:48+0800",
    "ok": true,
    "counts": {
     "kb_unary": 24,
@@ -3000,7 +3000,7 @@
    },
    "total": 24,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:04:40+0800",
+   "finished_at": "2026-11-29T02:24:48+0800",
    "correctness_cell_id": "3-030-primary-s0-none-cpu_fp32"
   },
   {
@@ -3008,8 +3008,8 @@
    "level": 3,
    "arm": "primary",
    "sha256": "4fe26c383038ef12c11c93d2d18b529c26ac819bea22546433b6ec787580fba2",
-   "run_id": "2521ba25ecc44bfbb167d9808c4d0f62",
-   "started_at": "2026-11-28T19:04:40+0800",
+   "run_id": "92dfc707722b491f8ec1575755b46ae2",
+   "started_at": "2026-11-29T02:24:48+0800",
    "ok": true,
    "counts": {
     "kb_unary": 0,
@@ -3023,7 +3023,7 @@
    },
    "total": 1,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:04:53+0800",
+   "finished_at": "2026-11-29T02:25:01+0800",
    "correctness_cell_id": "3-031-primary-s0-none-cpu_fp32"
   },
   {
@@ -3031,8 +3031,8 @@
    "level": 3,
    "arm": "primary",
    "sha256": "1b8bb95a8f96cd795953f835d6bf37ea7777a00e9b6956a8dbf596b24eb2e922",
-   "run_id": "a2a78e36f2b74086bbab0295bae4e8ee",
-   "started_at": "2026-11-28T19:04:53+0800",
+   "run_id": "c7053c33702a450dac49a237e08f69a3",
+   "started_at": "2026-11-29T02:25:01+0800",
    "ok": true,
    "counts": {
     "kb_unary": 0,
@@ -3046,7 +3046,7 @@
    },
    "total": 6,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:04:53+0800",
+   "finished_at": "2026-11-29T02:25:01+0800",
    "correctness_cell_id": "3-032-primary-s0-none-cpu_fp32"
   },
   {
@@ -3054,8 +3054,8 @@
    "level": 3,
    "arm": "primary",
    "sha256": "01d10626689a4029605d91f64f8cc9f376e458f8ca04a5c2e1e7a1905becca8a",
-   "run_id": "3a9752773c3545b0a27cebbc7c644014",
-   "started_at": "2026-11-28T19:04:53+0800",
+   "run_id": "6835eaa8984d404f8057c91c4bc07c2c",
+   "started_at": "2026-11-29T02:25:01+0800",
    "ok": true,
    "counts": {
     "kb_unary": 1,
@@ -3069,7 +3069,7 @@
    },
    "total": 1,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:04:58+0800",
+   "finished_at": "2026-11-29T02:25:06+0800",
    "correctness_cell_id": "3-033-primary-s0-none-cpu_fp32"
   },
   {
@@ -3077,8 +3077,8 @@
    "level": 3,
    "arm": "primary",
    "sha256": "41fb0c169e6fe88375157120fe8509df37911c734af2da1bd905da4a1d4833f8",
-   "run_id": "bb7b5eacb49e420490069dce973d3a03",
-   "started_at": "2026-11-28T19:04:58+0800",
+   "run_id": "79bd28aae77d4a3ba25d19b8db758e8b",
+   "started_at": "2026-11-29T02:25:06+0800",
    "ok": true,
    "counts": {
     "kb_unary": 256,
@@ -3092,7 +3092,7 @@
    },
    "total": 256,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:04:58+0800",
+   "finished_at": "2026-11-29T02:25:06+0800",
    "correctness_cell_id": "3-034-primary-s0-none-cpu_fp32"
   },
   {
@@ -3100,8 +3100,8 @@
    "level": 3,
    "arm": "primary",
    "sha256": "0e33bcde9c31a38bd57aa9518b182d7c900494301f7c79dc543cf06ddb3321b1",
-   "run_id": "47b1e613d9b9444fba5271a108023ee8",
-   "started_at": "2026-11-28T19:04:58+0800",
+   "run_id": "a740f674e7a54467a5c880d9edc1124b",
+   "started_at": "2026-11-29T02:25:06+0800",
    "ok": true,
    "counts": {
     "kb_unary": 0,
@@ -3115,7 +3115,7 @@
    },
    "total": 0,
    "runtime_arm": "port",
-   "finished_at": "2026-11-28T19:04:59+0800",
+   "finished_at": "2026-11-29T02:25:08+0800",
    "correctness_cell_id": "3-035-primary-s0-none-cpu_fp32"
   },
   {
@@ -3123,8 +3123,8 @@
    "level": 3,
    "arm": "primary",
    "sha256": "ee8bd69d4e9f1ab4fcf287cdad84f618ef0e4f94cc1b6a0e5a119284250846c5",
-   "run_id": "cd481428ed3d4a1291d33687b9ff923a",
-   "started_at": "2026-11-28T19:04:59+0800",
+   "run_id": "cc77799bd4594575aa4e1016a56b5a42",
+   "started_at": "2026-11-29T02:25:08+0800",
    "ok": true,
    "counts": {
     "kb_unary": 0,
@@ -3138,7 +3138,7 @@
    },
    "total": 0,
    "runtime_arm": "port",
-   "finished_at": "2026-11-28T19:05:00+0800",
+   "finished_at": "2026-11-29T02:25:09+0800",
    "correctness_cell_id": "3-036-primary-s0-none-cpu_fp32"
   },
   {
@@ -3146,8 +3146,8 @@
    "level": 3,
    "arm": "primary",
    "sha256": "8f507e24d8bc9f1ff5fe7caf71573b1901ae3487b258e6d000c2a05d6d3875a4",
-   "run_id": "fda4a10c22e84d22b4aa1b8ed2908e60",
-   "started_at": "2026-11-28T19:05:00+0800",
+   "run_id": "8784707bff3a43559aac623425bbddc2",
+   "started_at": "2026-11-29T02:25:09+0800",
    "ok": true,
    "counts": {
     "kb_unary": 0,
@@ -3161,7 +3161,7 @@
    },
    "total": 0,
    "runtime_arm": "port",
-   "finished_at": "2026-11-28T19:05:01+0800",
+   "finished_at": "2026-11-29T02:25:09+0800",
    "correctness_cell_id": "3-037-primary-s0-none-cpu_fp32"
   },
   {
@@ -3169,8 +3169,8 @@
    "level": 3,
    "arm": "primary",
    "sha256": "e195fe1d4cfaf213cef3002aa944d8d62fc5720d716c43bff5ed98bf8402e6e3",
-   "run_id": "ddfac4cbdc5246389aac79cd98f29a95",
-   "started_at": "2026-11-28T19:05:01+0800",
+   "run_id": "9cba348c9592418594fa89fa2be526b0",
+   "started_at": "2026-11-29T02:25:09+0800",
    "ok": true,
    "counts": {
     "kb_unary": 0,
@@ -3184,7 +3184,7 @@
    },
    "total": 0,
    "runtime_arm": "port",
-   "finished_at": "2026-11-28T19:05:03+0800",
+   "finished_at": "2026-11-29T02:25:11+0800",
    "correctness_cell_id": "3-038-primary-s0-none-cpu_fp32"
   },
   {
@@ -3192,8 +3192,8 @@
    "level": 3,
    "arm": "primary",
    "sha256": "6a1af853dcadb77921380d31d3606042cd4d25bfbb30e3fbc9c1e296215f5e5d",
-   "run_id": "59ca0898e4d642e4833c89f33076dde6",
-   "started_at": "2026-11-28T19:05:03+0800",
+   "run_id": "f7801181debf4a96860c2e02efc83c9d",
+   "started_at": "2026-11-29T02:25:11+0800",
    "ok": true,
    "counts": {
     "kb_unary": 0,
@@ -3207,7 +3207,7 @@
    },
    "total": 0,
    "runtime_arm": "port",
-   "finished_at": "2026-11-28T19:05:04+0800",
+   "finished_at": "2026-11-29T02:25:12+0800",
    "correctness_cell_id": "3-039-primary-s0-none-cpu_fp32"
   },
   {
@@ -3215,8 +3215,8 @@
    "level": 3,
    "arm": "primary",
    "sha256": "37336cce80c40aca4efe7f48a9420e68a82124726d156ebbf053356df8ca689c",
-   "run_id": "c2ac6a8aba5c47d1b4246406d801cf2b",
-   "started_at": "2026-11-28T19:05:04+0800",
+   "run_id": "74c929c6341f4a4d92172d90adb76e64",
+   "started_at": "2026-11-29T02:25:12+0800",
    "ok": true,
    "counts": {
     "kb_unary": 0,
@@ -3230,7 +3230,7 @@
    },
    "total": 0,
    "runtime_arm": "port",
-   "finished_at": "2026-11-28T19:05:05+0800",
+   "finished_at": "2026-11-29T02:25:13+0800",
    "correctness_cell_id": "3-040-primary-s0-none-cpu_fp32"
   },
   {
@@ -3238,8 +3238,8 @@
    "level": 3,
    "arm": "primary",
    "sha256": "fd6ab75330fb60c5bfa0f447ae788e0307c4e80bb471cd533d69a2c519208a29",
-   "run_id": "6eb28eddaa594a2bb20d002534f69bd1",
-   "started_at": "2026-11-28T19:05:05+0800",
+   "run_id": "e28c2f9ead21470480f6d3535327b666",
+   "started_at": "2026-11-29T02:25:13+0800",
    "ok": true,
    "counts": {
     "kb_unary": 0,
@@ -3253,7 +3253,7 @@
    },
    "total": 0,
    "runtime_arm": "port",
-   "finished_at": "2026-11-28T19:05:06+0800",
+   "finished_at": "2026-11-29T02:25:15+0800",
    "correctness_cell_id": "3-041-primary-s0-none-cpu_fp32"
   },
   {
@@ -3261,8 +3261,8 @@
    "level": 3,
    "arm": "primary",
    "sha256": "762b3be98787533ab78e8baf98907061be182811d44bc398a5ab0ce5fed2066f",
-   "run_id": "7d8f277243dc44e0903a8d27c7258974",
-   "started_at": "2026-11-28T19:05:06+0800",
+   "run_id": "70fe047c8a7f45c384489119af42628d",
+   "started_at": "2026-11-29T02:25:15+0800",
    "ok": true,
    "counts": {
     "kb_unary": 0,
@@ -3276,7 +3276,7 @@
    },
    "total": 0,
    "runtime_arm": "port",
-   "finished_at": "2026-11-28T19:05:08+0800",
+   "finished_at": "2026-11-29T02:25:16+0800",
    "correctness_cell_id": "3-042-primary-s0-none-cpu_fp32"
   },
   {
@@ -3284,8 +3284,8 @@
    "level": 3,
    "arm": "primary",
    "sha256": "4c351ddbf7f3efed7a041fcbfa06ae6b13ea27232f7ff2eb929e710462acf8c6",
-   "run_id": "b539875b268e4df9a419788bd799e430",
-   "started_at": "2026-11-28T19:05:08+0800",
+   "run_id": "05cd783640ba47a7a9dc5a8430d05d00",
+   "started_at": "2026-11-29T02:25:16+0800",
    "ok": true,
    "counts": {
     "kb_unary": 0,
@@ -3299,7 +3299,7 @@
    },
    "total": 1,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:05:09+0800",
+   "finished_at": "2026-11-29T02:25:17+0800",
    "correctness_cell_id": "3-043-primary-s0-none-cpu_fp32"
   },
   {
@@ -3307,8 +3307,8 @@
    "level": 3,
    "arm": "primary",
    "sha256": "2451018af5dd2d8b862e90381e497841d388e80c7b379bc0e59503f048dff3d6",
-   "run_id": "12fe0a44f68c4abda867aedb65c3a60a",
-   "started_at": "2026-11-28T19:05:09+0800",
+   "run_id": "857ef6a3a9d343dcbd0daf845251f814",
+   "started_at": "2026-11-29T02:25:17+0800",
    "ok": true,
    "counts": {
     "kb_unary": 0,
@@ -3322,7 +3322,7 @@
    },
    "total": 1,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:05:09+0800",
+   "finished_at": "2026-11-29T02:25:18+0800",
    "correctness_cell_id": "3-044-primary-s0-none-cpu_fp32"
   },
   {
@@ -3330,8 +3330,8 @@
    "level": 3,
    "arm": "primary",
    "sha256": "8a838f7b025604528e485fbcf9c8960c1c1cd3f3ad332551167b868405b13a4d",
-   "run_id": "7c269b7395fc4496a850e6e680776e49",
-   "started_at": "2026-11-28T19:05:09+0800",
+   "run_id": "f77c6c9771b848749d5406f9071908a3",
+   "started_at": "2026-11-29T02:25:18+0800",
    "ok": true,
    "counts": {
     "kb_unary": 0,
@@ -3345,7 +3345,7 @@
    },
    "total": 18,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:05:10+0800",
+   "finished_at": "2026-11-29T02:25:18+0800",
    "correctness_cell_id": "3-045-primary-s0-none-cpu_fp32"
   },
   {
@@ -3353,8 +3353,8 @@
    "level": 3,
    "arm": "primary",
    "sha256": "8250984d03f50890a2d370a71725c85bd17cb63c64976a206e7e765c7e6c3550",
-   "run_id": "8f061b2efcb74facba8396c7e7247c2b",
-   "started_at": "2026-11-28T19:05:10+0800",
+   "run_id": "fe5569c0c00d4a99a083d790271d358c",
+   "started_at": "2026-11-29T02:25:18+0800",
    "ok": true,
    "counts": {
     "kb_unary": 0,
@@ -3368,7 +3368,7 @@
    },
    "total": 2,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:05:12+0800",
+   "finished_at": "2026-11-29T02:25:20+0800",
    "correctness_cell_id": "3-046-primary-s0-none-cpu_fp32"
   },
   {
@@ -3376,8 +3376,8 @@
    "level": 3,
    "arm": "primary",
    "sha256": "23e9e3e2431b04c4580add75821c5676a1442ec996f8c0b2538786596dab5bb1",
-   "run_id": "47b475b4516846c895b4d7e693200e1c",
-   "started_at": "2026-11-28T19:05:12+0800",
+   "run_id": "96f7be3da67a48ec8010e4acbe5f5af2",
+   "started_at": "2026-11-29T02:25:20+0800",
    "ok": true,
    "counts": {
     "kb_unary": 0,
@@ -3391,7 +3391,7 @@
    },
    "total": 2,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:05:12+0800",
+   "finished_at": "2026-11-29T02:25:21+0800",
    "correctness_cell_id": "3-047-primary-s0-none-cpu_fp32"
   },
   {
@@ -3399,8 +3399,8 @@
    "level": 3,
    "arm": "primary",
    "sha256": "785f7277cb2ebef412856b79a2fcc6e7326b3610ab1dddd389c3a0236e91d353",
-   "run_id": "248c78393c954934b488c6c169ff6adf",
-   "started_at": "2026-11-28T19:05:12+0800",
+   "run_id": "753123c11dd149ddbf357f8857b53b78",
+   "started_at": "2026-11-29T02:25:21+0800",
    "ok": true,
    "counts": {
     "kb_unary": 0,
@@ -3414,7 +3414,7 @@
    },
    "total": 0,
    "runtime_arm": "port",
-   "finished_at": "2026-11-28T19:05:14+0800",
+   "finished_at": "2026-11-29T02:25:23+0800",
    "correctness_cell_id": "3-048-primary-s0-none-cpu_fp32"
   },
   {
@@ -3422,8 +3422,8 @@
    "level": 3,
    "arm": "primary",
    "sha256": "46cad7c8eab7df8cec2472985187a000fed3dcc0e08d51b8cd07898aa4b5d750",
-   "run_id": "235526fda8af4d199b0306a83008eea9",
-   "started_at": "2026-11-28T19:05:14+0800",
+   "run_id": "053a376e60bb49b6807aa8da5e385a1f",
+   "started_at": "2026-11-29T02:25:23+0800",
    "ok": true,
    "counts": {
     "kb_unary": 0,
@@ -3437,7 +3437,7 @@
    },
    "total": 0,
    "runtime_arm": "port",
-   "finished_at": "2026-11-28T19:05:16+0800",
+   "finished_at": "2026-11-29T02:25:24+0800",
    "correctness_cell_id": "3-049-primary-s0-none-cpu_fp32"
   },
   {
@@ -3445,8 +3445,8 @@
    "level": 3,
    "arm": "primary",
    "sha256": "b189db2d815c8a0204d6b63a93c298d338e4e9aec11d963c2641cf8664e5c85f",
-   "run_id": "81358cac35d5469aa711872db1014d0d",
-   "started_at": "2026-11-28T19:05:16+0800",
+   "run_id": "26bb4729d9a0466d9cded3276fb5f72f",
+   "started_at": "2026-11-29T02:25:24+0800",
    "ok": true,
    "counts": {
     "kb_unary": 1,
@@ -3460,7 +3460,7 @@
    },
    "total": 1,
    "runtime_arm": "kernel",
-   "finished_at": "2026-11-28T19:05:16+0800",
+   "finished_at": "2026-11-29T02:25:24+0800",
    "correctness_cell_id": "3-050-primary-s0-none-cpu_fp32"
   }
  ]

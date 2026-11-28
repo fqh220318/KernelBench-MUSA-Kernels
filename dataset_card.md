@@ -13,9 +13,6 @@ upstream task semantics.
   4 same-device parity passes, 0 blocked/missing.
 - Device: MTT S4000, device `gpu-05dad6a9ba800a3c`, snapshot `msnap-37044f1ba114b322`.
 
-> Evidence status: the checked-in matrix/status is `v3-rc`; the v4-rc evidence window is still pending.
-> The counts above are the last frozen measurement and must be regenerated after the final evidence run.
-
 ## Sources and provenance
 
 See `docs/PROVENANCE.md` and `release/provenance.json`. Upstream KernelBench commit
@@ -39,5 +36,5 @@ this release. Not intended for performance comparisons or as evidence of `ported
 
 ## Maintenance
 
-The private evidence release is tagged `kb-musa-v4-evidence (pending)` in
+The private evidence release is tagged `kb-musa-v4-evidence` in
 `fqh220318/MUSA_Operator_Compliance_Private_2026`; public code and schemas are in this repository.

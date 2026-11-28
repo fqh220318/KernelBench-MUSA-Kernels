@@ -6,15 +6,12 @@ correctness-release control plane.
 ## Current release candidate: v4-rc
 
 - Protocol: `kb-musa-v4`; paper type: `candidate_dataset` (no performance claim).
-- KB code commit: `6be75a4e92f00ddca785265e2ee31bb756d3c9fc`; evidence release tag: `kb-musa-v4-evidence (pending)`.
+- KB code commit: `be22bad9f3c29b06c46de4eedb83d6bd7b0d7af1`; evidence release tag: `kb-musa-v4-evidence`.
 - Evaluation repo commit: `de3c1efa054fdafebeb294c48aff91b4322029d1`; upstream KernelBench commit: `8d037710795d00fb23b58a8d43d033ea8f44038e`.
 - Device: `gpu-05dad6a9ba800a3c`; snapshot: `msnap-37044f1ba114b322`.
 - Objects: 302 candidate/baseline files (250 primary,
   2 repair, 50 library baselines);
   all 100 `level1/` objects are disclosed as unknown legacy provenance.
-
-> Evidence status: the checked-in matrix/status is `v3-rc`; the v4-rc evidence window is still pending.
-> The counts below are the last frozen measurement and must be regenerated after the final evidence run.
 
 | matrix status | cells |
 |---|---:|

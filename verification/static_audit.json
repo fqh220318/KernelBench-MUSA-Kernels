@@ -1,6 +1,6 @@
 {
- "schema": "kb_musa_static_audit/3.0.0",
- "protocol_version": "kb-musa-v3",
+ "schema": "kb_musa_static_audit/4.0.0",
+ "protocol_version": "kb-musa-v4",
  "objects": [
   {
    "path": "level1/problem_001/model_new.py",

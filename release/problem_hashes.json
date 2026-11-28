@@ -1,5 +1,5 @@
 {
- "schema": "kb_musa_problem_hashes/3.0.0",
+ "schema": "kb_musa_problem_hashes/4.0.0",
  "eval_source_commit": "de3c1efa054fdafebeb294c48aff91b4322029d1",
  "problems": {
   "1/1": {

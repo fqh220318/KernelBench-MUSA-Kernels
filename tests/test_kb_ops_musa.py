@@ -1019,7 +1019,7 @@ class TestKernelLibrary(unittest.TestCase):
         for dim in (2, -1, -3):
             for keep in (False, True):
                 got = self.kb.kb_logsumexp(x, dim, keep)
-                ref_close(self, got, torch.logsumexp(x, dim=dim, keepdim=keep))
+                ref_close(self, got.cpu(), torch.logsumexp(x.cpu(), dim=dim, keepdim=keep))
         for dim in (3, -4):
             with self.assertRaisesRegex(Exception, "dim out of range"):
                 self.kb.kb_logsumexp(x, dim, False)
@@ -1031,7 +1031,7 @@ class TestKernelLibrary(unittest.TestCase):
         for dim in (0, -1):
             for keep in (False, True):
                 got = self.kb.kb_logsumexp(x, dim, keep)
-                ref_close(self, got, torch.logsumexp(x, dim=dim, keepdim=keep))
+                ref_close(self, got.cpu(), torch.logsumexp(x.cpu(), dim=dim, keepdim=keep))
                 self.assertEqual(tuple(got.shape), ())
         for dim in (1, -2):
             with self.assertRaisesRegex(Exception, "dim out of range"):
@@ -1041,8 +1041,8 @@ class TestKernelLibrary(unittest.TestCase):
         x = torch.empty(2, 0, 3, device=self.dev)
         for keep in (False, True):
             got = self.kb.kb_logsumexp(x, 1, keep)
-            ref_close(self, got, torch.logsumexp(x, dim=1, keepdim=keep))
-            self.assertTrue(torch.isneginf(got).all())
+            ref_close(self, got.cpu(), torch.logsumexp(x.cpu(), dim=1, keepdim=keep))
+            self.assertTrue(torch.isneginf(got.cpu()).all())
 
     def test_logsumexp_non_contiguous(self):
         base = self.t(3, 5, 4)

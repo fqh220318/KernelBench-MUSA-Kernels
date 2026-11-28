@@ -2,8 +2,8 @@
  "schema": "kb_kernel_memory/1.0.0",
  "test": "tests.test_kb_ops_musa.TestKernelLibrary.test_broadcast_memory",
  "status": "measured",
- "run_id": "r305-mem-37f9e749ac5a",
- "timestamp_utc": "2026-11-28T11:12:50.777193+00:00",
+ "run_id": "r305-mem-9a2444e5cb32",
+ "timestamp_utc": "2026-11-28T18:35:04.257401+00:00",
  "device": {
   "name": "MTT S4000",
   "device_instance_id": "gpu-05dad6a9ba800a3c",
@@ -131,14 +131,13 @@
   }
  ],
  "tool_sha256": {
-  "tools/kb_ops_lib.py": "842657c00fa378d836ab7fe631a508a350cbe3353a62999f957ac5aa86aac267",
+  "tools/kb_ops_lib.py": "168828585d598f54d899e6c6fdfcc037847a4f6f88ea8a675c5ef1df9a8987d0",
   "tools/gen_l3.py": "9c18957f6770962c031decb702c6e3e21963122b314131920814d510d3302d8b",
   "tools/gen_l2_ops.py": "508d9d357905a6d5ed3a9a5afcad962a216570be11402f8957a9c24b0e80b2fc",
-  "tests/test_kb_ops_musa.py": "f5ddcc4d4cee1ac3cddaee526e746da5e3fcd22cf22195bfbad1cf14345705d7"
+  "tests/test_kb_ops_musa.py": "7e09291ab71067b157fe373e18a3e2944b704f05638a9e06202f9963881dbc6b"
  },
  "code_sha": {
-  "git_head": "e715a43a7ee85d2c4618e44561f931bc81c60665",
-  "note": "measurement ran on the frozen working tree immediately before commit e715a43; the test file content is identical to that commit"
+  "git_head": "be22bad9f3c29b06c46de4eedb83d6bd7b0d7af1"
  },
  "environment": {
   "python_version": "3.10.8",

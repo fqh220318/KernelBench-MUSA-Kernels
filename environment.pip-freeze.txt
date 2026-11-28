@@ -1,7 +1,3 @@
-# ARCHIVAL FREEZE - NOT AN INSTALL RECIPE
-# Some entries are local/private builds (torch MUSA, torch_musa, torchvision,
-# conda build paths). See docs/ENVIRONMENT.md for the public/private
-# reproducibility boundary; do not treat this file as pip-installable.
 absl-py==2.2.2
 aiohappyeyeballs==2.7.1
 aiohttp==3.14.5

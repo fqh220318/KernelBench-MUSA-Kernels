@@ -15,13 +15,13 @@
  ],
  "properties": {
   "schema": {
-   "const": "kb_musa_release_spec/3.0.0"
+   "const": "kb_musa_release_spec/4.0.0"
   },
   "release": {
    "type": "string"
   },
   "protocol_version": {
-   "const": "kb-musa-v3"
+   "const": "kb-musa-v4"
   },
   "paper_type": {
    "enum": [

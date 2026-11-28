@@ -11,9 +11,20 @@ sys.path.insert(0, HERE)
 import strictjson  # noqa: E402
 
 
+def release_label(spec, status):
+    """Prefer the final status label; otherwise derive it from the frozen protocol."""
+    protocol = str(spec.get("protocol_version") or "")
+    major = protocol.rsplit("-", 1)[-1].lstrip("v")
+    derived = f"v{major}-rc" if major else "v4-rc"
+    current = status.get("release")
+    return current if current == derived else derived
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", default=".")
+    ap.add_argument("--release-label", default=None,
+                    help="override the release label; by default use status, else derive from protocol")
     args = ap.parse_args()
     root = os.path.abspath(args.root)
 
@@ -37,21 +48,45 @@ def main() -> int:
     cov_line = ("Runtime kernel coverage: {kernel} kernel / {port} port / {failed} failed "
                 "over {total} candidates.").format(**(coverage or {"kernel": "?", "port": "?",
                                                                   "failed": "?", "total": "?"}))
+    label = args.release_label or release_label(spec, status)
+    status_stale = status.get("release") != label
+    identity_stale = identity.get("protocol_version") != spec.get("protocol_version")
+    stale = status_stale or identity_stale
+    status_note = ""
+    card_status_note = ""
+    if status_stale:
+        reason = (f"the checked-in matrix/status is `{status.get('release')}`; "
+                  f"the {label} evidence window is still pending.")
+    else:
+        reason = (f"the checked-in release identity is still "
+                  f"`{identity.get('protocol_version')}`; the {label} identity is pending.")
+    if stale:
+        status_note = (
+            f"\n> Evidence status: {reason}\n"
+            "> The counts below are the last frozen measurement and must be regenerated "
+            "after the final evidence run.\n")
+        card_status_note = (
+            f"\n> Evidence status: {reason}\n"
+            "> The counts above are the last frozen measurement and must be regenerated "
+            "after the final evidence run.\n")
+    evidence_tag = identity["evidence_release"]
+    if stale and spec.get("identity", {}).get("evidence_release"):
+        evidence_tag = spec["identity"]["evidence_release"] + " (pending)"
     header = f"""# KernelBench-MUSA-Kernels
 
 MUSA (MTT S4000) candidates for KernelBench L1-L3, with a machine-checkable
 correctness-release control plane.
 
-## Current release candidate: v2-rc
+## Current release candidate: {label}
 
 - Protocol: `{spec['protocol_version']}`; paper type: `{spec['paper_type']}` (no performance claim).
-- KB code commit: `{identity['kb_commit']}`; evidence release tag: `{identity['evidence_release']}`.
+- KB code commit: `{identity['kb_commit']}`; evidence release tag: `{evidence_tag}`.
 - Evaluation repo commit: `{identity['eval_source_commit']}`; upstream KernelBench commit: `{identity['upstream_source_commit']}`.
 - Device: `{identity['device_instance_id']}`; snapshot: `{identity['snapshot_id']}`.
 - Objects: {manifest['counts']['objects']} candidate/baseline files ({manifest['counts']['primary_candidate']} primary,
   {manifest['counts']['repair_candidate']} repair, {manifest['counts']['library_baseline']} library baselines);
   all 100 `level1/` objects are disclosed as unknown legacy provenance.
-
+{status_note}
 | matrix status | cells |
 |---|---:|
 | required | {total} |
@@ -116,7 +151,7 @@ MIT for this repository; third-party components are listed in `THIRD_PARTY_NOTIC
     with open(os.path.join(root, "README.md"), "w", encoding="utf-8", newline="\n") as fh:
         fh.write(header)
 
-    card = f"""# Dataset Card: KernelBench-MUSA (v2-rc)
+    card = f"""# Dataset Card: KernelBench-MUSA ({label})
 
 ## Dataset description
 
@@ -130,7 +165,7 @@ upstream task semantics.
 - Verification matrix: {total} cells; {pass_c} candidate passes, {mismatch} mismatches,
   {parity} same-device parity passes, {blocked} blocked/missing.
 - Device: MTT S4000, device `{identity['device_instance_id']}`, snapshot `{identity['snapshot_id']}`.
-
+{card_status_note}
 ## Sources and provenance
 
 See `docs/PROVENANCE.md` and `release/provenance.json`. Upstream KernelBench commit
@@ -143,20 +178,23 @@ this release. Not intended for performance comparisons or as evidence of `ported
 
 ## Limitations
 
-- L3 48/49 are parity-only (numerically chaotic; see `docs/L3_4849_PARITY.md`).
-- L1 27/33 provenance is unknown (repair files).
+- L3 48/49 are parity-only: CPU-reference mismatch was observed, the same-device
+  upstream and candidate agree, and the instability mechanism is not fully determined
+  (see `docs/L3_4849_PARITY.md`).
+- All 100 `level1/` objects have unknown legacy provenance; the two L1 repair files
+  (problems 27/33) are separately hand-written with unknown prior source.
 - L1 legacy guards are incomplete and disclosed.
 - No non-FP32, training, dynamic-shape, multi-GPU or Level 4 coverage.
 - Hidden inputs and private evidence are not part of this dataset.
 
 ## Maintenance
 
-The private evidence release is tagged `{identity['evidence_release']}` in
+The private evidence release is tagged `{evidence_tag}` in
 `fqh220318/MUSA_Operator_Compliance_Private_2026`; public code and schemas are in this repository.
 """
     with open(os.path.join(root, "dataset_card.md"), "w", encoding="utf-8", newline="\n") as fh:
         fh.write(card)
-    print("README.md and dataset_card.md regenerated")
+    print(f"README.md and dataset_card.md regenerated for {label}")
     return 0
 
 

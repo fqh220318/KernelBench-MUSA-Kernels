@@ -51,7 +51,7 @@ def main() -> int:
                 "sha256": sha256_file(path),
             }
     out = args.out or os.path.join(root, "release", "problem_hashes.json")
-    strictjson.dump(out, {"schema": "kb_musa_problem_hashes/3.0.0",
+    strictjson.dump(out, {"schema": "kb_musa_problem_hashes/4.0.0",
                           "eval_source_commit": commit, "problems": problems})
     print(f"problems={len(problems)} out={out}")
     return 0

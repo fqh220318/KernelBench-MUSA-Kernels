@@ -2,25 +2,29 @@
  "$schema": "https://json-schema.org/draft/2020-12/schema",
  "type": "object",
  "required": [
-  "schema",
-  "protocol_version",
-  "source_run_ids",
-  "levels",
+  "contract_sha256",
+  "failed_records",
+  "families",
   "large_abs_errors",
-  "failed_records"
+  "levels",
+  "protocol_version",
+  "schema",
+  "source_run_ids"
  ],
  "properties": {
   "schema": {
-   "const": "kb_musa_numeric_report/3.0.0"
+   "const": "kb_musa_numeric_report/4.0.0"
   },
   "protocol_version": {
-   "const": "kb-musa-v3"
+   "const": "kb-musa-v4"
   },
   "source_run_ids": {
    "type": "array",
    "minItems": 1,
+   "uniqueItems": true,
    "items": {
-    "type": "string"
+    "type": "string",
+    "pattern": "^[0-9a-f]{32}$"
    }
   },
   "levels": {
@@ -36,6 +40,10 @@
   },
   "failed_records": {
    "type": "array"
+  },
+  "contract_sha256": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{64}$"
   }
  },
  "additionalProperties": true

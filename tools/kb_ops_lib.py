@@ -251,19 +251,36 @@ torch::Tensor kb_logsumexp(torch::Tensor x, int64_t dim, bool keepdim) {
     TORCH_CHECK(x.scalar_type() == torch::kFloat32, "kb_logsumexp: float32 required");
     auto xc = x.contiguous();
     long long nd = xc.dim();
+    if (nd == 0) {
+        // torch.logsumexp accepts dim=0 or dim=-1 for a 0-d input and keeps the
+        // 0-d result shape even when keepdim is true.
+        TORCH_CHECK(dim == 0 || dim == -1, "kb_logsumexp: dim out of range for 0-d input");
+        return xc.clone();
+    }
     int64_t d = dim < 0 ? dim + nd : dim;
+    // the range check MUST precede the first s[d] access below.
+    TORCH_CHECK(d >= 0 && d < nd, "kb_logsumexp: dim out of range");
     std::vector<int64_t> s = xc.sizes().vec();
     long long pre = 1, n = s[d], post = 1;
     for (int64_t i = 0; i < d; ++i) pre *= s[i];
     for (int64_t i = d + 1; i < nd; ++i) post *= s[i];
-    auto o = torch::empty({pre, post}, xc.options());
-    kb_lse_kernel<<<kb_blocks(pre * post), 256>>>(xc.data_ptr<float>(), o.data_ptr<float>(), pre, n, post);
-    kb_check_launch();
     std::vector<int64_t> os;
     for (int64_t i = 0; i < nd; ++i) {
         if (i == d) { if (keepdim) os.push_back(1); }
         else os.push_back(s[i]);
     }
+    if (n == 0) {
+        // logsumexp over an empty reduction dimension is -inf (torch semantics).
+        auto o = torch::full({pre, post}, -INFINITY, xc.options());
+        return o.reshape(os);
+    }
+    if (pre * post == 0) {
+        // a non-reduced zero-size axis gives an empty output; do not launch a zero grid.
+        return torch::empty({pre, post}, xc.options()).reshape(os);
+    }
+    auto o = torch::empty({pre, post}, xc.options());
+    kb_lse_kernel<<<kb_blocks(pre * post), 256>>>(xc.data_ptr<float>(), o.data_ptr<float>(), pre, n, post);
+    kb_check_launch();
     return o.reshape(os);
 }
 """

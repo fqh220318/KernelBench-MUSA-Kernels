@@ -8,7 +8,10 @@ CPU-runnable tests cover:
   ``approximate`` modes that must keep the torch call);
 - the ``_SlowMHA`` support/rejection matrix against ``torch.nn.MultiheadAttention``;
 - the generator CLI contracts (required source dir, nonzero exits, atomic writes);
-- the checked-in ``verification/kernel_memory.json`` evidence schema/arithmetic.
+- the checked-in ``verification/kernel_memory.json`` evidence schema/arithmetic;
+- the checked-in ``release/families.json`` 250-position coverage, the
+  ``kb_logsumexp`` source-level dim-check contract, and the numeric-report
+  seven-column/fallback contract.
 
 Tests that need the MUSA device live in :class:`TestKernelLibrary` and are
 skipped unless a MUSA device is available.  Set ``KB_TEST_CPU_ONLY=1`` to run
@@ -66,6 +69,11 @@ GEN_L3 = os.path.join(ROOT, "tools", "gen_l3.py")
 GEN_L2 = os.path.join(ROOT, "tools", "gen_l2_ops.py")
 MEMORY_JSON = os.path.join(ROOT, "verification", "kernel_memory.json")
 KERNEL_TESTS_DOC = os.path.join(ROOT, "docs", "KERNEL_TESTS.md")
+FAMILIES_JSON = os.path.join(ROOT, "release", "families.json")
+NUMERIC_REPORT = os.path.join(ROOT, "tools", "numeric_report.py")
+CONTRACT_JSON = os.path.join(ROOT, "release", "correctness_contract.json")
+ALLOWED_FAMILIES = ("convolution", "matmul", "normalization", "softmax_attention",
+                    "recurrent", "reduction", "pooling", "elementwise")
 
 
 def ref_close(testcase, got, expected, atol=ATOL, rtol=RTOL):
@@ -113,7 +121,8 @@ def _sha256_file(path):
 def _git_head():
     try:
         out = subprocess.run(["git", "-C", ROOT, "rev-parse", "HEAD"],
-                             check=True, capture_output=True, text=True, timeout=30)
+                             check=True, capture_output=True, text=True,
+                             encoding="utf-8", errors="replace", timeout=30)
         return out.stdout.strip()
     except Exception:  # noqa: BLE001
         return None
@@ -123,7 +132,23 @@ def _run_generator(script, args, timeout=300):
     env = os.environ.copy()
     env["PYTHONPATH"] = ROOT + os.pathsep + env.get("PYTHONPATH", "")
     return subprocess.run([sys.executable, script] + args, cwd=ROOT, env=env,
-                          capture_output=True, text=True, timeout=timeout)
+                          capture_output=True, text=True, encoding="utf-8",
+                          errors="replace", timeout=timeout)
+
+
+def _write_json(path, payload):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8", newline="\n") as fh:
+        json.dump(payload, fh, ensure_ascii=False, allow_nan=False, indent=1)
+        fh.write("\n")
+
+
+def _copy_text(source, target):
+    with open(source, encoding="utf-8") as fh:
+        text = fh.read()
+    os.makedirs(os.path.dirname(target), exist_ok=True)
+    with open(target, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(text)
 
 
 def _files_under(root):
@@ -574,8 +599,11 @@ class TestKernelMemoryEvidence(unittest.TestCase):
         self.assertEqual(self.evidence["inputs"]["a"]["dtype"], "float32")
 
     def test_theoretical_bytes_is_16777216(self):
-        self.assertEqual(self.evidence["theoretical_bytes"], 16777216)
-        self.assertEqual(1 * 64 * 256 * 256 * 4, 16777216)
+        out_shape = self.evidence["output"]["shape"]
+        self.assertEqual(len(out_shape), 5)
+        self.assertEqual(out_shape, [1, 64, 1, 256, 256])
+        self.assertEqual(math.prod(out_shape) * 4, 16777216)
+        self.assertEqual(math.prod(out_shape) * 4, self.evidence["theoretical_bytes"])
         self.assertGreater(self.evidence["protocol"]["warmup_iterations"], 0)
         self.assertGreater(self.evidence["protocol"]["measured_iterations"], 0)
         self.assertIn("synchronize", self.evidence["protocol"]["sync"])
@@ -600,10 +628,174 @@ class TestKernelMemoryEvidence(unittest.TestCase):
     def test_docs_byte_arithmetic_corrected(self):
         with open(KERNEL_TESTS_DOC, encoding="utf-8") as fh:
             text = fh.read()
+        out_shape = self.evidence["output"]["shape"]
+        self.assertEqual(out_shape, [1, 64, 1, 256, 256])
+        shape_text = "[" + ", ".join(str(v) for v in out_shape) + "]"
+        self.assertIn(shape_text, text)
+        self.assertIn("1 * 64 * 1 * 256 * 256 * 4", text)
         self.assertIn("16,777,216", text)
-        self.assertIn("[1, 64, 256, 256]", text)
         self.assertIn("warmup", text.lower())
         self.assertIn("run_id", text)
+        self.assertEqual(self.evidence["status"], "measured")
+        self.assertNotIn("Current status: **`hardware_pending`**", text)
+
+
+# ---------------------------------------------------------------------------
+# CPU: kernel-source contracts, family mapping and numeric-report formatting
+# ---------------------------------------------------------------------------
+class TestKernelLibrarySourceContract(unittest.TestCase):
+    def test_logsumexp_checks_range_before_size_vector(self):
+        source = kb_ops_lib.BLOCKS["kb_logsumexp"]
+        check_at = source.index('TORCH_CHECK(d >= 0 && d < nd, "kb_logsumexp: dim out of range");')
+        size_at = source.index("long long pre = 1, n = s[d], post = 1;")
+        self.assertLess(check_at, size_at,
+                        "kb_logsumexp must reject out-of-range dims before s[d]")
+        self.assertIn("if (nd == 0)", source)
+        self.assertIn('TORCH_CHECK(dim == 0 || dim == -1,', source)
+        self.assertIn("if (n == 0)", source)
+        self.assertIn("torch::full", source)
+        self.assertIn("pre * post == 0", source)
+
+
+class TestFamiliesAndNumericReport(unittest.TestCase):
+    """CPU checks for release/families.json and tools/numeric_report.py."""
+
+    @staticmethod
+    def _family_entries():
+        with open(FAMILIES_JSON, encoding="utf-8") as fh:
+            return json.load(fh)
+
+    def _make_root(self, families=None, cells=None):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        root = tmp.name
+        os.makedirs(os.path.join(root, "release"), exist_ok=True)
+        _copy_text(CONTRACT_JSON, os.path.join(root, "release", "correctness_contract.json"))
+        if families is None:
+            _copy_text(FAMILIES_JSON, os.path.join(root, "release", "families.json"))
+        else:
+            _write_json(os.path.join(root, "release", "families.json"), families)
+        evidence = os.path.join(root, "evidence")
+        cells = cells or [
+            {"cell_id": "1-001-primary-s0-none-cpu_fp32", "run_id": "1" * 32,
+             "level": 1, "problem_id": 1, "seed": 0,
+             "result": "candidate_correctness_pass", "max_abs_diff": 2.0,
+             "relative_error": 0.001, "reference_abs_scale": 1000.0,
+             "min_tolerance_margin": 5.0},
+            {"cell_id": "2-001-primary-s0-none-cpu_fp32", "run_id": "2" * 32,
+             "level": 2, "problem_id": 1, "seed": 0,
+             "result": "candidate_correctness_mismatch", "max_abs_diff": 0.5,
+             "relative_error": 0.1, "reference_abs_scale": 5.0,
+             "min_tolerance_margin": -1.0, "reason": "synthetic mismatch"},
+        ]
+        selection = {"schema": "kb_musa_evidence_selection/4.0.0",
+                     "protocol_version": "kb-musa-v4", "cells": []}
+        for cell in cells:
+            record = dict(cell)
+            record["worst_error"] = {
+                "output_index": 0, "flat_index": 0, "reference_value": 1.0,
+                "candidate_value": 1.0, "abs_diff": 0.0,
+                "local_reference_abs": 1.0, "tolerance": 1.0,
+                "min_tolerance_margin": record.pop("min_tolerance_margin"),
+            }
+            rel = "runs/%s/record.json" % record["run_id"]
+            _write_json(os.path.join(evidence, rel), record)
+            selection["cells"].append({"cell_id": record["cell_id"],
+                                       "run_id": record["run_id"],
+                                       "record_path": rel})
+        _write_json(os.path.join(evidence, "EVIDENCE_SELECTION.json"), selection)
+        return root, evidence
+
+    @staticmethod
+    def _run_report(root, evidence, json_out, md_out):
+        return subprocess.run(
+            [sys.executable, NUMERIC_REPORT, "--root", root,
+             "--evidence-root", evidence, "--json-out", json_out, "--md-out", md_out],
+            cwd=ROOT, capture_output=True, text=True, encoding="utf-8",
+            errors="replace", timeout=300)
+
+    def test_families_file_covers_all_250_positions(self):
+        data = self._family_entries()
+        self.assertEqual(data["schema"], "kb_musa_families/4.0.0")
+        self.assertEqual(data["protocol_version"], "kb-musa-v4")
+        entries = data["entries"]
+        self.assertEqual(len(entries), 250)
+        keys = set()
+        families = set()
+        for entry in entries:
+            self.assertEqual(set(entry), {"level", "problem_id", "family"})
+            key = (entry["level"], entry["problem_id"])
+            self.assertNotIn(key, keys, "duplicate family position: %r" % (key,))
+            keys.add(key)
+            families.add(entry["family"])
+        expected = {(1, pid) for pid in range(1, 101)}
+        expected |= {(2, pid) for pid in range(1, 101)}
+        expected |= {(3, pid) for pid in range(1, 51)}
+        self.assertEqual(keys, expected)
+        self.assertTrue(families)
+        self.assertLessEqual(families, set(ALLOWED_FAMILIES))
+
+    def _table_cells(self, line):
+        return [part.strip() for part in line.strip().strip("|").split("|")]
+
+    def test_numeric_report_markdown_tables_are_seven_columns(self):
+        root, evidence = self._make_root()
+        json_out = os.path.join(root, "numeric_report.json")
+        md_out = os.path.join(root, "NUMERIC_ERRORS.md")
+        proc = self._run_report(root, evidence, json_out, md_out)
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        with open(json_out, encoding="utf-8") as fh:
+            report = json.load(fh)
+        self.assertEqual(report["schema"], "kb_musa_numeric_report/4.0.0")
+        for level in ("1", "2", "3"):
+            self.assertEqual(set(report["families"][level]), set(ALLOWED_FAMILIES))
+        self.assertEqual(sum(row["records"] for row in report["families"]["1"].values()), 1)
+        self.assertEqual(len(report["large_abs_errors"]), 1)
+        self.assertEqual(report["large_abs_errors"][0]["family"], "matmul")
+        self.assertIn("worst_error", report["large_abs_errors"][0])
+
+        with open(md_out, encoding="utf-8") as fh:
+            lines = fh.read().splitlines()
+        header_at = lines.index("| cell | family | result | max_abs | relative | ref scale | min margin |")
+        self.assertEqual(len(self._table_cells(lines[header_at])), 7)
+        self.assertEqual(len(self._table_cells(lines[header_at + 1])), 7)
+        data_at = header_at + 2
+        self.assertTrue(lines[data_at].startswith("| 1-001-"))
+        self.assertEqual(len(self._table_cells(lines[data_at])), 7)
+
+        # An empty large-error table must keep the same seven columns.
+        with open(os.path.join(evidence, "runs", "1" * 32, "record.json"), encoding="utf-8") as fh:
+            record = json.load(fh)
+        record["max_abs_diff"] = 0.0
+        _write_json(os.path.join(evidence, "runs", "1" * 32, "record.json"), record)
+        proc = self._run_report(root, evidence, json_out, md_out)
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        with open(md_out, encoding="utf-8") as fh:
+            lines = fh.read().splitlines()
+        header_at = lines.index("| cell | family | result | max_abs | relative | ref scale | min margin |")
+        self.assertEqual(len(self._table_cells(lines[header_at + 1])), 7)
+        self.assertEqual(lines[header_at + 2], "| - | - | - | - | - | - | - |")
+        with open(json_out, encoding="utf-8") as fh:
+            self.assertEqual(json.load(fh)["large_abs_errors"], [])
+
+    def test_numeric_report_rejects_bad_families(self):
+        base = self._family_entries()
+        entries = base["entries"]
+        missing = dict(base, entries=entries[:-1])
+        duplicate = dict(base, entries=entries + [dict(entries[0])])
+        unknown_entries = [dict(e) for e in entries]
+        unknown_entries[0]["family"] = "mystery"
+        unknown = dict(base, entries=unknown_entries)
+        for label, families in (("missing", missing), ("duplicate", duplicate),
+                                ("unknown", unknown)):
+            with self.subTest(label=label):
+                root, evidence = self._make_root(families=families)
+                json_out = os.path.join(root, "numeric_report.json")
+                md_out = os.path.join(root, "NUMERIC_ERRORS.md")
+                proc = self._run_report(root, evidence, json_out, md_out)
+                self.assertNotEqual(proc.returncode, 0, label)
+                self.assertIn("families", (proc.stderr or "").lower(), label)
+                self.assertFalse(os.path.exists(json_out), label)
 
 
 # ---------------------------------------------------------------------------
@@ -822,13 +1014,35 @@ class TestKernelLibrary(unittest.TestCase):
         with self.assertRaisesRegex(Exception, "float32"):
             self.kb.kb_softmax(torch.empty(2, 3, device=self.dev, dtype=torch.float64), -1)
 
-    def test_logsumexp_negative_dim_and_keepdim(self):
+    def test_logsumexp_dim_boundaries_and_recovery(self):
         x = self.t(3, 4, 5)
-        for dim in (-1, -2, -3):
+        for dim in (2, -1, -3):
             for keep in (False, True):
                 got = self.kb.kb_logsumexp(x, dim, keep)
                 ref_close(self, got, torch.logsumexp(x, dim=dim, keepdim=keep))
+        for dim in (3, -4):
+            with self.assertRaisesRegex(Exception, "dim out of range"):
+                self.kb.kb_logsumexp(x, dim, False)
+        # a rejected call must not poison the following valid launch
         ref_close(self, self.kb.kb_logsumexp(x, -1, False), torch.logsumexp(x, dim=-1))
+
+    def test_logsumexp_zero_dim(self):
+        x = torch.tensor(2.5, device=self.dev)
+        for dim in (0, -1):
+            for keep in (False, True):
+                got = self.kb.kb_logsumexp(x, dim, keep)
+                ref_close(self, got, torch.logsumexp(x, dim=dim, keepdim=keep))
+                self.assertEqual(tuple(got.shape), ())
+        for dim in (1, -2):
+            with self.assertRaisesRegex(Exception, "dim out of range"):
+                self.kb.kb_logsumexp(x, dim, False)
+
+    def test_logsumexp_empty_reduction_dim(self):
+        x = torch.empty(2, 0, 3, device=self.dev)
+        for keep in (False, True):
+            got = self.kb.kb_logsumexp(x, 1, keep)
+            ref_close(self, got, torch.logsumexp(x, dim=1, keepdim=keep))
+            self.assertTrue(torch.isneginf(got).all())
 
     def test_logsumexp_non_contiguous(self):
         base = self.t(3, 5, 4)

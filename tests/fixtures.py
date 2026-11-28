@@ -18,7 +18,7 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(REPO, "tools"))
 from cellid import cell_id, expand_cells  # noqa: E402
 
-PROTOCOL = "kb-musa-v3"
+PROTOCOL = "kb-musa-v4"
 
 
 def sha256_file(path):
@@ -60,17 +60,17 @@ def make_fixture(base: str) -> dict:
         fh.write("# fixture musa extension loader\n")
     spec = load(os.path.join(root, "release", "release_spec.json"))
     contract = load(os.path.join(root, "release", "correctness_contract.json"))
-    spec["schema"] = "kb_musa_release_spec/3.0.0"
+    spec["schema"] = "kb_musa_release_spec/4.0.0"
     spec["release"] = "v3-fixture"
     spec["protocol_version"] = PROTOCOL
     spec["identity"]["evidence_release"] = "kb-musa-v3-evidence-fixture"
     dump(os.path.join(root, "release", "release_spec.json"), spec)
-    contract["schema"] = "kb_musa_correctness_contract/3.0.0"
+    contract["schema"] = "kb_musa_correctness_contract/4.0.0"
     contract["protocol_version"] = PROTOCOL
     contract["release"] = "v3-fixture"
     dump(os.path.join(root, "release", "correctness_contract.json"), contract)
     identity = {
-        "schema": "kb_musa_release_identity/3.0.0",
+        "schema": "kb_musa_release_identity/4.0.0",
         "protocol_version": PROTOCOL,
         "kb_commit": "a" * 40,
         "eval_source_commit": spec["identity"]["eval_source_commit"],
@@ -84,11 +84,11 @@ def make_fixture(base: str) -> dict:
     }
     dump(os.path.join(root, "release", "release_identity.json"), identity)
     selected = load(os.path.join(root, "release", "selected_candidates.json"))
-    selected["schema"] = "kb_musa_selected/3.0.0"
+    selected["schema"] = "kb_musa_selected/4.0.0"
     selected["release"] = "v3-fixture"
     dump(os.path.join(root, "release", "selected_candidates.json"), selected)
     problem_hashes = load(os.path.join(root, "release", "problem_hashes.json"))
-    problem_hashes["schema"] = "kb_musa_problem_hashes/3.0.0"
+    problem_hashes["schema"] = "kb_musa_problem_hashes/4.0.0"
     dump(os.path.join(root, "release", "problem_hashes.json"), problem_hashes)
     for stale in ("verification/kernel_coverage.json", "verification/numeric_report.json",
                   "verification/static_audit.json", "verification/matrix.json",
@@ -122,7 +122,7 @@ def make_fixture(base: str) -> dict:
         result = ("same_device_parity_mismatch" if bad else "same_device_parity_pass") if parity else (
             "candidate_correctness_mismatch" if bad else "candidate_correctness_pass")
         rec = {
-            "schema": "kb_musa_run/3.0.0",
+            "schema": "kb_musa_run/4.0.0",
             "protocol_version": PROTOCOL,
             "run_id": run_id,
             "kind": "same_device_parity" if parity else "candidate",
@@ -132,12 +132,16 @@ def make_fixture(base: str) -> dict:
                             "parity-library": "library_baseline"}[cell["arm"]],
             "candidate_path": cell["candidate_path"],
             "candidate_sha256": cell["candidate_sha256"],
-            "problem_file": f"{cell['problem_id']}.py",
+            "problem_file": os.path.basename(problem_hashes["problems"][f"{cell['level']}/{cell['problem_id']}"]["file"]),
             "problem_sha256": problem_hashes["problems"][f"{cell['level']}/{cell['problem_id']}"]["sha256"],
             "evidence_code_commit": identity["kb_commit"],
             "eval_source_commit": identity["eval_source_commit"],
             "upstream_source_commit": identity["upstream_source_commit"],
             "formal": True,
+            "comparison_mode": "float_tolerance",
+            "mismatch_count": 0,
+            "first_diff": None,
+            "batch_id": "batch-fixture",
             "runner_sha256": runner_sha,
             "dependency_hashes": deps,
             "contract_sha256": contract_sha,
@@ -167,29 +171,54 @@ def make_fixture(base: str) -> dict:
                             "local_reference_abs": 1.0, "tolerance": 0.02,
                             "min_tolerance_margin": 0.02},
             "contract_id": PROTOCOL,
-            "device_mode": "cpu",
+            "device_mode": "musa",
         }
         rec_dir = os.path.join(ev, "runs", run_id)
         os.makedirs(rec_dir)
         dump(os.path.join(rec_dir, "record.json"), rec)
+        dump(os.path.join(rec_dir, ".child.json"), {"ok": True, "result": result})
+        open(os.path.join(rec_dir, ".child.out"), "w", encoding="utf-8").write("")
+        open(os.path.join(rec_dir, ".child.err"), "w", encoding="utf-8").write("")
         rel = f"runs/{run_id}/record.json"
         selection_cells.append({"cell_id": cell["cell_id"], "run_id": run_id,
                                 "record_sha256": sha256_file(os.path.join(ev, rel)),
                                 "record_path": rel})
         run_by_cell[cell["cell_id"]] = (run_id, rel)
     dump(os.path.join(ev, "EVIDENCE_SELECTION.json"),
-         {"schema": "kb_musa_evidence_selection/3.0.0", "protocol_version": PROTOCOL,
+         {"schema": "kb_musa_evidence_selection/4.0.0", "protocol_version": PROTOCOL,
           "cells": selection_cells})
-    index = {"schema": "kb_musa_evidence_index/3.0.0", "protocol_version": PROTOCOL, "files": []}
-    for base_dir, _dirs, files in os.walk(os.path.join(ev, "runs")):
+    batch_dir = os.path.join(ev, "batches", "batch-fixture")
+    os.makedirs(batch_dir, exist_ok=True)
+    open(os.path.join(batch_dir, "stdout.log"), "w", encoding="utf-8").write("")
+    open(os.path.join(batch_dir, "stderr.log"), "w", encoding="utf-8").write("")
+    dump(os.path.join(batch_dir, "batch.json"), {
+        "schema": "kb_musa_batch/4.0.0", "protocol_version": PROTOCOL,
+        "batch_id": "batch-fixture", "command": ["fixture"], "cwd": "fixture",
+        "env_id": "fixture", "run_ids": [c["run_id"] for c in selection_cells],
+        "exit_code": 0, "started_at": "2026-11-28T00:00:00+0800",
+        "finished_at": "2026-11-28T00:00:01+0800",
+        "stdout_path": "batches/batch-fixture/stdout.log",
+        "stderr_path": "batches/batch-fixture/stderr.log",
+        "stdout_sha256": hashlib.sha256(b"").hexdigest(),
+        "stderr_sha256": hashlib.sha256(b"").hexdigest(),
+        "git_status": {}, "gpu_state": {}, "process_state": {}})
+    families = []
+    for level, total in ((1, 100), (2, 100), (3, 50)):
+        for pid in range(1, total + 1):
+            families.append({"level": level, "problem_id": pid,
+                             "family": "elementwise" if level != 2 else "convolution"})
+    dump(os.path.join(root, "release", "families.json"),
+         {"schema": "kb_musa_families/4.0.0", "protocol_version": PROTOCOL,
+          "entries": families})
+    index = {"schema": "kb_musa_evidence_index/4.0.0", "protocol_version": PROTOCOL, "files": []}
+    for base_dir, _dirs, files in os.walk(ev):
         for name in files:
             path = os.path.join(base_dir, name)
             rel = os.path.relpath(path, ev).replace(os.sep, "/")
+            if rel == "EVIDENCE_INDEX.json":
+                continue
             index["files"].append({"path": rel, "bytes": os.path.getsize(path),
                                    "sha256": sha256_file(path)})
-    sel_path = os.path.join(ev, "EVIDENCE_SELECTION.json")
-    index["files"].append({"path": "EVIDENCE_SELECTION.json", "bytes": os.path.getsize(sel_path),
-                           "sha256": sha256_file(sel_path)})
     index["files"].sort(key=lambda f: f["path"])
     dump(os.path.join(ev, "EVIDENCE_INDEX.json"), index)
     write_reports(root, selected, cells, run_by_cell, spec)
@@ -198,6 +227,7 @@ def make_fixture(base: str) -> dict:
 
 
 def write_reports(root, selected, cells, run_by_cell, spec):
+    contract_sha = sha256_file(os.path.join(root, "release", "correctness_contract.json"))
     objects = []
     for group, level, otype in (("level1", 1, "primary_candidate"), ("level2", 2, "primary_candidate"),
                                  ("level3", 3, "primary_candidate"), ("solutions/level1", 1, "repair_candidate"),
@@ -206,7 +236,7 @@ def write_reports(root, selected, cells, run_by_cell, spec):
             rel = os.path.relpath(path, root).replace(os.sep, "/")
             objects.append({"path": rel, "level": level, "object_type": otype,
                             "sha256": sha256_file(path), "syntax_ok": True})
-    audit = {"schema": "kb_musa_static_audit/3.0.0", "protocol_version": PROTOCOL,
+    audit = {"schema": "kb_musa_static_audit/4.0.0", "protocol_version": PROTOCOL,
              "objects": objects, "syntax_bad": 0, "protocol": PROTOCOL}
     dump(os.path.join(root, "verification", "static_audit.json"), audit)
     cov_rows = []
@@ -225,7 +255,7 @@ def write_reports(root, selected, cells, run_by_cell, spec):
     kernel = sum(1 for r in cov_rows if r["runtime_arm"] == "kernel")
     port = sum(1 for r in cov_rows if r["runtime_arm"] == "port")
     dump(os.path.join(root, "verification", "kernel_coverage.json"),
-         {"schema": "kb_musa_kernel_coverage/3.0.0", "protocol_version": PROTOCOL,
+         {"schema": "kb_musa_kernel_coverage/4.0.0", "protocol_version": PROTOCOL,
           "tool_sha256": sha256_file(os.path.join(root, "tools", "runtime_kernel_coverage.py")),
           "kb_commit": "a" * 40, "eval_source_commit": spec["identity"]["eval_source_commit"],
           "device_instance_id": "gpu-fixture000000000", "snapshot_id": "msnap-fixture00000000",
@@ -242,9 +272,26 @@ def write_reports(root, selected, cells, run_by_cell, spec):
                               "mismatch": sum(1 for c in rows if c["cell_id"] in failed_ids),
                               "parity_pass": sum(1 for c in rows if c["reference"] == "musa_upstream_parity"),
                               "blocked": 0}
-    numeric = {"schema": "kb_musa_numeric_report/3.0.0", "protocol_version": PROTOCOL,
+    families = {}
+    for level in (1, 2, 3):
+        names = ["elementwise", "convolution"]
+        families[str(level)] = {name: {"records": 0, "pass": 0, "mismatch": 0,
+                                        "parity_pass": 0, "blocked": 0} for name in names}
+        for c in cells:
+            if c["level"] != level:
+                continue
+            fam = "elementwise" if level != 2 else "convolution"
+            families[str(level)][fam]["records"] += 1
+            if c["cell_id"] in failed_ids:
+                families[str(level)][fam]["mismatch"] += 1
+            elif c["reference"] == "musa_upstream_parity":
+                families[str(level)][fam]["parity_pass"] += 1
+            else:
+                families[str(level)][fam]["pass"] += 1
+    numeric = {"schema": "kb_musa_numeric_report/4.0.0", "protocol_version": PROTOCOL,
                "source_run_ids": sorted(v[0] for v in run_by_cell.values()),
-               "levels": levels, "large_abs_errors": [],
+               "levels": levels, "families": families, "contract_sha256": contract_sha,
+               "large_abs_errors": [],
                "failed_records": [{"cell_id": cid, "result": "candidate_correctness_mismatch",
                                    "reason": "fixture expected mismatch"} for cid in failed_ids]}
     dump(os.path.join(root, "verification", "numeric_report.json"), numeric)

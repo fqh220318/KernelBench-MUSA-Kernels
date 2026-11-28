@@ -10,13 +10,13 @@
  ],
  "properties": {
   "schema": {
-   "const": "kb_musa_matrix/3.0.0"
+   "const": "kb_musa_matrix/4.0.0"
   },
   "release": {
    "type": "string"
   },
   "protocol_version": {
-   "const": "kb-musa-v3"
+   "const": "kb-musa-v4"
   },
   "kb_commit": {
    "type": "string",
@@ -28,23 +28,24 @@
    "items": {
     "type": "object",
     "required": [
-     "cell_id",
-     "level",
-     "problem_id",
      "arm",
-     "seed",
-     "input_transform",
-     "reference",
-     "status",
-     "run_id",
      "candidate_path",
      "candidate_sha256",
-     "problem_sha256",
-     "runner_sha256",
+     "cell_id",
      "contract_sha256",
      "device_instance_id",
+     "input_transform",
+     "level",
+     "object_type",
+     "problem_id",
+     "problem_sha256",
+     "reference",
+     "result",
+     "run_id",
+     "runner_sha256",
+     "seed",
      "snapshot_id",
-     "result"
+     "status"
     ],
     "properties": {
      "cell_id": {
@@ -72,6 +73,13 @@
       "enum": [
        "cpu_fp32",
        "musa_upstream_parity"
+      ]
+     },
+     "object_type": {
+      "enum": [
+       "primary_candidate",
+       "repair_candidate",
+       "library_baseline"
       ]
      }
     }

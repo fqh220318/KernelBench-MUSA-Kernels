@@ -1,8 +1,9 @@
-"""kb-musa-v3 control-plane tests: one valid fixture plus targeted counterexamples."""
+"""kb-musa-v4 control-plane tests: one valid fixture plus targeted counterexamples."""
 from __future__ import annotations
 
 import json
 import os
+import sys
 import shutil
 import tempfile
 import unittest
@@ -53,7 +54,7 @@ def refresh_index(ev):
                           "sha256": fixtures.sha256_file(path)})
     files.sort(key=lambda f: f["path"])
     fixtures.dump(os.path.join(ev, "EVIDENCE_INDEX.json"),
-                  {"schema": "kb_musa_evidence_index/3.0.0", "protocol_version": "kb-musa-v3",
+                  {"schema": "kb_musa_evidence_index/4.0.0", "protocol_version": "kb-musa-v4",
                    "files": files})
 
 
@@ -138,7 +139,7 @@ class TestReleaseFixture(unittest.TestCase):
         rel = "runs/" + "e" * 32 + "/record.json"
         os.makedirs(os.path.dirname(os.path.join(fx["evidence"], rel)), exist_ok=True)
         fixtures.dump(os.path.join(fx["evidence"], rel),
-                      {"schema": "kb_musa_run/3.0.0", "protocol_version": "kb-musa-v2"})
+                      {"schema": "kb_musa_run/4.0.0", "protocol_version": "kb-musa-v2"})
         refresh_index(fx["evidence"])
         proc = fixtures.run_validator(fx)
         self.assertNotEqual(proc.returncode, 0)
@@ -419,6 +420,126 @@ class ModelNew(torch.nn.Module):
         rec = self._record()
         self.assertEqual(rec["result"], "blocked")
         self.assertEqual(rec["error_type"], "RuntimeError")
+
+
+
+
+class TestExactIntegerRunner(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp(prefix="kbv4-int-")
+        self.eval = os.path.join(self.tmp, "eval")
+        os.makedirs(os.path.join(self.eval, "src", "kernelbench"), exist_ok=True)
+        os.makedirs(os.path.join(self.eval, "KernelBench", "level2"), exist_ok=True)
+        with open(os.path.join(self.eval, "src", "kernelbench", "correctness.py"), "w") as fh:
+            fh.write("# fixture\n")
+        with open(os.path.join(self.eval, "src", "kernelbench", "musa_extension.py"), "w") as fh:
+            fh.write("# fixture\n")
+        self.cand = os.path.join(self.tmp, "cands", "problem_001")
+        os.makedirs(self.cand)
+        self.ev = os.path.join(self.tmp, "ev")
+
+    def _write(self, ref_code, cand_code):
+        with open(os.path.join(self.eval, "KernelBench", "level2", "1_Test.py"), "w") as fh:
+            fh.write("import torch\nclass Model(torch.nn.Module):\n    def forward(self, x):\n"
+                     f"        {ref_code}\n"
+                     "def get_init_inputs():\n    return []\n"
+                     "def get_inputs():\n    return [torch.ones(1)]\n")
+        with open(os.path.join(self.cand, "model_new.py"), "w") as fh:
+            fh.write("import torch\nclass ModelNew(torch.nn.Module):\n    def forward(self, x):\n"
+                     f"        {cand_code}\n")
+
+    def _run(self):
+        import subprocess
+        cmd = [sys.executable, os.path.join(FIXTURE["root"], "tools", "verify_candidate.py"),
+               "--root", FIXTURE["root"], "--eval-repo", self.eval, "--evidence-root", self.ev,
+               "--level", "2", "--ids", "1", "--candidate-root", os.path.join(self.tmp, "cands"),
+               "--seed", "0", "--device", "cpu", "--reference", "cpu_fp32",
+               "--identity", os.path.join(self.tmp, "no.json"),
+               "--diagnostic", "--allow-eval-mismatch", "--allow-dirty"]
+        return subprocess.run(cmd, capture_output=True, text=True, timeout=180)
+
+    def _rec(self):
+        import glob
+        path = glob.glob(os.path.join(self.ev, "runs", "*", "record.json"))[0]
+        with open(path, encoding="utf-8") as fh:
+            return json.load(fh)
+
+    def test_int64_precision_counterexample(self):
+        self._write("return torch.tensor([16777216], dtype=torch.int64)",
+                    "return torch.tensor([16777217], dtype=torch.int64)")
+        self._run()
+        rec = self._rec()
+        self.assertEqual(rec["result"], "candidate_correctness_mismatch")
+        self.assertEqual(rec["comparison_mode"], "exact")
+        self.assertEqual(rec["mismatch_count"], 1)
+
+    def test_int64_rtol_counterexample(self):
+        self._write("return torch.tensor([4094], dtype=torch.int64)",
+                    "return torch.tensor([4095], dtype=torch.int64)")
+        self._run()
+        rec = self._rec()
+        self.assertEqual(rec["result"], "candidate_correctness_mismatch")
+        self.assertEqual(rec["comparison_mode"], "exact")
+        self.assertEqual(rec["first_diff"]["reference_value"], 4094)
+
+    def test_int64_equal_passes_exact(self):
+        self._write("return torch.tensor([4094], dtype=torch.int64)",
+                    "return torch.tensor([4094], dtype=torch.int64)")
+        self._run()
+        rec = self._rec()
+        self.assertEqual(rec["result"], "candidate_correctness_pass")
+        self.assertEqual(rec["comparison_mode"], "exact")
+        self.assertEqual(rec["mismatch_count"], 0)
+
+    def test_int32_vs_int64_fails_dtype(self):
+        self._write("return torch.tensor([4], dtype=torch.int32)",
+                    "return torch.tensor([4], dtype=torch.int64)")
+        self._run()
+        rec = self._rec()
+        self.assertEqual(rec["result"], "candidate_correctness_mismatch")
+        self.assertFalse(rec["dtype_match"])
+
+
+class TestV4SemanticRegressions(unittest.TestCase):
+    def _mutate_parity(self, fx):
+        sel = fixtures.load(os.path.join(fx["evidence"], "EVIDENCE_SELECTION.json"))
+        entry = next(e for e in sel["cells"] if "parity" in e["cell_id"])
+        path = os.path.join(fx["evidence"], entry["record_path"])
+        rec = fixtures.load(path)
+        rec["result"] = "candidate_correctness_pass"
+        fixtures.dump(path, rec)
+        entry["record_sha256"] = fixtures.sha256_file(path)
+        fixtures.dump(os.path.join(fx["evidence"], "EVIDENCE_SELECTION.json"), sel)
+        refresh_index(fx["evidence"])
+
+    def test_parity_to_candidate_rejected(self):
+        fx = copy_fx()
+        self._mutate_parity(fx)
+        b = fixtures.run_builder(fx)
+        self.assertNotEqual(b.returncode, 0, b.stdout)
+        v = fixtures.run_validator(fx)
+        self.assertNotEqual(v.returncode, 0, v.stdout)
+
+    def test_cleared_output_metadata_rejected(self):
+        fx = copy_fx()
+
+        def mutate(rec):
+            rec["outputs"] = []
+            rec["reference_outputs"] = []
+            rec["raw_dtypes"] = []
+            rec["reference_raw_dtypes"] = []
+            rec["relative_error"] = None
+            rec["worst_error"] = None
+        rewrite_record(fx, mutate)
+        b = fixtures.run_builder(fx)
+        self.assertNotEqual(b.returncode, 0, b.stdout)
+
+    def test_matrix_object_type_non_null(self):
+        fx = copy_fx()
+        b = fixtures.run_builder(fx)
+        self.assertEqual(b.returncode, 0, b.stdout)
+        matrix = fixtures.load(os.path.join(fx["root"], "verification", "matrix.json"))
+        self.assertTrue(all(c.get("object_type") for c in matrix["cells"]))
 
 
 if __name__ == "__main__":

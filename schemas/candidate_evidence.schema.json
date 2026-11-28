@@ -4,61 +4,65 @@
  "title": "KB-MUSA v2 run record",
  "type": "object",
  "required": [
-  "schema",
-  "protocol_version",
-  "run_id",
-  "kind",
-  "level",
-  "problem_id",
+  "allclose",
+  "allow_dirty",
   "arm",
-  "object_type",
+  "batch_id",
   "candidate_path",
   "candidate_sha256",
-  "problem_file",
-  "problem_sha256",
-  "evidence_code_commit",
-  "formal",
-  "eval_source_commit",
-  "upstream_source_commit",
-  "runner_sha256",
-  "dependency_hashes",
+  "comparison_mode",
   "contract_sha256",
-  "seed",
-  "input_transform",
-  "reference",
-  "device_name",
+  "count_match",
+  "dependency_hashes",
   "device_instance_id",
-  "snapshot_id",
-  "environment",
-  "started_at",
-  "finished_at",
-  "result",
+  "device_name",
   "dirty",
-  "allow_dirty",
+  "dtype_match",
+  "environment",
+  "eval_source_commit",
+  "evidence_code_commit",
+  "finished_at",
+  "first_diff",
+  "formal",
+  "inf_counts",
+  "input_transform",
+  "kind",
+  "level",
+  "max_abs_diff",
+  "mismatch_count",
+  "nan_counts",
+  "object_type",
   "output_count",
   "output_structure",
-  "reference_output_structure",
-  "raw_dtypes",
-  "reference_raw_dtypes",
-  "structure_match",
-  "count_match",
   "outputs",
-  "dtype_match",
-  "shape_match",
-  "max_abs_diff",
-  "relative_error",
+  "problem_file",
+  "problem_id",
+  "problem_sha256",
+  "protocol_version",
+  "raw_dtypes",
+  "reference",
   "reference_abs_scale",
-  "nan_counts",
-  "inf_counts",
-  "allclose",
-  "tolerance"
+  "reference_output_structure",
+  "reference_raw_dtypes",
+  "relative_error",
+  "result",
+  "run_id",
+  "runner_sha256",
+  "schema",
+  "seed",
+  "shape_match",
+  "snapshot_id",
+  "started_at",
+  "structure_match",
+  "tolerance",
+  "upstream_source_commit"
  ],
  "properties": {
   "schema": {
-   "const": "kb_musa_run/3.0.0"
+   "const": "kb_musa_run/4.0.0"
   },
   "protocol_version": {
-   "const": "kb-musa-v3"
+   "const": "kb-musa-v4"
   },
   "run_id": {
    "type": "string",
@@ -123,7 +127,7 @@
   },
   "eval_source_commit": {
    "type": "string",
-   "pattern": "^[0-9a-f]{7,40}$"
+   "pattern": "^[0-9a-f]{40}$"
   },
   "upstream_source_commit": {
    "type": "string",
@@ -329,7 +333,89 @@
   },
   "error_detail": {
    "type": "string"
+  },
+  "device_mode": {
+   "const": "musa"
+  },
+  "comparison_mode": {
+   "enum": [
+    "exact",
+    "float_tolerance",
+    null
+   ]
+  },
+  "mismatch_count": {
+   "type": [
+    "integer",
+    "null"
+   ],
+   "minimum": 0
+  },
+  "first_diff": {
+   "type": [
+    "object",
+    "null"
+   ]
+  },
+  "batch_id": {
+   "type": "string",
+   "minLength": 1
   }
  },
- "additionalProperties": true
+ "additionalProperties": true,
+ "allOf": [
+  {
+   "if": {
+    "properties": {
+     "result": {
+      "enum": [
+       "candidate_correctness_pass",
+       "same_device_parity_pass"
+      ]
+     }
+    }
+   },
+   "then": {
+    "required": [
+     "outputs",
+     "reference_outputs",
+     "raw_dtypes",
+     "reference_raw_dtypes"
+    ],
+    "properties": {
+     "output_count": {
+      "type": "integer",
+      "minimum": 1
+     },
+     "outputs": {
+      "minItems": 1
+     },
+     "reference_outputs": {
+      "minItems": 1
+     },
+     "raw_dtypes": {
+      "minItems": 1
+     },
+     "reference_raw_dtypes": {
+      "minItems": 1
+     },
+     "dtype_match": {
+      "const": true
+     },
+     "shape_match": {
+      "const": true
+     },
+     "structure_match": {
+      "const": true
+     },
+     "count_match": {
+      "const": true
+     },
+     "allclose": {
+      "const": true
+     }
+    }
+   }
+  }
+ ]
 }

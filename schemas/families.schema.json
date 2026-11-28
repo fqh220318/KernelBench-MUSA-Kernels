@@ -1,0 +1,58 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "type": "object",
+ "required": [
+  "schema",
+  "protocol_version",
+  "entries"
+ ],
+ "properties": {
+  "schema": {
+   "const": "kb_musa_families/4.0.0"
+  },
+  "protocol_version": {
+   "const": "kb-musa-v4"
+  },
+  "entries": {
+   "type": "array",
+   "minItems": 250,
+   "maxItems": 250,
+   "items": {
+    "type": "object",
+    "required": [
+     "level",
+     "problem_id",
+     "family"
+    ],
+    "properties": {
+     "level": {
+      "enum": [
+       1,
+       2,
+       3
+      ]
+     },
+     "problem_id": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100
+     },
+     "family": {
+      "enum": [
+       "convolution",
+       "matmul",
+       "normalization",
+       "softmax_attention",
+       "recurrent",
+       "reduction",
+       "pooling",
+       "elementwise"
+      ]
+     }
+    },
+    "additionalProperties": false
+   }
+  }
+ },
+ "additionalProperties": false
+}

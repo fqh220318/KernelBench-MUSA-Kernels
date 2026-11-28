@@ -9,10 +9,10 @@
  ],
  "properties": {
   "schema": {
-   "const": "kb_musa_static_audit/3.0.0"
+   "const": "kb_musa_static_audit/4.0.0"
   },
   "protocol_version": {
-   "const": "kb-musa-v3"
+   "const": "kb-musa-v4"
   },
   "objects": {
    "type": "array",

@@ -1,7 +1,7 @@
 {
- "schema": "kb_musa_correctness_contract/3.0.0",
- "protocol_version": "kb-musa-v3",
- "release": "v3-rc",
+ "schema": "kb_musa_correctness_contract/4.0.0",
+ "protocol_version": "kb-musa-v4",
+ "release": "v4-rc",
  "reference_types": {
   "cpu_fp32": {
    "description": "upstream Model executed on CPU in float32, eval mode",
@@ -24,10 +24,12 @@
   "snapshot": "record.snapshot_id must equal release_identity.snapshot_id",
   "runner": "record.runner_sha256 must equal the frozen runner hash",
   "contract": "record.contract_sha256 must equal this contract hash",
-  "protocol": "record.protocol_version must equal kb-musa-v2",
+  "protocol": "record.protocol_version must equal kb-musa-v4",
   "structure": "output container structure (tensor / list / tuple), output count, per-output raw dtype and per-output shape must all match",
   "tolerance": "record tolerance must equal this contract (atol, rtol, contract_sha256)",
-  "formal": "only formal=true records may be selected into the release matrix"
+  "formal": "only formal=true records may be selected into the release matrix",
+  "integer_output": "integer/unsigned/bool outputs are compared elementwise exactly; no .float() conversion and no atol/rtol",
+  "output_metadata": "output_count == len(outputs) == len(reference_outputs) == len(raw_dtypes) == len(reference_raw_dtypes); per-output dtype/shape agree"
  },
  "tolerance": {
   "atol": 0.01,
@@ -58,34 +60,22 @@
   {
    "level": 1,
    "problem_id": 4,
-   "reason": "large reference scale; large absolute error is expected and reviewed under the relative metric",
-   "reviewer": "DSH (maintainer sign-off pending)",
-   "contract_version": "kb-musa-v3",
-   "scope": "diagnostic report; does not change the recorded result"
+   "reason": "large reference scale; local tolerance margin recorded in worst_error"
   },
   {
    "level": 2,
    "problem_id": 65,
-   "reason": "large reference scale; observed |max_abs_diff| ~22-27; reviewed under the relative metric",
-   "reviewer": "DSH (maintainer sign-off pending)",
-   "contract_version": "kb-musa-v3",
-   "scope": "diagnostic report; does not change the recorded result"
+   "reason": "large reference scale; local tolerance margin recorded in worst_error"
   },
   {
    "level": 3,
    "problem_id": 48,
-   "reason": "chaotic Mamba2 outputs ~1e20; CPU reference is not meaningful; parity-only",
-   "reviewer": "DSH (maintainer sign-off pending)",
-   "contract_version": "kb-musa-v3",
-   "scope": "diagnostic report; does not change the recorded result"
+   "reason": "CPU-reference mismatch observed; same-device parity agrees; instability mechanism not fully established"
   },
   {
    "level": 3,
    "problem_id": 49,
-   "reason": "chaotic Mamba2 outputs ~1e20; CPU reference is not meaningful; parity-only",
-   "reviewer": "DSH (maintainer sign-off pending)",
-   "contract_version": "kb-musa-v3",
-   "scope": "diagnostic report; does not change the recorded result"
+   "reason": "CPU-reference mismatch observed; same-device parity agrees; instability mechanism not fully established"
   }
  ],
  "unsupported": {
@@ -93,10 +83,11 @@
    "float64",
    "float16",
    "bfloat16",
-   "integer dtypes"
+   "integer inputs to kernels"
   ],
   "shapes": "non-official shapes are not part of v2-rc correctness; kernels may reject them",
-  "policy": "unsupported dtype/shape/negative-stride inputs must fail closed (explicit rejection), not silently pass"
+  "policy": "unsupported dtype/shape/negative-stride inputs must fail closed (explicit rejection), not silently pass",
+  "note": "integer/unsigned/bool *outputs* are supported and exact-compared"
  },
  "seeds": {
   "official": 0,
@@ -189,7 +180,8 @@
    }
   ],
   "default": "elementwise",
-  "note": "numeric_report derives family from the frozen problem file name; unknown names use elementwise and are listed for review"
+  "note": "release/families.json maps every (level, problem_id) to exactly one family; the numeric report must fail on missing/duplicate/unknown entries",
+  "mapping_file": "release/families.json"
  },
  "diagnostics": {
   "worst_error_fields": [
@@ -203,5 +195,21 @@
    "min_tolerance_margin"
   ],
   "required": "every record stores worst_error; the numeric report lists local tolerance margins for every large-abs record"
+ },
+ "output_policy": {
+  "exact_dtypes": [
+   "torch.int64",
+   "torch.int32",
+   "torch.int16",
+   "torch.int8",
+   "torch.uint8",
+   "torch.bool"
+  ],
+  "float_dtypes": [
+   "torch.float32"
+  ],
+  "exact_mode": "comparison_mode=exact; allclose means elementwise equality; max_abs_diff is an integer-domain difference",
+  "float_mode": "comparison_mode=float_tolerance; atol/rtol from this contract; allclose and finite worst_error required",
+  "rejected": "any other output dtype is an explicit mismatch/blocked, never a silent conversion"
  }
 }

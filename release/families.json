@@ -1,0 +1,1256 @@
+{
+ "schema": "kb_musa_families/4.0.0",
+ "protocol_version": "kb-musa-v4",
+ "entries": [
+  {
+   "level": 1,
+   "problem_id": 1,
+   "family": "matmul"
+  },
+  {
+   "level": 1,
+   "problem_id": 2,
+   "family": "matmul"
+  },
+  {
+   "level": 1,
+   "problem_id": 3,
+   "family": "matmul"
+  },
+  {
+   "level": 1,
+   "problem_id": 4,
+   "family": "matmul"
+  },
+  {
+   "level": 1,
+   "problem_id": 5,
+   "family": "elementwise"
+  },
+  {
+   "level": 1,
+   "problem_id": 6,
+   "family": "matmul"
+  },
+  {
+   "level": 1,
+   "problem_id": 7,
+   "family": "matmul"
+  },
+  {
+   "level": 1,
+   "problem_id": 8,
+   "family": "matmul"
+  },
+  {
+   "level": 1,
+   "problem_id": 9,
+   "family": "matmul"
+  },
+  {
+   "level": 1,
+   "problem_id": 10,
+   "family": "matmul"
+  },
+  {
+   "level": 1,
+   "problem_id": 11,
+   "family": "matmul"
+  },
+  {
+   "level": 1,
+   "problem_id": 12,
+   "family": "matmul"
+  },
+  {
+   "level": 1,
+   "problem_id": 13,
+   "family": "matmul"
+  },
+  {
+   "level": 1,
+   "problem_id": 14,
+   "family": "matmul"
+  },
+  {
+   "level": 1,
+   "problem_id": 15,
+   "family": "matmul"
+  },
+  {
+   "level": 1,
+   "problem_id": 16,
+   "family": "matmul"
+  },
+  {
+   "level": 1,
+   "problem_id": 17,
+   "family": "matmul"
+  },
+  {
+   "level": 1,
+   "problem_id": 18,
+   "family": "matmul"
+  },
+  {
+   "level": 1,
+   "problem_id": 19,
+   "family": "elementwise"
+  },
+  {
+   "level": 1,
+   "problem_id": 20,
+   "family": "elementwise"
+  },
+  {
+   "level": 1,
+   "problem_id": 21,
+   "family": "elementwise"
+  },
+  {
+   "level": 1,
+   "problem_id": 22,
+   "family": "elementwise"
+  },
+  {
+   "level": 1,
+   "problem_id": 23,
+   "family": "softmax_attention"
+  },
+  {
+   "level": 1,
+   "problem_id": 24,
+   "family": "softmax_attention"
+  },
+  {
+   "level": 1,
+   "problem_id": 25,
+   "family": "elementwise"
+  },
+  {
+   "level": 1,
+   "problem_id": 26,
+   "family": "elementwise"
+  },
+  {
+   "level": 1,
+   "problem_id": 27,
+   "family": "elementwise"
+  },
+  {
+   "level": 1,
+   "problem_id": 28,
+   "family": "elementwise"
+  },
+  {
+   "level": 1,
+   "problem_id": 29,
+   "family": "elementwise"
+  },
+  {
+   "level": 1,
+   "problem_id": 30,
+   "family": "elementwise"
+  },
+  {
+   "level": 1,
+   "problem_id": 31,
+   "family": "elementwise"
+  },
+  {
+   "level": 1,
+   "problem_id": 32,
+   "family": "elementwise"
+  },
+  {
+   "level": 1,
+   "problem_id": 33,
+   "family": "normalization"
+  },
+  {
+   "level": 1,
+   "problem_id": 34,
+   "family": "normalization"
+  },
+  {
+   "level": 1,
+   "problem_id": 35,
+   "family": "normalization"
+  },
+  {
+   "level": 1,
+   "problem_id": 36,
+   "family": "normalization"
+  },
+  {
+   "level": 1,
+   "problem_id": 37,
+   "family": "normalization"
+  },
+  {
+   "level": 1,
+   "problem_id": 38,
+   "family": "normalization"
+  },
+  {
+   "level": 1,
+   "problem_id": 39,
+   "family": "normalization"
+  },
+  {
+   "level": 1,
+   "problem_id": 40,
+   "family": "normalization"
+  },
+  {
+   "level": 1,
+   "problem_id": 41,
+   "family": "pooling"
+  },
+  {
+   "level": 1,
+   "problem_id": 42,
+   "family": "pooling"
+  },
+  {
+   "level": 1,
+   "problem_id": 43,
+   "family": "pooling"
+  },
+  {
+   "level": 1,
+   "problem_id": 44,
+   "family": "pooling"
+  },
+  {
+   "level": 1,
+   "problem_id": 45,
+   "family": "pooling"
+  },
+  {
+   "level": 1,
+   "problem_id": 46,
+   "family": "pooling"
+  },
+  {
+   "level": 1,
+   "problem_id": 47,
+   "family": "reduction"
+  },
+  {
+   "level": 1,
+   "problem_id": 48,
+   "family": "reduction"
+  },
+  {
+   "level": 1,
+   "problem_id": 49,
+   "family": "reduction"
+  },
+  {
+   "level": 1,
+   "problem_id": 50,
+   "family": "convolution"
+  },
+  {
+   "level": 1,
+   "problem_id": 51,
+   "family": "reduction"
+  },
+  {
+   "level": 1,
+   "problem_id": 52,
+   "family": "reduction"
+  },
+  {
+   "level": 1,
+   "problem_id": 53,
+   "family": "reduction"
+  },
+  {
+   "level": 1,
+   "problem_id": 54,
+   "family": "convolution"
+  },
+  {
+   "level": 1,
+   "problem_id": 55,
+   "family": "convolution"
+  },
+  {
+   "level": 1,
+   "problem_id": 56,
+   "family": "convolution"
+  },
+  {
+   "level": 1,
+   "problem_id": 57,
+   "family": "convolution"
+  },
+  {
+   "level": 1,
+   "problem_id": 58,
+   "family": "convolution"
+  },
+  {
+   "level": 1,
+   "problem_id": 59,
+   "family": "convolution"
+  },
+  {
+   "level": 1,
+   "problem_id": 60,
+   "family": "convolution"
+  },
+  {
+   "level": 1,
+   "problem_id": 61,
+   "family": "convolution"
+  },
+  {
+   "level": 1,
+   "problem_id": 62,
+   "family": "convolution"
+  },
+  {
+   "level": 1,
+   "problem_id": 63,
+   "family": "convolution"
+  },
+  {
+   "level": 1,
+   "problem_id": 64,
+   "family": "convolution"
+  },
+  {
+   "level": 1,
+   "problem_id": 65,
+   "family": "convolution"
+  },
+  {
+   "level": 1,
+   "problem_id": 66,
+   "family": "convolution"
+  },
+  {
+   "level": 1,
+   "problem_id": 67,
+   "family": "convolution"
+  },
+  {
+   "level": 1,
+   "problem_id": 68,
+   "family": "convolution"
+  },
+  {
+   "level": 1,
+   "problem_id": 69,
+   "family": "convolution"
+  },
+  {
+   "level": 1,
+   "problem_id": 70,
+   "family": "convolution"
+  },
+  {
+   "level": 1,
+   "problem_id": 71,
+   "family": "convolution"
+  },
+  {
+   "level": 1,
+   "problem_id": 72,
+   "family": "convolution"
+  },
+  {
+   "level": 1,
+   "problem_id": 73,
+   "family": "convolution"
+  },
+  {
+   "level": 1,
+   "problem_id": 74,
+   "family": "convolution"
+  },
+  {
+   "level": 1,
+   "problem_id": 75,
+   "family": "convolution"
+  },
+  {
+   "level": 1,
+   "problem_id": 76,
+   "family": "convolution"
+  },
+  {
+   "level": 1,
+   "problem_id": 77,
+   "family": "convolution"
+  },
+  {
+   "level": 1,
+   "problem_id": 78,
+   "family": "convolution"
+  },
+  {
+   "level": 1,
+   "problem_id": 79,
+   "family": "convolution"
+  },
+  {
+   "level": 1,
+   "problem_id": 80,
+   "family": "convolution"
+  },
+  {
+   "level": 1,
+   "problem_id": 81,
+   "family": "convolution"
+  },
+  {
+   "level": 1,
+   "problem_id": 82,
+   "family": "convolution"
+  },
+  {
+   "level": 1,
+   "problem_id": 83,
+   "family": "convolution"
+  },
+  {
+   "level": 1,
+   "problem_id": 84,
+   "family": "convolution"
+  },
+  {
+   "level": 1,
+   "problem_id": 85,
+   "family": "convolution"
+  },
+  {
+   "level": 1,
+   "problem_id": 86,
+   "family": "convolution"
+  },
+  {
+   "level": 1,
+   "problem_id": 87,
+   "family": "convolution"
+  },
+  {
+   "level": 1,
+   "problem_id": 88,
+   "family": "elementwise"
+  },
+  {
+   "level": 1,
+   "problem_id": 89,
+   "family": "reduction"
+  },
+  {
+   "level": 1,
+   "problem_id": 90,
+   "family": "reduction"
+  },
+  {
+   "level": 1,
+   "problem_id": 91,
+   "family": "reduction"
+  },
+  {
+   "level": 1,
+   "problem_id": 92,
+   "family": "reduction"
+  },
+  {
+   "level": 1,
+   "problem_id": 93,
+   "family": "reduction"
+  },
+  {
+   "level": 1,
+   "problem_id": 94,
+   "family": "reduction"
+  },
+  {
+   "level": 1,
+   "problem_id": 95,
+   "family": "reduction"
+  },
+  {
+   "level": 1,
+   "problem_id": 96,
+   "family": "reduction"
+  },
+  {
+   "level": 1,
+   "problem_id": 97,
+   "family": "softmax_attention"
+  },
+  {
+   "level": 1,
+   "problem_id": 98,
+   "family": "reduction"
+  },
+  {
+   "level": 1,
+   "problem_id": 99,
+   "family": "reduction"
+  },
+  {
+   "level": 1,
+   "problem_id": 100,
+   "family": "reduction"
+  },
+  {
+   "level": 2,
+   "problem_id": 1,
+   "family": "convolution"
+  },
+  {
+   "level": 2,
+   "problem_id": 2,
+   "family": "convolution"
+  },
+  {
+   "level": 2,
+   "problem_id": 3,
+   "family": "convolution"
+  },
+  {
+   "level": 2,
+   "problem_id": 4,
+   "family": "convolution"
+  },
+  {
+   "level": 2,
+   "problem_id": 5,
+   "family": "convolution"
+  },
+  {
+   "level": 2,
+   "problem_id": 6,
+   "family": "convolution"
+  },
+  {
+   "level": 2,
+   "problem_id": 7,
+   "family": "convolution"
+  },
+  {
+   "level": 2,
+   "problem_id": 8,
+   "family": "convolution"
+  },
+  {
+   "level": 2,
+   "problem_id": 9,
+   "family": "matmul"
+  },
+  {
+   "level": 2,
+   "problem_id": 10,
+   "family": "convolution"
+  },
+  {
+   "level": 2,
+   "problem_id": 11,
+   "family": "convolution"
+  },
+  {
+   "level": 2,
+   "problem_id": 12,
+   "family": "matmul"
+  },
+  {
+   "level": 2,
+   "problem_id": 13,
+   "family": "convolution"
+  },
+  {
+   "level": 2,
+   "problem_id": 14,
+   "family": "matmul"
+  },
+  {
+   "level": 2,
+   "problem_id": 15,
+   "family": "convolution"
+  },
+  {
+   "level": 2,
+   "problem_id": 16,
+   "family": "convolution"
+  },
+  {
+   "level": 2,
+   "problem_id": 17,
+   "family": "convolution"
+  },
+  {
+   "level": 2,
+   "problem_id": 18,
+   "family": "matmul"
+  },
+  {
+   "level": 2,
+   "problem_id": 19,
+   "family": "convolution"
+  },
+  {
+   "level": 2,
+   "problem_id": 20,
+   "family": "convolution"
+  },
+  {
+   "level": 2,
+   "problem_id": 21,
+   "family": "convolution"
+  },
+  {
+   "level": 2,
+   "problem_id": 22,
+   "family": "matmul"
+  },
+  {
+   "level": 2,
+   "problem_id": 23,
+   "family": "convolution"
+  },
+  {
+   "level": 2,
+   "problem_id": 24,
+   "family": "convolution"
+  },
+  {
+   "level": 2,
+   "problem_id": 25,
+   "family": "convolution"
+  },
+  {
+   "level": 2,
+   "problem_id": 26,
+   "family": "convolution"
+  },
+  {
+   "level": 2,
+   "problem_id": 27,
+   "family": "convolution"
+  },
+  {
+   "level": 2,
+   "problem_id": 28,
+   "family": "matmul"
+  },
+  {
+   "level": 2,
+   "problem_id": 29,
+   "family": "matmul"
+  },
+  {
+   "level": 2,
+   "problem_id": 30,
+   "family": "matmul"
+  },
+  {
+   "level": 2,
+   "problem_id": 31,
+   "family": "convolution"
+  },
+  {
+   "level": 2,
+   "problem_id": 32,
+   "family": "convolution"
+  },
+  {
+   "level": 2,
+   "problem_id": 33,
+   "family": "matmul"
+  },
+  {
+   "level": 2,
+   "problem_id": 34,
+   "family": "convolution"
+  },
+  {
+   "level": 2,
+   "problem_id": 35,
+   "family": "convolution"
+  },
+  {
+   "level": 2,
+   "problem_id": 36,
+   "family": "convolution"
+  },
+  {
+   "level": 2,
+   "problem_id": 37,
+   "family": "matmul"
+  },
+  {
+   "level": 2,
+   "problem_id": 38,
+   "family": "convolution"
+  },
+  {
+   "level": 2,
+   "problem_id": 39,
+   "family": "matmul"
+  },
+  {
+   "level": 2,
+   "problem_id": 40,
+   "family": "matmul"
+  },
+  {
+   "level": 2,
+   "problem_id": 41,
+   "family": "matmul"
+  },
+  {
+   "level": 2,
+   "problem_id": 42,
+   "family": "convolution"
+  },
+  {
+   "level": 2,
+   "problem_id": 43,
+   "family": "convolution"
+  },
+  {
+   "level": 2,
+   "problem_id": 44,
+   "family": "convolution"
+  },
+  {
+   "level": 2,
+   "problem_id": 45,
+   "family": "matmul"
+  },
+  {
+   "level": 2,
+   "problem_id": 46,
+   "family": "convolution"
+  },
+  {
+   "level": 2,
+   "problem_id": 47,
+   "family": "convolution"
+  },
+  {
+   "level": 2,
+   "problem_id": 48,
+   "family": "convolution"
+  },
+  {
+   "level": 2,
+   "problem_id": 49,
+   "family": "convolution"
+  },
+  {
+   "level": 2,
+   "problem_id": 50,
+   "family": "convolution"
+  },
+  {
+   "level": 2,
+   "problem_id": 51,
+   "family": "matmul"
+  },
+  {
+   "level": 2,
+   "problem_id": 52,
+   "family": "convolution"
+  },
+  {
+   "level": 2,
+   "problem_id": 53,
+   "family": "matmul"
+  },
+  {
+   "level": 2,
+   "problem_id": 54,
+   "family": "convolution"
+  },
+  {
+   "level": 2,
+   "problem_id": 55,
+   "family": "matmul"
+  },
+  {
+   "level": 2,
+   "problem_id": 56,
+   "family": "matmul"
+  },
+  {
+   "level": 2,
+   "problem_id": 57,
+   "family": "convolution"
+  },
+  {
+   "level": 2,
+   "problem_id": 58,
+   "family": "convolution"
+  },
+  {
+   "level": 2,
+   "problem_id": 59,
+   "family": "matmul"
+  },
+  {
+   "level": 2,
+   "problem_id": 60,
+   "family": "convolution"
+  },
+  {
+   "level": 2,
+   "problem_id": 61,
+   "family": "convolution"
+  },
+  {
+   "level": 2,
+   "problem_id": 62,
+   "family": "matmul"
+  },
+  {
+   "level": 2,
+   "problem_id": 63,
+   "family": "matmul"
+  },
+  {
+   "level": 2,
+   "problem_id": 64,
+   "family": "matmul"
+  },
+  {
+   "level": 2,
+   "problem_id": 65,
+   "family": "convolution"
+  },
+  {
+   "level": 2,
+   "problem_id": 66,
+   "family": "matmul"
+  },
+  {
+   "level": 2,
+   "problem_id": 67,
+   "family": "convolution"
+  },
+  {
+   "level": 2,
+   "problem_id": 68,
+   "family": "matmul"
+  },
+  {
+   "level": 2,
+   "problem_id": 69,
+   "family": "convolution"
+  },
+  {
+   "level": 2,
+   "problem_id": 70,
+   "family": "matmul"
+  },
+  {
+   "level": 2,
+   "problem_id": 71,
+   "family": "convolution"
+  },
+  {
+   "level": 2,
+   "problem_id": 72,
+   "family": "convolution"
+  },
+  {
+   "level": 2,
+   "problem_id": 73,
+   "family": "convolution"
+  },
+  {
+   "level": 2,
+   "problem_id": 74,
+   "family": "convolution"
+  },
+  {
+   "level": 2,
+   "problem_id": 75,
+   "family": "matmul"
+  },
+  {
+   "level": 2,
+   "problem_id": 76,
+   "family": "matmul"
+  },
+  {
+   "level": 2,
+   "problem_id": 77,
+   "family": "convolution"
+  },
+  {
+   "level": 2,
+   "problem_id": 78,
+   "family": "convolution"
+  },
+  {
+   "level": 2,
+   "problem_id": 79,
+   "family": "convolution"
+  },
+  {
+   "level": 2,
+   "problem_id": 80,
+   "family": "matmul"
+  },
+  {
+   "level": 2,
+   "problem_id": 81,
+   "family": "matmul"
+  },
+  {
+   "level": 2,
+   "problem_id": 82,
+   "family": "convolution"
+  },
+  {
+   "level": 2,
+   "problem_id": 83,
+   "family": "convolution"
+  },
+  {
+   "level": 2,
+   "problem_id": 84,
+   "family": "matmul"
+  },
+  {
+   "level": 2,
+   "problem_id": 85,
+   "family": "convolution"
+  },
+  {
+   "level": 2,
+   "problem_id": 86,
+   "family": "matmul"
+  },
+  {
+   "level": 2,
+   "problem_id": 87,
+   "family": "convolution"
+  },
+  {
+   "level": 2,
+   "problem_id": 88,
+   "family": "matmul"
+  },
+  {
+   "level": 2,
+   "problem_id": 89,
+   "family": "convolution"
+  },
+  {
+   "level": 2,
+   "problem_id": 90,
+   "family": "convolution"
+  },
+  {
+   "level": 2,
+   "problem_id": 91,
+   "family": "convolution"
+  },
+  {
+   "level": 2,
+   "problem_id": 92,
+   "family": "convolution"
+  },
+  {
+   "level": 2,
+   "problem_id": 93,
+   "family": "convolution"
+  },
+  {
+   "level": 2,
+   "problem_id": 94,
+   "family": "matmul"
+  },
+  {
+   "level": 2,
+   "problem_id": 95,
+   "family": "matmul"
+  },
+  {
+   "level": 2,
+   "problem_id": 96,
+   "family": "convolution"
+  },
+  {
+   "level": 2,
+   "problem_id": 97,
+   "family": "matmul"
+  },
+  {
+   "level": 2,
+   "problem_id": 98,
+   "family": "matmul"
+  },
+  {
+   "level": 2,
+   "problem_id": 99,
+   "family": "matmul"
+  },
+  {
+   "level": 2,
+   "problem_id": 100,
+   "family": "convolution"
+  },
+  {
+   "level": 3,
+   "problem_id": 1,
+   "family": "matmul"
+  },
+  {
+   "level": 3,
+   "problem_id": 2,
+   "family": "matmul"
+  },
+  {
+   "level": 3,
+   "problem_id": 3,
+   "family": "matmul"
+  },
+  {
+   "level": 3,
+   "problem_id": 4,
+   "family": "convolution"
+  },
+  {
+   "level": 3,
+   "problem_id": 5,
+   "family": "convolution"
+  },
+  {
+   "level": 3,
+   "problem_id": 6,
+   "family": "convolution"
+  },
+  {
+   "level": 3,
+   "problem_id": 7,
+   "family": "convolution"
+  },
+  {
+   "level": 3,
+   "problem_id": 8,
+   "family": "convolution"
+  },
+  {
+   "level": 3,
+   "problem_id": 9,
+   "family": "convolution"
+  },
+  {
+   "level": 3,
+   "problem_id": 10,
+   "family": "convolution"
+  },
+  {
+   "level": 3,
+   "problem_id": 11,
+   "family": "convolution"
+  },
+  {
+   "level": 3,
+   "problem_id": 12,
+   "family": "convolution"
+  },
+  {
+   "level": 3,
+   "problem_id": 13,
+   "family": "convolution"
+  },
+  {
+   "level": 3,
+   "problem_id": 14,
+   "family": "convolution"
+  },
+  {
+   "level": 3,
+   "problem_id": 15,
+   "family": "convolution"
+  },
+  {
+   "level": 3,
+   "problem_id": 16,
+   "family": "convolution"
+  },
+  {
+   "level": 3,
+   "problem_id": 17,
+   "family": "convolution"
+  },
+  {
+   "level": 3,
+   "problem_id": 18,
+   "family": "convolution"
+  },
+  {
+   "level": 3,
+   "problem_id": 19,
+   "family": "convolution"
+  },
+  {
+   "level": 3,
+   "problem_id": 20,
+   "family": "convolution"
+  },
+  {
+   "level": 3,
+   "problem_id": 21,
+   "family": "convolution"
+  },
+  {
+   "level": 3,
+   "problem_id": 22,
+   "family": "convolution"
+  },
+  {
+   "level": 3,
+   "problem_id": 23,
+   "family": "convolution"
+  },
+  {
+   "level": 3,
+   "problem_id": 24,
+   "family": "convolution"
+  },
+  {
+   "level": 3,
+   "problem_id": 25,
+   "family": "convolution"
+  },
+  {
+   "level": 3,
+   "problem_id": 26,
+   "family": "convolution"
+  },
+  {
+   "level": 3,
+   "problem_id": 27,
+   "family": "convolution"
+  },
+  {
+   "level": 3,
+   "problem_id": 28,
+   "family": "softmax_attention"
+  },
+  {
+   "level": 3,
+   "problem_id": 29,
+   "family": "matmul"
+  },
+  {
+   "level": 3,
+   "problem_id": 30,
+   "family": "softmax_attention"
+  },
+  {
+   "level": 3,
+   "problem_id": 31,
+   "family": "softmax_attention"
+  },
+  {
+   "level": 3,
+   "problem_id": 32,
+   "family": "softmax_attention"
+  },
+  {
+   "level": 3,
+   "problem_id": 33,
+   "family": "recurrent"
+  },
+  {
+   "level": 3,
+   "problem_id": 34,
+   "family": "recurrent"
+  },
+  {
+   "level": 3,
+   "problem_id": 35,
+   "family": "recurrent"
+  },
+  {
+   "level": 3,
+   "problem_id": 36,
+   "family": "recurrent"
+  },
+  {
+   "level": 3,
+   "problem_id": 37,
+   "family": "recurrent"
+  },
+  {
+   "level": 3,
+   "problem_id": 38,
+   "family": "recurrent"
+  },
+  {
+   "level": 3,
+   "problem_id": 39,
+   "family": "recurrent"
+  },
+  {
+   "level": 3,
+   "problem_id": 40,
+   "family": "recurrent"
+  },
+  {
+   "level": 3,
+   "problem_id": 41,
+   "family": "recurrent"
+  },
+  {
+   "level": 3,
+   "problem_id": 42,
+   "family": "recurrent"
+  },
+  {
+   "level": 3,
+   "problem_id": 43,
+   "family": "softmax_attention"
+  },
+  {
+   "level": 3,
+   "problem_id": 44,
+   "family": "softmax_attention"
+  },
+  {
+   "level": 3,
+   "problem_id": 45,
+   "family": "convolution"
+  },
+  {
+   "level": 3,
+   "problem_id": 46,
+   "family": "pooling"
+  },
+  {
+   "level": 3,
+   "problem_id": 47,
+   "family": "pooling"
+  },
+  {
+   "level": 3,
+   "problem_id": 48,
+   "family": "recurrent"
+  },
+  {
+   "level": 3,
+   "problem_id": 49,
+   "family": "recurrent"
+  },
+  {
+   "level": 3,
+   "problem_id": 50,
+   "family": "softmax_attention"
+  }
+ ]
+}

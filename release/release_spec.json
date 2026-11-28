@@ -1,7 +1,7 @@
 {
- "schema": "kb_musa_release_spec/3.0.0",
- "release": "v3-rc",
- "protocol_version": "kb-musa-v3",
+ "schema": "kb_musa_release_spec/4.0.0",
+ "release": "v4-rc",
+ "protocol_version": "kb-musa-v4",
  "paper_type": "candidate_dataset",
  "paper_type_decision": {
   "decided_by": "multi-agent council (dataset/benchmark/methods roles) + DSH",
@@ -34,16 +34,15 @@
  "identity": {
   "upstream_source_commit": "8d037710795d00fb23b58a8d43d033ea8f44038e",
   "eval_source_commit": "de3c1efa054fdafebeb294c48aff91b4322029d1",
-  "evidence_release": "kb-musa-v3-evidence",
-  "protocol_version": "kb-musa-v3",
+  "evidence_release": "kb-musa-v4-evidence",
+  "protocol_version": "kb-musa-v4",
   "evidence_code_commit_policy": "every record stores the full commit that existed when the run executed; the release identity file stores the same full commit",
   "release_identity_policy": "the final release identity is bound by the maintainer's annotated tag or an external release manifest (code tree + evidence index/selection digests); the builder never injects the current HEAD into tracked files",
   "approvals": [
-   "release/approvals/scope_protocol_20261128.md",
-   "release/approvals/license_legacy_20261128.md",
-   "release/approvals/parity_reference_v3_20261128.md",
-   "release/approvals/gpu_window_20261128.md",
-   "release/approvals/venue_20261128.md"
+   "release/approvals/r4_scope_protocol_20261128.md",
+   "release/approvals/r4_gpu_window_20261128.md",
+   "release/approvals/r4_reviewer_20261128.md",
+   "release/approvals/r4_license_venue_20261128.md"
   ]
  },
  "environment": {
@@ -143,7 +142,8 @@
  "claims": {
   "allowed": [
    "250 tasks / 302 candidate files are published with per-file provenance",
-   "604-cell verification matrix is derived from the frozen spec and explicit evidence selection",
+   "604-cell v4 matrix, spec-expanded, with explicit per-cell run_id selection",
+   "integer/bool outputs are exact-compared; float outputs use the frozen tolerance",
    "L1-L3 FP32 eval-mode MUSA candidate correctness for the frozen device/snapshot",
    "parity-only results for L3 48/49 are reported separately"
   ],
@@ -152,12 +152,34 @@
    "same_device_parity_pass counts as a CPU-reference candidate pass",
    "runtime kernel coverage implies correctness or performance",
    "coverage of non-FP32, training, dynamic-shape, multi-GPU or Level 4 tasks",
-   "any performance, ranking or speedup claim in v3-rc"
+   "any performance, ranking or speedup claim in v3-rc",
+   "counting same_device_parity as a CPU-reference candidate pass"
   ]
  },
  "cli_contract": {
   "evidence_root": "private evidence root; all formal paths are relative to it",
   "selection": "EVIDENCE_SELECTION.json inside the evidence root; explicit cell_id -> run_id mapping",
   "index": "EVIDENCE_INDEX.json inside the evidence root; every formal file except the index itself"
+ },
+ "integer_output_policy": {
+  "outputs": "integer, unsigned and boolean outputs are part of the contract and are compared exactly elementwise",
+  "comparison": "exact equality; no float conversion, no atol/rtol; mismatch_count and first difference recorded",
+  "inputs": "integer *inputs* to kernels remain unsupported",
+  "float_outputs": "float outputs use the frozen atol/rtol policy only",
+  "unsupported": "other output dtypes are rejected explicitly"
+ },
+ "evidence_policy": {
+  "per_run_files": [
+   "record.json",
+   ".child.json",
+   ".child.out",
+   ".child.err"
+  ],
+  "per_batch_files": [
+   "batch.json",
+   "stdout.log",
+   "stderr.log"
+  ],
+  "note": "every formal file is indexed; empty stderr is kept as a 0-byte file"
  }
 }

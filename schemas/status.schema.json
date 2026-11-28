@@ -11,13 +11,13 @@
  ],
  "properties": {
   "schema": {
-   "const": "kb_musa_status/3.0.0"
+   "const": "kb_musa_status/4.0.0"
   },
   "release": {
    "type": "string"
   },
   "protocol_version": {
-   "const": "kb-musa-v3"
+   "const": "kb-musa-v4"
   },
   "kb_commit": {
    "type": "string",

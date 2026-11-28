@@ -14,10 +14,10 @@
  ],
  "properties": {
   "schema": {
-   "const": "kb_musa_kernel_coverage/3.0.0"
+   "const": "kb_musa_kernel_coverage/4.0.0"
   },
   "protocol_version": {
-   "const": "kb-musa-v3"
+   "const": "kb-musa-v4"
   },
   "tool_sha256": {
    "type": "string",
@@ -43,6 +43,14 @@
        "port",
        "failed"
       ]
+     },
+     "run_id": {
+      "type": "string",
+      "minLength": 32
+     },
+     "correctness_cell_id": {
+      "type": "string",
+      "minLength": 1
      }
     }
    }

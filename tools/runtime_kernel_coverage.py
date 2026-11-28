@@ -103,8 +103,8 @@ def main() -> int:
                   flush=True)
     out = args.out or os.path.join(root, "verification", "kernel_coverage.json")
     strictjson.dump(out, {
-        "schema": "kb_musa_kernel_coverage/3.0.0",
-        "protocol_version": "kb-musa-v3",
+        "schema": "kb_musa_kernel_coverage/4.0.0",
+        "protocol_version": "kb-musa-v4",
         "tool_sha256": sha256_file(os.path.abspath(__file__)),
         "kb_commit": identity["kb_commit"],
         "eval_source_commit": eval_commit,

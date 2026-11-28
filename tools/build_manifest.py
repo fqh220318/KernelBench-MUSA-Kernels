@@ -20,11 +20,11 @@ sys.path.insert(0, HERE)
 import strictjson  # noqa: E402
 from cellid import expand_cells  # noqa: E402
 
-SCHEMA_MANIFEST = "kb_musa_manifest/3.0.0"
-SCHEMA_SELECTED = "kb_musa_selected/3.0.0"
-SCHEMA_MATRIX = "kb_musa_matrix/3.0.0"
-SCHEMA_STATUS = "kb_musa_status/3.0.0"
-PROTOCOL = "kb-musa-v3"
+SCHEMA_MANIFEST = "kb_musa_manifest/4.0.0"
+SCHEMA_SELECTED = "kb_musa_selected/4.0.0"
+SCHEMA_MATRIX = "kb_musa_matrix/4.0.0"
+SCHEMA_STATUS = "kb_musa_status/4.0.0"
+PROTOCOL = "kb-musa-v4"
 GROUPS = ["level1", "level2", "level3", "solutions/level1", "solutions/l3_library"]
 STATUSES = {"candidate_correctness_pass", "candidate_correctness_mismatch",
             "same_device_parity_pass", "same_device_parity_mismatch",
@@ -77,11 +77,131 @@ def safe_record_path(evidence_root: str, rel: str) -> tuple[str | None, str | No
     return full, None
 
 
+
+def _finite(value):
+    import math
+    return isinstance(value, (int, float)) and math.isfinite(value)
+
+
+def _output_metadata_error(rec):
+    n = rec.get("output_count")
+    outs = rec.get("outputs")
+    refs = rec.get("reference_outputs")
+    raw = rec.get("raw_dtypes")
+    rraw = rec.get("reference_raw_dtypes")
+    if not isinstance(n, int) or n < 0:
+        return "bad output_count"
+    for value in (outs, refs, raw, rraw):
+        if not isinstance(value, list):
+            return "missing output metadata array"
+    if not (len(outs) == len(refs) == len(raw) == len(rraw) == n):
+        return "output metadata length mismatch"
+    if n > 0:
+        if [o.get("dtype") for o in outs] != raw:
+            return "outputs dtype != raw_dtypes"
+        if [o.get("dtype") for o in refs] != rraw:
+            return "reference dtype != reference_raw_dtypes"
+        if [list(o.get("shape", [])) for o in outs] != [list(o.get("shape", [])) for o in refs]:
+            return "candidate/reference shape arrays mismatch"
+    return None
+
+
+def _semantic_result_error(rec):
+    status = rec.get("result")
+    kind = rec.get("kind")
+    ref = rec.get("reference")
+    if kind == "same_device_parity":
+        if ref != "musa_upstream_parity":
+            return "parity kind/reference mismatch"
+        if status == "candidate_correctness_pass":
+            return "parity record claims candidate pass"
+    elif kind == "candidate":
+        if ref != "cpu_fp32":
+            return "candidate kind/reference mismatch"
+        if status == "same_device_parity_pass":
+            return "candidate record claims parity pass"
+    else:
+        return "invalid kind"
+    if status in ("candidate_correctness_pass", "same_device_parity_pass"):
+        if not (rec.get("dtype_match") is True and rec.get("shape_match") is True
+                and rec.get("structure_match") is True and rec.get("count_match") is True
+                and rec.get("allclose") is True and (rec.get("output_count") or 0) > 0):
+            return "pass without raw gates"
+        if not _finite(rec.get("max_abs_diff")):
+            return "pass without finite max_abs_diff"
+        mode = rec.get("comparison_mode")
+        if mode == "float_tolerance":
+            if not _finite(rec.get("relative_error")):
+                return "float pass without finite relative_error"
+            worst = rec.get("worst_error") or {}
+            margin = worst.get("min_tolerance_margin")
+            if not _finite(margin) or margin < 0:
+                return "float pass with missing/negative tolerance margin"
+        elif mode == "exact":
+            if rec.get("mismatch_count") != 0:
+                return "exact pass with non-zero mismatch_count"
+            if rec.get("first_diff") is not None:
+                return "exact pass with a recorded first_diff"
+        else:
+            return "pass without comparison_mode"
+    return None
+
+
+def _identity_error(rec, cell, identity, problem_hashes, objects_map, root, evidence_root):
+    if rec.get("candidate_path") != cell["candidate_path"]:
+        return "candidate_path mismatch"
+    obj = objects_map.get(cell["candidate_path"])
+    if obj is None:
+        return "candidate_path not in manifest"
+    if rec.get("object_type") != obj.get("object_type"):
+        return "object_type mismatch"
+    expected = problem_hashes["problems"].get(f"{cell['level']}/{cell['problem_id']}")
+    if expected is None or rec.get("problem_file") != os.path.basename(expected.get("file", "")):
+        return "problem_file mismatch"
+    for key in ("evidence_code_commit", "eval_source_commit", "upstream_source_commit"):
+        value = rec.get(key)
+        if not isinstance(value, str) or len(value) != 40 or any(c not in "0123456789abcdef" for c in value):
+            return f"{key} is not a full 40-hex commit"
+    if rec.get("eval_source_commit") != identity.get("eval_source_commit"):
+        return "eval commit mismatch"
+    if rec.get("upstream_source_commit") != identity.get("upstream_source_commit"):
+        return "upstream commit mismatch"
+    if rec.get("evidence_code_commit") != identity.get("kb_commit"):
+        return "evidence-code commit mismatch"
+    if rec.get("device_mode") != "musa":
+        return "device_mode is not musa"
+    env = rec.get("environment") or {}
+    for key in ("python", "torch", "torch_musa", "driver"):
+        if env.get(key) != (identity.get("environment") or {}).get(key):
+            return f"environment {key} mismatch"
+    batch_id = rec.get("batch_id")
+    if not isinstance(batch_id, str) or not batch_id:
+        return "missing batch_id"
+    batch_dir = os.path.join(evidence_root, "batches", batch_id)
+    batch_json = os.path.join(batch_dir, "batch.json")
+    if not os.path.isfile(batch_json):
+        return "batch.json missing"
+    try:
+        batch = strictjson.load(batch_json)
+    except Exception:  # noqa: BLE001
+        return "batch.json invalid"
+    if rec.get("run_id") not in batch.get("run_ids", []):
+        return "record not listed in its batch"
+    for name in ("stdout.log", "stderr.log"):
+        if not os.path.isfile(os.path.join(batch_dir, name)):
+            return f"batch {name} missing"
+    rec_dir = os.path.dirname(os.path.join(evidence_root, "runs", rec.get("run_id", ""), "record.json"))
+    for name in (".child.json", ".child.out", ".child.err"):
+        if not os.path.isfile(os.path.join(rec_dir, name)):
+            return f"per-run raw file missing: {name}"
+    return None
+
 def derive_cell(cell: dict, entry: dict | None, evidence_root: str, root: str,
                 spec: dict, identity: dict, contract: dict, contract_sha: str,
                 runner_sha: str, problem_hashes: dict, actual_deps: dict,
-                errors: list) -> dict:
+                objects_map: dict, errors: list) -> dict:
     base = dict(cell)
+    base["object_type"] = (objects_map.get(cell["candidate_path"]) or {}).get("object_type")
     base.update({"run_id": None, "status": "missing", "result": None,
                  "dtype_match": None, "shape_match": None, "structure_match": None,
                  "count_match": None, "allclose": None, "output_count": None,
@@ -196,6 +316,15 @@ def derive_cell(cell: dict, entry: dict | None, evidence_root: str, root: str,
             counts = rec.get(key) or {}
             if any(int(v) != 0 for v in counts.values() if isinstance(v, (int, float))):
                 fail = f"pass with non-zero {key}"
+    meta = _output_metadata_error(rec)
+    if meta and fail is None:
+        fail = meta
+    err = _semantic_result_error(rec)
+    if err and fail is None:
+        fail = err
+    err = _identity_error(rec, cell, identity, problem_hashes, objects_map, root, evidence_root)
+    if err and fail is None:
+        fail = err
     if fail:
         errors.append(f"{cell['cell_id']}: {fail}")
         base["status"] = "blocked"
@@ -224,7 +353,9 @@ def build(root, evidence_root, selection_path, identity_path, eval_repo):
                          ("eval_musa_extension", "src/kernelbench/musa_extension.py")):
             actual_deps[key] = sha256_file(os.path.join(eval_repo, rel))
     if identity.get("protocol_version") != PROTOCOL:
-        errors.append("identity protocol != kb-musa-v3")
+        errors.append("identity protocol != kb-musa-v4")
+    objects = collect_objects(root)
+    objects_map = {o["path"]: o for o in objects}
     cells = expand_cells(spec, selected)
     entries = {e["cell_id"]: e for e in selection.get("cells", [])}
     extra = sorted(set(entries) - {c["cell_id"] for c in cells})
@@ -232,7 +363,7 @@ def build(root, evidence_root, selection_path, identity_path, eval_repo):
         errors.append(f"selection has extra cells: {extra[:5]}")
     matrix_cells = [derive_cell(c, entries.get(c["cell_id"]), evidence_root, root, spec,
                                 identity, contract, contract_sha, runner_sha,
-                                problem_hashes, actual_deps, errors) for c in cells]
+                                problem_hashes, actual_deps, objects_map, errors) for c in cells]
     counts = {}
     for c in matrix_cells:
         counts[c["status"]] = counts.get(c["status"], 0) + 1
@@ -260,9 +391,9 @@ def build(root, evidence_root, selection_path, identity_path, eval_repo):
                                              "output_count", "max_abs_diff", "tolerance",
                                              "record_path", "record_sha256", "worst_error", "error")}
                           for c in matrix_cells]}
-    objects = collect_objects(root)
     control = ["release/release_spec.json", "release/correctness_contract.json",
                "release/problem_hashes.json", "release/release_identity.json",
+               "release/families.json",
                "release/provenance.json"]
     for rel in sorted(glob.glob(os.path.join(root, "release", "approvals", "*.md"))):
         control.append(os.path.relpath(rel, root).replace(os.sep, "/"))

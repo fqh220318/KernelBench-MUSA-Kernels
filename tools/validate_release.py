@@ -25,7 +25,7 @@ except Exception as _exc:  # noqa: BLE001
     jsonschema = None
     _JSONSCHEMA_ERR = _exc
 
-PROTOCOL = "kb-musa-v3"
+PROTOCOL = "kb-musa-v4"
 PASS = "candidate_correctness_pass"
 PARITY_PASS = "same_device_parity_pass"
 STATUSES = {PASS, "candidate_correctness_mismatch", "same_device_parity_pass",
@@ -43,6 +43,8 @@ SCHEMAS = {
     "coverage": "schemas/coverage.schema.json",
     "numeric": "schemas/numeric_report.schema.json",
     "audit": "schemas/static_audit.schema.json",
+    "batch": "schemas/batch.schema.json",
+    "families": "schemas/families.schema.json",
     "evidence": "schemas/candidate_evidence.schema.json",
 }
 REQUIRED_DEPS = ["runner", "contract", "spec", "eval_correctness", "eval_musa_extension",
@@ -51,7 +53,8 @@ REQUIRED_FILES = ["MANIFEST.json", "release/release_spec.json", "release/correct
                   "release/selected_candidates.json", "release/problem_hashes.json",
                   "release/release_identity.json", "verification/matrix.json",
                   "verification/status.json", "verification/kernel_coverage.json",
-                  "verification/numeric_report.json", "verification/static_audit.json"]
+                  "verification/numeric_report.json", "verification/static_audit.json",
+                  "release/families.json"]
 
 
 def sha256_file(path: str) -> str:
@@ -67,6 +70,131 @@ def safe_rel(path: str) -> bool:
             and "\\" not in path and not path.startswith("../")
             and "/../" not in f"/{path}/" and path == os.path.normpath(path).replace(os.sep, "/"))
 
+
+
+def _finite(value):
+    import math
+    return isinstance(value, (int, float)) and math.isfinite(value)
+
+
+def _output_meta_error(rec):
+    n = rec.get("output_count")
+    arrays = [rec.get("outputs"), rec.get("reference_outputs"),
+              rec.get("raw_dtypes"), rec.get("reference_raw_dtypes")]
+    if not isinstance(n, int) or n < 0:
+        return "bad output_count"
+    if not all(isinstance(a, list) for a in arrays):
+        return "missing output metadata array"
+    if len({len(a) for a in arrays} | {n}) != 1:
+        return "output metadata length mismatch"
+    if n > 0:
+        outs, refs, raw, rraw = arrays
+        if [o.get("dtype") for o in outs] != raw:
+            return "outputs dtype != raw_dtypes"
+        if [o.get("dtype") for o in refs] != rraw:
+            return "reference dtype mismatch"
+        if [list(o.get("shape", [])) for o in outs] != [list(o.get("shape", [])) for o in refs]:
+            return "candidate/reference shape mismatch"
+    return None
+
+
+def _semantic_error(rec):
+    status = rec.get("result")
+    kind = rec.get("kind")
+    ref = rec.get("reference")
+    if kind == "same_device_parity":
+        if ref != "musa_upstream_parity":
+            return "parity kind/reference mismatch"
+        if status == "candidate_correctness_pass":
+            return "parity record claims candidate pass"
+    elif kind == "candidate":
+        if ref != "cpu_fp32":
+            return "candidate kind/reference mismatch"
+        if status == "same_device_parity_pass":
+            return "candidate record claims parity pass"
+    else:
+        return "invalid kind"
+    if status in ("candidate_correctness_pass", "same_device_parity_pass"):
+        if not (rec.get("dtype_match") is True and rec.get("shape_match") is True
+                and rec.get("structure_match") is True and rec.get("count_match") is True
+                and rec.get("allclose") is True and (rec.get("output_count") or 0) > 0):
+            return "pass without raw gates"
+        if not _finite(rec.get("max_abs_diff")):
+            return "pass without finite max_abs_diff"
+        mode = rec.get("comparison_mode")
+        if mode == "float_tolerance":
+            if not _finite(rec.get("relative_error")):
+                return "float pass without finite relative_error"
+            margin = (rec.get("worst_error") or {}).get("min_tolerance_margin")
+            if not _finite(margin) or margin < 0:
+                return "float pass with missing/negative tolerance margin"
+        elif mode == "exact":
+            if rec.get("mismatch_count") != 0:
+                return "exact pass with non-zero mismatch_count"
+            if rec.get("first_diff") is not None:
+                return "exact pass with a recorded first_diff"
+        else:
+            return "pass without comparison_mode"
+    return None
+
+
+def _record_identity_error(rec, cell, identity, problem_hashes, objects, ev):
+    if cell is not None:
+        if rec.get("candidate_path") != cell["candidate_path"]:
+            return "candidate_path mismatch"
+        if rec.get("level") != cell["level"] or rec.get("problem_id") != cell["problem_id"]:
+            return "level/problem mismatch"
+        if rec.get("arm") != cell["arm"] or rec.get("seed") != cell["seed"]:
+            return "arm/seed mismatch"
+        if rec.get("input_transform") != cell["input_transform"]:
+            return "transform mismatch"
+        if rec.get("reference") != cell["reference"]:
+            return "reference mismatch"
+    obj = objects.get(rec.get("candidate_path"))
+    if obj is None:
+        return "candidate_path not in manifest"
+    if rec.get("object_type") != obj.get("object_type"):
+        return "object_type mismatch"
+    expected = problem_hashes["problems"].get(f"{rec.get('level')}/{rec.get('problem_id')}")
+    if expected is None or rec.get("problem_file") != os.path.basename(expected.get("file", "")):
+        return "problem_file mismatch"
+    for key in ("evidence_code_commit", "eval_source_commit", "upstream_source_commit"):
+        value = rec.get(key)
+        if not isinstance(value, str) or len(value) != 40 or any(c not in "0123456789abcdef" for c in value):
+            return f"{key} is not a full 40-hex commit"
+    if rec.get("eval_source_commit") != identity.get("eval_source_commit"):
+        return "eval commit mismatch"
+    if rec.get("upstream_source_commit") != identity.get("upstream_source_commit"):
+        return "upstream commit mismatch"
+    if rec.get("evidence_code_commit") != identity.get("kb_commit"):
+        return "evidence-code commit mismatch"
+    if rec.get("device_mode") != "musa":
+        return "device_mode is not musa"
+    env = rec.get("environment") or {}
+    for key in ("python", "torch", "torch_musa", "driver"):
+        if env.get(key) != (identity.get("environment") or {}).get(key):
+            return f"environment {key} mismatch"
+    batch_id = rec.get("batch_id")
+    if not isinstance(batch_id, str) or not batch_id:
+        return "missing batch_id"
+    batch_dir = os.path.join(ev, "batches", batch_id)
+    batch_json = os.path.join(batch_dir, "batch.json")
+    if not os.path.isfile(batch_json):
+        return "batch.json missing"
+    try:
+        batch = strictjson.load(batch_json)
+    except Exception:  # noqa: BLE001
+        return "batch.json invalid"
+    if rec.get("run_id") not in batch.get("run_ids", []):
+        return "record not listed in its batch"
+    for name in ("stdout.log", "stderr.log"):
+        if not os.path.isfile(os.path.join(batch_dir, name)):
+            return f"batch {name} missing"
+    rec_dir = os.path.dirname(os.path.join(ev, "runs", rec.get("run_id", ""), "record.json"))
+    for name in (".child.json", ".child.out", ".child.err"):
+        if not os.path.isfile(os.path.join(rec_dir, name)):
+            return f"per-run raw file missing: {name}"
+    return None
 
 def independent_expand(spec: dict, selected: dict) -> list[dict]:
     """Independent spec expander (intentionally not importing tools.cellid)."""
@@ -174,10 +302,12 @@ def main() -> int:
     problem_hashes = load(os.path.join(root, "release", "problem_hashes.json"), "problem_hashes")
     selection = load(selection_path, "selection")
     index = load(os.path.join(ev, "EVIDENCE_INDEX.json"), "index")
+    families = load(os.path.join(root, "release", "families.json"), "families")
     coverage = load(os.path.join(root, "verification", "kernel_coverage.json"), "coverage")
     numeric = load(os.path.join(root, "verification", "numeric_report.json"), "numeric")
     audit = load(os.path.join(root, "verification", "static_audit.json"), "audit")
     for key, data, label in (("spec", spec, "spec"), ("selected", selected, "selected"),
+                             ("families", families, "families"),
                              ("manifest", manifest, "manifest"), ("matrix", matrix, "matrix"),
                              ("status", status, "status"), ("identity", identity, "identity"),
                              ("problem_hashes", problem_hashes, "problem_hashes"),
@@ -220,6 +350,16 @@ def main() -> int:
         path = os.path.join(root, entry["path"])
         if not os.path.isfile(path) or sha256_file(path) != entry["sha256"]:
             errors.append(f"selected candidate missing/sha: {entry['path']}")
+    family_entries = (families or {}).get("entries", [])
+    family_map = {}
+    for e in family_entries:
+        key = (e.get("level"), e.get("problem_id"))
+        if key in family_map:
+            errors.append(f"duplicate family entry: {key}")
+        family_map[key] = e.get("family")
+    expected_family_keys = {(l, p) for l in (1, 2, 3) for p in range(1, (100 if l != 3 else 50) + 1)}
+    if set(family_map) != expected_family_keys:
+        errors.append("families.json does not cover exactly the 250 positions")
     objects = {o["path"]: o for o in manifest.get("objects", [])}
     if len(objects) != 302:
         errors.append(f"manifest objects {len(objects)} != 302")
@@ -313,6 +453,26 @@ def main() -> int:
             errors.append(f"dirty selected record: {cid}")
         if rec.get("evidence_code_commit") != identity.get("kb_commit"):
             errors.append(f"evidence commit mismatch: {cid}")
+    # every formal record (selected or not) must be selected, schema-valid and identity/semantic valid
+    selected_run_ids = {e["run_id"] for e in selection.get("cells", [])}
+    for base_dir, _dirs, files in os.walk(os.path.join(ev, "runs")):
+        for name in files:
+            if name != "record.json":
+                continue
+            full = os.path.join(base_dir, name)
+            rec = load(full, f"formal record {os.path.basename(base_dir)}")
+            if rec is None:
+                continue
+            check_schema(rec, "evidence", f"record {os.path.basename(base_dir)}")
+            if rec.get("run_id") not in selected_run_ids:
+                errors.append(f"unselected record in formal root: {rec.get('run_id')}")
+                continue
+            cell = next((c for c in required if c["cell_id"] == next(
+                (e["cell_id"] for e in selection.get("cells", []) if e["run_id"] == rec.get("run_id")), None)), None)
+            err = _output_meta_error(rec) or _semantic_error(rec) or _record_identity_error(
+                rec, cell, identity, problem_hashes, objects, ev)
+            if err:
+                errors.append(f"record {rec.get('run_id')}: {err}")
     # per-cell full cross-check + semantic pass
     for c in cells:
         cid = c["cell_id"]
@@ -326,6 +486,9 @@ def main() -> int:
             errors.append(f"run_id mismatch: {cid}")
         if c.get("status") != rec.get("result"):
             errors.append(f"matrix status != result: {cid}")
+        obj = objects.get(c.get("candidate_path"))
+        if c.get("object_type") is None or obj is None or c.get("object_type") != obj.get("object_type"):
+            errors.append(f"matrix object_type mismatch: {cid}")
         for field in ("candidate_sha256", "runner_sha256", "contract_sha256",
                       "evidence_code_commit", "device_instance_id", "snapshot_id"):
             if c.get(field) != rec.get(field):
@@ -393,7 +556,17 @@ def main() -> int:
     if cov_paths != expected_cov:
         errors.append("coverage path set != 150 primary L2/L3 candidates")
     counts = {"kernel": 0, "port": 0, "failed": 0}
+    cov_run_ids = [r.get("run_id") for r in cov_rows]
+    if any(not isinstance(x, str) or not x for x in cov_run_ids):
+        errors.append("coverage has empty run_id")
+    if len(cov_run_ids) != len(set(cov_run_ids)):
+        errors.append("coverage has duplicate run_id")
     for r in cov_rows:
+        expected_cell = f"{r.get('level')}-{int(str(r.get('path')).split('problem_')[1][:3]):03d}-primary-s0-none-cpu_fp32"
+        if r.get("correctness_cell_id") != expected_cell:
+            errors.append(f"coverage correctness_cell_id mismatch: {r.get('path')}")
+        elif expected_cell not in set(req_ids):
+            errors.append(f"coverage correctness_cell_id not in matrix: {r.get('path')}")
         obj = objects.get(r.get("path"))
         if obj is None or obj["sha256"] != r.get("sha256"):
             errors.append(f"coverage candidate sha: {r.get('path')}")
@@ -426,6 +599,8 @@ def main() -> int:
             errors.append("coverage snapshot mismatch")
     # numeric report binding
     if numeric is not None:
+        if numeric.get("contract_sha256") != contract_sha:
+            errors.append("numeric contract_sha256 mismatch")
         source = set(numeric.get("source_run_ids", []))
         if source != {e["run_id"] for e in selection.get("cells", [])}:
             errors.append("numeric source_run_ids != selected run ids")
@@ -434,6 +609,28 @@ def main() -> int:
             expected_n = sum(1 for c in cells if c["level"] == int(level))
             if (levels.get(level) or {}).get("records") != expected_n:
                 errors.append(f"numeric level {level} denominator mismatch")
+        fam_expected = {}
+        for level in (1, 2, 3):
+            for name in set(family_map.values()):
+                fam_expected.setdefault(str(level), {})[name] = {
+                    "records": 0, "pass": 0, "mismatch": 0, "parity_pass": 0, "blocked": 0}
+        for c in cells:
+            fam = family_map.get((c["level"], c["problem_id"]))
+            bucket = fam_expected[str(c["level"])].get(fam)
+            if bucket is None:
+                errors.append(f"unknown family for cell {c['cell_id']}")
+                continue
+            bucket["records"] += 1
+            if c["status"] == "candidate_correctness_pass":
+                bucket["pass"] += 1
+            elif c["status"] == "candidate_correctness_mismatch":
+                bucket["mismatch"] += 1
+            elif c["status"] == "same_device_parity_pass":
+                bucket["parity_pass"] += 1
+            else:
+                bucket["blocked"] += 1
+        if numeric.get("families") != fam_expected:
+            errors.append("numeric families stats mismatch")
         failed_ids = {r.get("cell_id") for r in numeric.get("failed_records", [])}
         expected_failed = {c["cell_id"] for c in cells
                            if c["status"] not in (PASS, PARITY_PASS)}
@@ -446,6 +643,12 @@ def main() -> int:
             errors.append("static audit objects != manifest objects")
         if audit.get("syntax_bad") != 0:
             errors.append("static audit syntax_bad != 0")
+    for base_dir, _dirs, files in os.walk(os.path.join(ev, "batches")):
+        for name in files:
+            if name == "batch.json":
+                batch = load(os.path.join(base_dir, name), "batch")
+                if batch is not None:
+                    check_schema(batch, "batch", f"batch {os.path.basename(base_dir)}")
     summary = {
         "required_cells": len(req_ids),
         "present_cells": len(cells),

@@ -25,8 +25,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import strictjson  # noqa: E402
 
-SCHEMA = "kb_musa_run/3.0.0"
-PROTOCOL = "kb-musa-v3"
+SCHEMA = "kb_musa_run/4.0.0"
+PROTOCOL = "kb-musa-v4"
 PASS = "candidate_correctness_pass"
 MISMATCH = "candidate_correctness_mismatch"
 PARITY_PASS = "same_device_parity_pass"
@@ -187,15 +187,13 @@ def child_main(args) -> int:
         # RAW dtype/shape/structure gate: evaluated BEFORE any dtype-changing conversion.
         dtype_match = count_match and structure_match and ref_raw_dtypes == cand_raw_dtypes
         shape_match = count_match and structure_match and ref_raw_shapes == cand_raw_shapes
-        # Numeric analysis conversion only; the gate above is never recomputed from these tensors.
-        ref_list = [t.detach().float().cpu() for t in raw_ref]
-        cand_list = [t.detach().float().cpu() for t in raw_cand]
-        import math
-
-        def finite_max(t):
-            v = float(t.abs().max()) if t.numel() else 0.0
-            return v if math.isfinite(v) else None
-
+        exact_dtypes = set(x for x in (args.exact_dtypes or "").split(",") if x)
+        float_dtypes = set(x for x in (args.float_dtypes or "").split(",") if x)
+        unsupported = [d for d in cand_raw_dtypes if d not in exact_dtypes and d not in float_dtypes]
+        parity = args.reference == "musa_upstream_parity"
+        comparison_mode = None
+        mismatch_count = None
+        first_diff = None
         max_abs = 0.0
         max_abs_bad = False
         ref_scale = 0.0
@@ -204,63 +202,118 @@ def child_main(args) -> int:
         worst = {"output_index": None, "flat_index": None, "reference_value": None,
                  "candidate_value": None, "abs_diff": None, "local_reference_abs": None,
                  "tolerance": None, "min_tolerance_margin": None}
-        allclose = count_match and structure_match and shape_match
-        for oi, (a, b) in enumerate(zip(ref_list, cand_list)):
-            if tuple(a.shape) != tuple(b.shape):
-                allclose = False
-                continue
-            d = (a - b).abs()
-            m = finite_max(d)
-            if m is None:
-                max_abs_bad = True
-            else:
-                max_abs = max(max_abs, m)
-            ref_scale = max(ref_scale, finite_max(a) or 0.0)
-            nan_counts["reference"] += int(torch.isnan(a).sum())
-            nan_counts["candidate"] += int(torch.isnan(b).sum())
-            inf_counts["reference"] += int(torch.isinf(a).sum())
-            inf_counts["candidate"] += int(torch.isinf(b).sum())
-            try:
-                allclose = allclose and bool(torch.allclose(a, b, atol=args.atol, rtol=args.rtol))
-            except Exception:  # noqa: BLE001
-                allclose = False
-            if a.numel():
-                tol = args.atol + args.rtol * a.abs()
-                margin = tol - d
-                mm = float(margin.min())
-                if worst["min_tolerance_margin"] is None or mm < worst["min_tolerance_margin"]:
-                    flat = int(margin.flatten().argmin())
-                    if a.dim() == 0:
-                        av = float(a)
-                        bv = float(b)
-                        dv = float(d)
-                        tv = float(tol)
-                        refabs = abs(av)
-                    else:
-                        idx = torch.unravel_index(torch.tensor(flat), a.shape)
-                        av = float(a[tuple(int(i) for i in idx)])
-                        bv = float(b[tuple(int(i) for i in idx)])
-                        dv = float(d.flatten()[flat])
-                        tv = float(tol.flatten()[flat])
-                        refabs = abs(av)
-                    worst = {"output_index": oi, "flat_index": flat,
-                             "reference_value": av if math.isfinite(av) else None,
-                             "candidate_value": bv if math.isfinite(bv) else None,
-                             "abs_diff": dv if math.isfinite(dv) else None,
-                             "local_reference_abs": refabs if math.isfinite(refabs) else None,
-                             "tolerance": tv if math.isfinite(tv) else None,
-                             "min_tolerance_margin": mm if math.isfinite(mm) else None}
-        if nan_counts["reference"] or nan_counts["candidate"] or inf_counts["reference"] or inf_counts["candidate"]:
+        import math
+
+        def finite_max(t):
+            v = float(t.abs().max()) if t.numel() else 0.0
+            return v if math.isfinite(v) else None
+
+        allclose = bool(count_match and structure_match and dtype_match and shape_match and not unsupported)
+        if unsupported:
             allclose = False
-        relative_error = None if (max_abs_bad or max_abs is None) else max_abs / max(ref_scale, 1e-12)
-        parity = args.reference == "musa_upstream_parity"
-        if count_match and structure_match and dtype_match and shape_match and allclose and not max_abs_bad:
-            result = PARITY_PASS if parity else PASS
+            result = (PARITY_MISMATCH if parity else MISMATCH)
+            reason = "unsupported output dtype: " + ",".join(unsupported)
+        elif count_match and structure_match and dtype_match and shape_match:
+            exact = all(d in exact_dtypes for d in cand_raw_dtypes)
+            if exact:
+                comparison_mode = "exact"
+                mismatch_count = 0
+                for oi, (a, b) in enumerate(zip(raw_ref, raw_cand)):
+                    if tuple(a.shape) != tuple(b.shape):
+                        allclose = False
+                        continue
+                    equal_mask = torch.eq(a, b)
+                    if not bool(equal_mask.all()):
+                        allclose = False
+                        neq = (~equal_mask).flatten()
+                        flat = int(neq.nonzero()[0])
+                        mismatch_count += int((~equal_mask).sum())
+                        if first_diff is None:
+                            if a.dim() == 0:
+                                idx = ()
+                            else:
+                                idx = torch.unravel_index(torch.tensor(flat), a.shape)
+                            av = a if a.dim() == 0 else a[tuple(int(i) for i in idx)]
+                            bv = b if b.dim() == 0 else b[tuple(int(i) for i in idx)]
+                            first_diff = {"output_index": oi, "flat_index": flat,
+                                          "reference_value": int(av),
+                                          "candidate_value": int(bv)}
+                    try:
+                        d = (a.to(torch.int64) - b.to(torch.int64)).abs()
+                        m = float(d.max()) if d.numel() else 0.0
+                        if math.isfinite(m):
+                            max_abs = max(max_abs, m)
+                        else:
+                            max_abs_bad = True
+                    except Exception:  # noqa: BLE001
+                        max_abs_bad = True
+                if mismatch_count:
+                    allclose = False
+                result = (PARITY_PASS if parity else PASS) if (allclose and not max_abs_bad) else (
+                    PARITY_MISMATCH if parity else MISMATCH)
+                reason = "" if result in (PASS, PARITY_PASS) else "exact output mismatch"
+            else:
+                comparison_mode = "float_tolerance"
+                ref_list = [t.detach().float().cpu() for t in raw_ref]
+                cand_list = [t.detach().float().cpu() for t in raw_cand]
+                for oi, (a, b) in enumerate(zip(ref_list, cand_list)):
+                    if tuple(a.shape) != tuple(b.shape):
+                        allclose = False
+                        continue
+                    d = (a - b).abs()
+                    m = finite_max(d)
+                    if m is None:
+                        max_abs_bad = True
+                    else:
+                        max_abs = max(max_abs, m)
+                    ref_scale = max(ref_scale, finite_max(a) or 0.0)
+                    nan_counts["reference"] += int(torch.isnan(a).sum())
+                    nan_counts["candidate"] += int(torch.isnan(b).sum())
+                    inf_counts["reference"] += int(torch.isinf(a).sum())
+                    inf_counts["candidate"] += int(torch.isinf(b).sum())
+                    try:
+                        allclose = allclose and bool(torch.allclose(a, b, atol=args.atol, rtol=args.rtol))
+                    except Exception:  # noqa: BLE001
+                        allclose = False
+                    if a.numel():
+                        tol = args.atol + args.rtol * a.abs()
+                        margin = tol - d
+                        mm = float(margin.min())
+                        if worst["min_tolerance_margin"] is None or mm < worst["min_tolerance_margin"]:
+                            flat = int(margin.flatten().argmin())
+                            if a.dim() == 0:
+                                av = float(a)
+                                bv = float(b)
+                                dv = float(d)
+                                tv = float(tol)
+                                refabs = abs(av)
+                            else:
+                                idx = torch.unravel_index(torch.tensor(flat), a.shape)
+                                av = float(a[tuple(int(i) for i in idx)])
+                                bv = float(b[tuple(int(i) for i in idx)])
+                                dv = float(d.flatten()[flat])
+                                tv = float(tol.flatten()[flat])
+                                refabs = abs(av)
+                            worst = {"output_index": oi, "flat_index": flat,
+                                     "reference_value": av if math.isfinite(av) else None,
+                                     "candidate_value": bv if math.isfinite(bv) else None,
+                                     "abs_diff": dv if math.isfinite(dv) else None,
+                                     "local_reference_abs": refabs if math.isfinite(refabs) else None,
+                                     "tolerance": tv if math.isfinite(tv) else None,
+                                     "min_tolerance_margin": mm if math.isfinite(mm) else None}
+                if nan_counts["reference"] or nan_counts["candidate"] or inf_counts["reference"] or inf_counts["candidate"]:
+                    allclose = False
+                result = (PARITY_PASS if parity else PASS) if (allclose and not max_abs_bad) else (
+                    PARITY_MISMATCH if parity else MISMATCH)
+                reason = "" if result in (PASS, PARITY_PASS) else "float tolerance mismatch"
         else:
-            result = PARITY_MISMATCH if parity else MISMATCH
+            result = (PARITY_MISMATCH if parity else MISMATCH)
+            reason = "output structure/count/dtype/shape mismatch"
+        relative_error = None if (comparison_mode != "float_tolerance" or max_abs_bad or max_abs is None) else max_abs / max(ref_scale, 1e-12)
         result_payload = {
             "ok": True,
             "result": result,
+            "reason": reason,
             "output_count": output_count,
             "output_structure": cand_structure,
             "reference_output_structure": ref_structure,
@@ -268,18 +321,22 @@ def child_main(args) -> int:
             "reference_outputs": reference_outputs,
             "raw_dtypes": cand_raw_dtypes,
             "reference_raw_dtypes": ref_raw_dtypes,
-            "dtype_conversion": "float() applied after raw dtype/shape gates",
+            "dtype_conversion": ("exact: none" if comparison_mode == "exact" else
+                                 "float() applied after raw dtype/shape gates"),
+            "comparison_mode": comparison_mode,
+            "mismatch_count": mismatch_count,
+            "first_diff": first_diff,
             "structure_match": structure_match,
             "count_match": count_match,
             "dtype_match": dtype_match,
             "shape_match": shape_match,
             "max_abs_diff": None if max_abs_bad else max_abs,
             "relative_error": relative_error,
-            "reference_abs_scale": ref_scale,
+            "reference_abs_scale": ref_scale if comparison_mode == "float_tolerance" else None,
             "nan_counts": nan_counts,
             "inf_counts": inf_counts,
             "allclose": allclose,
-            "worst_error": worst,
+            "worst_error": worst if comparison_mode == "float_tolerance" else None,
             "environment": {
                 "python": platform.python_version(),
                 "torch": torch.__version__,
@@ -321,6 +378,8 @@ def parent_main(args) -> int:
     spec = strictjson.load(os.path.join(root, "release", "release_spec.json"))
     contract = strictjson.load(os.path.join(root, "release", "correctness_contract.json"))
     contract_atol = float(contract["tolerance"]["atol"])
+    exact_dtypes = ",".join(contract.get("output_policy", {}).get("exact_dtypes", []))
+    float_dtypes = ",".join(contract.get("output_policy", {}).get("float_dtypes", []))
     contract_rtol = float(contract["tolerance"]["rtol"])
     formal = not args.diagnostic
     if args.atol is not None and (args.atol != contract_atol or args.rtol != contract_rtol):
@@ -393,7 +452,8 @@ def parent_main(args) -> int:
                "--seed", str(args.seed), "--device", args.device,
                "--reference", args.reference, "--result", child_path,
                "--atol", str(contract_atol if formal else (args.atol if args.atol is not None else contract_atol)),
-               "--rtol", str(contract_rtol if formal else (args.rtol if args.rtol is not None else contract_rtol))]
+               "--rtol", str(contract_rtol if formal else (args.rtol if args.rtol is not None else contract_rtol)),
+               "--exact-dtypes", exact_dtypes, "--float-dtypes", float_dtypes]
         env = dict(os.environ, KB_EVAL_REPO=eval_repo)
         env["PYTHONPATH"] = os.path.join(eval_repo, "src") + (
             os.pathsep + env["PYTHONPATH"] if env.get("PYTHONPATH") else "")
@@ -518,6 +578,10 @@ def parent_main(args) -> int:
             "allclose": (child or {}).get("allclose"),
             "tolerance": {"atol": contract_atol, "rtol": contract_rtol,
                           "contract_sha256": contract_sha},
+            "comparison_mode": (child or {}).get("comparison_mode"),
+            "mismatch_count": (child or {}).get("mismatch_count"),
+            "first_diff": (child or {}).get("first_diff"),
+            "batch_id": args.batch_id or "unbatched",
             "output_structure": (child or {}).get("output_structure"),
             "reference_output_structure": (child or {}).get("reference_output_structure"),
             "raw_dtypes": (child or {}).get("raw_dtypes"),
@@ -532,9 +596,6 @@ def parent_main(args) -> int:
         }
         record_path = os.path.join(rec_dir, "record.json")
         strictjson.dump(record_path, record)
-        for scratch in (child_path, os.path.join(rec_dir, ".child.out"), os.path.join(rec_dir, ".child.err")):
-            if os.path.isfile(scratch):
-                os.remove(scratch)
         if result not in (PASS, PARITY_PASS):
             failures += 1
         print(json.dumps({"level": args.level, "problem_id": pid, "arm": arm, "seed": args.seed,
@@ -569,6 +630,9 @@ def main() -> int:
     ap.add_argument("--candidate")
     ap.add_argument("--problem")
     ap.add_argument("--result")
+    ap.add_argument("--exact-dtypes", default="torch.int64,torch.int32,torch.int16,torch.int8,torch.uint8,torch.bool")
+    ap.add_argument("--float-dtypes", default="torch.float32")
+    ap.add_argument("--batch-id", default=None)
     args = ap.parse_args()
     if args.child:
         return child_main(args)

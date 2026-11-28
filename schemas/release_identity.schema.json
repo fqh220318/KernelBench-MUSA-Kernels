@@ -14,10 +14,10 @@
  ],
  "properties": {
   "schema": {
-   "const": "kb_musa_release_identity/3.0.0"
+   "const": "kb_musa_release_identity/4.0.0"
   },
   "protocol_version": {
-   "const": "kb-musa-v3"
+   "const": "kb-musa-v4"
   },
   "kb_commit": {
    "type": "string",
@@ -25,7 +25,7 @@
   },
   "eval_source_commit": {
    "type": "string",
-   "pattern": "^[0-9a-f]{7,40}$"
+   "pattern": "^[0-9a-f]{40}$"
   },
   "upstream_source_commit": {
    "type": "string",

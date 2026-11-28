@@ -36,8 +36,8 @@ def main() -> int:
             files.append({"path": rel, "bytes": os.path.getsize(path), "sha256": sha256_file(path)})
     files.sort(key=lambda f: f["path"])
     out = args.out or os.path.join(root, "EVIDENCE_INDEX.json")
-    strictjson.dump(out, {"schema": "kb_musa_evidence_index/3.0.0",
-                          "protocol_version": "kb-musa-v3",
+    strictjson.dump(out, {"schema": "kb_musa_evidence_index/4.0.0",
+                          "protocol_version": "kb-musa-v4",
                           "files": files})
     print(f"files={len(files)} out={out}")
     return 0

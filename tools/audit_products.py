@@ -58,7 +58,7 @@ def main() -> int:
     }
     out = os.path.join(root, args.out)
     os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
-    payload = {"schema": "kb_musa_static_audit/3.0.0", "protocol_version": "kb-musa-v3",
+    payload = {"schema": "kb_musa_static_audit/4.0.0", "protocol_version": "kb-musa-v4",
                "objects": rows, "syntax_bad": len(summary["syntax_bad"]), "summary": summary}
     with open(out + ".tmp", "w", encoding="utf-8") as fh:
         json.dump(payload, fh, ensure_ascii=False, indent=1)

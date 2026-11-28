@@ -2165,6 +2165,10 @@
    "sha256": "a33436ceddf4a3a5ae42d88c5c452b8ea5451edb3e2a91f66303b09bcddcb2e6"
   },
   {
+   "path": "release/approvals/r4_evidence_tag_correction_20261129.md",
+   "sha256": "59590d138ff4f146a0c78cb41c0d1495cc7a673340561ae21a0e14d70091469f"
+  },
+  {
    "path": "release/approvals/r4_gpu_window_20261128.md",
    "sha256": "bc7ac5b5b8355d90dd9d86225627314348ff715b14eb499d0b90e7f21464720f"
   },

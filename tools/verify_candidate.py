@@ -1,27 +1,15 @@
 #!/usr/bin/env python3
-"""Verify an existing MUSA candidate (``model_new.py``) against the upstream KernelBench problem.
+"""KB-MUSA v2 formal runner: one bound evidence record per run_id.
 
-RW-07 prerequisite tool (see reports/2026-11-25_DSH_KB_MUSA_CONCENTRATED_REWORK_GUIDE.md §KB-RW-07):
-
-  * loads the upstream problem file and the candidate ``model_new.py``;
-  * builds the CPU fp32 reference from the upstream ``Model`` + ``get_inputs``;
-  * runs the candidate on the MUSA device and compares with the shared KernelBench
-    ``compare_outputs`` helper;
-  * writes one bound evidence record per problem into a private root.
-
-Evidence record (schema ``kb_musa_candidate/1.0.0``) binds: problem sha256, candidate
-sha256, runner sha256, snapshot id, device name/instance, python/torch/torch_musa
-versions, seed, tolerance source, timing protocol, timestamps and exit status.
-
-This tool never writes inside the public repository; it is read-only w.r.t. it.
-It does NOT upgrade any ``port_status``: it only reports ``candidate_correctness_*``
-so the status change stays a reviewed decision.
+Parent process: identity/dependency/dirty checks, per-candidate subprocess with a
+hard timeout, record assembly. Child process (--child): torch/MUSA execution and
+numeric comparison, returns a JSON payload. All release/evidence JSON is strict.
 """
 from __future__ import annotations
 
 import argparse
+import glob
 import hashlib
-import importlib.util
 import json
 import os
 import platform
@@ -31,26 +19,19 @@ import subprocess
 import sys
 import time
 import traceback
+import uuid
 
-import torch
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import strictjson  # noqa: E402
 
-REPO = os.environ.get("KB_EVAL_REPO") or os.path.dirname(
-    os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
-sys.path.insert(0, os.path.join(REPO, "src"))
-
-import torchada  # noqa: E402,F401  (routes torch.cuda -> torch.musa)
-
-from kernelbench.correctness import compare_outputs  # noqa: E402
-
-SCHEMA = "kb_musa_candidate/1.0.0"
-
-
-class _Timeout(Exception):
-    pass
-
-
-def _alarm(signum, frame):  # noqa: ARG001
-    raise _Timeout()
+SCHEMA = "kb_musa_run/2.0.0"
+PROTOCOL = "kb-musa-v2"
+PASS = "candidate_correctness_pass"
+MISMATCH = "candidate_correctness_mismatch"
+PARITY_PASS = "same_device_parity_pass"
+PARITY_MISMATCH = "same_device_parity_mismatch"
+RESULTS = {PASS, MISMATCH, PARITY_PASS, PARITY_MISMATCH, "blocked", "unknown", "timeout"}
 
 
 def sha256_file(path: str) -> str:
@@ -61,241 +42,439 @@ def sha256_file(path: str) -> str:
     return h.hexdigest()
 
 
-def device_instance_id() -> str | None:
+def run_cmd(cmd: list[str], cwd: str | None = None) -> str:
     try:
-        out = subprocess.run(["mthreads-gmi", "-q"], capture_output=True, text=True, timeout=30).stdout
+        return subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, timeout=30).stdout
     except Exception:  # noqa: BLE001
-        return None
-    m = re.search(r"GPU UUID\s*:\s*(\S+)", out)
-    return "gpu-" + hashlib.sha256(m.group(1).encode()).hexdigest()[:16] if m else None
+        return ""
 
 
-def load_module(path: str, name: str):
-    spec = importlib.util.spec_from_file_location(name, path)
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
-    return mod
+def git_head(repo: str) -> str:
+    return run_cmd(["git", "-C", repo, "rev-parse", "HEAD"]).strip()
 
 
-def find_problem(level: int, pid: int) -> str:
-    folder = os.path.join(REPO, "KernelBench", f"level{level}")
-    for name in sorted(os.listdir(folder)):
-        if name.endswith(".py") and name.split("_")[0].isdigit() and int(name.split("_")[0]) == pid:
-            return os.path.join(folder, name)
-    raise FileNotFoundError(f"no upstream problem file for level {level} id {pid}")
+def git_dirty(repo: str) -> bool:
+    return bool(run_cmd(["git", "-C", repo, "status", "--porcelain"]).strip())
 
 
-def cast_inputs(inputs):
-    return [x.to(torch.float32) if (torch.is_tensor(x) and x.is_floating_point()) else x for x in inputs]
-
-
-def run_compare(out, ref, tolerance):
-    if isinstance(out, (tuple, list)) and not all(torch.is_tensor(x) for x in out):
-        return False, None, "non-tensor element in output container"
-    if not torch.is_tensor(out) and not isinstance(out, (tuple, list)):
-        return False, None, f"non-tensor output: {type(out).__name__}"
-    ref_for_cmp = ref if isinstance(ref, (tuple, list)) else ref
-    return compare_outputs(out, ref_for_cmp, tolerance)
-
-
-def verify_one(level: int, pid: int, args) -> dict:
-    rec = {
-        "schema": SCHEMA,
-        "level": level,
-        "problem_id": pid,
-        "mode": "port-candidate",
-        "implementation_kind": "musa_extension",
-        "started_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
-        "runner_sha256": sha256_file(os.path.abspath(__file__)),
-        "hostname": platform.node(),
-        "python": platform.python_version(),
-        "torch": torch.__version__,
-        "torch_musa": getattr(__import__("torch_musa"), "__version__", None),
-        "device_name": torch.musa.get_device_name(0) if torch.musa.is_available() else None,
-        "device_instance_id": device_instance_id(),
-        "snapshot_id": args.snapshot,
-        "seed": args.seed,
-        "input_transform": args.input_transform,
-        "seed_semantics": ("official KernelBench parity: torch.manual_seed(seed) immediately before "
-                           "get_init_inputs / Model / get_inputs / ModelNew; device RNG re-seeded too"),
-        "tolerance": {"atol": args.atol, "rtol": args.rtol, "max_abs_error": float("inf"),
-                      "source": "pilot-compat-atol-rtol"},
-        "timing_protocol": {"warmup": args.warmup, "trials": args.trials, "flush_mb": args.flush_mb,
-                            "statistic": "pilot-flat-median", "version": "v2-pilot"},
-        "exclusive_gpu_lock": False,
+def device_info() -> dict:
+    out = run_cmd(["mthreads-gmi", "-q"])
+    gmi = run_cmd(["mthreads-gmi"])
+    uuid_m = re.search(r"GPU UUID\s*:\s*(\S+)", out)
+    name_m = re.search(r"(MTT\s+S\d+\w*)", gmi)
+    drv_m = re.search(r"Driver Version:(\S+)", gmi)
+    gmi_m = re.search(r"mthreads-gmi:(\S+)", gmi)
+    uuid = uuid_m.group(1) if uuid_m else "unknown"
+    return {
+        "uuid": uuid,
+        "device_name": name_m.group(1) if name_m else "unknown",
+        "driver": drv_m.group(1) if drv_m else "unknown",
+        "mthreads_gmi": gmi_m.group(1) if gmi_m else "unknown",
+        "device_instance_id": "gpu-" + hashlib.sha256(uuid.encode()).hexdigest()[:16] if uuid != "unknown" else "unknown",
     }
+
+
+def snapshot_of(material: dict) -> str:
+    return "msnap-" + hashlib.sha256(
+        json.dumps(material, sort_keys=True, separators=(",", ":")).encode()).hexdigest()[:16]
+
+
+def find_problem(eval_repo: str, level: int, pid: int) -> str | None:
+    hits = sorted(glob.glob(os.path.join(eval_repo, "KernelBench", f"level{level}", f"{pid}_*.py")))
+    return hits[0] if hits else None
+
+
+def find_candidate(root: str, pid: int) -> str | None:
+    for name in (f"problem_{pid:03d}", f"problem_{pid}"):
+        path = os.path.join(root, name, "model_new.py")
+        if os.path.isfile(path):
+            return path
+    return None
+
+
+def arm_of(candidate_root: str, reference: str) -> str:
+    root = candidate_root.rstrip("/")
+    if reference == "musa_upstream_parity":
+        return "parity-library" if root.endswith("l3_library") else "parity-primary"
+    if root.endswith("solutions/level1") or root.endswith("solutions\\level1"):
+        return "repair"
+    if root.endswith("l3_library"):
+        return "library"
+    return "primary"
+
+
+def object_type_of(arm: str) -> str:
+    return {"primary": "primary_candidate", "repair": "repair_candidate",
+            "library": "library_baseline", "parity-primary": "primary_candidate",
+            "parity-library": "library_baseline"}[arm]
+
+
+def now() -> str:
+    return time.strftime("%Y-%m-%dT%H:%M:%S%z")
+
+
+def child_main(args) -> int:
+    result = {"ok": False, "error_type": "unknown", "error_detail": ""}
     try:
-        problem_path = find_problem(level, pid)
-        rec["problem_file"] = os.path.basename(problem_path)
-        rec["problem_sha256"] = sha256_file(problem_path)
-        cand_path = None
-        for _name in (f"problem_{pid:03d}", f"problem_{pid}"):
-            _p = os.path.join(args.candidate_root, _name, "model_new.py")
-            if os.path.isfile(_p):
-                cand_path = _p
-                break
-        if cand_path is None:
-            cand_path = os.path.join(args.candidate_root, f"problem_{pid:03d}", "model_new.py")
-        rec["candidate_path"] = os.path.relpath(cand_path, REPO)
-        rec["candidate_sha256"] = sha256_file(cand_path)
+        import torch
+        if args.device == "musa":
+            import torchada  # noqa: F401
+        device = "musa" if args.device == "musa" else "cpu"
 
-        upstream = load_module(problem_path, f"kb_l{level}_{pid}_upstream")
-        cand = load_module(cand_path, f"kb_l{level}_{pid}_candidate")
-        if not hasattr(cand, "ModelNew"):
-            raise AttributeError("candidate has no ModelNew")
+        def set_seed(seed: int) -> None:
+            torch.manual_seed(seed)
+            if device == "musa":
+                torch.musa.manual_seed(seed)
 
-        torch.manual_seed(args.seed)
-        signal.signal(signal.SIGALRM, _alarm)
-        signal.alarm(args.cpu_timeout)
-        # Official KernelBench parity: set_seed(seed) immediately before EACH
-        # construction (init inputs, reference model, inputs, candidate model).
-        init_inputs = upstream.get_init_inputs()
-        torch.manual_seed(args.seed)
-        ref_model = upstream.Model(*init_inputs).eval()
-        torch.manual_seed(args.seed)
-        inputs = cast_inputs(upstream.get_inputs())
-        if args.input_transform == "shift":
-            inputs = [x - 0.5 if (torch.is_tensor(x) and x.is_floating_point()) else x for x in inputs]
-        elif args.input_transform == "scale":
-            inputs = [x * 2.0 - 1.0 if (torch.is_tensor(x) and x.is_floating_point()) else x for x in inputs]
+        import importlib.util
+
+        def load(path: str, name: str):
+            spec = importlib.util.spec_from_file_location(name, path)
+            mod = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(mod)
+            return mod
+
+        prob = load(args.problem, f"kb_problem_{abs(hash(args.problem))}")
+        cand = load(args.candidate, f"kb_candidate_{abs(hash(args.candidate))}")
+        ref_device = "cpu" if args.reference == "cpu_fp32" else device
+        set_seed(args.seed)
+        init = prob.get_init_inputs()
+        ref = prob.Model(*init).eval().to(ref_device)
+        set_seed(args.seed)
+        cand_model = cand.ModelNew(*init).eval().to(device)
+        set_seed(args.seed)
+        inputs = prob.get_inputs()
+        ref_inputs = [x.to(ref_device) for x in inputs]
+        cand_inputs = [x.to(device) for x in inputs]
         with torch.no_grad():
-            ref = ref_model(*inputs)
-        signal.alarm(0)
+            ref_out = ref(*ref_inputs)
+            cand_out = cand_model(*cand_inputs)
+            if device == "musa":
+                torch.musa.synchronize()
 
-        torch.manual_seed(args.seed)
-        try:
-            torch.musa.manual_seed(args.seed)
-        except Exception:  # noqa: BLE001 - RNG seeding is best-effort on device
-            pass
-        cand_model = cand.ModelNew(*init_inputs).eval().cuda()
-        dev_inputs = [x.cuda() if torch.is_tensor(x) else x for x in inputs]
-        with torch.no_grad():
-            out = cand_model(*dev_inputs)
-        torch.cuda.synchronize()
+        def as_list(out):
+            if torch.is_tensor(out):
+                return [out]
+            if isinstance(out, (tuple, list)):
+                return list(out)
+            raise TypeError(f"unsupported output type {type(out).__name__}")
 
-        tolerance = {"atol": args.atol, "rtol": args.rtol, "max_abs_error": float("inf")}
-        ok, max_abs, message = run_compare(out, ref, tolerance)
-        try:
-            _counts = getattr(cand, "_KB_EW_COUNTS", None)
-            if isinstance(_counts, dict):
-                rec["kernel_invocations"] = int(_counts.get("n", 0))
-        except Exception:  # noqa: BLE001
-            pass
-        rec["max_abs_diff"] = max_abs
-        rec["allclose"] = bool(ok)
-        if torch.is_tensor(out) and torch.is_tensor(ref):
-            rec["output_dtype"] = str(out.dtype).replace("torch.", "")
-            rec["ref_dtype"] = str(ref.dtype).replace("torch.", "")
-            rec["dtype_match"] = bool(out.dtype == ref.dtype)
-        rec["result"] = "candidate_correctness_pass" if ok else "candidate_correctness_mismatch"
-        if message:
-            rec["message"] = message[:300]
+        ref_list = [t.detach().float().cpu() for t in as_list(ref_out)]
+        cand_list = [t.detach().float().cpu() for t in as_list(cand_out)]
+        output_count = len(cand_list)
+        outputs = [{"dtype": str(t.dtype), "shape": list(t.shape)} for t in as_list(cand_out)]
+        ref_outputs = [{"dtype": str(t.dtype), "shape": list(t.shape)} for t in as_list(ref_out)]
+        shape_match = len(ref_list) == len(cand_list) and all(
+            tuple(a.shape) == tuple(b.shape) for a, b in zip(ref_list, cand_list))
+        dtype_match = len(ref_list) == len(cand_list) and all(
+            a.dtype == b.dtype for a, b in zip(ref_list, cand_list))
+        import math
 
-        if args.trials > 0:
+        def finite_max(t):
+            v = float(t.abs().max()) if t.numel() else 0.0
+            return v if math.isfinite(v) else None
+
+        max_abs = 0.0
+        max_abs_bad = False
+        allclose = len(ref_list) == len(cand_list) and shape_match
+        ref_scale = 0.0
+        nan_counts = {"reference": 0, "candidate": 0}
+        inf_counts = {"reference": 0, "candidate": 0}
+        for a, b in zip(ref_list, cand_list):
+            if tuple(a.shape) != tuple(b.shape):
+                allclose = False
+                continue
+            d = (a - b).abs()
+            m = finite_max(d)
+            if m is None:
+                max_abs_bad = True
+            else:
+                max_abs = max(max_abs, m)
+            ref_scale = max(ref_scale, finite_max(a) or 0.0)
+            nan_counts["reference"] += int(torch.isnan(a).sum())
+            nan_counts["candidate"] += int(torch.isnan(b).sum())
+            inf_counts["reference"] += int(torch.isinf(a).sum())
+            inf_counts["candidate"] += int(torch.isinf(b).sum())
             try:
-                for _ in range(args.warmup):
-                    cand_model(*dev_inputs)
-                torch.cuda.synchronize()
-                buf = torch.empty(int(args.flush_mb * 1024 * 1024 // 4), dtype=torch.float32,
-                                  device="cuda") if args.flush_mb else None
-                starts = [torch.cuda.Event(enable_timing=True) for _ in range(args.trials)]
-                ends = [torch.cuda.Event(enable_timing=True) for _ in range(args.trials)]
-                for i in range(args.trials):
-                    if buf is not None:
-                        buf.zero_()
-                    starts[i].record()
-                    cand_model(*dev_inputs)
-                    ends[i].record()
-                torch.cuda.synchronize()
-                ms = [s.elapsed_time(e) for s, e in zip(starts, ends)]
-                rec["timing"] = {"trials": args.trials, "all_ms": [round(x, 4) for x in ms],
-                                 "median_ms": sorted(ms)[len(ms) // 2]}
-            except Exception as exc:  # noqa: BLE001 - timing is not a correctness signal
-                rec["timing_error"] = f"{type(exc).__name__}: {str(exc)[:120]}"
-    except _Timeout:
-        rec["result"] = "blocked"
-        rec["error"] = f"cpu_ref_timeout_{args.cpu_timeout}s"
-    except Exception as exc:  # noqa: BLE001
-        msg = str(exc)
-        tag = "compile_error" if "compile" in msg.lower() or "build" in msg.lower() else type(exc).__name__
-        rec["result"] = "blocked"
-        rec["error"] = f"{tag}: {msg[:200]}"
-        rec["trace"] = traceback.format_exc()[-600:]
-    finally:
-        signal.alarm(0)
-        rec["finished_at"] = time.strftime("%Y-%m-%dT%H:%M:%S%z")
+                allclose = allclose and bool(torch.allclose(a, b, atol=args.atol, rtol=args.rtol))
+            except Exception:  # noqa: BLE001
+                allclose = False
+        if not shape_match:
+            allclose = False
+        if nan_counts["reference"] or nan_counts["candidate"] or inf_counts["reference"] or inf_counts["candidate"]:
+            allclose = False
+        relative_error = None if (max_abs_bad or max_abs is None) else max_abs / max(ref_scale, 1e-12)
+        parity = args.reference == "musa_upstream_parity"
+        if shape_match and dtype_match and allclose and not max_abs_bad:
+            result = PARITY_PASS if parity else PASS
+        else:
+            result = PARITY_MISMATCH if parity else MISMATCH
+        result_payload = {
+            "ok": True,
+            "result": result,
+            "output_count": output_count,
+            "outputs": outputs,
+            "reference_outputs": ref_outputs,
+            "dtype_match": dtype_match,
+            "shape_match": shape_match,
+            "max_abs_diff": None if max_abs_bad else max_abs,
+            "relative_error": relative_error,
+            "reference_abs_scale": ref_scale,
+            "nan_counts": nan_counts,
+            "inf_counts": inf_counts,
+            "allclose": allclose,
+            "environment": {
+                "python": platform.python_version(),
+                "torch": torch.__version__,
+                "torch_musa": getattr(getattr(torch, "musa", None), "__version__", "unknown") if device == "musa" else "cpu",
+                "hostname": platform.node(),
+            },
+        }
         try:
-            torch.cuda.empty_cache()
+            import torchada as _t  # noqa: F401
+            import torchada
+
+            pkg = os.path.dirname(os.path.abspath(torchada.__file__))
+            files = {}
+            for name in sorted(os.listdir(pkg)):
+                path = os.path.join(pkg, name)
+                if os.path.isfile(path) and name.endswith(".py"):
+                    files[f"torchada/{name}"] = sha256_file(path)
+            result_payload["torchada_files"] = files
+        except Exception:  # noqa: BLE001
+            result_payload["torchada_files"] = {}
+        strictjson.dump(args.result, result_payload)
+        return 0
+    except Exception as exc:  # noqa: BLE001
+        result.update({"ok": False, "error_type": type(exc).__name__,
+                       "error_detail": f"{exc}\n{traceback.format_exc()[-2000:]}"})
+        try:
+            strictjson.dump(args.result, result)
         except Exception:  # noqa: BLE001
             pass
-    return rec
+        return 1
 
 
-def atomic_write_json(path: str, payload: dict) -> None:
-    tmp = path + ".tmp"
-    with open(tmp, "w", encoding="utf-8") as fh:
-        json.dump(payload, fh, ensure_ascii=False, indent=1)
-        fh.flush()
-        os.fsync(fh.fileno())
-    os.replace(tmp, path)
+def parent_main(args) -> int:
+    root = os.path.abspath(args.root)
+    eval_repo = os.path.abspath(args.eval_repo)
+    if not os.path.isfile(os.path.join(eval_repo, "src", "kernelbench", "correctness.py")):
+        print(f"invalid eval repo: {eval_repo}", file=sys.stderr)
+        return 2
+    spec = strictjson.load(os.path.join(root, "release", "release_spec.json"))
+    contract = strictjson.load(os.path.join(root, "release", "correctness_contract.json"))
+    expected_upstream = spec["identity"]["upstream_source_commit"]
+    expected_eval = spec["identity"]["eval_source_commit"]
+    eval_commit = git_head(eval_repo)
+    if eval_commit != expected_eval and not args.allow_eval_mismatch:
+        print(f"eval commit {eval_commit} != spec {expected_eval}", file=sys.stderr)
+        return 2
+    kb_commit = git_head(root) or args.kb_commit
+    if not kb_commit:
+        print("cannot determine KB commit", file=sys.stderr)
+        return 2
+    kb_dirty = git_dirty(root)
+    eval_dirty = git_dirty(eval_repo)
+    if (kb_dirty or eval_dirty) and not args.allow_dirty:
+        print(f"dirty tree: kb={kb_dirty} eval={eval_dirty} (pass --allow-dirty to override)",
+              file=sys.stderr)
+        return 2
+    identity_path = args.identity or os.path.join(root, "release", "release_identity.json")
+    identity = strictjson.load(identity_path) if os.path.isfile(identity_path) else None
+    dev = device_info()
+    runner_sha = sha256_file(os.path.abspath(__file__))
+    contract_sha = sha256_file(os.path.join(root, "release", "correctness_contract.json"))
+    deps = {
+        "runner": runner_sha,
+        "contract": contract_sha,
+        "eval_correctness": sha256_file(os.path.join(eval_repo, "src", "kernelbench", "correctness.py")),
+        "eval_musa_extension": sha256_file(os.path.join(eval_repo, "src", "kernelbench", "musa_extension.py")),
+    }
+    for rel in ("tools/kb_ops_lib.py", "tools/gen_l2_ops.py", "tools/gen_l3.py"):
+        path = os.path.join(root, rel)
+        if os.path.isfile(path):
+            deps[rel] = sha256_file(path)
+    os.makedirs(args.evidence_root, exist_ok=True)
+    ids = [int(x) for x in args.ids.split(",")] if args.ids else list(
+        range(args.start, (args.end or args.start) + 1))
+    arm = arm_of(args.candidate_root, args.reference)
+    failures = 0
+    for pid in ids:
+        problem = find_problem(eval_repo, args.level, pid)
+        candidate = find_candidate(args.candidate_root, pid)
+        if problem is None or candidate is None:
+            print(f"missing problem/candidate for {args.level}/{pid}", file=sys.stderr)
+            failures += 1
+            continue
+        run_id = uuid.uuid4().hex
+        rec_dir = os.path.join(args.evidence_root, "runs", run_id)
+        os.makedirs(rec_dir, exist_ok=False)
+        child_path = os.path.join(rec_dir, ".child.json")
+        cmd = [sys.executable, os.path.abspath(__file__), "--child",
+               "--candidate", candidate, "--problem", problem,
+               "--seed", str(args.seed), "--device", args.device,
+               "--reference", args.reference, "--result", child_path,
+               "--atol", str(args.atol), "--rtol", str(args.rtol)]
+        env = dict(os.environ, KB_EVAL_REPO=eval_repo)
+        env["PYTHONPATH"] = os.path.join(eval_repo, "src") + (
+            os.pathsep + env["PYTHONPATH"] if env.get("PYTHONPATH") else "")
+        started = now()
+        timed_out = False
+        exit_code = None
+        stderr = ""
+        proc = subprocess.Popen(cmd, env=env, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                                text=True, start_new_session=True)
+        try:
+            _out, stderr = proc.communicate(timeout=args.timeout)
+            exit_code = proc.returncode
+        except subprocess.TimeoutExpired:
+            timed_out = True
+            try:
+                os.killpg(proc.pid, signal.SIGKILL)
+            except Exception:  # noqa: BLE001
+                pass
+            _out, stderr = proc.communicate()
+            exit_code = proc.returncode
+        finished = now()
+        child = strictjson.load(child_path) if os.path.isfile(child_path) else None
+        if timed_out:
+            result, reason, error_type = "timeout", "candidate execution exceeded timeout", "timeout"
+            detail = f"timeout={args.timeout}s"
+        elif child is None:
+            result, reason, error_type = "blocked", "child produced no result", "child_failed"
+            detail = (stderr or "")[-2000:]
+        elif not child.get("ok"):
+            result, reason, error_type = "blocked", child.get("error_detail", "")[:400], child.get("error_type", "error")
+            detail = child.get("error_detail", "")
+        else:
+            result = child["result"]
+            reason = "" if result in (PASS, PARITY_PASS) else "metrics/gates failed"
+            error_type = ""
+            detail = ""
+        child_env = (child or {}).get("environment", {})
+        material = {
+            "device_uuid": dev["uuid"], "device_name": dev["device_name"], "driver": dev["driver"],
+            "mthreads_gmi": dev["mthreads_gmi"], "python": child_env.get("python", platform.python_version()),
+            "torch": child_env.get("torch", "unknown"), "torch_musa": child_env.get("torch_musa", "unknown"),
+        }
+        snapshot = snapshot_of(material)
+        if result not in RESULTS:
+            result, reason, error_type = "unknown", f"unexpected child result {result!r}", "protocol"
+        if identity is not None:
+            if identity.get("device_instance_id") != dev["device_instance_id"]:
+                result, reason = "blocked", f"device mismatch: {dev['device_instance_id']} != {identity.get('device_instance_id')}"
+                error_type = "environment_mismatch"
+            elif identity.get("snapshot_id") != snapshot:
+                result, reason = "blocked", f"snapshot mismatch: {snapshot} != {identity.get('snapshot_id')}"
+                error_type = "environment_mismatch"
+        deps.update((child or {}).get("torchada_files", {}) or {})
+        record = {
+            "schema": SCHEMA,
+            "protocol_version": PROTOCOL,
+            "run_id": run_id,
+            "kind": "same_device_parity" if args.reference == "musa_upstream_parity" else "candidate",
+            "level": args.level,
+            "problem_id": pid,
+            "arm": arm,
+            "object_type": object_type_of(arm),
+            "candidate_path": os.path.relpath(candidate, root).replace(os.sep, "/"),
+            "candidate_sha256": sha256_file(candidate),
+            "problem_file": os.path.basename(problem),
+            "problem_sha256": sha256_file(problem),
+            "kb_source_commit": kb_commit,
+            "eval_source_commit": eval_commit,
+            "upstream_source_commit": expected_upstream,
+            "runner_sha256": runner_sha,
+            "dependency_hashes": deps,
+            "contract_sha256": contract_sha,
+            "seed": args.seed,
+            "input_transform": "none",
+            "reference": args.reference,
+            "device_name": dev["device_name"],
+            "device_instance_id": dev["device_instance_id"],
+            "snapshot_id": snapshot,
+            "environment": {
+                "python": child_env.get("python", platform.python_version()),
+                "torch": child_env.get("torch", "unknown"),
+                "torch_musa": child_env.get("torch_musa", "unknown"),
+                "driver": dev["driver"],
+                "mthreads_gmi": dev["mthreads_gmi"],
+                "hostname": child_env.get("hostname", platform.node()),
+            },
+            "started_at": started,
+            "finished_at": finished,
+            "result": result,
+            "reason": reason,
+            "error_type": error_type,
+            "error_detail": detail[:4000],
+            "dirty": {"kb": kb_dirty, "eval": eval_dirty},
+            "allow_dirty": bool(args.allow_dirty),
+            "output_count": (child or {}).get("output_count", 0),
+            "outputs": (child or {}).get("outputs", []),
+            "reference_outputs": (child or {}).get("reference_outputs", []),
+            "dtype_match": (child or {}).get("dtype_match"),
+            "shape_match": (child or {}).get("shape_match"),
+            "max_abs_diff": (child or {}).get("max_abs_diff"),
+            "relative_error": (child or {}).get("relative_error"),
+            "reference_abs_scale": (child or {}).get("reference_abs_scale"),
+            "nan_counts": (child or {}).get("nan_counts"),
+            "inf_counts": (child or {}).get("inf_counts"),
+            "allclose": (child or {}).get("allclose"),
+            "tolerance": {"atol": args.atol, "rtol": args.rtol},
+            "contract_id": contract.get("protocol_version", PROTOCOL),
+            "device_mode": args.device,
+            "child_exit_code": exit_code,
+            "child_stderr_tail": (stderr or "")[-1000:] if child is None else "",
+        }
+        record_path = os.path.join(rec_dir, "record.json")
+        strictjson.dump(record_path, record)
+        if os.path.isfile(child_path):
+            os.remove(child_path)
+        if result not in (PASS, PARITY_PASS):
+            failures += 1
+        print(json.dumps({"level": args.level, "problem_id": pid, "arm": arm, "seed": args.seed,
+                          "result": result, "run_id": run_id}, ensure_ascii=False), flush=True)
+    return 0 if failures == 0 else 1
 
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--level", type=int, required=True, choices=[1, 2, 3])
-    ap.add_argument("--ids", help="comma separated problem ids; omit with --from/--to")
+    ap.add_argument("--root", default=".")
+    ap.add_argument("--eval-repo", default=os.environ.get("KB_EVAL_REPO"))
+    ap.add_argument("--evidence-root", required=False)
+    ap.add_argument("--level", type=int, choices=[1, 2, 3])
+    ap.add_argument("--ids")
     ap.add_argument("--from", dest="start", type=int)
     ap.add_argument("--to", dest="end", type=int)
-    ap.add_argument("--candidate-root", default=None,
-                    help="default: <repo>/KernelBench/level<level>_musa")
-    ap.add_argument("--out", required=True)
-    ap.add_argument("--snapshot", default="unknown")
+    ap.add_argument("--candidate-root", required=False)
     ap.add_argument("--seed", type=int, default=0)
-    ap.add_argument("--input-transform", choices=["none", "shift", "scale"], default="none",
-                    help="audit-only input transform applied to floating point inputs")
-    ap.add_argument("--atol", type=float, default=1e-2)
-    ap.add_argument("--rtol", type=float, default=1e-2)
-    ap.add_argument("--warmup", type=int, default=3)
-    ap.add_argument("--trials", type=int, default=20)
-    ap.add_argument("--flush-mb", type=int, default=0)
-    ap.add_argument("--cpu-timeout", type=int, default=600)
+    ap.add_argument("--reference", choices=["cpu_fp32", "musa_upstream_parity"], default="cpu_fp32")
+    ap.add_argument("--device", choices=["musa", "cpu"], default="musa")
+    ap.add_argument("--timeout", type=int, default=1800)
+    ap.add_argument("--atol", type=float, default=0.01)
+    ap.add_argument("--rtol", type=float, default=0.01)
+    ap.add_argument("--allow-dirty", action="store_true")
+    ap.add_argument("--allow-eval-mismatch", action="store_true")
+    ap.add_argument("--identity", default=None)
+    ap.add_argument("--kb-commit", default=None)
+    ap.add_argument("--child", action="store_true")
+    ap.add_argument("--candidate")
+    ap.add_argument("--problem")
+    ap.add_argument("--result")
     args = ap.parse_args()
-
-    args.candidate_root = args.candidate_root or os.path.join(REPO, "KernelBench", f"level{args.level}_musa")
-    out_dir = os.path.abspath(args.out)
-    if out_dir.startswith(os.path.abspath(REPO) + os.sep):
-        raise SystemExit("refusing to write inside the public repo")
-    os.makedirs(out_dir, exist_ok=True)
-
-    if args.ids:
-        ids = [int(x) for x in args.ids.split(",") if x.strip()]
-    elif args.start is not None:
-        ids = list(range(args.start, (args.end or args.start) + 1))
-    else:
-        raise SystemExit("provide --ids or --from/--to")
-
-    index = []
-    for pid in ids:
-        rec = verify_one(args.level, pid, args)
-        atomic_write_json(os.path.join(out_dir, f"l{args.level}_cand_{pid:03d}.json"), rec)
-        index.append({k: rec.get(k) for k in ("level", "problem_id", "result", "error",
-                                              "max_abs_diff", "allclose", "candidate_sha256")})
-        print(json.dumps(index[-1], ensure_ascii=False), flush=True)
-    index_path = os.path.join(out_dir, f"index_l{args.level}_cand.json")
-    merged = {}
-    if os.path.exists(index_path):
-        try:
-            for row in json.load(open(index_path, encoding="utf-8")):
-                merged[int(row["problem_id"])] = row
-        except Exception:  # noqa: BLE001 - rebuild instead of failing on a stale index
-            merged = {}
-    for row in index:
-        merged[int(row["problem_id"])] = row
-    atomic_write_json(index_path, [merged[k] for k in sorted(merged)])
-    passed = sum(1 for r in index if r["result"] == "candidate_correctness_pass")
-    print(f"SUMMARY level={args.level} pass={passed}/{len(index)}", flush=True)
-    return 0 if passed == len(index) else 1
+    if args.child:
+        return child_main(args)
+    if not args.eval_repo:
+        print("--eval-repo (or KB_EVAL_REPO) is required", file=sys.stderr)
+        return 2
+    if not args.evidence_root:
+        print("--evidence-root is required", file=sys.stderr)
+        return 2
+    if not args.level or not args.candidate_root:
+        print("--level and --candidate-root are required", file=sys.stderr)
+        return 2
+    return parent_main(args)
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    raise SystemExit(main())

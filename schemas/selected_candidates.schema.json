@@ -1,0 +1,92 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "type": "object",
+ "required": [
+  "schema",
+  "release",
+  "selected",
+  "library"
+ ],
+ "properties": {
+  "schema": {
+   "const": "kb_musa_selected/2.0.0"
+  },
+  "release": {
+   "type": "string"
+  },
+  "selected": {
+   "type": "array",
+   "minItems": 250,
+   "maxItems": 250,
+   "items": {
+    "type": "object",
+    "required": [
+     "level",
+     "problem_id",
+     "arm",
+     "path",
+     "sha256"
+    ],
+    "properties": {
+     "level": {
+      "enum": [
+       1,
+       2,
+       3
+      ]
+     },
+     "problem_id": {
+      "type": "integer"
+     },
+     "arm": {
+      "enum": [
+       "primary",
+       "repair"
+      ]
+     },
+     "path": {
+      "type": "string"
+     },
+     "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+     }
+    }
+   }
+  },
+  "library": {
+   "type": "array",
+   "minItems": 50,
+   "maxItems": 50,
+   "items": {
+    "type": "object",
+    "required": [
+     "level",
+     "problem_id",
+     "arm",
+     "path",
+     "sha256"
+    ],
+    "properties": {
+     "level": {
+      "const": 3
+     },
+     "problem_id": {
+      "type": "integer"
+     },
+     "arm": {
+      "const": "library"
+     },
+     "path": {
+      "type": "string"
+     },
+     "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+     }
+    }
+   }
+  }
+ },
+ "additionalProperties": true
+}

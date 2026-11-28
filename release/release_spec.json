@@ -1,15 +1,25 @@
 {
- "schema": "kb_musa_release_spec/1.0.0",
- "release": "v1-draft",
- "status": "draft_for_review",
- "paper_type": "undecided",
+ "schema": "kb_musa_release_spec/2.0.0",
+ "release": "v2-rc",
+ "protocol_version": "kb-musa-v2",
+ "paper_type": "candidate_dataset",
+ "paper_type_decision": {
+  "decided_by": "multi-agent council (dataset/benchmark/methods roles) + DSH",
+  "date": "2026-11-28",
+  "record": "release/approvals/paper_type_20261128.md",
+  "scope": "no performance leaderboard; correctness/coverage/reproducibility claims only"
+ },
  "scope": {
   "levels": [1, 2, 3],
   "tasks": 250,
   "candidate_files": 302,
   "dtype": "float32",
   "mode": "eval",
+  "official_shapes": true,
   "level4": false,
+  "training": false,
+  "dynamic_shapes": false,
+  "multi_gpu": false,
   "performance_claims": false
  },
  "objects": {
@@ -17,51 +27,92 @@
   "repair_candidates": 2,
   "library_baselines": 50
  },
+ "identity": {
+  "upstream_source_commit": "8d037710795d00fb23b58a8d43d033ea8f44038e",
+  "eval_source_commit": "de3c1efa054fdafebeb294c48aff91b4322029d1",
+  "evidence_release": "kb-musa-v2-evidence",
+  "protocol_version": "kb-musa-v2",
+  "kb_commit_policy": "injected into release/release_identity.json by tools/build_manifest.py from git rev-parse HEAD",
+  "snapshot_policy": "computed by tools/env_probe.py from device UUID, driver, mthreads-gmi, python, torch and torch_musa; recorded in release/release_identity.json"
+ },
  "environment": {
   "device_model": "MTT S4000",
-  "device_instance_ids": ["gpu-05dad6a9ba800a3c"],
-  "snapshot_ids": ["musa-5f9d7b9dd1233a68"],
   "python": "3.10.8",
   "torch": "2.2.0",
-  "torch_musa": "1.3.0+81caf0a"
- },
- "protocol": {
-  "version": "kb-musa-v1",
-  "tolerance": {"atol": 0.01, "rtol": 0.01},
-  "max_abs_error_policy": "unbounded",
-  "seeds": {"official": 0, "independent": 1},
-  "input_transforms": ["none"]
+  "torch_musa": "1.3.0+81caf0a",
+  "driver": "2.7.0",
+  "einops": "0.8.2",
+  "jsonschema": "4.23.0"
  },
  "matrix": {
-  "primary": [
-   {"seed": 0, "input_transform": "none", "reference": "cpu_fp32"},
-   {"seed": 1, "input_transform": "none", "reference": "cpu_fp32"}
+  "cell_id_format": "{level}-{problem_id:03d}-{arm}-s{seed}-{input_transform}-{reference}",
+  "selection_sets": [
+   {
+    "id": "task",
+    "source": "selected_candidates.selected",
+    "arms": ["primary", "repair"],
+    "seeds": [0, 1],
+    "input_transforms": ["none"],
+    "reference": "cpu_fp32",
+    "required": true,
+    "expected_cells": 500,
+    "rationale": "every published task candidate is verified on the official seed and one independent random seed"
+   },
+   {
+    "id": "library",
+    "source": "selected_candidates.library",
+    "arms": ["library"],
+    "seeds": [0, 1],
+    "input_transforms": ["none"],
+    "reference": "cpu_fp32",
+    "required": true,
+    "expected_cells": 100,
+    "rationale": "library baselines are published objects and get the same two-seed treatment as task candidates"
+   },
+   {
+    "id": "parity",
+    "source": "selected_candidates.selected + selected_candidates.library",
+    "problems": [48, 49],
+    "arms": ["primary", "library"],
+    "seeds": [0],
+    "input_transforms": ["none"],
+    "reference": "musa_upstream_parity",
+    "required": true,
+    "expected_cells": 4,
+    "rationale": "Mamba2 48/49 are numerically unstable (outputs ~1e20); only same-device parity is meaningful, counted separately"
+   }
   ],
-  "repair": [
-   {"seed": 0, "input_transform": "none", "reference": "cpu_fp32"},
-   {"seed": 1, "input_transform": "none", "reference": "cpu_fp32"}
+  "auxiliary": [
+   {
+    "id": "parity-stability",
+    "problems": [48, 49],
+    "arms": ["primary", "library"],
+    "seeds": [1, 2],
+    "reference": "musa_upstream_parity",
+    "required": false,
+    "rationale": "stability evidence only; never part of the required matrix"
+   }
   ],
-  "library_baseline": [
-   {"seed": 0, "input_transform": "none", "reference": "cpu_fp32"}
-  ],
-  "same_device_parity": {
-   "problems": [48, 49],
-   "reference": "musa_upstream_parity",
-   "counted_as_candidate_pass": false
-  }
+  "expected_cells": 604
  },
- "license": {
-  "repository": "MIT",
-  "third_party": [
-   {"component": "KernelBench", "license": "MIT"},
-   {"component": "Swin Transformer", "license": "MIT"},
-   {"component": "minGPT", "license": "MIT"},
-   {"component": "NetVLAD", "license": "Apache-2.0"}
+ "claims": {
+  "allowed": [
+   "250 tasks / 302 candidate files are published with per-file provenance",
+   "604-cell verification matrix is derived from the frozen selection and evidence selection table",
+   "L1-L3 FP32 eval-mode MUSA candidate correctness for the frozen device/snapshot",
+   "parity-only results for L3 48/49 are reported separately"
+  ],
+  "forbidden": [
+   "candidate_correctness_pass implies ported_verified",
+   "same_device_parity_pass counts as a CPU-reference candidate pass",
+   "runtime kernel coverage implies correctness or performance",
+   "coverage of non-FP32, training, dynamic-shape, multi-GPU or Level 4 tasks",
+   "any performance, ranking or speedup claim in v2-rc"
   ]
  },
- "notes": [
-  "paper_type is undecided: KB-11 (performance chain) is not applicable until decided.",
-  "same_device_parity_pass is reported separately and is not counted as candidate_correctness_pass.",
-  "L1 problems 27/33 select the repair candidate; the level1/ primary files remain listed as superseded."
- ]
+ "cli_contract": {
+  "evidence_root": "private evidence root; all formal paths are relative to it",
+  "selection": "EVIDENCE_SELECTION.json inside the evidence root; explicit cell_id -> run_id mapping",
+  "index": "EVIDENCE_INDEX.json inside the evidence root; every formal file except the index itself"
+ }
 }

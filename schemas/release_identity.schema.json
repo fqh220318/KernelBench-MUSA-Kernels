@@ -1,0 +1,48 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "type": "object",
+ "required": [
+  "schema",
+  "protocol_version",
+  "kb_commit",
+  "eval_source_commit",
+  "upstream_source_commit",
+  "evidence_release",
+  "device_instance_id",
+  "snapshot_id",
+  "environment"
+ ],
+ "properties": {
+  "schema": {
+   "const": "kb_musa_release_identity/2.0.0"
+  },
+  "protocol_version": {
+   "const": "kb-musa-v2"
+  },
+  "kb_commit": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{7,40}$"
+  },
+  "eval_source_commit": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{7,40}$"
+  },
+  "upstream_source_commit": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{40}$"
+  },
+  "evidence_release": {
+   "type": "string"
+  },
+  "device_instance_id": {
+   "type": "string"
+  },
+  "snapshot_id": {
+   "type": "string"
+  },
+  "environment": {
+   "type": "object"
+  }
+ },
+ "additionalProperties": true
+}

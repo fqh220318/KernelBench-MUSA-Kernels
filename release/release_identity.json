@@ -1,0 +1,23 @@
+{
+ "schema": "kb_musa_release_identity/2.0.0",
+ "protocol_version": "kb-musa-v2",
+ "kb_commit": "60c4d8ca79d6b9cddfc7c00fba0fd7cf00f81ff5",
+ "eval_source_commit": "de3c1efa054fdafebeb294c48aff91b4322029d1",
+ "upstream_source_commit": "8d037710795d00fb23b58a8d43d033ea8f44038e",
+ "evidence_release": "kb-musa-v2-evidence",
+ "device_instance_id": "gpu-05dad6a9ba800a3c",
+ "snapshot_id": "msnap-37044f1ba114b322",
+ "environment": {
+  "python": "3.10.8",
+  "torch": "2.2.0",
+  "torch_musa": "1.3.0+81caf0a",
+  "driver": "2.7.0",
+  "mthreads_gmi": "1.14.0",
+  "device_name": "MTT S4000",
+  "hostname": "autodl-container-3dc442bf15-870126ff"
+ },
+ "notes": [
+  "snapshot_id is derived from device UUID, device name, driver, mthreads-gmi, python, torch and torch_musa",
+  "container image digest is not available on this host; see environment.lock.json"
+ ]
+}

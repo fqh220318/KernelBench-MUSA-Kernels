@@ -1,34 +1,30 @@
 #!/usr/bin/env python3
-"""Runtime kernel coverage: count custom-kernel invocations per candidate (KB-09).
+"""Runtime kernel coverage with full identity binding (KB-MUSA v2).
 
-For every candidate the module is imported, the `_KB` extension functions are wrapped
-with counters, the model runs one forward on the MUSA device and the counts are bound
-to the candidate SHA-256. Static extension presence is not accepted as evidence.
-
-Usage:
-  python3 tools/runtime_kernel_coverage.py --root . --groups level2 level3 \
-      --out verification/kernel_coverage.json
+Every row records a unique run_id and is bound to the candidate SHA-256, the tool
+SHA-256, KB/eval commits, device/snapshot and the correctness cell it relates to.
+Failures are recorded as runtime_arm=failed (never as port).
 """
 from __future__ import annotations
 
 import argparse
-import glob
 import hashlib
-import importlib.util
-import json
 import os
+import subprocess
 import sys
+import time
+import uuid
 
-import torch
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import strictjson  # noqa: E402
+from cellid import cell_id  # noqa: E402
 
-sys.path.insert(0, "/root/MUSA_Operator_Compliance/src")
-import torchada  # noqa: F401
-
-FUNCS = ["kb_unary", "kb_batch_norm", "kb_softmax", "kb_binary", "kb_scale",
-         "kb_reduce", "kb_logsumexp"]
+FUNCS = ["kb_unary", "kb_batch_norm", "kb_softmax", "kb_binary", "kb_scale", "kb_reduce",
+         "kb_logsumexp", "kb_ew"]
 
 
-def sha256(path: str) -> str:
+def sha256_file(path: str) -> str:
     h = hashlib.sha256()
     with open(path, "rb") as fh:
         for chunk in iter(lambda: fh.read(1 << 20), b""):
@@ -36,18 +32,16 @@ def sha256(path: str) -> str:
     return h.hexdigest()
 
 
-def load(path: str, name: str):
-    spec = importlib.util.spec_from_file_location(name, path)
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
-    return mod
-
-
 def run_one(path: str, level: int, arm: str):
-    rec = {"path": path, "level": level, "arm": arm, "sha256": sha256(path)}
+    import torch
+    rec = {"path": path, "level": level, "arm": arm, "sha256": sha256_file(path),
+           "run_id": uuid.uuid4().hex, "started_at": time.strftime("%Y-%m-%dT%H:%M:%S%z")}
     counts = {f: 0 for f in FUNCS}
     try:
-        mod = load(path, f"cov{level}{arm}{hashlib.sha1(path.encode()).hexdigest()[:8]}")
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("cov_" + rec["run_id"], path)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
         ext = getattr(mod, "_KB", None)
         if ext is not None:
             for name in list(counts):
@@ -66,61 +60,64 @@ def run_one(path: str, level: int, arm: str):
         with torch.no_grad():
             model(*inputs)
             torch.musa.synchronize()
-        rec.update({"ok": True, "counts": counts, "total": sum(counts.values())})
+        total = sum(counts.values())
+        rec.update({"ok": True, "counts": counts, "total": total,
+                    "runtime_arm": "kernel" if total > 0 else "port"})
     except Exception as exc:  # noqa: BLE001
-        rec.update({"ok": False, "error": f"{type(exc).__name__}: {str(exc)[:200]}",
-                    "counts": counts, "total": 0})
-    rec["runtime_arm"] = "kernel" if rec["total"] > 0 else "port"
+        rec.update({"ok": False, "counts": counts, "total": 0, "runtime_arm": "failed",
+                    "error_type": type(exc).__name__, "error_detail": str(exc)[:500]})
+    rec["finished_at"] = time.strftime("%Y-%m-%dT%H:%M:%S%z")
+    rec["correctness_cell_id"] = cell_id(level, int(path.split("problem_")[1][:3]), arm, 0,
+                                         "none", "cpu_fp32")
     return rec
 
 
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", default=".")
+    ap.add_argument("--eval-repo", required=True)
+    ap.add_argument("--out", default=None)
     ap.add_argument("--groups", nargs="+", default=["level2", "level3"])
-    ap.add_argument("--ids", default="all")
-    ap.add_argument("--out", default="verification/kernel_coverage.json")
     args = ap.parse_args()
     root = os.path.abspath(args.root)
-    if args.ids != "all":
-        wanted = {int(x) for x in args.ids.split(",")}
-    else:
-        wanted = None
+    eval_repo = os.path.abspath(args.eval_repo)
+    sys.path.insert(0, os.path.join(eval_repo, "src"))
+    identity = strictjson.load(os.path.join(root, "release", "release_identity.json"))
+    eval_commit = subprocess.run(["git", "-C", eval_repo, "rev-parse", "HEAD"],
+                                 capture_output=True, text=True).stdout.strip()
     rows = []
+    failures = 0
     for group in args.groups:
         level = int(group.lstrip("level"))
-        arm = "library" if "l3_library" in group else "primary"
         for d in sorted(os.listdir(os.path.join(root, group))):
             if not d.startswith("problem_"):
-                continue
-            pid = int(d.split("_")[1])
-            if wanted is not None and pid not in wanted:
                 continue
             path = os.path.join(root, group, d, "model_new.py")
             if not os.path.isfile(path):
                 continue
-            row = run_one(path, level, arm)
+            row = run_one(path, level, "primary")
             row["path"] = os.path.relpath(path, root).replace(os.sep, "/")
             rows.append(row)
-            print(row["level"], row["arm"], row["path"].split("/")[-2], row["runtime_arm"],
-                  row["total"], row.get("error", "")[:80], flush=True)
-    payload = {"schema": "kb_musa_kernel_coverage/1.0.0",
-               "tools": {"runtime_kernel_coverage.py": sha256(os.path.abspath(__file__))},
-               "candidates": rows,
-               "counts": {"total": len(rows),
-                          "kernel": sum(1 for r in rows if r["runtime_arm"] == "kernel"),
-                          "port": sum(1 for r in rows if r["runtime_arm"] == "port"),
-                          "error": sum(1 for r in rows if not r["ok"])}}
-    out = os.path.join(root, args.out)
-    os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
-    with open(out + ".tmp", "w", encoding="utf-8") as fh:
-        json.dump(payload, fh, ensure_ascii=False, indent=1)
-        fh.write("\n")
-        fh.flush()
-        os.fsync(fh.fileno())
-    os.replace(out + ".tmp", out)
-    print(json.dumps(payload["counts"], ensure_ascii=False))
-    return 0
+            failures += 0 if row["ok"] else 1
+            print(row["path"], row["runtime_arm"], row.get("total", 0), row.get("error_detail", "")[:60],
+                  flush=True)
+    out = args.out or os.path.join(root, "verification", "kernel_coverage.json")
+    strictjson.dump(out, {
+        "schema": "kb_musa_kernel_coverage/2.0.0",
+        "protocol_version": "kb-musa-v2",
+        "tool_sha256": sha256_file(os.path.abspath(__file__)),
+        "kb_commit": identity["kb_commit"],
+        "eval_source_commit": eval_commit,
+        "device_instance_id": identity["device_instance_id"],
+        "snapshot_id": identity["snapshot_id"],
+        "counts": {"total": len(rows),
+                   "kernel": sum(1 for r in rows if r["runtime_arm"] == "kernel"),
+                   "port": sum(1 for r in rows if r["runtime_arm"] == "port"),
+                   "failed": sum(1 for r in rows if r["runtime_arm"] == "failed")},
+        "candidates": rows,
+    })
+    print(f"rows={len(rows)} failures={failures} out={out}")
+    return 0 if failures == 0 else 1
 
 
 if __name__ == "__main__":

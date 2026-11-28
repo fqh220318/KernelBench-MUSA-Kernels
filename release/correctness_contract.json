@@ -1,45 +1,69 @@
 {
- "schema": "kb_musa_correctness_contract/1.0.0",
- "release": "v1-draft",
- "protocol_version": "kb-musa-v1",
- "global": {
-  "tolerance": {"atol": 0.01, "rtol": 0.01},
-  "max_abs_error_policy": "unbounded",
-  "max_abs_error_note": "max_abs_diff is reported; unbounded absolute policy is pilot-level and every large-absolute-error pass must be reviewed (see docs/NUMERIC_ERRORS.md)",
-  "dtype_gate": true,
-  "shape_gate": true,
-  "device_gate": true,
-  "snapshot_gate": true,
-  "runner_gate": true,
-  "seeds": {"official": 0, "independent": 1},
-  "input_transforms": ["none"],
-  "dtype": "float32",
-  "mode": "eval"
- },
- "references": {
-  "cpu_fp32": {"levels": [1, 2, 3], "counted_as_candidate_pass": true},
+ "schema": "kb_musa_correctness_contract/2.0.0",
+ "protocol_version": "kb-musa-v2",
+ "release": "v2-rc",
+ "reference_types": {
+  "cpu_fp32": {
+   "description": "upstream Model executed on CPU in float32, eval mode",
+   "counted_as_candidate_pass": true
+  },
   "musa_upstream_parity": {
-   "levels": [3],
-   "problems": [48, 49],
+   "description": "upstream Model executed on the same MUSA device as the candidate; parity only",
    "counted_as_candidate_pass": false,
-   "note": "Mamba2 outputs ~1e20; CPU-vs-MUSA is not meaningful. Parity-only, reported separately."
+   "problems": [48, 49],
+   "approval": "release/approvals/parity_reference_20261128.md"
   }
  },
- "per_problem_overrides": [
-  {"level": 2, "problem_id": 65, "note": "large absolute error record; reviewed under relative tolerance, see docs/NUMERIC_ERRORS.md"},
-  {"level": 1, "problem_id": 4, "note": "large absolute error record; reviewed under relative tolerance, see docs/NUMERIC_ERRORS.md"},
-  {"level": 1, "problem_id": 27, "note": "selected repair candidate (solutions/level1); legacy level1/ file remains superseded"},
-  {"level": 1, "problem_id": 33, "note": "selected repair candidate (solutions/level1); legacy level1/ file remains superseded"}
+ "gates": {
+  "dtype": "candidate and reference output dtypes must match exactly; dtype_match is a gate",
+  "shape": "output count, per-output dtype and per-output shape must match",
+  "device": "record.device_instance_id must equal release_identity.device_instance_id",
+  "snapshot": "record.snapshot_id must equal release_identity.snapshot_id",
+  "runner": "record.runner_sha256 must equal the frozen runner hash",
+  "contract": "record.contract_sha256 must equal this contract hash",
+  "protocol": "record.protocol_version must equal kb-musa-v2"
+ },
+ "tolerance": {
+  "atol": 0.01,
+  "rtol": 0.01,
+  "max_abs_error_policy": "bounded_by_review",
+  "max_abs_error_note": "unbounded absolute errors are not accepted blindly: every record with |max_abs_diff| > 1.0 is listed in the numeric report and must have a per-problem review entry (see per_problem_reviews)",
+  "family_rationale": {
+   "elementwise": "single-pass FP32 elementwise math; 1e-2 rtol is far above FP32 round-off (1e-7) and covers activation/libm differences",
+   "reduction": "tree/linear accumulation order differs between CPU and MUSA; 1e-2 rtol covers FP32 summation error for the official reduction lengths",
+   "matmul": "FP32 GEMM accumulation order and library blocking differ; 1e-2 rtol covers the observed error while still rejecting semantic errors",
+   "convolution": "implicit GEMM accumulation order differs; 1e-2 rtol covers FP32 accumulation differences",
+   "normalization": "mean/variance computed with different reduction order; 1e-2 rtol covers the propagated error",
+   "pooling": "max/avg reductions are order-insensitive or low-error",
+   "softmax_attention": "softmax normalization and attention accumulation differ in order; 1e-2 rtol covers the observed error",
+   "recurrent": "sequential state updates accumulate round-off; 1e-2 rtol covers FP32 recurrence error over the official sequence length"
+  }
+ },
+ "error_metrics": {
+  "max_abs_diff": "max(|reference_cpu_float - candidate_cpu_float|) over all output elements",
+  "relative_error": {
+   "definition": "max_abs_diff / max(reference_abs_scale, 1e-12)",
+   "reference_abs_scale": "max(|reference|)"
+  },
+  "reference_abs_scale": "max(|reference|)",
+  "nan_inf": "counts of NaN/Inf are recorded per output; a NaN/Inf mismatch is a mismatch; matching NaN masks are still a mismatch unless both sides are equal under the declared policy"
+ },
+ "per_problem_reviews": [
+  {"level": 1, "problem_id": 4, "reason": "large reference scale; large absolute error is expected and reviewed under the relative metric"},
+  {"level": 2, "problem_id": 65, "reason": "large reference scale; observed |max_abs_diff| ~22-27; reviewed under the relative metric"},
+  {"level": 3, "problem_id": 48, "reason": "chaotic Mamba2 outputs ~1e20; CPU reference is not meaningful; parity-only"},
+  {"level": 3, "problem_id": 49, "reason": "chaotic Mamba2 outputs ~1e20; CPU reference is not meaningful; parity-only"}
  ],
- "exclusions": [
-  {"kind": "level", "value": 4, "note": "Level 4 is out of scope for v1"},
-  {"kind": "dtype", "value": "non-float32", "note": "only FP32 is supported; non-float32 is explicitly rejected by the kernels"},
-  {"kind": "mode", "value": "training", "note": "eval-mode only"},
-  {"kind": "hardware", "value": "non-MTT-S4000", "note": "evidence bound to MTT S4000 / gpu-05dad6a9ba800a3c"}
- ],
+ "unsupported": {
+  "dtypes": ["float64", "float16", "bfloat16", "integer dtypes"],
+  "shapes": "non-official shapes are not part of v2-rc correctness; kernels may reject them",
+  "policy": "unsupported dtype/shape/negative-stride inputs must fail closed (explicit rejection), not silently pass"
+ },
+ "seeds": {"official": 0, "independent": 1},
+ "input_transforms": ["none"],
  "change_policy": {
-  "any_change_invalidates": ["tolerance", "reference_type", "seeds", "input_transforms", "dtype_gate"],
-  "requires_review": true,
-  "protocol_bump_required": true
+  "invalidate_on": ["tolerance", "reference_type", "seeds", "input_transform", "gates", "dtype_policy"],
+  "protocol_bump_required": true,
+  "human_approval_required_for_pass": true
  }
 }

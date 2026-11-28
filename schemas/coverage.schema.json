@@ -1,0 +1,47 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "type": "object",
+ "required": [
+  "schema",
+  "protocol_version",
+  "tool_sha256",
+  "candidates"
+ ],
+ "properties": {
+  "schema": {
+   "const": "kb_musa_kernel_coverage/2.0.0"
+  },
+  "protocol_version": {
+   "const": "kb-musa-v2"
+  },
+  "tool_sha256": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{64}$"
+  },
+  "candidates": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "path",
+     "level",
+     "arm",
+     "sha256",
+     "run_id",
+     "ok",
+     "runtime_arm"
+    ],
+    "properties": {
+     "runtime_arm": {
+      "enum": [
+       "kernel",
+       "port",
+       "failed"
+      ]
+     }
+    }
+   }
+  }
+ },
+ "additionalProperties": true
+}

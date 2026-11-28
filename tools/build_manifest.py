@@ -1,16 +1,8 @@
 #!/usr/bin/env python3
-"""Build the formal release control plane for KernelBench-MUSA-Kernels.
+"""Build the KB-MUSA v2 release control plane from an explicit evidence selection.
 
-Outputs (deterministic, strict JSON, no NaN/Infinity):
-  MANIFEST.json                    all published objects (302 files) + release tooling
-  release/selected_candidates.json task -> selected object, arm, sha256
-  verification/matrix.json         one cell per (task/arm, seed, transform, reference)
-  verification/status.json         derived counts + per-cell status (no latest-wins)
-
-Usage:
-  python3 tools/build_manifest.py --root . \
-      --evidence /root/MUSA_Operator_Eval_Private/evidence/kb_musa_v2 \
-      --audit-evidence /root/MUSA_Operator_Eval_Private/evidence/kb_musa_audit
+No latest-wins: every required cell is satisfied only by the run_id listed in the
+evidence selection table. Incomplete builds write *_partial files and exit non-zero.
 """
 from __future__ import annotations
 
@@ -19,19 +11,21 @@ import glob
 import hashlib
 import json
 import os
+import sys
 
-SPEC_REL = "release/release_spec.json"
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import strictjson  # noqa: E402
+from cellid import cell_id, expand_cells  # noqa: E402
+
 SCHEMA_MANIFEST = "kb_musa_manifest/2.0.0"
-SCHEMA_SELECTED = "kb_musa_selected/1.0.0"
-SCHEMA_MATRIX = "kb_musa_matrix/1.0.0"
-SCHEMA_STATUS = "kb_musa_status/1.0.0"
-RESULT_ENUM = {
-    "candidate_correctness_pass", "candidate_correctness_mismatch", "blocked", "unknown",
-    "same_device_parity_pass", "same_device_parity_mismatch",
-}
+SCHEMA_SELECTED = "kb_musa_selected/2.0.0"
+SCHEMA_MATRIX = "kb_musa_matrix/2.0.0"
+SCHEMA_STATUS = "kb_musa_status/2.0.0"
+GROUPS = ["level1", "level2", "level3", "solutions/level1", "solutions/l3_library"]
 
 
-def sha256(path: str) -> str:
+def sha256_file(path: str) -> str:
     h = hashlib.sha256()
     with open(path, "rb") as fh:
         for chunk in iter(lambda: fh.read(1 << 20), b""):
@@ -39,265 +33,261 @@ def sha256(path: str) -> str:
     return h.hexdigest()
 
 
-def strict_load(path: str):
-    def reject(value):
-        raise ValueError(f"non-finite JSON constant {value!r} in {path}")
-
-    with open(path, encoding="utf-8") as fh:
-        return json.load(fh, parse_constant=reject)
+def object_type_of(group: str) -> str:
+    return {"level1": "primary_candidate", "level2": "primary_candidate",
+            "level3": "primary_candidate", "solutions/level1": "repair_candidate",
+            "solutions/l3_library": "library_baseline"}[group]
 
 
-def atomic_write(path: str, payload: dict) -> None:
-    tmp = path + ".tmp"
-    with open(tmp, "w", encoding="utf-8") as fh:
-        json.dump(payload, fh, ensure_ascii=False, indent=1, sort_keys=False)
-        fh.write("\n")
-        fh.flush()
-        os.fsync(fh.fileno())
-    os.replace(tmp, path)
+def collect_objects(root: str) -> list[dict]:
+    rows = []
+    for group in GROUPS:
+        for path in sorted(glob.glob(os.path.join(root, group, "problem_*", "model_new.py"))):
+            rel = os.path.relpath(path, root).replace(os.sep, "/")
+            pid = int(os.path.basename(os.path.dirname(path)).split("_")[1])
+            level = {"level1": 1, "level2": 2, "level3": 3, "solutions/level1": 1,
+                     "solutions/l3_library": 3}[group]
+            rows.append({"path": rel, "object_type": object_type_of(group), "level": level,
+                         "problem_id": pid, "sha256": sha256_file(path)})
+    return rows
 
 
-def finite_or_none(v):
-    if v is None:
-        return None
+def load_selection(path: str) -> tuple[dict, list[str]]:
+    errors = []
+    if not os.path.isfile(path):
+        return {"cells": []}, [f"missing selection file: {path}"]
     try:
-        f = float(v)
-    except (TypeError, ValueError):
-        return None
-    return f if f == f and f not in (float("inf"), float("-inf")) else None
+        data = strictjson.load(path)
+    except Exception as exc:  # noqa: BLE001
+        return {"cells": []}, [f"invalid selection JSON: {exc}"]
+    entries = data.get("cells", [])
+    by_cell = {}
+    for e in entries:
+        cid = e.get("cell_id")
+        if cid in by_cell:
+            errors.append(f"duplicate selection cell: {cid}")
+        by_cell[cid] = e
+    return {"cells": entries, "by_cell": by_cell}, errors
 
 
-def classify_group(rel: str) -> tuple[str, int, int]:
-    if rel.startswith("level1/"):
-        return "primary_candidate", 1, int(rel.split("/")[1].split("_")[1])
-    if rel.startswith("level2/"):
-        return "primary_candidate", 2, int(rel.split("/")[1].split("_")[1])
-    if rel.startswith("level3/"):
-        return "primary_candidate", 3, int(rel.split("/")[1].split("_")[1])
-    if rel.startswith("solutions/level1/"):
-        return "repair_candidate", 1, int(rel.split("/")[2].split("_")[1])
-    if rel.startswith("solutions/l3_library/"):
-        return "library_baseline", 3, int(rel.split("/")[2].split("_")[1])
-    raise ValueError(f"unexpected object path {rel}")
+def derive_cell(cell: dict, entry: dict, evidence_root: str, root: str, spec: dict,
+                identity: dict, contract_sha: str, runner_sha: str,
+                selected_by_key: dict, problem_hashes: dict, errors: list) -> dict:
+    base = dict(cell)
+    base.update({"run_id": None, "status": "missing", "result": None, "dtype_match": None,
+                 "shape_match": None, "max_abs_diff": None, "relative_error": None,
+                 "runner_sha256": None, "contract_sha256": None, "device_instance_id": None,
+                 "snapshot_id": None, "record_path": None, "problem_file": None,
+                 "problem_sha256": None})
+    if entry is None:
+        return base
+    record_rel = entry.get("record_path")
+    record_path = os.path.join(evidence_root, record_rel) if record_rel else None
+    if record_path is None or not os.path.isfile(record_path):
+        errors.append(f"missing record for {cell['cell_id']}: {record_rel}")
+        return base
+    if entry.get("record_sha256") != sha256_file(record_path):
+        errors.append(f"record sha mismatch for {cell['cell_id']}")
+        return base
+    try:
+        rec = strictjson.load(record_path)
+    except Exception as exc:  # noqa: BLE001
+        errors.append(f"invalid record for {cell['cell_id']}: {exc}")
+        return base
+    base.update({"run_id": rec.get("run_id"), "record_path": record_rel,
+                 "problem_file": rec.get("problem_file"),
+                 "problem_sha256": rec.get("problem_sha256"),
+                 "runner_sha256": rec.get("runner_sha256"),
+                 "contract_sha256": rec.get("contract_sha256"),
+                 "device_instance_id": rec.get("device_instance_id"),
+                 "snapshot_id": rec.get("snapshot_id"),
+                 "dtype_match": rec.get("dtype_match"),
+                 "shape_match": rec.get("shape_match"),
+                 "max_abs_diff": rec.get("max_abs_diff"),
+                 "relative_error": rec.get("relative_error")})
+    status = rec.get("result")
+    if status not in {"candidate_correctness_pass", "candidate_correctness_mismatch",
+                      "same_device_parity_pass", "same_device_parity_mismatch",
+                      "blocked", "unknown", "timeout"}:
+        errors.append(f"unknown record result for {cell['cell_id']}: {status!r}")
+        base["status"] = "blocked"
+        return base
+    if rec.get("protocol_version") != spec["protocol_version"]:
+        errors.append(f"protocol mismatch for {cell['cell_id']}")
+        status = "blocked"
+    if rec.get("runner_sha256") != runner_sha:
+        errors.append(f"runner mismatch for {cell['cell_id']}")
+        status = "blocked"
+    if rec.get("contract_sha256") != contract_sha:
+        errors.append(f"contract mismatch for {cell['cell_id']}")
+        status = "blocked"
+    if rec.get("candidate_sha256") != cell["candidate_sha256"]:
+        errors.append(f"candidate sha mismatch for {cell['cell_id']}")
+        status = "blocked"
+    expected_problem = problem_hashes["problems"].get(f"{cell['level']}/{cell['problem_id']}")
+    if expected_problem is None or rec.get("problem_sha256") != expected_problem["sha256"]:
+        errors.append(f"problem sha mismatch for {cell['cell_id']}")
+        status = "blocked"
+    if rec.get("device_instance_id") != identity["device_instance_id"]:
+        errors.append(f"device mismatch for {cell['cell_id']}")
+        status = "blocked"
+    if rec.get("snapshot_id") != identity["snapshot_id"]:
+        errors.append(f"snapshot mismatch for {cell['cell_id']}")
+        status = "blocked"
+    if status.endswith("_pass") and (rec.get("dtype_match") is not True or rec.get("shape_match") is not True):
+        errors.append(f"pass without dtype/shape match for {cell['cell_id']}")
+        status = "blocked"
+    base["status"] = status
+    base["result"] = rec.get("result")
+    return base
 
 
-def load_evidence(evidence_dir: str, audit_dir: str) -> list[dict]:
-    records = []
-    for base in (evidence_dir, audit_dir):
-        if not base or not os.path.isdir(base):
-            continue
-        for path in glob.glob(os.path.join(base, "**", "*.json"), recursive=True):
-            name = os.path.basename(path)
-            if not (name.startswith("l") and ("_cand_" in name or "_same_device_" in name)):
-                continue
-            try:
-                # historical evidence may carry Infinity in tolerance; parse leniently here,
-                # the validator decides how to report non-finite legacy fields
-                with open(path, encoding="utf-8") as fh:
-                    d = json.load(fh)
-            except Exception:  # noqa: BLE001 - unreadable evidence is surfaced by the validator
-                continue
-            if not isinstance(d, dict):
-                continue
-            d["_path"] = path
-            records.append(d)
-    return records
+def build(root: str, evidence_root: str, selection_path: str, identity_path: str) -> tuple[dict, dict, dict, dict, dict, list]:
+    spec = strictjson.load(os.path.join(root, "release", "release_spec.json"))
+    contract_sha = sha256_file(os.path.join(root, "release", "correctness_contract.json"))
+    runner_sha = sha256_file(os.path.join(root, "tools", "verify_candidate.py"))
+    selected = strictjson.load(os.path.join(root, "release", "selected_candidates.json"))
+    problem_hashes = strictjson.load(os.path.join(root, "release", "problem_hashes.json"))
+    identity = strictjson.load(identity_path)
+    errors = []
+    if identity.get("protocol_version") != spec["protocol_version"]:
+        errors.append("identity protocol mismatch")
+    cells = expand_cells(spec, selected)
+    selection, sel_errors = load_selection(selection_path)
+    errors.extend(sel_errors)
+    required_ids = {c["cell_id"] for c in cells}
+    extra = [cid for cid in selection["by_cell"] if cid not in required_ids]
+    if extra:
+        errors.append(f"selection has extra cells: {extra[:5]}")
+    selected_by_key = {(e["level"], e["problem_id"]): e for e in selected["selected"]}
+    for e in selected["library"]:
+        selected_by_key[(e["level"], e["problem_id"], "library")] = e
+    matrix_cells = []
+    for cell in cells:
+        entry = selection["by_cell"].get(cell["cell_id"])
+        matrix_cells.append(derive_cell(cell, entry, evidence_root, root, spec, identity,
+                                        contract_sha, runner_sha, selected_by_key,
+                                        problem_hashes, errors))
+    counts = {}
+    for c in matrix_cells:
+        counts[c["status"]] = counts.get(c["status"], 0) + 1
+    complete = (len([c for c in matrix_cells if c["status"] != "missing"]) == len(cells)
+                and not errors)
+    kb_commit = identity["kb_commit"]
+    matrix = {"schema": SCHEMA_MATRIX, "release": spec["release"],
+              "protocol_version": spec["protocol_version"], "kb_commit": kb_commit,
+              "contract_sha256": contract_sha, "runner_sha256": runner_sha,
+              "cells": matrix_cells}
+    status = {
+        "schema": SCHEMA_STATUS, "release": spec["release"],
+        "protocol_version": spec["protocol_version"], "kb_commit": kb_commit,
+        "counts": {"cells": len(matrix_cells), "tasks": len(selected["selected"]),
+                   "library_baselines": len(selected["library"]),
+                   "candidate_files": 302,
+                   "candidate_correctness_pass": counts.get("candidate_correctness_pass", 0),
+                   "candidate_correctness_mismatch": counts.get("candidate_correctness_mismatch", 0),
+                   "same_device_parity_pass": counts.get("same_device_parity_pass", 0),
+                   "same_device_parity_mismatch": counts.get("same_device_parity_mismatch", 0),
+                   "blocked": counts.get("blocked", 0), "unknown": counts.get("unknown", 0),
+                   "timeout": counts.get("timeout", 0), "missing": counts.get("missing", 0)},
+        "by_cell": [{k: c[k] for k in ("cell_id", "level", "problem_id", "arm", "seed",
+                                       "input_transform", "reference", "status", "run_id",
+                                       "candidate_sha256", "runner_sha256", "contract_sha256",
+                                       "device_instance_id", "snapshot_id", "dtype_match",
+                                       "shape_match", "max_abs_diff", "record_path")}
+                    for c in matrix_cells],
+    }
+    objects = collect_objects(root)
+    control = ["release/release_spec.json", "release/correctness_contract.json",
+               "release/problem_hashes.json",
+               "release/release_identity.json", "release/provenance.json",
+               "release/approvals/paper_type_20261128.md",
+               "release/approvals/parity_reference_20261128.md",
+               "schemas/candidate_evidence.schema.json", "schemas/release_spec.schema.json",
+               "schemas/selected_candidates.schema.json", "schemas/matrix.schema.json",
+               "schemas/status.schema.json", "schemas/evidence_selection.schema.json",
+               "schemas/evidence_index.schema.json", "schemas/manifest.schema.json",
+               "schemas/release_identity.schema.json", "schemas/problem_hashes.schema.json",
+               "schemas/coverage.schema.json",
+               "tools/verify_candidate.py", "tools/run_verify.py", "tools/build_manifest.py",
+               "tools/validate_release.py", "tools/cellid.py", "tools/strictjson.py",
+               "tools/gen_provenance.py", "tools/gen_problem_hashes.py",
+               "tools/gen_evidence_index.py", "tools/make_selection.py",
+               "tools/env_probe.py", "tools/numeric_report.py", "tools/audit_products.py",
+               "tools/runtime_kernel_coverage.py", "tools/same_device_check.py",
+               "tools/kb_ops_lib.py", "tools/gen_l2_ops.py", "tools/gen_l3.py",
+               "tests/test_control_plane.py", "tests/fixtures.py"]
+    control_rows = []
+    for rel in control:
+        path = os.path.join(root, rel)
+        if os.path.isfile(path):
+            control_rows.append({"path": rel, "sha256": sha256_file(path)})
+    manifest = {"schema": SCHEMA_MANIFEST, "release": spec["release"],
+                "protocol_version": spec["protocol_version"], "kb_commit": kb_commit,
+                "objects": objects, "control": control_rows,
+                "counts": {"objects": len(objects), "candidate_files": len(objects),
+                           "primary_candidate": sum(1 for o in objects if o["object_type"] == "primary_candidate"),
+                           "repair_candidate": sum(1 for o in objects if o["object_type"] == "repair_candidate"),
+                           "library_baseline": sum(1 for o in objects if o["object_type"] == "library_baseline"),
+                           "tasks": 250}}
+    selected_v2 = {"schema": SCHEMA_SELECTED, "release": spec["release"],
+                   "selected": selected["selected"], "library": selected["library"]}
+    return manifest, matrix, status, selected_v2, identity, (errors if not complete else [])
+
+
+def write_payload(path: str, payload: dict, partial: bool) -> None:
+    target = path.replace(".json", "_partial.json") if partial else path
+    strictjson.dump(target, payload)
+
+
+def check_equal(path: str, payload: dict) -> list[str]:
+    if not os.path.isfile(path):
+        return [f"missing {path}"]
+    try:
+        current = strictjson.load(path)
+    except Exception as exc:  # noqa: BLE001
+        return [f"invalid current {path}: {exc}"]
+    if current != json.loads(strictjson.dumps(payload)):
+        return [f"differs: {path}"]
+    return []
 
 
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", default=".")
-    ap.add_argument("--evidence", default=os.environ.get("KB_MUSA_EVIDENCE",
-                                                         "/root/MUSA_Operator_Eval_Private/evidence/kb_musa_v2"))
-    ap.add_argument("--audit-evidence", default=os.environ.get("KB_MUSA_AUDIT_EVIDENCE",
-                                                               "/root/MUSA_Operator_Eval_Private/evidence/kb_musa_audit"))
+    ap.add_argument("--evidence-root", required=True)
+    ap.add_argument("--selection", default=None)
+    ap.add_argument("--identity", default=None)
+    ap.add_argument("--check", action="store_true")
     args = ap.parse_args()
     root = os.path.abspath(args.root)
-    spec = strict_load(os.path.join(root, SPEC_REL))
-    allowed_devices = set(spec.get("environment", {}).get("device_instance_ids", []))
-    allowed_snapshots = set(spec.get("environment", {}).get("snapshot_ids", []))
-    runner_sha = sha256(os.path.join(root, "tools", "verify_candidate.py"))
-    records = load_evidence(args.evidence, args.audit_evidence)
-
-    # ---- objects (all 302 candidate/baseline files) ----
-    paths = []
-    for group in ("level1", "level2", "level3", "solutions/level1", "solutions/l3_library"):
-        paths += sorted(glob.glob(os.path.join(root, group, "problem_*", "model_new.py")))
-    objects = []
-    by_key = {}
-    for p in paths:
-        rel = os.path.relpath(p, root).replace(os.sep, "/")
-        otype, level, pid = classify_group(rel)
-        entry = {"path": rel, "object_type": otype, "level": level, "problem_id": pid,
-                 "sha256": sha256(p)}
-        objects.append(entry)
-        by_key[(level, pid, rel)] = entry
-    counts = {t: sum(1 for o in objects if o["object_type"] == t) for t in
-              ("primary_candidate", "repair_candidate", "library_baseline")}
-    assert counts["primary_candidate"] == 250, counts
-    assert counts["repair_candidate"] == 2, counts
-    assert counts["library_baseline"] == 50, counts
-
-    # ---- selected candidates (one per task, library baselines separate) ----
-    selected = []
-    for level in (1, 2, 3):
-        for pid in range(1, 101 if level < 3 else 51):
-            repair = by_key.get((level, pid, f"solutions/level1/problem_{pid:03d}/model_new.py"))
-            if level == 1 and repair:
-                chosen = repair
-            else:
-                chosen = by_key[(level, pid, f"level{level}/problem_{pid:03d}/model_new.py")]
-            selected.append({"level": level, "problem_id": pid, "arm": "repair" if chosen["object_type"] == "repair_candidate" else "primary",
-                             "path": chosen["path"], "sha256": chosen["sha256"]})
-    library = [{"level": 3, "problem_id": o["problem_id"], "arm": "library",
-                "path": o["path"], "sha256": o["sha256"]}
-               for o in objects if o["object_type"] == "library_baseline"]
-    selected_payload = {"schema": SCHEMA_SELECTED, "release": spec["release"],
-                        "tasks": 250, "library_baselines": 50, "selected": selected, "library": library}
-    atomic_write(os.path.join(root, "release", "selected_candidates.json"), selected_payload)
-
-    # ---- matrix ----
-    def find_standard(level, pid, sha, seed, transform):
-        def tf(r):
-            return r.get("input_transform") or "none"
-        hits = [r for r in records if r.get("kind") != "same_device_parity"
-                and r.get("candidate_sha256") == sha and r.get("level") == level
-                and r.get("problem_id") == pid and r.get("seed") == seed
-                and tf(r) == transform and r.get("result") in RESULT_ENUM]
-        if not hits:
-            return None
-        hits.sort(key=lambda r: (r.get("finished_at") or "", r.get("_path") or ""))
-        return hits[-1]
-
-    def find_same_device(pid, library_arm):
-        def hit(r):
-            if r.get("kind") != "same_device_parity" or r.get("level") != 3 or r.get("problem_id") != pid:
-                return False
-            path = r.get("_path") or ""
-            return ("l3_library" in path) if library_arm else ("l3_library" not in path)
-        hits = [r for r in records if hit(r)]
-        primary = [r for r in hits if r.get("seed") == 0]
-        pool = primary or hits
-        return pool[-1] if pool else None
-
-    cells = []
-    def add_cell(sel, seed, transform, reference, result, rec, note=""):
-        dtype_match = (rec or {}).get("dtype_match")
-        if result == "candidate_correctness_pass" and dtype_match is False:
-            result = "blocked"  # dtype mismatch is a gate, never a pass
-        status = result if result else "missing"
-        cells.append({
-            "cell_id": f"L{sel['level']}-P{sel['problem_id']:03d}-{sel['arm']}-s{seed}-{transform}-{reference}",
-            "level": sel["level"], "problem_id": sel["problem_id"], "arm": sel["arm"],
-            "candidate_path": sel["path"], "candidate_sha256": sel["sha256"],
-            "seed": seed, "input_transform": transform, "reference": reference,
-            "status": status,
-            "runner_sha256": (rec or {}).get("runner_sha256"),
-            "runner_current": bool(rec and rec.get("runner_sha256") == runner_sha),
-            "device_instance_id": (rec or {}).get("device_instance_id"),
-            "snapshot_id": (rec or {}).get("snapshot_id"),
-            "max_abs_diff": finite_or_none((rec or {}).get("max_abs_diff")),
-            "dtype_match": (rec or {}).get("dtype_match"),
-            "evidence_path": (rec or {}).get("_path"),
-            "run_id": (rec or {}).get("run_id"),
-            "note": note,
-        })
-
-    for sel in selected:
-        for seed in (0, 1):
-            rec = find_standard(sel["level"], sel["problem_id"], sel["sha256"], seed, "none")
-            result = (rec or {}).get("result") if rec else None
-            if rec and rec.get("runner_sha256") != runner_sha:
-                result = "legacy_unreproducible"
-            if rec and (rec.get("device_instance_id") not in allowed_devices
-                        or rec.get("snapshot_id") not in allowed_snapshots):
-                result = "blocked"
-            add_cell(sel, seed, "none", "cpu_fp32", result, rec)
-    # library baseline cells (seed 0, cpu reference)
-    for lib in library:
-        rec = find_standard(3, lib["problem_id"], lib["sha256"], 0, "none")
-        result = (rec or {}).get("result") if rec else None
-        if rec and rec.get("runner_sha256") != runner_sha:
-            result = "legacy_unreproducible"
-        if rec and (rec.get("device_instance_id") not in allowed_devices
-                    or rec.get("snapshot_id") not in allowed_snapshots):
-            result = "blocked"
-        add_cell(lib, 0, "none", "cpu_fp32", result, rec)
-
-    # L3 48/49 same-device parity cells (both arms)
-    for pid in (48, 49):
-        for sel in [s for s in selected if s["level"] == 3 and s["problem_id"] == pid]:
-            rec = find_same_device(pid, sel["arm"] == "library")
-            add_cell(sel, 0, "none", "musa_upstream_parity",
-                     (rec or {}).get("result") if rec else None, rec,
-                     "parity_only: not counted as cpu-reference pass" if rec else "missing same-device evidence")
-        for lib in [l for l in library if l["problem_id"] == pid]:
-            rec = find_same_device(pid, True)
-            add_cell(lib, 0, "none", "musa_upstream_parity",
-                     (rec or {}).get("result") if rec else None, rec,
-                     "parity_only: not counted as cpu-reference pass" if rec else "missing same-device evidence")
-
-    matrix = {"schema": SCHEMA_MATRIX, "release": spec["release"], "protocol_version": spec["protocol"]["version"],
-              "runner_sha256": runner_sha, "cells": cells}
-    atomic_write(os.path.join(root, "verification", "matrix.json"), matrix)
-
-    # ---- status ----
-    summary = {}
-    for c in cells:
-        summary[c["status"]] = summary.get(c["status"], 0) + 1
-    status = {
-        "schema": SCHEMA_STATUS,
-        "release": spec["release"],
-        "protocol_version": spec["protocol"]["version"],
-        "runner_sha256": runner_sha,
-        "counts": {
-            "cells": len(cells),
-            "tasks": len(selected),
-            "library_baselines": len(library),
-            "candidate_files": len(objects),
-            "candidate_correctness_pass": summary.get("candidate_correctness_pass", 0),
-            "candidate_correctness_mismatch": summary.get("candidate_correctness_mismatch", 0),
-            "blocked": summary.get("blocked", 0),
-            "unknown": summary.get("unknown", 0),
-            "legacy_unreproducible": summary.get("legacy_unreproducible", 0),
-            "missing": summary.get("missing", 0),
-            "same_device_parity_pass": summary.get("same_device_parity_pass", 0),
-            "same_device_parity_mismatch": summary.get("same_device_parity_mismatch", 0),
-        },
-        "by_cell": [{k: c[k] for k in ("cell_id", "level", "problem_id", "arm", "seed",
-                                       "input_transform", "reference", "status", "runner_current",
-                                       "device_instance_id", "snapshot_id", "max_abs_diff", "evidence_path")}
-                    for c in cells],
-    }
-    atomic_write(os.path.join(root, "verification", "status.json"), status)
-
-    # ---- manifest (all 302 objects + release control files) ----
-    control = [SPEC_REL, "release/selected_candidates.json", "release/provenance.json",
-               "verification/matrix.json", "verification/status.json",
-               "schemas/candidate_evidence.schema.json", "schemas/release_status.schema.json",
-               "tools/verify_candidate.py", "tools/run_verify.py", "tools/build_manifest.py",
-               "tools/gen_provenance.py", "tools/validate_release.py", "tools/kb_ops_lib.py",
-               "tools/gen_l2_ops.py", "tools/gen_l3.py", "tools/numeric_report.py",
-               "tools/audit_products.py", "tools/runtime_kernel_coverage.py",
-               "tools/gen_evidence_index.py", "tools/update_arms_from_coverage.py",
-               "tools/same_device_check.py", "tests/test_validate_release.py"]
-    tools = [{"path": rel, "sha256": sha256(os.path.join(root, rel))} for rel in control
-             if os.path.isfile(os.path.join(root, rel))]
-    manifest = {
-        "schema": SCHEMA_MANIFEST,
-        "release": spec["release"],
-        "objects": objects,
-        "control": tools,
-        "counts": {"objects": len(objects), "control": len(tools),
-                   "primary_candidate": counts["primary_candidate"],
-                   "repair_candidate": counts["repair_candidate"],
-                   "library_baseline": counts["library_baseline"],
-                   "tasks": 250, "candidate_files": len(objects)},
-    }
-    atomic_write(os.path.join(root, "MANIFEST.json"), manifest)
-    print(json.dumps({"objects": len(objects), "cells": len(cells), "status": status["counts"]},
-                     ensure_ascii=False))
-    return 0
+    evidence_root = os.path.abspath(args.evidence_root)
+    selection_path = args.selection or os.path.join(evidence_root, "EVIDENCE_SELECTION.json")
+    identity_path = args.identity or os.path.join(root, "release", "release_identity.json")
+    if not os.path.isfile(identity_path):
+        print(f"missing identity file: {identity_path}", file=sys.stderr)
+        return 2
+    manifest, matrix, status, selected_v2, identity, errors = build(
+        root, evidence_root, selection_path, identity_path)
+    partial = bool(errors) or status["counts"]["missing"] > 0
+    if args.check:
+        diffs = []
+        diffs += check_equal(os.path.join(root, "MANIFEST.json"), manifest)
+        diffs += check_equal(os.path.join(root, "verification", "matrix.json"), matrix)
+        diffs += check_equal(os.path.join(root, "verification", "status.json"), status)
+        diffs += check_equal(os.path.join(root, "release", "selected_candidates.json"), selected_v2)
+        print(json.dumps({"check": "ok" if not diffs else "diff", "differences": diffs[:20],
+                          "errors": errors[:5], "partial": partial}, ensure_ascii=False))
+        return 0 if not diffs else 1
+    for rel, payload in (("MANIFEST.json", manifest),
+                         ("verification/matrix.json", matrix),
+                         ("verification/status.json", status),
+                         ("release/selected_candidates.json", selected_v2)):
+        write_payload(os.path.join(root, rel), payload, partial)
+    print(json.dumps({"objects": len(manifest["objects"]), "cells": len(matrix["cells"]),
+                      "counts": status["counts"], "partial": partial,
+                      "errors": errors[:5]}, ensure_ascii=False))
+    return 0 if not partial else 1
 
 
 if __name__ == "__main__":

@@ -1,0 +1,59 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "type": "object",
+ "required": [
+  "schema",
+  "release",
+  "protocol_version",
+  "kb_commit",
+  "counts",
+  "by_cell"
+ ],
+ "properties": {
+  "schema": {
+   "const": "kb_musa_status/2.0.0"
+  },
+  "release": {
+   "type": "string"
+  },
+  "protocol_version": {
+   "const": "kb-musa-v2"
+  },
+  "kb_commit": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{7,40}$"
+  },
+  "counts": {
+   "type": "object",
+   "required": [
+    "cells",
+    "candidate_correctness_pass",
+    "candidate_correctness_mismatch",
+    "same_device_parity_pass",
+    "same_device_parity_mismatch",
+    "blocked",
+    "unknown",
+    "timeout",
+    "missing"
+   ]
+  },
+  "by_cell": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "cell_id",
+     "level",
+     "problem_id",
+     "arm",
+     "seed",
+     "input_transform",
+     "reference",
+     "status",
+     "run_id"
+    ]
+   }
+  }
+ },
+ "additionalProperties": true
+}

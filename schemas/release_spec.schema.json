@@ -1,0 +1,85 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "type": "object",
+ "required": [
+  "schema",
+  "release",
+  "protocol_version",
+  "paper_type",
+  "scope",
+  "objects",
+  "identity",
+  "environment",
+  "matrix",
+  "claims"
+ ],
+ "properties": {
+  "schema": {
+   "const": "kb_musa_release_spec/2.0.0"
+  },
+  "release": {
+   "type": "string"
+  },
+  "protocol_version": {
+   "const": "kb-musa-v2"
+  },
+  "paper_type": {
+   "enum": [
+    "candidate_dataset",
+    "musa_benchmark"
+   ]
+  },
+  "scope": {
+   "type": "object",
+   "required": [
+    "levels",
+    "tasks",
+    "candidate_files",
+    "dtype",
+    "mode"
+   ]
+  },
+  "objects": {
+   "type": "object",
+   "required": [
+    "primary_candidates",
+    "repair_candidates",
+    "library_baselines"
+   ]
+  },
+  "identity": {
+   "type": "object",
+   "required": [
+    "upstream_source_commit",
+    "eval_source_commit",
+    "evidence_release",
+    "protocol_version"
+   ]
+  },
+  "environment": {
+   "type": "object",
+   "required": [
+    "device_model",
+    "python",
+    "torch",
+    "torch_musa",
+    "driver"
+   ]
+  },
+  "matrix": {
+   "type": "object",
+   "required": [
+    "selection_sets",
+    "expected_cells"
+   ]
+  },
+  "claims": {
+   "type": "object",
+   "required": [
+    "allowed",
+    "forbidden"
+   ]
+  }
+ },
+ "additionalProperties": true
+}

@@ -1,0 +1,30 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "type": "object",
+ "required": [
+  "schema",
+  "eval_source_commit",
+  "problems"
+ ],
+ "properties": {
+  "schema": {
+   "const": "kb_musa_problem_hashes/2.0.0"
+  },
+  "eval_source_commit": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{7,40}$"
+  },
+  "problems": {
+   "type": "object",
+   "minProperties": 250,
+   "additionalProperties": {
+    "type": "object",
+    "required": [
+     "file",
+     "sha256"
+    ]
+   }
+  }
+ },
+ "additionalProperties": true
+}

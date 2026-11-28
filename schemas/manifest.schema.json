@@ -1,0 +1,65 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "type": "object",
+ "required": [
+  "schema",
+  "release",
+  "protocol_version",
+  "kb_commit",
+  "objects",
+  "control",
+  "counts"
+ ],
+ "properties": {
+  "schema": {
+   "const": "kb_musa_manifest/2.0.0"
+  },
+  "release": {
+   "type": "string"
+  },
+  "protocol_version": {
+   "const": "kb-musa-v2"
+  },
+  "kb_commit": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{7,40}$"
+  },
+  "objects": {
+   "type": "array",
+   "minItems": 302,
+   "maxItems": 302,
+   "items": {
+    "type": "object",
+    "required": [
+     "path",
+     "object_type",
+     "level",
+     "problem_id",
+     "sha256"
+    ]
+   }
+  },
+  "control": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "path",
+     "sha256"
+    ]
+   }
+  },
+  "counts": {
+   "type": "object",
+   "required": [
+    "objects",
+    "candidate_files",
+    "primary_candidate",
+    "repair_candidate",
+    "library_baseline",
+    "tasks"
+   ]
+  }
+ },
+ "additionalProperties": true
+}

@@ -1,0 +1,82 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "type": "object",
+ "required": [
+  "schema",
+  "release",
+  "protocol_version",
+  "kb_commit",
+  "cells"
+ ],
+ "properties": {
+  "schema": {
+   "const": "kb_musa_matrix/2.0.0"
+  },
+  "release": {
+   "type": "string"
+  },
+  "protocol_version": {
+   "const": "kb-musa-v2"
+  },
+  "kb_commit": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{7,40}$"
+  },
+  "cells": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "required": [
+     "cell_id",
+     "level",
+     "problem_id",
+     "arm",
+     "seed",
+     "input_transform",
+     "reference",
+     "status",
+     "run_id",
+     "candidate_path",
+     "candidate_sha256",
+     "problem_sha256",
+     "runner_sha256",
+     "contract_sha256",
+     "device_instance_id",
+     "snapshot_id",
+     "result"
+    ],
+    "properties": {
+     "cell_id": {
+      "type": "string"
+     },
+     "status": {
+      "enum": [
+       "candidate_correctness_pass",
+       "candidate_correctness_mismatch",
+       "same_device_parity_pass",
+       "same_device_parity_mismatch",
+       "blocked",
+       "unknown",
+       "timeout",
+       "missing"
+      ]
+     },
+     "run_id": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "reference": {
+      "enum": [
+       "cpu_fp32",
+       "musa_upstream_parity"
+      ]
+     }
+    }
+   }
+  }
+ },
+ "additionalProperties": true
+}

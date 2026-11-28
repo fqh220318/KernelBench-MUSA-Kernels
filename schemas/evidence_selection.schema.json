@@ -1,0 +1,46 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "type": "object",
+ "required": [
+  "schema",
+  "protocol_version",
+  "cells"
+ ],
+ "properties": {
+  "schema": {
+   "const": "kb_musa_evidence_selection/2.0.0"
+  },
+  "protocol_version": {
+   "const": "kb-musa-v2"
+  },
+  "cells": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "required": [
+     "cell_id",
+     "run_id",
+     "record_sha256",
+     "record_path"
+    ],
+    "properties": {
+     "cell_id": {
+      "type": "string"
+     },
+     "run_id": {
+      "type": "string"
+     },
+     "record_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+     },
+     "record_path": {
+      "type": "string"
+     }
+    }
+   }
+  }
+ },
+ "additionalProperties": true
+}

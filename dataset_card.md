@@ -6,7 +6,7 @@ FP32, eval-mode MUSA implementations for KernelBench L1-L3 tasks, plus library
 baselines and repair candidates. Each file is a `ModelNew` that must reproduce the
 upstream task semantics.
 
-- Protocol: `kb-musa-v2`
+- Protocol: `kb-musa-v3`
 - Objects: 302 files (250 primary,
   2 repair, 50 library)
 - Verification matrix: 604 cells; 592 candidate passes, 8 mismatches,
@@ -33,5 +33,5 @@ this release. Not intended for performance comparisons or as evidence of `ported
 
 ## Maintenance
 
-The private evidence release is tagged `kb-musa-v2-evidence` in
+The private evidence release is tagged `kb-musa-v3-evidence` in
 `fqh220318/MUSA_Operator_Compliance_Private_2026`; public code and schemas are in this repository.

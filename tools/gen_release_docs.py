@@ -49,7 +49,8 @@ correctness-release control plane.
 - Evaluation repo commit: `{identity['eval_source_commit']}`; upstream KernelBench commit: `{identity['upstream_source_commit']}`.
 - Device: `{identity['device_instance_id']}`; snapshot: `{identity['snapshot_id']}`.
 - Objects: {manifest['counts']['objects']} candidate/baseline files ({manifest['counts']['primary_candidate']} primary,
-  {manifest['counts']['repair_candidate']} repair, {manifest['counts']['library_baseline']} library baselines).
+  {manifest['counts']['repair_candidate']} repair, {manifest['counts']['library_baseline']} library baselines);
+  all 100 `level1/` objects are disclosed as unknown legacy provenance.
 
 | matrix status | cells |
 |---|---:|
@@ -71,8 +72,8 @@ The matrix is {spec['matrix']['expected_cells']} cells: 250 task candidates x 2 
 - CPU-reference passes require dtype, shape, output-count and numeric gates.
 - L3 48/49 are **parity-only**: `same_device_parity_pass` is reported separately and is
   never counted as a candidate pass.
-- The builder has no latest-wins rule; the validator is fail-closed and is exercised by
-  one valid plus nineteen invalid fixtures.
+- The builder has no latest-wins rule; the validator is fail-closed, checks every
+  formal object, and is exercised by a complete valid fixture plus 30+ invalid fixtures.
 
 ## Commands
 
@@ -90,8 +91,9 @@ python tools/numeric_report.py --root . --evidence-root <private-evidence>
 - No performance, ranking or speedup claims (KB-11 out of scope).
 - Coverage: FP32, eval mode, official shapes, single MTT S4000; not training, dynamic
   shapes, multi-GPU or Level 4.
-- L1 27/33 keep an unknown prior provenance (published as repair candidates); L1 legacy
-  guards (68 without launch checks, 18 without dtype guards) are disclosed.
+- All 100 `level1/` objects are unknown (legacy) provenance; the two repair candidates
+  are hand-written with unknown prior source. L1 legacy guards (68 without launch
+  checks, 18 without dtype guards) are disclosed.
 - Heavy ops may dispatch to the shared library; runtime kernel coverage is reported
   separately.
 

@@ -1,44 +1,43 @@
-# Release requirements and open maintainer decisions (v2-rc)
+# Release requirements and open maintainer decisions (v3-rc)
 
-## Paper type
+## Paper type and scope
 
-`candidate_dataset` (record: `release/approvals/paper_type_20261128.md`). No
-performance, ranking or speedup claim is made. KB-11 (performance chain) is out of
-scope.
+`candidate_dataset`; 250 tasks / 302 objects / 604-cell matrix; no performance,
+ranking or speedup claim. KB-11 (performance chain) remains out of scope. Record:
+`release/approvals/scope_protocol_20261128.md`.
 
-## Target venue and Croissant
+## Legacy L1 license
 
-The target venue has not been frozen by the maintainer. Therefore:
+The maintainer asserted explicit re-publication permission for the 100 `level1/`
+legacy objects (R3-00). The maintainer is responsible for filing the supporting license
+document before R3-10. The release documents all 100 as `unknown (legacy)` provenance;
+disclosure is not itself a license. Until the supporting document is filed, public
+release stays blocked at the maintainer gate.
 
-- no Croissant metadata is generated and **no conference metadata compliance is
-  claimed** by this release;
-- `MANIFEST.json` is not a Croissant file and must not be presented as one;
-- when the venue is chosen, the maintainer must either generate Croissant with the
-  venue tool and keep the validation log, or record the venue's requirement source
-  and mark it not applicable.
+## Venue, metadata and reviewer access
 
-This is a documented, deliberate open decision, not an unreported gap: the release
-text makes no metadata-compliance claim while the venue is undecided.
-
-## Reviewer access
-
-The formal evidence is in the private repository
-`fqh220318/MUSA_Operator_Compliance_Private_2026` under tag `kb-musa-v2-evidence`. Reviewer
-access is by maintainer-created read-only invitation. Do not share deploy keys or
-personal SSH keys; the maintainer must create the invitation under the chosen
-venue's anonymity rules and record a live access test before submission.
+The target venue is not frozen. Therefore no Croissant file is generated and no
+conference metadata compliance is claimed. When a venue is chosen, the maintainer will
+generate/validate metadata with the official tooling and record the tool version and
+output. Reviewer access is created by the maintainer under the venue's anonymity rules
+and must be tested from a non-author, low-privilege view; keys are never shared.
 
 ## Public artifacts
 
 - Code, schemas, tests and public sample commands: public repository
-  `fqh220318/KernelBench-MUSA-Kernels` (branch `rework/formal-v2`).
+  `fqh220318/KernelBench-MUSA-Kernels` (branch `rework/formal-v3`).
 - Problem inputs and comparison helper: public evaluation repository commit
-  `de3c1efa054fdafebeb294c48aff91b4322029d1` (branch `release/musa-v2-deps`).
-- Private evidence: tag `kb-musa-v2-evidence` (not public).
+  `de3c1efa054fdafebeb294c48aff91b4322029d1`.
+- Private evidence: `kb-musa-v3-evidence` tag (not public).
+- Environment: public CPU packages are recoverable; the three MUSA wheels are
+  local/private artifacts documented in `docs/ENVIRONMENT.md` as unrecoverable without
+  maintainer-provided artifacts or a prebuilt image digest.
 
 ## Remaining maintainer decisions
 
-1. Merge `rework/formal-v2` into `main` and freeze the `v2` release tag.
-2. Choose the target venue and decide Croissant applicability.
-3. Create the reviewer access channel and record a live test.
-4. Supply the final maintainer approval (R2-10 gate).
+1. Merge `rework/formal-v3` into `main` and create the final `v3` annotated tag only
+   after an independent review.
+2. File the legacy L1 license basis.
+3. Choose the target venue; generate Croissant only if required.
+4. Create and test the reviewer read-only channel.
+5. Assign the independent acceptance person (R3-08) for the final commit.

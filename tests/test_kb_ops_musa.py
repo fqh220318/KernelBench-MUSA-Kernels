@@ -569,7 +569,7 @@ class TestKernelMemoryEvidence(unittest.TestCase):
             self.assertIn(key, self.evidence, key)
         self.assertEqual(self.evidence["inputs"]["a"]["shape"], [1, 64, 1, 1, 1])
         self.assertEqual(self.evidence["inputs"]["b"]["shape"], [1, 1, 1, 256, 256])
-        self.assertEqual(self.evidence["output"]["shape"], [1, 64, 256, 256])
+        self.assertEqual(self.evidence["output"]["shape"], [1, 64, 1, 256, 256])
         self.assertEqual(self.evidence["output"]["dtype"], "float32")
         self.assertEqual(self.evidence["inputs"]["a"]["dtype"], "float32")
 
@@ -845,11 +845,16 @@ class TestKernelLibrary(unittest.TestCase):
         mha = nn.MultiheadAttention(8, 2, batch_first=True, dropout=0.0).to(self.dev)
         mha.eval()
         x = torch.randn(2, 5, 8, device=self.dev)
+        # MUSA does not implement aten::_native_multi_head_attention; use the same
+        # module state on CPU as the reference instead of the unsupported fast path.
+        cpu = nn.MultiheadAttention(8, 2, batch_first=True, dropout=0.0).eval()
+        cpu.load_state_dict(mha.state_dict())
         with torch.no_grad():
-            ref_out, ref_w = mha(x, x, x, need_weights=True, average_attn_weights=True)
+            ref_out, ref_w = cpu(x.cpu(), x.cpu(), x.cpu(),
+                                 need_weights=True, average_attn_weights=True)
             out, weights = Slow(mha).eval()(x, need_weights=True, average_attn_weights=True)
-        self.assertTrue(torch.allclose(out, ref_out, atol=ATOL, rtol=RTOL))
-        self.assertTrue(torch.allclose(weights, ref_w, atol=ATOL, rtol=RTOL))
+        self.assertTrue(torch.allclose(out.cpu(), ref_out, atol=ATOL, rtol=RTOL))
+        self.assertTrue(torch.allclose(weights.cpu(), ref_w, atol=ATOL, rtol=RTOL))
 
     # -- broadcast memory evidence ---------------------------------------
     def test_broadcast_memory(self):
@@ -858,8 +863,8 @@ class TestKernelLibrary(unittest.TestCase):
         a = torch.randn(1, channels, 1, 1, 1, device=self.dev)
         b = torch.randn(1, 1, 1, side, side, device=self.dev)
         expected = a + b
-        out_shape = [1, channels, side, side]
-        out_bytes = out_shape[0] * out_shape[1] * out_shape[2] * out_shape[3] * 4
+        out_shape = [1, channels, 1, side, side]
+        out_bytes = out_shape[0] * out_shape[1] * out_shape[2] * out_shape[3] * out_shape[4] * 4
         self.assertEqual(out_bytes, 16777216)
         tolerance = 1.8
         warmup, repeats = 3, 5
@@ -919,7 +924,7 @@ class TestKernelLibrary(unittest.TestCase):
             },
             "output": {"shape": out_shape, "dtype": "float32"},
             "theoretical_bytes": out_bytes,
-            "theoretical_bytes_formula": "1*64*256*256*4",
+            "theoretical_bytes_formula": "1*64*1*256*256*4",
             "tolerance_ratio": tolerance,
             "protocol": {
                 "warmup_iterations": warmup,

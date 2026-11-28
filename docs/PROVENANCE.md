@@ -1,31 +1,30 @@
-# Provenance (KB-MUSA v2)
+# Provenance (KB-MUSA v3)
 
 `release/provenance.json` maps every published candidate file to its source:
 
-- upstream KernelBench project and commit (`8d03771...`);
-- upstream file path and SHA-256 (for unmodified ports);
-- generator tool and source commit (for generated candidates);
-- modification notes (repair candidates, guards, kernel rewrites);
+- upstream KernelBench project and commit (`8d037710795d00fb23b58a8d43d033ea8f44038e`);
+- upstream file path and SHA-256 for unmodified ports;
+- generator tool and evidence-code commit for generated candidates;
+- modification notes (repair candidates, guards, kernel rewrites, inplace/GELU handling);
 - license and third-party component (Swin/minGPT/NetVLAD where applicable).
 
-## How the files were produced
+## Object groups
 
 | group | objects | origin |
 |---|---:|---|
-| `level1/problem_*` | 100 | upstream KernelBench ports (L1 27/33 use `solutions/level1` repair files) |
+| `level1/problem_*` | 100 | **unknown (legacy)**: these files predate the provenance chain; the source commit/path/license basis is unknown. The maintainer asserted re-publication permission for them in R3-00; the supporting license document remains a release gate. |
+| `solutions/level1` | 2 | hand-written repairs for L1 27/33; prior source of the repaired code unknown, recorded as repair candidates |
 | `level2/problem_*` | 100 | `tools/gen_l2_ops.py` + `tools/kb_ops_lib.py` |
-| `level3/problem_*` | 50 | `tools/gen_l3.py` (46 kernel products + 4 port products) |
-| `solutions/level1` | 2 | hand-written repairs for L1 27/33 |
+| `level3/problem_*` | 50 | `tools/gen_l3.py` (46 kernel products + 4 port products); v3 regenerated with inplace/GELU semantics preserved |
 | `solutions/l3_library` | 50 | `tools/gen_l3.py --variant library` baselines |
 
-`release/problem_hashes.json` pins the exact problem-file hashes from the
-evaluation-repo commit above; a record whose problem hash differs is rejected.
+`release/problem_hashes.json` pins the exact problem-file hashes from the evaluation
+repo commit; a record whose problem hash differs is rejected.
 
 ## Historical limits
 
-- L1 27/33 repair files keep an unknown prior provenance; they are published as
-  repair candidates with this note, not as fresh upstream ports.
-- L1 candidates 1-100 include legacy guards (68 without launch checks, 18 without
-  dtype guards). This is disclosed; they are not rewritten in v2-rc.
-- Heavy ops (L2/L3) may dispatch to the shared library; runtime kernel coverage is
-  reported separately and never counts as correctness or performance.
+- All 100 `level1/` objects are disclosed as legacy-unknown, not only 27/33.
+- L1 legacy guards are incomplete (68 without launch checks, 18 without dtype guards)
+  and remain disclosed; they are not rewritten in v3.
+- Heavy ops may dispatch to the shared library; runtime kernel coverage is reported
+  separately and never counts as correctness or performance evidence.

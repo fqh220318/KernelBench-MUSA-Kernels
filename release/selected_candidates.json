@@ -1,6 +1,6 @@
 {
- "schema": "kb_musa_selected/2.0.0",
- "release": "v2-rc",
+ "schema": "kb_musa_selected/3.0.0",
+ "release": "v3-rc",
  "selected": [
   {
    "level": 1,

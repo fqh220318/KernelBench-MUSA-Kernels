@@ -1,16 +1,13 @@
 {
  "schema": "kb_kernel_memory/1.0.0",
  "test": "tests.test_kb_ops_musa.TestKernelLibrary.test_broadcast_memory",
- "status": "hardware_pending",
- "pending_reason": "R3-05 is a CPU-only change window; the memory test was not rerun on MUSA. Run the documented MUSA command in the next GPU window to replace this record with a measured one.",
- "run_id": null,
- "timestamp_utc": null,
+ "status": "measured",
+ "run_id": "r305-mem-37f9e749ac5a",
+ "timestamp_utc": "2026-11-28T11:12:50.777193+00:00",
  "device": {
   "name": "MTT S4000",
   "device_instance_id": "gpu-05dad6a9ba800a3c",
-  "snapshot_id": "msnap-37044f1ba114b322",
-  "provenance": "recorded in environment.lock.json @ kb_commit 64065d5 and verification/status.json (R2 evidence); a fresh MUSA run must probe and overwrite these fields",
-  "probing": "not_run_in_R3-05"
+  "snapshot_id": "msnap-37044f1ba114b322"
  },
  "inputs": {
   "a": {
@@ -38,50 +35,115 @@
   "shape": [
    1,
    64,
+   1,
    256,
    256
   ],
   "dtype": "float32"
  },
  "theoretical_bytes": 16777216,
- "theoretical_bytes_formula": "1*64*256*256*4 = 16777216",
+ "theoretical_bytes_formula": "1*64*1*256*256*4",
  "tolerance_ratio": 1.8,
  "protocol": {
   "warmup_iterations": 3,
   "measured_iterations": 5,
   "sync": "torch.musa.synchronize() before and after every measured iteration",
-  "measurement": "delta of torch.musa.max_memory_allocated() over torch.musa.memory_allocated() after torch.musa.empty_cache() and torch.musa.reset_peak_memory_stats()",
-  "raw_log": "the MUSA test prints `kernel_memory_raw_log: <json>` and writes the per-iteration records into this file's raw_log field"
+  "measurement": "delta of torch.musa.max_memory_allocated() over torch.musa.memory_allocated() after torch.musa.empty_cache() and torch.musa.reset_peak_memory_stats()"
  },
- "measurement": null,
- "previous_measurement": {
-  "provenance": "R2-07 MUSA window; run_id, raw log and tool SHA were not recorded",
+ "measurement": {
   "out_bytes": 16777216,
   "peak_growth_bytes": 16777216,
-  "ratio": 1.0
+  "ratio": 1.0,
+  "tolerance_ratio": 1.8,
+  "records": [
+   {
+    "iteration": 0,
+    "before_bytes": 17039872,
+    "peak_bytes": 33817088,
+    "growth_bytes": 16777216,
+    "max_abs_diff": 0.0
+   },
+   {
+    "iteration": 1,
+    "before_bytes": 17039872,
+    "peak_bytes": 33817088,
+    "growth_bytes": 16777216,
+    "max_abs_diff": 0.0
+   },
+   {
+    "iteration": 2,
+    "before_bytes": 17039872,
+    "peak_bytes": 33817088,
+    "growth_bytes": 16777216,
+    "max_abs_diff": 0.0
+   },
+   {
+    "iteration": 3,
+    "before_bytes": 17039872,
+    "peak_bytes": 33817088,
+    "growth_bytes": 16777216,
+    "max_abs_diff": 0.0
+   },
+   {
+    "iteration": 4,
+    "before_bytes": 17039872,
+    "peak_bytes": 33817088,
+    "growth_bytes": 16777216,
+    "max_abs_diff": 0.0
+   }
+  ]
  },
- "raw_log": [],
+ "raw_log": [
+  {
+   "iteration": 0,
+   "before_bytes": 17039872,
+   "peak_bytes": 33817088,
+   "growth_bytes": 16777216,
+   "max_abs_diff": 0.0
+  },
+  {
+   "iteration": 1,
+   "before_bytes": 17039872,
+   "peak_bytes": 33817088,
+   "growth_bytes": 16777216,
+   "max_abs_diff": 0.0
+  },
+  {
+   "iteration": 2,
+   "before_bytes": 17039872,
+   "peak_bytes": 33817088,
+   "growth_bytes": 16777216,
+   "max_abs_diff": 0.0
+  },
+  {
+   "iteration": 3,
+   "before_bytes": 17039872,
+   "peak_bytes": 33817088,
+   "growth_bytes": 16777216,
+   "max_abs_diff": 0.0
+  },
+  {
+   "iteration": 4,
+   "before_bytes": 17039872,
+   "peak_bytes": 33817088,
+   "growth_bytes": 16777216,
+   "max_abs_diff": 0.0
+  }
+ ],
  "tool_sha256": {
   "tools/kb_ops_lib.py": "842657c00fa378d836ab7fe631a508a350cbe3353a62999f957ac5aa86aac267",
   "tools/gen_l3.py": "9c18957f6770962c031decb702c6e3e21963122b314131920814d510d3302d8b",
   "tools/gen_l2_ops.py": "508d9d357905a6d5ed3a9a5afcad962a216570be11402f8957a9c24b0e80b2fc",
-  "tests/test_kb_ops_musa.py": "8d92781e8831120acbe3733806ac77d571c8c1c3e02cfcef77311baa5285212e"
+  "tests/test_kb_ops_musa.py": "f5ddcc4d4cee1ac3cddaee526e746da5e3fcd22cf22195bfbad1cf14345705d7"
  },
  "code_sha": {
-  "git_head": "2ca159b23f43917a402459a9c1c418f6088b0c90",
-  "tree": "dirty: R3-05 changes are uncommitted; the tool SHA-256 values above pin the exact generator and test bytes used for this record"
+  "git_head": "6be75a4e92f00ddca785265e2ee31bb756d3c9fc"
  },
  "environment": {
-  "probe": "not_run_in_R3-05",
-  "lock_file": "environment.lock.json",
-  "lock_sha256": null,
-  "lock_note": "not pinned: environment.lock.json was being updated concurrently during R3-05; the recorded values below were read from the v3 lock",
-  "recorded_python": "3.10.8",
-  "recorded_torch": "2.2.0",
-  "recorded_torch_musa": "1.3.0+81caf0a",
-  "recorded_driver": "2.7.0",
-  "recorded_mthreads_gmi": "1.14.0",
-  "recorded_conda_env": "musa-phase25-musa",
-  "note": "values copied from the checked-in environment lock, not from a fresh probe of the R3-05 CPU window"
+  "python_version": "3.10.8",
+  "torch_version": "2.2.0",
+  "torch_musa_version": "10400",
+  "platform": "Linux-5.15.0-105-generic-x86_64-with-glibc2.35",
+  "device_count": 1
  }
 }

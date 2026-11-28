@@ -30,6 +30,16 @@ def main() -> int:
     args = ap.parse_args()
     root = os.path.abspath(args.root)
     evidence_root = os.path.abspath(args.evidence_root)
+    contract_path = os.path.join(root, "release", "correctness_contract.json")
+    contract = strictjson.load(contract_path)
+    contract_sha = __import__("hashlib").sha256(open(contract_path, "rb").read()).hexdigest()
+
+    def family_of(problem_file):
+        name = (problem_file or "").lower()
+        for rule in contract.get("families", {}).get("rules", []):
+            if any(keyword in name for keyword in rule["match"]):
+                return rule["family"]
+        return contract.get("families", {}).get("default", "elementwise")
     selection_path = args.selection or os.path.join(evidence_root, "EVIDENCE_SELECTION.json")
     selection = strictjson.load(selection_path)
     records = []
@@ -38,6 +48,7 @@ def main() -> int:
         rec["_cell_id"] = e["cell_id"]
         records.append(rec)
     stats = {}
+    families = {}
     large = []
     failed = []
     for level in (1, 2, 3):
@@ -54,14 +65,30 @@ def main() -> int:
             "p50": pct(vals, 0.5), "p90": pct(vals, 0.9), "p99": pct(vals, 0.99),
             "max": max(vals) if vals else None,
         }
+        fam = {}
+        for r in rows:
+            key = family_of(r.get("problem_file"))
+            fam.setdefault(key, {"records": 0, "pass": 0, "mismatch": 0,
+                                 "parity_pass": 0, "blocked": 0})
+            fam[key]["records"] += 1
+            if r["result"] == "candidate_correctness_pass":
+                fam[key]["pass"] += 1
+            elif r["result"] == "candidate_correctness_mismatch":
+                fam[key]["mismatch"] += 1
+            elif r["result"] == "same_device_parity_pass":
+                fam[key]["parity_pass"] += 1
+            else:
+                fam[key]["blocked"] += 1
+        families[str(level)] = fam
         for r in rows:
             v = r.get("max_abs_diff")
             if isinstance(v, (int, float)) and math.isfinite(v) and v > 1.0:
                 large.append({"cell_id": r["_cell_id"], "level": level,
                               "problem_id": r["problem_id"], "result": r["result"],
+                              "family": family_of(r.get("problem_file")),
                               "max_abs_diff": float(v), "relative_error": r.get("relative_error"),
                               "reference_abs_scale": r.get("reference_abs_scale"),
-                              "seed": r["seed"]})
+                              "worst_error": r.get("worst_error"), "seed": r["seed"]})
             if r["result"] not in ("candidate_correctness_pass", "same_device_parity_pass"):
                 failed.append({"cell_id": r["_cell_id"], "result": r["result"],
                                "reason": r.get("reason") or r.get("error_type")})
@@ -71,6 +98,8 @@ def main() -> int:
         "protocol_version": "kb-musa-v3",
         "source_run_ids": sorted({e["run_id"] for e in selection["cells"]}),
         "levels": stats,
+        "families": families,
+        "contract_sha256": contract_sha,
         "large_abs_errors": large[:100],
         "failed_records": failed,
     }
@@ -89,10 +118,11 @@ def main() -> int:
     lines += ["", "## Records with |max_abs_diff| > 1.0", "",
               "| cell | result | max_abs | relative | ref scale |", "|---|---|---:|---:|---:|"]
     for r in large[:100]:
-        lines.append(f"| {r['cell_id']} | {r['result']} | {r['max_abs_diff']:.3e} | "
-                     f"{fmt(r['relative_error'])} | {fmt(r['reference_abs_scale'])} |")
+        margin = (r.get("worst_error") or {}).get("min_tolerance_margin")
+        lines.append(f"| {r['cell_id']} | {r['family']} | {r['result']} | {r['max_abs_diff']:.3e} | "
+                     f"{fmt(r['relative_error'])} | {fmt(r['reference_abs_scale'])} | {fmt(margin)} |")
     if not large:
-        lines.append("| - | - | - | - | - |")
+        lines.append("| - | - | - | - | - | - | - |")
     lines += ["", "## Failed / blocked records", ""]
     for r in failed[:100]:
         lines.append(f"- `{r['cell_id']}`: {r['result']} ({r['reason']})")

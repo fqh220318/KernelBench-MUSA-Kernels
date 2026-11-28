@@ -1,10 +1,10 @@
 {
- "schema": "kb_musa_release_identity/2.0.0",
- "protocol_version": "kb-musa-v2",
- "kb_commit": "64065d5",
+ "schema": "kb_musa_release_identity/3.0.0",
+ "protocol_version": "kb-musa-v3",
+ "kb_commit": "2e6278a5410cdd49a2dca5d55d986c2ddcba9d89",
  "eval_source_commit": "de3c1efa054fdafebeb294c48aff91b4322029d1",
  "upstream_source_commit": "8d037710795d00fb23b58a8d43d033ea8f44038e",
- "evidence_release": "kb-musa-v2-evidence",
+ "evidence_release": "kb-musa-v3-evidence",
  "device_instance_id": "gpu-05dad6a9ba800a3c",
  "snapshot_id": "msnap-37044f1ba114b322",
  "environment": {

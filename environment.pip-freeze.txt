@@ -1,8 +1,7 @@
-# KB-MUSA v3 frozen environment snapshot (producing host, 2026-11-28).
-# WARNING: archive only, not an installable recovery recipe. The torch/torch_musa/
-# torchvision entries below point at deleted /tmp/*.whl files; /croot, /tmp/build,
-# /tmp/abs_*, /opt/conda and /home/builder entries are conda build paths; see
-# docs/ENVIRONMENT.md.
+# ARCHIVAL FREEZE - NOT AN INSTALL RECIPE
+# Some entries are local/private builds (torch MUSA, torch_musa, torchvision,
+# conda build paths). See docs/ENVIRONMENT.md for the public/private
+# reproducibility boundary; do not treat this file as pip-installable.
 absl-py==2.2.2
 aiohappyeyeballs==2.7.1
 aiohttp==3.14.5

@@ -1,6 +1,8 @@
 {
  "schema": "kb_musa_manifest/2.0.0",
- "release": "v1-draft",
+ "release": "v2-rc",
+ "protocol_version": "kb-musa-v2",
+ "kb_commit": "64065d5",
  "objects": [
   {
    "path": "level1/problem_001/model_new.py",
@@ -2120,51 +2122,135 @@
  "control": [
   {
    "path": "release/release_spec.json",
-   "sha256": "99eab45475eb08fa8c087226f0971480f411fa8e4a5fbb5c892417b280783e70"
+   "sha256": "ef5334fa357ad9a21968d9a82fe5b9c546bbf206235fa4de6fd61fc7968d2dbe"
   },
   {
-   "path": "release/selected_candidates.json",
-   "sha256": "fb6d4d28e7eeeded6315f3c6a231e1d2edb19e6335c81e75b5a577feb137fa09"
+   "path": "release/correctness_contract.json",
+   "sha256": "aa98b751f810de8d2fd1629610bdbcb8c42972bc5ecef5b580c6bd29a141519d"
+  },
+  {
+   "path": "release/problem_hashes.json",
+   "sha256": "4ec6e46ddb0938eb446814c6b7145d9c7abaf6aa95af54b2ebbe262312646bdd"
+  },
+  {
+   "path": "release/release_identity.json",
+   "sha256": "97ecc7baedcc95f7b4b96035b39d74b43ae2e502e456d176e812876fc39c04a7"
   },
   {
    "path": "release/provenance.json",
-   "sha256": "c446495f0f61e83a44a278d7c79cbc130271b7186edef691cc33f39fb3d885a8"
+   "sha256": "957a98ecb7a81762b3d27bba5ed69e524f9cecf60c844763689ee3013f42baf0"
   },
   {
-   "path": "verification/matrix.json",
-   "sha256": "dae1c2c5720368c913c4b0d5ff9118890321c7202240b29fbf1538c49a2a8415"
+   "path": "release/approvals/paper_type_20261128.md",
+   "sha256": "d5b3ca0b1de5c117e6609f8494c54326cbf80e0b1edf5927642fe704ced4901f"
   },
   {
-   "path": "verification/status.json",
-   "sha256": "aad6209c2964e9b2dce1334a6737582a1a19514aedf405c903f04d3f2181f1fa"
+   "path": "release/approvals/parity_reference_20261128.md",
+   "sha256": "f043e3e30114f8572c283a9069cbdf8a5118d0d75e5a18390b4c8d640854ef4a"
   },
   {
    "path": "schemas/candidate_evidence.schema.json",
-   "sha256": "c2f53a546438da3b5d494034305070d58f145d23265a7ea6136ac5896a86e9e4"
+   "sha256": "11688e7d4c9a6e375177ebaa89723f5d01fb4afce72c2c7a452938be02334bf0"
   },
   {
-   "path": "schemas/release_status.schema.json",
-   "sha256": "e45cec21cae5d033f8d2d654055a486bb29bbc92d9cdddafe61102b1069696ab"
+   "path": "schemas/release_spec.schema.json",
+   "sha256": "3477ae06909f55f785e9c504c8036cdf352aeb38fb5fd67c5db5bc0429aec012"
+  },
+  {
+   "path": "schemas/selected_candidates.schema.json",
+   "sha256": "6d955eb9f0470c747b8999816f1f94a0ac7d2bd89a4c817da3d9ccca83d3607f"
+  },
+  {
+   "path": "schemas/matrix.schema.json",
+   "sha256": "03b6813047ad00a328511934892bb59209f3dabe82d78fc17eb6d976425bdd35"
+  },
+  {
+   "path": "schemas/status.schema.json",
+   "sha256": "0289ad08a07d96bf3f9ed85a34677a5c6a20005e510e526cf78e2e09bb85bffb"
+  },
+  {
+   "path": "schemas/evidence_selection.schema.json",
+   "sha256": "2a854679faf4976a6afbbd30aa2ed7b9a10f2d561da95a62c14a707071f4ce35"
+  },
+  {
+   "path": "schemas/evidence_index.schema.json",
+   "sha256": "2073e949f679b831ec9ebf1080499e02153fecad2d58d10a9b8e04782f6625e0"
+  },
+  {
+   "path": "schemas/manifest.schema.json",
+   "sha256": "720f3e61eca5fc13b08a5c8a191426e4397eb76c15ae371221c43c1cf3e6f221"
+  },
+  {
+   "path": "schemas/release_identity.schema.json",
+   "sha256": "daa15105b5236351fc4aba456c3d5b3b3efd2903039520019e1e3d00f42ffc7e"
+  },
+  {
+   "path": "schemas/problem_hashes.schema.json",
+   "sha256": "052c25d0d94eae7e74e1beb86bae4b30b9385177282ed51b766685cde60474c9"
+  },
+  {
+   "path": "schemas/coverage.schema.json",
+   "sha256": "43ff51110016ace8b5c941ea7003110751feee95b0d8ff9cfacde941d79e060e"
   },
   {
    "path": "tools/verify_candidate.py",
-   "sha256": "7a1bf6809bb44867b3e351d855245b3d17317cc81fe944e4575cc727bbd914a2"
+   "sha256": "8040aac8c3d1e736da62bb4f323b9d1f463d90813b87599fefa0d0292bb7e4fa"
   },
   {
    "path": "tools/run_verify.py",
-   "sha256": "cc6a588f197dd1d65b083b3a09277e1a643596a562ee1a65dedb35009cf77c22"
+   "sha256": "47a81c4d4d34bba8a755f9f1e28f40fe4324fea6e638f105d4edb07bdd35958f"
   },
   {
    "path": "tools/build_manifest.py",
-   "sha256": "746dd64f2e223803914f45d0283df8dc95294d77055730adc8b4831463f28132"
+   "sha256": "fe4b80402a4607fc69c6e9247a0ccd5305e671d407935c88cda42e2dff069379"
+  },
+  {
+   "path": "tools/validate_release.py",
+   "sha256": "a17349367a0f310f86fcaafcb696f65e084639d66c6a4288741d7ad0b022a72a"
+  },
+  {
+   "path": "tools/cellid.py",
+   "sha256": "0ec6228197dad08a67532ec7f03603c1c0538c898377a07d0963f3de837d67b0"
+  },
+  {
+   "path": "tools/strictjson.py",
+   "sha256": "65f5e99c56bc154463fdfc03143da5748abb2e6b5cbda485240cc44cbc579b4c"
   },
   {
    "path": "tools/gen_provenance.py",
    "sha256": "1bcafd9f04bb874a267eea2735f5e8599a95fe55de9b59c25a0646570851511b"
   },
   {
-   "path": "tools/validate_release.py",
-   "sha256": "b0f6012c00d67ce918150bb2462b775f8f16e32a004f0c9b51e34c287c1e69ec"
+   "path": "tools/gen_problem_hashes.py",
+   "sha256": "c25584e2a8020ec3bc5fbaad731b5a27075f91acc4d5275b4feb49a05a3876a5"
+  },
+  {
+   "path": "tools/gen_evidence_index.py",
+   "sha256": "80ac2a621aeaac5ac9592f893231ccccfdfafe0cd9a869cd8ba9f6fbdb71e77b"
+  },
+  {
+   "path": "tools/make_selection.py",
+   "sha256": "868038f26e2b5646c052ae34f8710a8ca30ce59be51d955d057f58ce3a328efc"
+  },
+  {
+   "path": "tools/env_probe.py",
+   "sha256": "f5aa0c9d81eb36768f64742c3194242c0d6f064f1db4a255708c91226a521ea5"
+  },
+  {
+   "path": "tools/numeric_report.py",
+   "sha256": "26396b88c687ff8e8d9cfabec477cf2c72e9e4c094151045c626a72426d124a9"
+  },
+  {
+   "path": "tools/audit_products.py",
+   "sha256": "4c1aa6237b969f55a171620aecc57df323790e2f99b3a06dd845ebb2f60e2eeb"
+  },
+  {
+   "path": "tools/runtime_kernel_coverage.py",
+   "sha256": "dd452d58144904f7e97332e195c3acf81fe3950e565be512613673096f03e1d7"
+  },
+  {
+   "path": "tools/same_device_check.py",
+   "sha256": "451bab938d94537416e799d61683f9014f70467d587e9d337ff3e8e7423472a0"
   },
   {
    "path": "tools/kb_ops_lib.py",
@@ -2179,41 +2265,44 @@
    "sha256": "1bb517f1c7b3fa9ccdaea116c346b11e337d2da5a3d9b1199af688a24ad31745"
   },
   {
-   "path": "tools/numeric_report.py",
-   "sha256": "ae4117c57e119808943af3e1821e688306895ee464a3d78961953d385413438b"
+   "path": "tests/test_control_plane.py",
+   "sha256": "53129193aa21311cf6b831bb3e121fc6bd81787ac8dac529eb32fc28e8388eb3"
   },
   {
-   "path": "tools/audit_products.py",
-   "sha256": "4c1aa6237b969f55a171620aecc57df323790e2f99b3a06dd845ebb2f60e2eeb"
+   "path": "tests/fixtures.py",
+   "sha256": "67014bb7762e0b4e83a70a2c2164e587fdb9f4226c4c1bf31a23a084c64a4996"
   },
   {
-   "path": "tools/runtime_kernel_coverage.py",
-   "sha256": "e5e00ca4ad988a1b3cc4cfba259668242761a4ce885ae83fc5a01f485a55c366"
+   "path": "tests/test_kb_ops_musa.py",
+   "sha256": "51555ae45d271d9ca611230b71bb0bf78cf047c7e5955350f3a520abefd179ab"
   },
   {
-   "path": "tools/gen_evidence_index.py",
-   "sha256": "52885b638a37c4b55164fd3c242a3a8dde3bfa94786502e27c5f635c5b882cb7"
+   "path": "environment.lock.json",
+   "sha256": "58719308a2acb8cf367d4d62bf991aac52deed734d1af02406a2050224c2c4a2"
   },
   {
-   "path": "tools/update_arms_from_coverage.py",
-   "sha256": "bfbe3c58c4f093d5ad4aef4f631329def51fe3307037844f026cacf7fecd23f0"
+   "path": "environment.conda-explicit.txt",
+   "sha256": "9ac93f572414f3f15699359dbca5735ad1acef8f97c59f8cdfaca2aaaf07b0fc"
   },
   {
-   "path": "tools/same_device_check.py",
-   "sha256": "f706148d1a9736eab80cd6a257230b09d55e30a729a01765a70bee297acdfaf6"
+   "path": "environment.pip-freeze.txt",
+   "sha256": "05ee1200039e9fe03e597cfea294ba1e83ec3c2af58b64e9e82bd4178b31d87e"
   },
   {
-   "path": "tests/test_validate_release.py",
-   "sha256": "f8c11b2c655ff963e6ccbe8397ec69be7fa505b4b65121af34eb6db5fe1886d3"
+   "path": "tools/gen_environment_lock.py",
+   "sha256": "39376db077b3630c04d314c17becb99b337f4bd029667d9224001de7af7454ed"
+  },
+  {
+   "path": "tools/gen_release_docs.py",
+   "sha256": "f7de90d25f6fb3a17eea569b82125a09476427e9051099f5c3160e5492bcc0b2"
   }
  ],
  "counts": {
   "objects": 302,
-  "control": 22,
+  "candidate_files": 302,
   "primary_candidate": 250,
   "repair_candidate": 2,
   "library_baseline": 50,
-  "tasks": 250,
-  "candidate_files": 302
+  "tasks": 250
  }
 }

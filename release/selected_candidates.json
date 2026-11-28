@@ -1,8 +1,6 @@
 {
- "schema": "kb_musa_selected/1.0.0",
- "release": "v1-draft",
- "tasks": 250,
- "library_baselines": 50,
+ "schema": "kb_musa_selected/2.0.0",
+ "release": "v2-rc",
  "selected": [
   {
    "level": 1,

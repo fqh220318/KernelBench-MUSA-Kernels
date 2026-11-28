@@ -216,7 +216,10 @@ def build(root: str, evidence_root: str, selection_path: str, identity_path: str
                "tools/env_probe.py", "tools/numeric_report.py", "tools/audit_products.py",
                "tools/runtime_kernel_coverage.py", "tools/same_device_check.py",
                "tools/kb_ops_lib.py", "tools/gen_l2_ops.py", "tools/gen_l3.py",
-               "tests/test_control_plane.py", "tests/fixtures.py"]
+               "tests/test_control_plane.py", "tests/fixtures.py",
+               "tests/test_kb_ops_musa.py", "environment.lock.json",
+               "environment.conda-explicit.txt", "environment.pip-freeze.txt",
+               "tools/gen_environment_lock.py", "tools/gen_release_docs.py"]
     control_rows = []
     for rel in control:
         path = os.path.join(root, rel)

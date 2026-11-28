@@ -1,0 +1,7 @@
+{
+ "device": "MTT S4000",
+ "out_bytes": 16777216,
+ "peak_growth_bytes": 16777216,
+ "ratio": 1.0,
+ "tolerance_ratio": 1.8
+}

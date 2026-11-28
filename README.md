@@ -1,78 +1,73 @@
 # KernelBench-MUSA-Kernels
 
-MUSA (MTT S4000) implementations for **KernelBench Level 1–3**, packaged as a candidate
-dataset with machine-readable provenance, a frozen verification matrix and a fail-closed
-validator.
+MUSA (MTT S4000) candidates for KernelBench L1-L3, with a machine-checkable
+correctness-release control plane.
 
-> Status: **v1 release candidate (draft)**. `candidate_correctness_pass` is not
-> `ported_verified`; this repository makes **no performance/ranking claims**.
+## Current release candidate: v2-rc
 
-## Scope
+- Protocol: `kb-musa-v2`; paper type: `candidate_dataset` (no performance claim).
+- KB code commit: `64065d5`; evidence release tag: `kb-musa-v2-evidence`.
+- Evaluation repo commit: `de3c1efa054fdafebeb294c48aff91b4322029d1`; upstream KernelBench commit: `8d037710795d00fb23b58a8d43d033ea8f44038e`.
+- Device: `gpu-05dad6a9ba800a3c`; snapshot: `msnap-37044f1ba114b322`.
+- Objects: 302 candidate/baseline files (250 primary,
+  2 repair, 50 library baselines).
 
-- 250 tasks: L1 100, L2 100, L3 50.
-- 302 candidate/baseline files:
-  - 250 `primary_candidate` (`level1/`, `level2/`, `level3/`);
-  - 2 `repair_candidate` (`solutions/level1/problem_027|033`, selected for L1 27/33);
-  - 50 `library_baseline` (`solutions/l3_library/`, L3 library-dispatch arm).
-- FP32, eval mode, MTT S4000. Level 4, training, dynamic shapes and multi-GPU are out of scope.
+| matrix status | cells |
+|---|---:|
+| required | 604 |
+| candidate correctness pass | 592 |
+| candidate correctness mismatch | 8 |
+| same-device parity pass | 4 |
+| blocked / unknown / timeout / missing | 0 |
 
-## Implementation kinds
+The matrix is 604 cells: 250 task candidates x 2 seeds,
+50 library baselines x 2 seeds, and 4 parity cells for L3 48/49 (seed 0).
 
-- L1: 100 MUSA kernels (legacy DeepSeek-API candidates + 2 repaired implementations).
-- L2: op-kernel candidates — activations/norms/softmax/reductions/binary ops are custom
-  MUSA kernels; conv/linear/pool use torch_musa library paths.
-- L3: full-model ports; activation/BatchNorm modules and inline `F.*`/softmax are MUSA
-  kernels; transformer/MHA fused fast paths without MUSA kernels are bypassed with an
-  equivalent Python reference path; conv/linear/pool/LSTM/GRU stay on library paths.
-  L3 48/49 are numerically unstable and are **parity-only**.
+Runtime kernel coverage: 139 kernel / 11 port / 0 failed over 150 candidates.
 
-## Release control plane
+## What is verified
 
-| File | Purpose |
-|---|---|
-| `release/release_spec.json` | frozen scope, protocol version, matrix requirements |
-| `release/selected_candidates.json` | selected candidate per task + library baselines |
-| `release/provenance.json` | per-file upstream commit/path/sha256, generator, license |
-| `release/correctness_contract.json` | tolerance, dtype/shape/device gates, references |
-| `MANIFEST.json` | all 302 objects + control files, SHA-256 |
-| `verification/matrix.json` | 554 cells (2 seeds primary/repair, seed0 library, parity) |
-| `verification/status.json` | deterministic summary of the matrix (strict JSON) |
-| `schemas/` | JSON schemas for evidence and status |
-| `tools/validate_release.py` | fail-closed validation of the whole control plane |
-| `tools/build_manifest.py` | deterministic regeneration of the control plane |
-| `tools/verify_candidate.py` | the single official verification entry point |
+- Every cell is bound to one explicit `run_id` in the evidence selection table, and to
+  candidate/problem/runner/contract/dependency hashes, device and snapshot.
+- CPU-reference passes require dtype, shape, output-count and numeric gates.
+- L3 48/49 are **parity-only**: `same_device_parity_pass` is reported separately and is
+  never counted as a candidate pass.
+- The builder has no latest-wins rule; the validator is fail-closed and is exercised by
+  one valid plus nineteen invalid fixtures.
 
-## Quick start
+## Commands
 
 ```bash
-python3 tools/validate_release.py --root . \
-  --evidence /path/to/evidence/kb_musa_v2 --audit-evidence /path/to/evidence/kb_musa_audit
-python3 -m unittest discover -s tests -p 'test_*.py'
+python -m unittest discover -s tests -p "test_*.py" -v
+python tools/audit_products.py --root . --out verification/static_audit.json
+python tools/build_manifest.py --root . --evidence-root <private-evidence> --check
+python tools/validate_release.py --root . --evidence-root <private-evidence>
+python tools/numeric_report.py --root . --evidence-root <private-evidence>
 ```
 
-Full reproduction (environment, device binding, evidence) is in `docs/REPRODUCE.md`.
+## What this is not
 
-## Documentation
+- Not `ported_verified`; candidate passes are correctness results under the frozen contract.
+- No performance, ranking or speedup claims (KB-11 out of scope).
+- Coverage: FP32, eval mode, official shapes, single MTT S4000; not training, dynamic
+  shapes, multi-GPU or Level 4.
+- L1 27/33 keep an unknown prior provenance (published as repair candidates); L1 legacy
+  guards (68 without launch checks, 18 without dtype guards) are disclosed.
+- Heavy ops may dispatch to the shared library; runtime kernel coverage is reported
+  separately.
 
-- `dataset_card.md` — composition, construction, intended use, limitations.
-- `docs/CORRECTNESS_CONTRACT.md` — correctness protocol and gates.
-- `docs/NUMERIC_ERRORS.md` — generated numeric error report.
-- `docs/PROVENANCE.md` — source/license/evidence boundaries.
-- `docs/REPRODUCE.md`, `docs/EVIDENCE_RELEASE.md` — reproduction and private evidence.
-- `docs/L1_AUDIT.md`, `docs/L2_AUDIT.md`, `docs/L3_AUDIT.md` — per-level implementation notes.
-- `docs/history/` — superseded audit reports.
+## Layout
 
-## Licensing
+```text
+level1/ level2/ level3/     candidate kernels (ModelNew)
+solutions/level1/           L1 27/33 repairs
+solutions/l3_library/       L3 library baselines
+release/                    spec, contract, identity, selection, provenance, approvals
+verification/               matrix, status, numeric report, audit, coverage
+schemas/ tools/ tests/      control plane and tests
+docs/                       contract, evidence, reproduce, numeric, provenance, history
+```
 
-Repository code: MIT (`LICENSE`). Third-party: KernelBench (MIT), Swin Transformer (MIT),
-minGPT (MIT), NetVLAD (Apache-2.0). See `NOTICE` and `THIRD_PARTY_NOTICES.md`.
+## License
 
-## Access
-
-The repository is private during review. Reviewers are granted read access by the
-maintainers; the code and shareable data are released publicly at camera-ready. Hidden
-assets and private evidence remain under controlled access.
-
-## Citation
-
-See `CITATION.cff`.
+MIT for this repository; third-party components are listed in `THIRD_PARTY_NOTICES.md`.

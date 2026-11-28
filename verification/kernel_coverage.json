@@ -1,7 +1,16 @@
 {
- "schema": "kb_musa_kernel_coverage/1.0.0",
- "tools": {
-  "runtime_kernel_coverage.py": "e5e00ca4ad988a1b3cc4cfba259668242761a4ce885ae83fc5a01f485a55c366"
+ "schema": "kb_musa_kernel_coverage/2.0.0",
+ "protocol_version": "kb-musa-v2",
+ "tool_sha256": "dd452d58144904f7e97332e195c3acf81fe3950e565be512613673096f03e1d7",
+ "kb_commit": "64065d5",
+ "eval_source_commit": "de3c1efa054fdafebeb294c48aff91b4322029d1",
+ "device_instance_id": "gpu-05dad6a9ba800a3c",
+ "snapshot_id": "msnap-37044f1ba114b322",
+ "counts": {
+  "total": 150,
+  "kernel": 139,
+  "port": 11,
+  "failed": 0
  },
  "candidates": [
   {
@@ -9,6 +18,8 @@
    "level": 2,
    "arm": "primary",
    "sha256": "31470b5697bde5b40065458f5ff3a2969b3117a2b380fd1d4e87b9e2e5674cc9",
+   "run_id": "624114d4ca7e4da3b187c95713d8a034",
+   "started_at": "2026-11-28T13:11:12+0800",
    "ok": true,
    "counts": {
     "kb_unary": 1,
@@ -17,16 +28,21 @@
     "kb_binary": 1,
     "kb_scale": 0,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 2,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:11:31+0800",
+   "correctness_cell_id": "2-001-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level2/problem_002/model_new.py",
    "level": 2,
    "arm": "primary",
    "sha256": "ba6844d7414d13f841e428c6d5d1aedc27b28b3ae301c0d2a3b56999df28bbb8",
+   "run_id": "92be86062c664fe5bbc98b5a0e96de37",
+   "started_at": "2026-11-28T13:11:31+0800",
    "ok": true,
    "counts": {
     "kb_unary": 2,
@@ -35,16 +51,21 @@
     "kb_binary": 1,
     "kb_scale": 2,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 5,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:11:33+0800",
+   "correctness_cell_id": "2-002-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level2/problem_003/model_new.py",
    "level": 2,
    "arm": "primary",
    "sha256": "e987ecaa5ad705d460fe24c366fbfb5f489603099dbff66aa830b41cdf384c45",
+   "run_id": "97e1c933ffdf4edd9558fe4210ff6539",
+   "started_at": "2026-11-28T13:11:33+0800",
    "ok": true,
    "counts": {
     "kb_unary": 1,
@@ -53,16 +74,21 @@
     "kb_binary": 1,
     "kb_scale": 0,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 2,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:11:34+0800",
+   "correctness_cell_id": "2-003-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level2/problem_004/model_new.py",
    "level": 2,
    "arm": "primary",
    "sha256": "142e379c009aea8a1eece82661cbf5f1b9bd2f39c7a7d98dcd7330965d6190f6",
+   "run_id": "d916e9df128a4909a4c995b3fa8488f5",
+   "started_at": "2026-11-28T13:11:34+0800",
    "ok": true,
    "counts": {
     "kb_unary": 2,
@@ -71,16 +97,21 @@
     "kb_binary": 0,
     "kb_scale": 0,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 2,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:11:36+0800",
+   "correctness_cell_id": "2-004-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level2/problem_005/model_new.py",
    "level": 2,
    "arm": "primary",
    "sha256": "f690ed93d41ffba83c55fc9528c8931bff1f26a729494918715aff16c25ecfc0",
+   "run_id": "9d9387f780a24d279f9dc712340644a3",
+   "started_at": "2026-11-28T13:11:36+0800",
    "ok": true,
    "counts": {
     "kb_unary": 1,
@@ -89,16 +120,21 @@
     "kb_binary": 1,
     "kb_scale": 0,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 2,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:11:37+0800",
+   "correctness_cell_id": "2-005-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level2/problem_006/model_new.py",
    "level": 2,
    "arm": "primary",
    "sha256": "526d1ddd22d86435b6a119861be9f4affa570c5a3f34dd6b5536a764811c4994",
+   "run_id": "dbcd23425e7b42e2a32332c57e54bff0",
+   "started_at": "2026-11-28T13:11:37+0800",
    "ok": true,
    "counts": {
     "kb_unary": 0,
@@ -107,16 +143,21 @@
     "kb_binary": 0,
     "kb_scale": 0,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 1,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:11:37+0800",
+   "correctness_cell_id": "2-006-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level2/problem_007/model_new.py",
    "level": 2,
    "arm": "primary",
    "sha256": "27c5d8005a13d520378d654735734095dad1cfb7c8be1844e625004d2c10875d",
+   "run_id": "62c0917d866046bc89f2730be7532228",
+   "started_at": "2026-11-28T13:11:37+0800",
    "ok": true,
    "counts": {
     "kb_unary": 4,
@@ -125,16 +166,21 @@
     "kb_binary": 1,
     "kb_scale": 0,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 5,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:11:38+0800",
+   "correctness_cell_id": "2-007-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level2/problem_008/model_new.py",
    "level": 2,
    "arm": "primary",
    "sha256": "516c09f225c29d8c81b0487d309fc2241604f7d370d07c7ca6d9cdaabdb5f2f9",
+   "run_id": "9595280ddd73465da18449b4563330f4",
+   "started_at": "2026-11-28T13:11:38+0800",
    "ok": true,
    "counts": {
     "kb_unary": 0,
@@ -143,16 +189,21 @@
     "kb_binary": 1,
     "kb_scale": 1,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 2,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:11:39+0800",
+   "correctness_cell_id": "2-008-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level2/problem_009/model_new.py",
    "level": 2,
    "arm": "primary",
    "sha256": "12e80e7ae4330393fae010283e65db97a3fd19cdd60a7df0e05c475991d0d30f",
+   "run_id": "4cbd24db5830496b892bcf54a3cf25ab",
+   "started_at": "2026-11-28T13:11:39+0800",
    "ok": true,
    "counts": {
     "kb_unary": 1,
@@ -161,16 +212,21 @@
     "kb_binary": 0,
     "kb_scale": 2,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 3,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:11:40+0800",
+   "correctness_cell_id": "2-009-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level2/problem_010/model_new.py",
    "level": 2,
    "arm": "primary",
    "sha256": "a12a77006bf1eb4211cec5d47913bfa51970e52b2e9195704397bb601bc3c754",
+   "run_id": "bca7189d4ca64a07bbd08994c7b5a257",
+   "started_at": "2026-11-28T13:11:40+0800",
    "ok": true,
    "counts": {
     "kb_unary": 2,
@@ -179,16 +235,21 @@
     "kb_binary": 0,
     "kb_scale": 0,
     "kb_reduce": 1,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 3,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:11:44+0800",
+   "correctness_cell_id": "2-010-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level2/problem_011/model_new.py",
    "level": 2,
    "arm": "primary",
    "sha256": "a31380cf4cdae984bb0cdc5ca0d48cafddf25647d15ebfde43f5d656a48eef1d",
+   "run_id": "65dea81133054d99a5404fa2a64948f3",
+   "started_at": "2026-11-28T13:11:44+0800",
    "ok": true,
    "counts": {
     "kb_unary": 1,
@@ -197,16 +258,21 @@
     "kb_binary": 0,
     "kb_scale": 0,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 2,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:11:44+0800",
+   "correctness_cell_id": "2-011-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level2/problem_012/model_new.py",
    "level": 2,
    "arm": "primary",
    "sha256": "f3c8de167fdb9fd9cef02420ac7dbb574baae2f72b80dab43f50134dcfdb8f3b",
+   "run_id": "74711c46e7e04cfbbb05c2b72110547c",
+   "started_at": "2026-11-28T13:11:44+0800",
    "ok": true,
    "counts": {
     "kb_unary": 1,
@@ -215,16 +281,21 @@
     "kb_binary": 0,
     "kb_scale": 1,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 2,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:11:45+0800",
+   "correctness_cell_id": "2-012-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level2/problem_013/model_new.py",
    "level": 2,
    "arm": "primary",
    "sha256": "28361e4571579cb5c171c594f6e8a183cbb2aced1348e24872f91d9bfa48dace",
+   "run_id": "77eab0b1e780417a99e653aa62203fc5",
+   "started_at": "2026-11-28T13:11:45+0800",
    "ok": true,
    "counts": {
     "kb_unary": 1,
@@ -233,16 +304,21 @@
     "kb_binary": 1,
     "kb_scale": 1,
     "kb_reduce": 1,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 5,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:11:46+0800",
+   "correctness_cell_id": "2-013-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level2/problem_014/model_new.py",
    "level": 2,
    "arm": "primary",
    "sha256": "7d19749b2f1c2ab1de0db89f8bcf71e6887f3690df65c8efec3400de1e1cb1fb",
+   "run_id": "2971b6be9119488f843fc6952e39427b",
+   "started_at": "2026-11-28T13:11:46+0800",
    "ok": true,
    "counts": {
     "kb_unary": 0,
@@ -251,16 +327,21 @@
     "kb_binary": 0,
     "kb_scale": 2,
     "kb_reduce": 1,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 3,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:11:47+0800",
+   "correctness_cell_id": "2-014-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level2/problem_015/model_new.py",
    "level": 2,
    "arm": "primary",
    "sha256": "cea27dea5d76f82668bc15feaa0c64a7ca49ee0d90fae224845bb27bece62544",
+   "run_id": "91c369c8b9a54d09874b1b8432768f9b",
+   "started_at": "2026-11-28T13:11:47+0800",
    "ok": true,
    "counts": {
     "kb_unary": 0,
@@ -269,16 +350,21 @@
     "kb_binary": 1,
     "kb_scale": 0,
     "kb_reduce": 1,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 3,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:11:47+0800",
+   "correctness_cell_id": "2-015-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level2/problem_016/model_new.py",
    "level": 2,
    "arm": "primary",
    "sha256": "4c660e135c08a99e515a9c3f3f62dff0b5eab1f8efff175de0c0ed43ef734291",
+   "run_id": "94afc870a05c490f965af8d0692f413d",
+   "started_at": "2026-11-28T13:11:47+0800",
    "ok": true,
    "counts": {
     "kb_unary": 2,
@@ -287,16 +373,21 @@
     "kb_binary": 0,
     "kb_scale": 2,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 4,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:11:48+0800",
+   "correctness_cell_id": "2-016-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level2/problem_017/model_new.py",
    "level": 2,
    "arm": "primary",
    "sha256": "2fd9194569eec4c322b3dc848f718501a528406b855c7ec15b626e6ffa5dea05",
+   "run_id": "6c698a2f5f6641678389331014d545c1",
+   "started_at": "2026-11-28T13:11:48+0800",
    "ok": true,
    "counts": {
     "kb_unary": 0,
@@ -305,16 +396,21 @@
     "kb_binary": 0,
     "kb_scale": 1,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 1,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:11:49+0800",
+   "correctness_cell_id": "2-017-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level2/problem_018/model_new.py",
    "level": 2,
    "arm": "primary",
    "sha256": "d906c150c29026ebdee8ec557293508bbaacc9d57dd4e0cfdce6c4927f891db0",
+   "run_id": "9e4bdfdd091f4f92a731ee04e08250ab",
+   "started_at": "2026-11-28T13:11:49+0800",
    "ok": true,
    "counts": {
     "kb_unary": 0,
@@ -323,16 +419,21 @@
     "kb_binary": 0,
     "kb_scale": 0,
     "kb_reduce": 3,
-    "kb_logsumexp": 2
+    "kb_logsumexp": 2,
+    "kb_ew": 0
    },
    "total": 5,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:11:50+0800",
+   "correctness_cell_id": "2-018-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level2/problem_019/model_new.py",
    "level": 2,
    "arm": "primary",
    "sha256": "8bbdaa81b2566f5140664321825d65c58e125b4ccdad4b065e510b3cedf83d81",
+   "run_id": "a33d5b6a091f462fa3fd38db4ccf62b4",
+   "started_at": "2026-11-28T13:11:50+0800",
    "ok": true,
    "counts": {
     "kb_unary": 1,
@@ -341,16 +442,21 @@
     "kb_binary": 0,
     "kb_scale": 0,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 1,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:11:55+0800",
+   "correctness_cell_id": "2-019-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level2/problem_020/model_new.py",
    "level": 2,
    "arm": "primary",
    "sha256": "f476312ea50e3dd4a4883c78824e1a44af2a41c5fcb9eb7702178969a6309163",
+   "run_id": "66940086e58e4317aca2e54e3407e144",
+   "started_at": "2026-11-28T13:11:55+0800",
    "ok": true,
    "counts": {
     "kb_unary": 0,
@@ -359,16 +465,21 @@
     "kb_binary": 4,
     "kb_scale": 0,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 4,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:11:55+0800",
+   "correctness_cell_id": "2-020-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level2/problem_021/model_new.py",
    "level": 2,
    "arm": "primary",
    "sha256": "aa64a689c6ca755edd2264d2cc641be29fb0061dcdfec2e4db9584878758624d",
+   "run_id": "7494fe5b12d14fdcad8df0be3ce30ca5",
+   "started_at": "2026-11-28T13:11:55+0800",
    "ok": true,
    "counts": {
     "kb_unary": 1,
@@ -377,16 +488,21 @@
     "kb_binary": 2,
     "kb_scale": 0,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 3,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:11:56+0800",
+   "correctness_cell_id": "2-021-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level2/problem_022/model_new.py",
    "level": 2,
    "arm": "primary",
    "sha256": "833f8409208122b9ff0436f79afb5c926f068d3982da40a3a65d70a5a0b55a68",
+   "run_id": "18293aab20de4ddfb9e9513edd56c39f",
+   "started_at": "2026-11-28T13:11:56+0800",
    "ok": true,
    "counts": {
     "kb_unary": 2,
@@ -395,16 +511,21 @@
     "kb_binary": 2,
     "kb_scale": 1,
     "kb_reduce": 0,
-    "kb_logsumexp": 1
+    "kb_logsumexp": 1,
+    "kb_ew": 0
    },
    "total": 6,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:11:57+0800",
+   "correctness_cell_id": "2-022-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level2/problem_023/model_new.py",
    "level": 2,
    "arm": "primary",
    "sha256": "7c9feaf00737cabcf901988bc5e671e850d6609736ad85ba6ae179820be2d8ba",
+   "run_id": "2115b2c9f2934396b4427d29c57c57c8",
+   "started_at": "2026-11-28T13:11:57+0800",
    "ok": true,
    "counts": {
     "kb_unary": 0,
@@ -413,16 +534,21 @@
     "kb_binary": 0,
     "kb_scale": 0,
     "kb_reduce": 1,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 1,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:11:57+0800",
+   "correctness_cell_id": "2-023-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level2/problem_024/model_new.py",
    "level": 2,
    "arm": "primary",
    "sha256": "75ab06e3d4db10221410cc3921780e9af845cab1097aa92e71982794659cbddf",
+   "run_id": "bbbb256631fe49f69c95239498539de5",
+   "started_at": "2026-11-28T13:11:57+0800",
    "ok": true,
    "counts": {
     "kb_unary": 0,
@@ -431,16 +557,21 @@
     "kb_binary": 0,
     "kb_scale": 0,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 1,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:11:58+0800",
+   "correctness_cell_id": "2-024-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level2/problem_025/model_new.py",
    "level": 2,
    "arm": "primary",
    "sha256": "22e16b917c180a236bc4be8b8b951a722ae0ea5b840c0f8ee99d980fbb7a20fd",
+   "run_id": "1d3a3f8199734f8784836f65b0028ed8",
+   "started_at": "2026-11-28T13:11:58+0800",
    "ok": true,
    "counts": {
     "kb_unary": 2,
@@ -449,16 +580,21 @@
     "kb_binary": 0,
     "kb_scale": 0,
     "kb_reduce": 1,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 3,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:11:59+0800",
+   "correctness_cell_id": "2-025-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level2/problem_026/model_new.py",
    "level": 2,
    "arm": "primary",
    "sha256": "11da363e46e13cd2dfa64505c3f3a96a8d85d59ed49e8a37ed535030e671cade",
+   "run_id": "2d8428c7b696420bad754bca445eb4a5",
+   "started_at": "2026-11-28T13:11:59+0800",
    "ok": true,
    "counts": {
     "kb_unary": 1,
@@ -467,16 +603,21 @@
     "kb_binary": 2,
     "kb_scale": 0,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 3,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:12:02+0800",
+   "correctness_cell_id": "2-026-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level2/problem_027/model_new.py",
    "level": 2,
    "arm": "primary",
    "sha256": "c90547e8a303fa6c7b6f320a7f94fd265632e22ed459e173678959d020eef00f",
+   "run_id": "3733e78982aa42deb159b6674aaa7e79",
+   "started_at": "2026-11-28T13:12:02+0800",
    "ok": true,
    "counts": {
     "kb_unary": 1,
@@ -485,16 +626,21 @@
     "kb_binary": 0,
     "kb_scale": 0,
     "kb_reduce": 1,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 2,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:12:02+0800",
+   "correctness_cell_id": "2-027-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level2/problem_028/model_new.py",
    "level": 2,
    "arm": "primary",
    "sha256": "b6c47829aa331c440b6f9ceac7d4050b02ff63e71ea6df1cdf5590f34718b07a",
+   "run_id": "5cee0b01368a421298fde8610aee6ca0",
+   "started_at": "2026-11-28T13:12:02+0800",
    "ok": true,
    "counts": {
     "kb_unary": 0,
@@ -503,16 +649,21 @@
     "kb_binary": 2,
     "kb_scale": 0,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 2,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:12:03+0800",
+   "correctness_cell_id": "2-028-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level2/problem_029/model_new.py",
    "level": 2,
    "arm": "primary",
    "sha256": "0088217f06618275c21973a289f1c5039d983bbc78672e35ef8895e52d8fc195",
+   "run_id": "99006c39be8e47e2bfd320c553221702",
+   "started_at": "2026-11-28T13:12:03+0800",
    "ok": true,
    "counts": {
     "kb_unary": 2,
@@ -521,16 +672,21 @@
     "kb_binary": 0,
     "kb_scale": 0,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 2,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:12:03+0800",
+   "correctness_cell_id": "2-029-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level2/problem_030/model_new.py",
    "level": 2,
    "arm": "primary",
    "sha256": "b2e7a4afb229df52c8769659f49ed529fbf1071fa696b854dcaf063a12f988fc",
+   "run_id": "d9716dbd5a684808897d50bcf56d5003",
+   "started_at": "2026-11-28T13:12:03+0800",
    "ok": true,
    "counts": {
     "kb_unary": 1,
@@ -539,16 +695,21 @@
     "kb_binary": 0,
     "kb_scale": 0,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 1,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:12:04+0800",
+   "correctness_cell_id": "2-030-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level2/problem_031/model_new.py",
    "level": 2,
    "arm": "primary",
    "sha256": "5ad38d230db3aaeb8b5935dd5b4f50be560e8d4aa813b5abadd2650ea2c5f802",
+   "run_id": "8a4dbe72e90045328c680a2b2a9a67e0",
+   "started_at": "2026-11-28T13:12:04+0800",
    "ok": true,
    "counts": {
     "kb_unary": 0,
@@ -557,16 +718,21 @@
     "kb_binary": 2,
     "kb_scale": 1,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 3,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:12:05+0800",
+   "correctness_cell_id": "2-031-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level2/problem_032/model_new.py",
    "level": 2,
    "arm": "primary",
    "sha256": "81c72c0b8d764deac9368f9f21984432359dda2c35da419e94833caa1d3e7af7",
+   "run_id": "3bf89b61529e4ef9bff7f2c49b9c8ddd",
+   "started_at": "2026-11-28T13:12:05+0800",
    "ok": true,
    "counts": {
     "kb_unary": 0,
@@ -575,16 +741,21 @@
     "kb_binary": 0,
     "kb_scale": 1,
     "kb_reduce": 1,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 2,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:12:07+0800",
+   "correctness_cell_id": "2-032-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level2/problem_033/model_new.py",
    "level": 2,
    "arm": "primary",
    "sha256": "04e595ecdcefede9292139cfcc42a20b2e6f76c3046539cd397de0d5c67b3d41",
+   "run_id": "e5775ea31fa04b0d890a8fc53dc80c55",
+   "started_at": "2026-11-28T13:12:07+0800",
    "ok": true,
    "counts": {
     "kb_unary": 0,
@@ -593,16 +764,21 @@
     "kb_binary": 1,
     "kb_scale": 0,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 2,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:12:08+0800",
+   "correctness_cell_id": "2-033-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level2/problem_034/model_new.py",
    "level": 2,
    "arm": "primary",
    "sha256": "c6d2ac2a98273489d2c7b2b7038793ce55abf2fe47b2070eefcdbfc23eb73f12",
+   "run_id": "8c7c1ea5f7d74fd78a117c5cb88192b3",
+   "started_at": "2026-11-28T13:12:08+0800",
    "ok": true,
    "counts": {
     "kb_unary": 1,
@@ -611,16 +787,21 @@
     "kb_binary": 0,
     "kb_scale": 1,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 2,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:12:09+0800",
+   "correctness_cell_id": "2-034-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level2/problem_035/model_new.py",
    "level": 2,
    "arm": "primary",
    "sha256": "f8babefc5c70cb0885d4f616026def875d5c69e3ad651b19650cae10ed11102c",
+   "run_id": "f4c230452fc54727ade7d87bf2fbcf34",
+   "started_at": "2026-11-28T13:12:09+0800",
    "ok": true,
    "counts": {
     "kb_unary": 2,
@@ -629,16 +810,21 @@
     "kb_binary": 0,
     "kb_scale": 1,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 3,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:12:10+0800",
+   "correctness_cell_id": "2-035-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level2/problem_036/model_new.py",
    "level": 2,
    "arm": "primary",
    "sha256": "fb26849786d3a465aef7fb854457963256fd6d6bf3ca4be60c28e48a27c27e2a",
+   "run_id": "5dea24772c1f4b1faf7d586ddaf10da5",
+   "started_at": "2026-11-28T13:12:10+0800",
    "ok": true,
    "counts": {
     "kb_unary": 1,
@@ -647,16 +833,21 @@
     "kb_binary": 1,
     "kb_scale": 0,
     "kb_reduce": 2,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 4,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:12:10+0800",
+   "correctness_cell_id": "2-036-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level2/problem_037/model_new.py",
    "level": 2,
    "arm": "primary",
    "sha256": "c2dbcf68513505c3feaf406cee523b9f18ac825601624870d83a53e061068c98",
+   "run_id": "acc56afd454143949699b48bb093c161",
+   "started_at": "2026-11-28T13:12:10+0800",
    "ok": true,
    "counts": {
     "kb_unary": 1,
@@ -665,16 +856,21 @@
     "kb_binary": 2,
     "kb_scale": 0,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 3,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:12:11+0800",
+   "correctness_cell_id": "2-037-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level2/problem_038/model_new.py",
    "level": 2,
    "arm": "primary",
    "sha256": "68e29cef16a56448324f077560939197934d03c6715395fe12d6edc32730cfb7",
+   "run_id": "adee42ca283e43c6a3e5531463c7f26e",
+   "started_at": "2026-11-28T13:12:11+0800",
    "ok": true,
    "counts": {
     "kb_unary": 1,
@@ -683,16 +879,21 @@
     "kb_binary": 1,
     "kb_scale": 0,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 3,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:12:13+0800",
+   "correctness_cell_id": "2-038-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level2/problem_039/model_new.py",
    "level": 2,
    "arm": "primary",
    "sha256": "32823570f05cba1f61fa8c9495e655522ab935f0cc35ca4d61fe1ecfb44b29db",
+   "run_id": "43f5483d1773420582f8c615c023e2c9",
+   "started_at": "2026-11-28T13:12:13+0800",
    "ok": true,
    "counts": {
     "kb_unary": 0,
@@ -701,16 +902,21 @@
     "kb_binary": 1,
     "kb_scale": 0,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 2,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:12:13+0800",
+   "correctness_cell_id": "2-039-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level2/problem_040/model_new.py",
    "level": 2,
    "arm": "primary",
    "sha256": "0f179fca4b4cd6f0363952a7f0eeb3d784f969ea0fa92d9cd682c7f25167386a",
+   "run_id": "b70ee3b67a0948e196208223adb209a6",
+   "started_at": "2026-11-28T13:12:13+0800",
    "ok": true,
    "counts": {
     "kb_unary": 0,
@@ -719,16 +925,21 @@
     "kb_binary": 1,
     "kb_scale": 1,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 2,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:12:14+0800",
+   "correctness_cell_id": "2-040-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level2/problem_041/model_new.py",
    "level": 2,
    "arm": "primary",
    "sha256": "f412674bfc5d13a58a0ed73a90df2cca9b8ef205ac0e4737825562d89454863c",
+   "run_id": "c05609068fa64ae59687e486699c806f",
+   "started_at": "2026-11-28T13:12:14+0800",
    "ok": true,
    "counts": {
     "kb_unary": 2,
@@ -737,16 +948,21 @@
     "kb_binary": 0,
     "kb_scale": 0,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 3,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:12:15+0800",
+   "correctness_cell_id": "2-041-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level2/problem_042/model_new.py",
    "level": 2,
    "arm": "primary",
    "sha256": "705fa7a347ff5d9fd75df715661f18176a136ca3694298323da3686fa9b4acd3",
+   "run_id": "364c1d9e21494931ad8440d165019667",
+   "started_at": "2026-11-28T13:12:15+0800",
    "ok": true,
    "counts": {
     "kb_unary": 0,
@@ -755,16 +971,21 @@
     "kb_binary": 1,
     "kb_scale": 1,
     "kb_reduce": 2,
-    "kb_logsumexp": 1
+    "kb_logsumexp": 1,
+    "kb_ew": 0
    },
    "total": 5,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:12:17+0800",
+   "correctness_cell_id": "2-042-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level2/problem_043/model_new.py",
    "level": 2,
    "arm": "primary",
    "sha256": "ccdf46b81063f242a92d9c99aa0359d8538c00a5877907452d050fd2a682a11e",
+   "run_id": "2a37629a36fa45e18554d5b80e40a232",
+   "started_at": "2026-11-28T13:12:17+0800",
    "ok": true,
    "counts": {
     "kb_unary": 1,
@@ -773,16 +994,21 @@
     "kb_binary": 0,
     "kb_scale": 0,
     "kb_reduce": 0,
-    "kb_logsumexp": 1
+    "kb_logsumexp": 1,
+    "kb_ew": 0
    },
    "total": 2,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:12:18+0800",
+   "correctness_cell_id": "2-043-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level2/problem_044/model_new.py",
    "level": 2,
    "arm": "primary",
    "sha256": "5e542449331a1c87653460b7fab569607a61356a383043af8c34dec79e9113b2",
+   "run_id": "c87fb75aa0044826904cc307e070319f",
+   "started_at": "2026-11-28T13:12:18+0800",
    "ok": true,
    "counts": {
     "kb_unary": 0,
@@ -791,16 +1017,21 @@
     "kb_binary": 0,
     "kb_scale": 1,
     "kb_reduce": 2,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 3,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:12:18+0800",
+   "correctness_cell_id": "2-044-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level2/problem_045/model_new.py",
    "level": 2,
    "arm": "primary",
    "sha256": "2bd91357ee7c0cf9630df28752067cbd56c1e2ca2536024a607e7e079affacc5",
+   "run_id": "aaa062ee29b44539a7780d0bed2d5b1b",
+   "started_at": "2026-11-28T13:12:18+0800",
    "ok": true,
    "counts": {
     "kb_unary": 1,
@@ -809,16 +1040,21 @@
     "kb_binary": 0,
     "kb_scale": 0,
     "kb_reduce": 0,
-    "kb_logsumexp": 1
+    "kb_logsumexp": 1,
+    "kb_ew": 0
    },
    "total": 2,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:12:18+0800",
+   "correctness_cell_id": "2-045-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level2/problem_046/model_new.py",
    "level": 2,
    "arm": "primary",
    "sha256": "fb7bb7127988bbd353c06d3702697724d0fd1fdcab3a67eb874309f7275ec72f",
+   "run_id": "d99746d0434d45378664080bc9965d80",
+   "started_at": "2026-11-28T13:12:18+0800",
    "ok": true,
    "counts": {
     "kb_unary": 1,
@@ -827,16 +1063,21 @@
     "kb_binary": 0,
     "kb_scale": 2,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 3,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:12:19+0800",
+   "correctness_cell_id": "2-046-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level2/problem_047/model_new.py",
    "level": 2,
    "arm": "primary",
    "sha256": "2aca16ffc4940c02d3367c548ed897afdd3e0a6434f5ed4443d7490ad0b750d8",
+   "run_id": "ff7584829d844987b74ee687df77668b",
+   "started_at": "2026-11-28T13:12:19+0800",
    "ok": true,
    "counts": {
     "kb_unary": 2,
@@ -845,16 +1086,21 @@
     "kb_binary": 0,
     "kb_scale": 0,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 2,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:12:20+0800",
+   "correctness_cell_id": "2-047-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level2/problem_048/model_new.py",
    "level": 2,
    "arm": "primary",
    "sha256": "06981462feb0d42f54c15da66dc88cc8d05cc3d5c73d3faa8c42547e9650c82e",
+   "run_id": "c85615a36eee496995c2a6f9f1327b2f",
+   "started_at": "2026-11-28T13:12:20+0800",
    "ok": true,
    "counts": {
     "kb_unary": 2,
@@ -863,16 +1109,21 @@
     "kb_binary": 2,
     "kb_scale": 0,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 4,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:12:20+0800",
+   "correctness_cell_id": "2-048-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level2/problem_049/model_new.py",
    "level": 2,
    "arm": "primary",
    "sha256": "c3fbac1b23e622efc22e579efed0122754c765fcdcf2a973e445fb69de234943",
+   "run_id": "6be6ebc999a44e01ae25a886a3be6737",
+   "started_at": "2026-11-28T13:12:20+0800",
    "ok": true,
    "counts": {
     "kb_unary": 1,
@@ -881,16 +1132,21 @@
     "kb_binary": 0,
     "kb_scale": 0,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 1,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:12:20+0800",
+   "correctness_cell_id": "2-049-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level2/problem_050/model_new.py",
    "level": 2,
    "arm": "primary",
    "sha256": "f240e1a925999d8662026a76abbc65f1037f82ddb0b182ea20339a5993331b31",
+   "run_id": "c6dae16c2eb5426da41c644d22490852",
+   "started_at": "2026-11-28T13:12:20+0800",
    "ok": true,
    "counts": {
     "kb_unary": 0,
@@ -899,16 +1155,21 @@
     "kb_binary": 3,
     "kb_scale": 0,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 3,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:12:21+0800",
+   "correctness_cell_id": "2-050-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level2/problem_051/model_new.py",
    "level": 2,
    "arm": "primary",
    "sha256": "f3f104a7477c5029366626e4a131a31b567dd0f713cd152167ab01d0b259bb01",
+   "run_id": "11a4ca5634294762884626ff3fd228eb",
+   "started_at": "2026-11-28T13:12:21+0800",
    "ok": true,
    "counts": {
     "kb_unary": 1,
@@ -917,16 +1178,21 @@
     "kb_binary": 2,
     "kb_scale": 0,
     "kb_reduce": 1,
-    "kb_logsumexp": 1
+    "kb_logsumexp": 1,
+    "kb_ew": 0
    },
    "total": 5,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:12:22+0800",
+   "correctness_cell_id": "2-051-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level2/problem_052/model_new.py",
    "level": 2,
    "arm": "primary",
    "sha256": "6effa96ffaf29f11ddee6448629b6618442e18e0fd78cc48f4bf962d5c108349",
+   "run_id": "f903a43cf51146f792b65bdb62213d61",
+   "started_at": "2026-11-28T13:12:22+0800",
    "ok": true,
    "counts": {
     "kb_unary": 2,
@@ -935,16 +1201,21 @@
     "kb_binary": 1,
     "kb_scale": 0,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 4,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:12:22+0800",
+   "correctness_cell_id": "2-052-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level2/problem_053/model_new.py",
    "level": 2,
    "arm": "primary",
    "sha256": "0737cc05fe4ab191bbb9c91a345428a6d399343091a0c4ae718093c5735f620d",
+   "run_id": "1509f693d3c343cf9cee464bbd7d33e4",
+   "started_at": "2026-11-28T13:12:22+0800",
    "ok": true,
    "counts": {
     "kb_unary": 2,
@@ -953,16 +1224,21 @@
     "kb_binary": 0,
     "kb_scale": 1,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 3,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:12:23+0800",
+   "correctness_cell_id": "2-053-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level2/problem_054/model_new.py",
    "level": 2,
    "arm": "primary",
    "sha256": "c537ff7bca7e3a87654f99a1ec6145695829810d853b6973830cd290d850d992",
+   "run_id": "3bb0f9f390454480948a3879faec259b",
+   "started_at": "2026-11-28T13:12:23+0800",
    "ok": true,
    "counts": {
     "kb_unary": 2,
@@ -971,16 +1247,21 @@
     "kb_binary": 1,
     "kb_scale": 0,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 3,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:12:25+0800",
+   "correctness_cell_id": "2-054-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level2/problem_055/model_new.py",
    "level": 2,
    "arm": "primary",
    "sha256": "b7f6919611aa6225d5601283d852e0dd2b5c625cd148b2fd2c9c0bbf1a7338d1",
+   "run_id": "3770eed647df46a3b800aef135d7b6f9",
+   "started_at": "2026-11-28T13:12:25+0800",
    "ok": true,
    "counts": {
     "kb_unary": 0,
@@ -989,16 +1270,21 @@
     "kb_binary": 0,
     "kb_scale": 1,
     "kb_reduce": 1,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 2,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:12:33+0800",
+   "correctness_cell_id": "2-055-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level2/problem_056/model_new.py",
    "level": 2,
    "arm": "primary",
    "sha256": "3f142282386522a5fb9d66414b2d2cf87381c46053e448db98fb6ab50ae5f5de",
+   "run_id": "a5f8039453bd46e08219054ac8926693",
+   "started_at": "2026-11-28T13:12:33+0800",
    "ok": true,
    "counts": {
     "kb_unary": 1,
@@ -1007,16 +1293,21 @@
     "kb_binary": 0,
     "kb_scale": 0,
     "kb_reduce": 1,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 2,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:12:42+0800",
+   "correctness_cell_id": "2-056-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level2/problem_057/model_new.py",
    "level": 2,
    "arm": "primary",
    "sha256": "d95394e8ff568f5919b8c78d8b85797a21377fb01ef79a908f5c065db371909f",
+   "run_id": "cf1171a6e473417ca202ddfff2e2cbc3",
+   "started_at": "2026-11-28T13:12:42+0800",
    "ok": true,
    "counts": {
     "kb_unary": 2,
@@ -1025,16 +1316,21 @@
     "kb_binary": 1,
     "kb_scale": 2,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 5,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:12:42+0800",
+   "correctness_cell_id": "2-057-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level2/problem_058/model_new.py",
    "level": 2,
    "arm": "primary",
    "sha256": "59b594bc57a7936647e45177cf23ecf2ecf3e9254227ddea9c8d43a7bffe725f",
+   "run_id": "22b753d3603e452ead466887adc034b8",
+   "started_at": "2026-11-28T13:12:42+0800",
    "ok": true,
    "counts": {
     "kb_unary": 2,
@@ -1043,16 +1339,21 @@
     "kb_binary": 2,
     "kb_scale": 2,
     "kb_reduce": 0,
-    "kb_logsumexp": 1
+    "kb_logsumexp": 1,
+    "kb_ew": 0
    },
    "total": 7,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:12:42+0800",
+   "correctness_cell_id": "2-058-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level2/problem_059/model_new.py",
    "level": 2,
    "arm": "primary",
    "sha256": "eddd9d0fea86dbda1e29a397fee08e7ca992c6a33e889ca0ab0b6ab80d02b768",
+   "run_id": "9ad5c866360a452785277130b4c0aa30",
+   "started_at": "2026-11-28T13:12:42+0800",
    "ok": true,
    "counts": {
     "kb_unary": 1,
@@ -1061,16 +1362,21 @@
     "kb_binary": 1,
     "kb_scale": 1,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 3,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:12:51+0800",
+   "correctness_cell_id": "2-059-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level2/problem_060/model_new.py",
    "level": 2,
    "arm": "primary",
    "sha256": "6e84a5bb690bd7caa45523e8b878976bdef3bc7acb1c4f268adfb0c1bd3c3e15",
+   "run_id": "9b9e6d5a8d1c4b0598596478550c7a70",
+   "started_at": "2026-11-28T13:12:51+0800",
    "ok": true,
    "counts": {
     "kb_unary": 2,
@@ -1079,16 +1385,21 @@
     "kb_binary": 1,
     "kb_scale": 0,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 3,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:12:52+0800",
+   "correctness_cell_id": "2-060-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level2/problem_061/model_new.py",
    "level": 2,
    "arm": "primary",
    "sha256": "e93943f794290f09939980e3540a7dbbf73fc21a986437087fefcbb5123d0507",
+   "run_id": "16f509253a66427db9658c1b36ab7570",
+   "started_at": "2026-11-28T13:12:52+0800",
    "ok": true,
    "counts": {
     "kb_unary": 1,
@@ -1097,16 +1408,21 @@
     "kb_binary": 0,
     "kb_scale": 0,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 1,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:12:52+0800",
+   "correctness_cell_id": "2-061-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level2/problem_062/model_new.py",
    "level": 2,
    "arm": "primary",
    "sha256": "6e6bf3b08d81c7f15c989e2fc245f091f1be51ce93e97292c0f24ce80a333589",
+   "run_id": "2c528e555b014fb5853937db7e6127d9",
+   "started_at": "2026-11-28T13:12:52+0800",
    "ok": true,
    "counts": {
     "kb_unary": 1,
@@ -1115,16 +1431,21 @@
     "kb_binary": 1,
     "kb_scale": 0,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 2,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:12:53+0800",
+   "correctness_cell_id": "2-062-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level2/problem_063/model_new.py",
    "level": 2,
    "arm": "primary",
    "sha256": "ffe1383f3a8f931f5f18efbfb6cd1e87262e1887951c79b71e5e5c6a53d5c272",
+   "run_id": "155480c8268a479a8c84bf539442c480",
+   "started_at": "2026-11-28T13:12:53+0800",
    "ok": true,
    "counts": {
     "kb_unary": 1,
@@ -1133,16 +1454,21 @@
     "kb_binary": 0,
     "kb_scale": 1,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 2,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:12:53+0800",
+   "correctness_cell_id": "2-063-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level2/problem_064/model_new.py",
    "level": 2,
    "arm": "primary",
    "sha256": "60aa67ca02d000053f1883f4936c6fe8522baafae880942d0c4062de32c53db2",
+   "run_id": "f0f163250a8e44278edb6fe7ace0d341",
+   "started_at": "2026-11-28T13:12:53+0800",
    "ok": true,
    "counts": {
     "kb_unary": 4,
@@ -1151,16 +1477,21 @@
     "kb_binary": 0,
     "kb_scale": 0,
     "kb_reduce": 0,
-    "kb_logsumexp": 1
+    "kb_logsumexp": 1,
+    "kb_ew": 0
    },
    "total": 5,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:12:54+0800",
+   "correctness_cell_id": "2-064-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level2/problem_065/model_new.py",
    "level": 2,
    "arm": "primary",
    "sha256": "bee01b4b05c62ff68dbbfee1d8276a30079de77f10ae8705a2b233a81677b32c",
+   "run_id": "8dd536a1d4714d85bf6aaf4b6315371f",
+   "started_at": "2026-11-28T13:12:54+0800",
    "ok": true,
    "counts": {
     "kb_unary": 1,
@@ -1169,16 +1500,21 @@
     "kb_binary": 0,
     "kb_scale": 0,
     "kb_reduce": 1,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 2,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:12:55+0800",
+   "correctness_cell_id": "2-065-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level2/problem_066/model_new.py",
    "level": 2,
    "arm": "primary",
    "sha256": "51abcb5dc539550c2af251dbc5ecffdf19536758acbd081daf55efcbd65bb415",
+   "run_id": "130386b5beb84bbe867059be4f67fe9f",
+   "started_at": "2026-11-28T13:12:55+0800",
    "ok": true,
    "counts": {
     "kb_unary": 0,
@@ -1187,16 +1523,21 @@
     "kb_binary": 0,
     "kb_scale": 0,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 1,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:12:58+0800",
+   "correctness_cell_id": "2-066-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level2/problem_067/model_new.py",
    "level": 2,
    "arm": "primary",
    "sha256": "64d9acf9b652c8e14a63ff9dcfb493659b321dc50218f62797c3c624fffc6ba5",
+   "run_id": "9281a5ce9acc45f08be730fc4901f14f",
+   "started_at": "2026-11-28T13:12:58+0800",
    "ok": true,
    "counts": {
     "kb_unary": 1,
@@ -1205,16 +1546,21 @@
     "kb_binary": 0,
     "kb_scale": 0,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 1,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:12:58+0800",
+   "correctness_cell_id": "2-067-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level2/problem_068/model_new.py",
    "level": 2,
    "arm": "primary",
    "sha256": "6b7e98ec3ec928285f9b76e314a483b445ffd482eb7a0a897eba7d7db7ff35dd",
+   "run_id": "d37e574e612b48c49290acd89162982e",
+   "started_at": "2026-11-28T13:12:58+0800",
    "ok": true,
    "counts": {
     "kb_unary": 0,
@@ -1223,16 +1569,21 @@
     "kb_binary": 2,
     "kb_scale": 0,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 2,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:13:00+0800",
+   "correctness_cell_id": "2-068-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level2/problem_069/model_new.py",
    "level": 2,
    "arm": "primary",
    "sha256": "e2178ade91d2e9b43537bf531689e7ddda85831733ded4a2e3a9c94ff8e996c1",
+   "run_id": "5f5230c886d84071a58e045960efdefe",
+   "started_at": "2026-11-28T13:13:00+0800",
    "ok": true,
    "counts": {
     "kb_unary": 2,
@@ -1241,16 +1592,21 @@
     "kb_binary": 0,
     "kb_scale": 0,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 2,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:13:00+0800",
+   "correctness_cell_id": "2-069-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level2/problem_070/model_new.py",
    "level": 2,
    "arm": "primary",
    "sha256": "852504511f2628480a9ee8e77663fb8fd8ff6eface93ac0e27e30abdc8d74cbe",
+   "run_id": "9a48bb8961524c44ac998a827b27f8cd",
+   "started_at": "2026-11-28T13:13:00+0800",
    "ok": true,
    "counts": {
     "kb_unary": 1,
@@ -1259,16 +1615,21 @@
     "kb_binary": 1,
     "kb_scale": 1,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 3,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:13:01+0800",
+   "correctness_cell_id": "2-070-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level2/problem_071/model_new.py",
    "level": 2,
    "arm": "primary",
    "sha256": "325bf992c48c2a56bce0adebccfe697e6fd33221cdfa093333bb7c0b64c1da0e",
+   "run_id": "97d7221bdc004a40a0bc444b27480492",
+   "started_at": "2026-11-28T13:13:01+0800",
    "ok": true,
    "counts": {
     "kb_unary": 1,
@@ -1277,16 +1638,21 @@
     "kb_binary": 0,
     "kb_scale": 1,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 2,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:13:01+0800",
+   "correctness_cell_id": "2-071-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level2/problem_072/model_new.py",
    "level": 2,
    "arm": "primary",
    "sha256": "be54ac93ab802b6b6294446ffa88af7d8c4300be53ddd6f99a496b51ff8fcc60",
+   "run_id": "8ee3627199cb4929a9a7b76b4ce6be46",
+   "started_at": "2026-11-28T13:13:01+0800",
    "ok": true,
    "counts": {
     "kb_unary": 0,
@@ -1295,16 +1661,21 @@
     "kb_binary": 0,
     "kb_scale": 0,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 1,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:13:01+0800",
+   "correctness_cell_id": "2-072-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level2/problem_073/model_new.py",
    "level": 2,
    "arm": "primary",
    "sha256": "73bb1f99a37c569390367c65f1d776f7b1ced6a26688ce757f25126b2904d81d",
+   "run_id": "c0a9f50ce54f4ac187ab1f0d851b9e43",
+   "started_at": "2026-11-28T13:13:01+0800",
    "ok": true,
    "counts": {
     "kb_unary": 0,
@@ -1313,16 +1684,21 @@
     "kb_binary": 0,
     "kb_scale": 1,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 2,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:13:02+0800",
+   "correctness_cell_id": "2-073-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level2/problem_074/model_new.py",
    "level": 2,
    "arm": "primary",
    "sha256": "e69b581d45972fa7c4c0f5c09cb51647242d3fb34bec614918f08ae707846677",
+   "run_id": "f7cb5bb58b0d498d9ed95712dcdd4d85",
+   "started_at": "2026-11-28T13:13:02+0800",
    "ok": true,
    "counts": {
     "kb_unary": 2,
@@ -1331,16 +1707,21 @@
     "kb_binary": 1,
     "kb_scale": 0,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 3,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:13:02+0800",
+   "correctness_cell_id": "2-074-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level2/problem_075/model_new.py",
    "level": 2,
    "arm": "primary",
    "sha256": "8c6cc1730ddd792513a618e084a2da5253d957cccf93e57bf6ba08a2db8ba680",
+   "run_id": "5f64607852e84d99ab401082eee446a6",
+   "started_at": "2026-11-28T13:13:02+0800",
    "ok": true,
    "counts": {
     "kb_unary": 0,
@@ -1349,16 +1730,21 @@
     "kb_binary": 1,
     "kb_scale": 0,
     "kb_reduce": 1,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 2,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:13:02+0800",
+   "correctness_cell_id": "2-075-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level2/problem_076/model_new.py",
    "level": 2,
    "arm": "primary",
    "sha256": "e103bffa25dc74b641620ed7ad181d099e8d88aa86ced5180e060c0eeb92c57a",
+   "run_id": "58b64b1e86404515afe1d60c1926da01",
+   "started_at": "2026-11-28T13:13:02+0800",
    "ok": true,
    "counts": {
     "kb_unary": 1,
@@ -1367,16 +1753,21 @@
     "kb_binary": 1,
     "kb_scale": 0,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 2,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:13:03+0800",
+   "correctness_cell_id": "2-076-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level2/problem_077/model_new.py",
    "level": 2,
    "arm": "primary",
    "sha256": "0398f365e01ba5bbecd7eee3811c85859ace73cbb318437c65f3ab88955be754",
+   "run_id": "37f0a31bd03347a69d5fd9130ea5faac",
+   "started_at": "2026-11-28T13:13:03+0800",
    "ok": true,
    "counts": {
     "kb_unary": 0,
@@ -1385,16 +1776,21 @@
     "kb_binary": 0,
     "kb_scale": 1,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 2,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:13:03+0800",
+   "correctness_cell_id": "2-077-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level2/problem_078/model_new.py",
    "level": 2,
    "arm": "primary",
    "sha256": "db61d1709fd966a6bdf98d33879eb50dfa5c326c7cef0cf22c3e6abae68af064",
+   "run_id": "fc4852de080042a6952e6a96a25d16f7",
+   "started_at": "2026-11-28T13:13:03+0800",
    "ok": true,
    "counts": {
     "kb_unary": 0,
@@ -1403,16 +1799,21 @@
     "kb_binary": 0,
     "kb_scale": 0,
     "kb_reduce": 1,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 1,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:13:05+0800",
+   "correctness_cell_id": "2-078-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level2/problem_079/model_new.py",
    "level": 2,
    "arm": "primary",
    "sha256": "d872fd69ab303d462a7649ab09604d82a91a1c9e63553c2eb409754958e057e1",
+   "run_id": "65a38b4ef764410d8e2ebffec6859c3c",
+   "started_at": "2026-11-28T13:13:05+0800",
    "ok": true,
    "counts": {
     "kb_unary": 1,
@@ -1421,16 +1822,21 @@
     "kb_binary": 2,
     "kb_scale": 0,
     "kb_reduce": 1,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 4,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:13:05+0800",
+   "correctness_cell_id": "2-079-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level2/problem_080/model_new.py",
    "level": 2,
    "arm": "primary",
    "sha256": "62e9c94a7c64e1e6c5f908661b1519b5cb9290ef071125a98430b368b4fce5b5",
+   "run_id": "28360aeac35f4b5da9db16cc7444dde3",
+   "started_at": "2026-11-28T13:13:05+0800",
    "ok": true,
    "counts": {
     "kb_unary": 1,
@@ -1439,16 +1845,21 @@
     "kb_binary": 1,
     "kb_scale": 0,
     "kb_reduce": 1,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 3,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:13:06+0800",
+   "correctness_cell_id": "2-080-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level2/problem_081/model_new.py",
    "level": 2,
    "arm": "primary",
    "sha256": "da6ae69a662956b4a7b27d0f9a8ee6f3add6f7fddd8191e49147a1a417e05e1d",
+   "run_id": "fe348f22f55145eeb8c320dcfaa0c3ec",
+   "started_at": "2026-11-28T13:13:06+0800",
    "ok": true,
    "counts": {
     "kb_unary": 4,
@@ -1457,16 +1868,21 @@
     "kb_binary": 1,
     "kb_scale": 1,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 6,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:13:07+0800",
+   "correctness_cell_id": "2-081-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level2/problem_082/model_new.py",
    "level": 2,
    "arm": "primary",
    "sha256": "b3d8cc4dbb1e7832716960c5a04c470a510f7e4b8d2bfa87a793e3f67669db4d",
+   "run_id": "d53f3308f9164980b76d6927e7f75e68",
+   "started_at": "2026-11-28T13:13:07+0800",
    "ok": true,
    "counts": {
     "kb_unary": 1,
@@ -1475,16 +1891,21 @@
     "kb_binary": 1,
     "kb_scale": 1,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 3,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:13:08+0800",
+   "correctness_cell_id": "2-082-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level2/problem_083/model_new.py",
    "level": 2,
    "arm": "primary",
    "sha256": "20a4309a94e64adb6ed146020a9b037fb253eeab2d4d63241af360c644221cc3",
+   "run_id": "65b25bc7d207493889d90e542880bad4",
+   "started_at": "2026-11-28T13:13:08+0800",
    "ok": true,
    "counts": {
     "kb_unary": 1,
@@ -1493,16 +1914,21 @@
     "kb_binary": 1,
     "kb_scale": 0,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 2,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:13:08+0800",
+   "correctness_cell_id": "2-083-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level2/problem_084/model_new.py",
    "level": 2,
    "arm": "primary",
    "sha256": "5f7a20cba2f8f9571e1b2b6052362a6b19259946e9842fcb237a552e9adb8c70",
+   "run_id": "3c767109984c45809a8803e2a096d457",
+   "started_at": "2026-11-28T13:13:08+0800",
    "ok": true,
    "counts": {
     "kb_unary": 0,
@@ -1511,16 +1937,21 @@
     "kb_binary": 1,
     "kb_scale": 0,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 2,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:13:09+0800",
+   "correctness_cell_id": "2-084-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level2/problem_085/model_new.py",
    "level": 2,
    "arm": "primary",
    "sha256": "c2e00123dc41cd313e939d703c06f739b9a929fc3469aff256bb262c38451d15",
+   "run_id": "e4f4417fa86146b28e425e05082401f7",
+   "started_at": "2026-11-28T13:13:09+0800",
    "ok": true,
    "counts": {
     "kb_unary": 1,
@@ -1529,16 +1960,21 @@
     "kb_binary": 1,
     "kb_scale": 0,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 2,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:13:09+0800",
+   "correctness_cell_id": "2-085-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level2/problem_086/model_new.py",
    "level": 2,
    "arm": "primary",
    "sha256": "d8f4198e4286ed57d9f80b02a952124fa283ac8c838882c0dfc0f4230e190864",
+   "run_id": "ea47c99c17ea4214ac328d4f9396a518",
+   "started_at": "2026-11-28T13:13:09+0800",
    "ok": true,
    "counts": {
     "kb_unary": 1,
@@ -1547,16 +1983,21 @@
     "kb_binary": 0,
     "kb_scale": 1,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 2,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:13:10+0800",
+   "correctness_cell_id": "2-086-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level2/problem_087/model_new.py",
    "level": 2,
    "arm": "primary",
    "sha256": "ec751190d5bdc23214dfdfac7345456f6dad01505671dbd9c1f6e312a7ddb04c",
+   "run_id": "dc7729d925aa42a0a0d63b37a0e12981",
+   "started_at": "2026-11-28T13:13:10+0800",
    "ok": true,
    "counts": {
     "kb_unary": 1,
@@ -1565,16 +2006,21 @@
     "kb_binary": 0,
     "kb_scale": 2,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 3,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:13:10+0800",
+   "correctness_cell_id": "2-087-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level2/problem_088/model_new.py",
    "level": 2,
    "arm": "primary",
    "sha256": "c8d18c087aff5e6d6872634e61cd8164f54ec1807e5445a186d84b991fe2ded3",
+   "run_id": "b25e1419fa9b45e7a549c286891154a2",
+   "started_at": "2026-11-28T13:13:10+0800",
    "ok": true,
    "counts": {
     "kb_unary": 2,
@@ -1583,16 +2029,21 @@
     "kb_binary": 3,
     "kb_scale": 0,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 5,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:13:11+0800",
+   "correctness_cell_id": "2-088-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level2/problem_089/model_new.py",
    "level": 2,
    "arm": "primary",
    "sha256": "7e4f358436fdb87357ea5ebb5ca279d8295868141923b148610b769c66bc9fc2",
+   "run_id": "6571422785bd4364aef79ebda5111730",
+   "started_at": "2026-11-28T13:13:11+0800",
    "ok": true,
    "counts": {
     "kb_unary": 1,
@@ -1601,16 +2052,21 @@
     "kb_binary": 2,
     "kb_scale": 0,
     "kb_reduce": 1,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 5,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:13:11+0800",
+   "correctness_cell_id": "2-089-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level2/problem_090/model_new.py",
    "level": 2,
    "arm": "primary",
    "sha256": "0afba580d2bdef8509ef7cbf7197da0d0e59cabf9c88681229088f44e372931c",
+   "run_id": "df9ea4329541494f8bf26e93d6fcf85f",
+   "started_at": "2026-11-28T13:13:11+0800",
    "ok": true,
    "counts": {
     "kb_unary": 3,
@@ -1619,16 +2075,21 @@
     "kb_binary": 1,
     "kb_scale": 0,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 4,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:13:12+0800",
+   "correctness_cell_id": "2-090-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level2/problem_091/model_new.py",
    "level": 2,
    "arm": "primary",
    "sha256": "da95da005a1ab61a4302678c4f71a00c1536e3ada1a7461e2b9e711762b1f799",
+   "run_id": "7469850918df498394cc14595d207743",
+   "started_at": "2026-11-28T13:13:12+0800",
    "ok": true,
    "counts": {
     "kb_unary": 1,
@@ -1637,16 +2098,21 @@
     "kb_binary": 1,
     "kb_scale": 1,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 4,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:13:12+0800",
+   "correctness_cell_id": "2-091-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level2/problem_092/model_new.py",
    "level": 2,
    "arm": "primary",
    "sha256": "38a9c3b7513083dc2db0c9d57cf5dc513810e496e1e21a1dafce215ce91a3a33",
+   "run_id": "819e885f37574daf99333434c4da09cf",
+   "started_at": "2026-11-28T13:13:12+0800",
    "ok": true,
    "counts": {
     "kb_unary": 2,
@@ -1655,16 +2121,21 @@
     "kb_binary": 1,
     "kb_scale": 0,
     "kb_reduce": 0,
-    "kb_logsumexp": 1
+    "kb_logsumexp": 1,
+    "kb_ew": 0
    },
    "total": 4,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:13:13+0800",
+   "correctness_cell_id": "2-092-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level2/problem_093/model_new.py",
    "level": 2,
    "arm": "primary",
    "sha256": "8b3d7e80195a49526523a1a6b53e95d00091dc51e9f387e2bcbb6c201f1ec82e",
+   "run_id": "abab1854656f45248a77f6f7b0fc8fb8",
+   "started_at": "2026-11-28T13:13:13+0800",
    "ok": true,
    "counts": {
     "kb_unary": 1,
@@ -1673,16 +2144,21 @@
     "kb_binary": 1,
     "kb_scale": 2,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 4,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:13:13+0800",
+   "correctness_cell_id": "2-093-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level2/problem_094/model_new.py",
    "level": 2,
    "arm": "primary",
    "sha256": "d423a55e0219ed5abea977960c4209609aa0f72292f52226de242532fcd71a3e",
+   "run_id": "bf4333e57af54be1834da92ed9c5a665",
+   "started_at": "2026-11-28T13:13:13+0800",
    "ok": true,
    "counts": {
     "kb_unary": 2,
@@ -1691,16 +2167,21 @@
     "kb_binary": 1,
     "kb_scale": 0,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 3,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:13:14+0800",
+   "correctness_cell_id": "2-094-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level2/problem_095/model_new.py",
    "level": 2,
    "arm": "primary",
    "sha256": "b0ec28d0ed7b16c726acf4b6a793c18df948ae79144e8f03fd0d78a2dcef48db",
+   "run_id": "51f6cbbdcb6d498eae16dc3f5834bc02",
+   "started_at": "2026-11-28T13:13:14+0800",
    "ok": true,
    "counts": {
     "kb_unary": 4,
@@ -1709,16 +2190,21 @@
     "kb_binary": 2,
     "kb_scale": 0,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 6,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:13:15+0800",
+   "correctness_cell_id": "2-095-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level2/problem_096/model_new.py",
    "level": 2,
    "arm": "primary",
    "sha256": "2f1f6e5219b7df90f3444ec8168290ccad25f7bff07371981cbb71f4385907a9",
+   "run_id": "322e740f6cdb4e42a300c28306a37f6f",
+   "started_at": "2026-11-28T13:13:15+0800",
    "ok": true,
    "counts": {
     "kb_unary": 1,
@@ -1727,16 +2213,21 @@
     "kb_binary": 0,
     "kb_scale": 1,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 2,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:13:15+0800",
+   "correctness_cell_id": "2-096-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level2/problem_097/model_new.py",
    "level": 2,
    "arm": "primary",
    "sha256": "0e373b8fcb638e2bf784a458238662dd73468645812198b64f364e285cde8f9d",
+   "run_id": "2f2157531f014540b00c6640f5221e30",
+   "started_at": "2026-11-28T13:13:15+0800",
    "ok": true,
    "counts": {
     "kb_unary": 1,
@@ -1745,16 +2236,21 @@
     "kb_binary": 2,
     "kb_scale": 1,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 5,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:13:15+0800",
+   "correctness_cell_id": "2-097-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level2/problem_098/model_new.py",
    "level": 2,
    "arm": "primary",
    "sha256": "44b3c0c1ef2bbaa971aa8bee11968bea2398d7e3744ca97a49b791abcb29b385",
+   "run_id": "1593b234a75642f99ad68a51a7eb2034",
+   "started_at": "2026-11-28T13:13:15+0800",
    "ok": true,
    "counts": {
     "kb_unary": 1,
@@ -1763,16 +2259,21 @@
     "kb_binary": 0,
     "kb_scale": 1,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 2,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:13:16+0800",
+   "correctness_cell_id": "2-098-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level2/problem_099/model_new.py",
    "level": 2,
    "arm": "primary",
    "sha256": "8be3ab3956492004f48696545ac06e48a474d661fb06b817b151f7f29a41559d",
+   "run_id": "a422a924cc0344f3b8fe1f04f9ea8c82",
+   "started_at": "2026-11-28T13:13:16+0800",
    "ok": true,
    "counts": {
     "kb_unary": 1,
@@ -1781,16 +2282,21 @@
     "kb_binary": 0,
     "kb_scale": 0,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 2,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:13:17+0800",
+   "correctness_cell_id": "2-099-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level2/problem_100/model_new.py",
    "level": 2,
    "arm": "primary",
    "sha256": "bc2d5b6d61753abdcb8cd1ba5156619d4c50e3a6d3a9b8f5702086e16c439eec",
+   "run_id": "1d8f8426593a4138a8dcfcc02a1f313b",
+   "started_at": "2026-11-28T13:13:17+0800",
    "ok": true,
    "counts": {
     "kb_unary": 1,
@@ -1799,16 +2305,21 @@
     "kb_binary": 0,
     "kb_scale": 1,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 2,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:13:18+0800",
+   "correctness_cell_id": "2-100-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level3/problem_001/model_new.py",
    "level": 3,
    "arm": "primary",
    "sha256": "64ebe2bbfa1f0fe23823d6ad5999bd441f7361dc897a4b3008549841d496fe1c",
+   "run_id": "dd869f5bfedb440b96b4e0e1b7e64d66",
+   "started_at": "2026-11-28T13:13:18+0800",
    "ok": true,
    "counts": {
     "kb_unary": 2,
@@ -1817,16 +2328,21 @@
     "kb_binary": 0,
     "kb_scale": 0,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 2,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:13:23+0800",
+   "correctness_cell_id": "3-001-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level3/problem_002/model_new.py",
    "level": 3,
    "arm": "primary",
    "sha256": "5100784380db523878dfe2e8ffbc7d06a1ee3cb39bfda6b0bb969e1c7f1ffb6d",
+   "run_id": "14d09cc71ba44540992a6990bdb3fa50",
+   "started_at": "2026-11-28T13:13:24+0800",
    "ok": true,
    "counts": {
     "kb_unary": 2,
@@ -1835,16 +2351,21 @@
     "kb_binary": 0,
     "kb_scale": 0,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 2,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:13:40+0800",
+   "correctness_cell_id": "3-002-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level3/problem_003/model_new.py",
    "level": 3,
    "arm": "primary",
    "sha256": "05725b1dfba83183ad7613790c2611b7ee4237f1682e885ce2a963257889301c",
+   "run_id": "9acc2db05e6d4762839309afe819ad30",
+   "started_at": "2026-11-28T13:13:40+0800",
    "ok": true,
    "counts": {
     "kb_unary": 16,
@@ -1853,16 +2374,21 @@
     "kb_binary": 0,
     "kb_scale": 0,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 16,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:13:41+0800",
+   "correctness_cell_id": "3-003-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level3/problem_004/model_new.py",
    "level": 3,
    "arm": "primary",
    "sha256": "117eb0122614f45cffea25d3e114e8f1b909e1224a37ecda870bbd000681b278",
+   "run_id": "f7320ee89faf4e39977b8e246e2e166f",
+   "started_at": "2026-11-28T13:13:41+0800",
    "ok": true,
    "counts": {
     "kb_unary": 4,
@@ -1871,16 +2397,21 @@
     "kb_binary": 0,
     "kb_scale": 0,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 4,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:13:41+0800",
+   "correctness_cell_id": "3-004-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level3/problem_005/model_new.py",
    "level": 3,
    "arm": "primary",
    "sha256": "abf5cda06152c3f4c5efa6a5d8c7d141d8004f39f90de8457c397b629a057310",
+   "run_id": "e5fdee1af4d049379be5e82cbc378c36",
+   "started_at": "2026-11-28T13:13:41+0800",
    "ok": true,
    "counts": {
     "kb_unary": 7,
@@ -1889,16 +2420,21 @@
     "kb_binary": 0,
     "kb_scale": 0,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 7,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:13:42+0800",
+   "correctness_cell_id": "3-005-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level3/problem_006/model_new.py",
    "level": 3,
    "arm": "primary",
    "sha256": "95f863f71e2e127a518695177f248df683fe18d6232d3667a381bbb723bc039b",
+   "run_id": "5d1a9afc49a946628e2726275992c799",
+   "started_at": "2026-11-28T13:13:42+0800",
    "ok": true,
    "counts": {
     "kb_unary": 0,
@@ -1907,16 +2443,21 @@
     "kb_binary": 0,
     "kb_scale": 0,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 0,
-   "runtime_arm": "port"
+   "runtime_arm": "port",
+   "finished_at": "2026-11-28T13:13:44+0800",
+   "correctness_cell_id": "3-006-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level3/problem_007/model_new.py",
    "level": 3,
    "arm": "primary",
    "sha256": "cbd2660ba71735eedfabf86561d03321d0e7ac2bea6e342406fd3efd44e1e230",
+   "run_id": "88b78725b008498c870c5535d7383990",
+   "started_at": "2026-11-28T13:13:44+0800",
    "ok": true,
    "counts": {
     "kb_unary": 3,
@@ -1925,16 +2466,21 @@
     "kb_binary": 0,
     "kb_scale": 0,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 3,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:13:44+0800",
+   "correctness_cell_id": "3-007-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level3/problem_008/model_new.py",
    "level": 3,
    "arm": "primary",
    "sha256": "1a5c8c23abc312aaa082ddcd0dda1a716592f38fa2ce919016b9fa923ff35871",
+   "run_id": "aeaebe53d61d4cd180210060a8990efc",
+   "started_at": "2026-11-28T13:13:44+0800",
    "ok": true,
    "counts": {
     "kb_unary": 2,
@@ -1943,16 +2489,21 @@
     "kb_binary": 0,
     "kb_scale": 0,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 5,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:13:44+0800",
+   "correctness_cell_id": "3-008-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level3/problem_009/model_new.py",
    "level": 3,
    "arm": "primary",
    "sha256": "eb074e13ccee76c1d110786c0feef1dc040a6460fdec49959a5e76838e1f8cc0",
+   "run_id": "75b19ef0672e4d71ab3fa8c3a0c6c9b7",
+   "started_at": "2026-11-28T13:13:44+0800",
    "ok": true,
    "counts": {
     "kb_unary": 17,
@@ -1961,16 +2512,21 @@
     "kb_binary": 0,
     "kb_scale": 0,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 37,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:13:45+0800",
+   "correctness_cell_id": "3-009-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level3/problem_010/model_new.py",
    "level": 3,
    "arm": "primary",
    "sha256": "b3cee2badd01871370db0e47d7dff404f475664bf75594942d432d449afc1cf9",
+   "run_id": "bd934e1d1bb348f3832315d34d052e95",
+   "started_at": "2026-11-28T13:13:45+0800",
    "ok": true,
    "counts": {
     "kb_unary": 100,
@@ -1979,16 +2535,21 @@
     "kb_binary": 0,
     "kb_scale": 0,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 204,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:13:45+0800",
+   "correctness_cell_id": "3-010-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level3/problem_011/model_new.py",
    "level": 3,
    "arm": "primary",
    "sha256": "fa23174f691cf7ea9851948651780be359a69fb19c688325c0453471f33e6893",
+   "run_id": "2ad69ac03cce45c6b4a326544d48d728",
+   "started_at": "2026-11-28T13:13:45+0800",
    "ok": true,
    "counts": {
     "kb_unary": 15,
@@ -1997,16 +2558,21 @@
     "kb_binary": 0,
     "kb_scale": 0,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 15,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:13:46+0800",
+   "correctness_cell_id": "3-011-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level3/problem_012/model_new.py",
    "level": 3,
    "arm": "primary",
    "sha256": "9a463165739b030fb8ad717b5bfc9c404d982815b1f0d9116f48df499e6ad68a",
+   "run_id": "e2b26695c6ae481da947f40f079aa6a3",
+   "started_at": "2026-11-28T13:13:46+0800",
    "ok": true,
    "counts": {
     "kb_unary": 18,
@@ -2015,16 +2581,21 @@
     "kb_binary": 0,
     "kb_scale": 0,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 18,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:13:47+0800",
+   "correctness_cell_id": "3-012-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level3/problem_013/model_new.py",
    "level": 3,
    "arm": "primary",
    "sha256": "22d58c618bf44dd2d98b46bab935b73da583cbab49cecd9e140cbb94f715c69a",
+   "run_id": "a6ca44c93d5145d2b2e268d27aa39b16",
+   "started_at": "2026-11-28T13:13:47+0800",
    "ok": true,
    "counts": {
     "kb_unary": 1,
@@ -2033,16 +2604,21 @@
     "kb_binary": 0,
     "kb_scale": 0,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 2,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:13:49+0800",
+   "correctness_cell_id": "3-013-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level3/problem_014/model_new.py",
    "level": 3,
    "arm": "primary",
    "sha256": "6cefffa1404163b5439d0bdb91940f41e3b1c2723779667919799e946e390e06",
+   "run_id": "ae1a5a6b4999463fab52e3e88059d66c",
+   "started_at": "2026-11-28T13:13:49+0800",
    "ok": true,
    "counts": {
     "kb_unary": 6,
@@ -2051,16 +2627,21 @@
     "kb_binary": 0,
     "kb_scale": 0,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 12,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:13:50+0800",
+   "correctness_cell_id": "3-014-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level3/problem_015/model_new.py",
    "level": 3,
    "arm": "primary",
    "sha256": "90f62a24403e8f6031795af5b3606cf47465f6b53536aa10c6615fcd8d4824fc",
+   "run_id": "a491fefdc3e9430abdd806ea95320c82",
+   "started_at": "2026-11-28T13:13:50+0800",
    "ok": true,
    "counts": {
     "kb_unary": 63,
@@ -2069,16 +2650,21 @@
     "kb_binary": 0,
     "kb_scale": 0,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 126,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:13:50+0800",
+   "correctness_cell_id": "3-015-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level3/problem_016/model_new.py",
    "level": 3,
    "arm": "primary",
    "sha256": "df76e38d5421e5f5d587f1d45eab428d6e2fe6fa0f9df0c0b5c04066a5ac92f2",
+   "run_id": "31a3fa75245648d8aa533ed15ce7eccd",
+   "started_at": "2026-11-28T13:13:50+0800",
    "ok": true,
    "counts": {
     "kb_unary": 103,
@@ -2087,16 +2673,21 @@
     "kb_binary": 0,
     "kb_scale": 0,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 206,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:13:50+0800",
+   "correctness_cell_id": "3-016-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level3/problem_017/model_new.py",
    "level": 3,
    "arm": "primary",
    "sha256": "a5d9780ab8cd73a12daf2db5c69c5dc9c16d79a0c01041222e96573d154c3d69",
+   "run_id": "edcde88743a64726822e7de7cce996ef",
+   "started_at": "2026-11-28T13:13:50+0800",
    "ok": true,
    "counts": {
     "kb_unary": 3,
@@ -2105,16 +2696,21 @@
     "kb_binary": 0,
     "kb_scale": 0,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 3,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:13:51+0800",
+   "correctness_cell_id": "3-017-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level3/problem_018/model_new.py",
    "level": 3,
    "arm": "primary",
    "sha256": "423e4268404df696c94c538b14de5699616417f04fe5109108a8278ae19b7dec",
+   "run_id": "72f58e53b0f14ecebf77da634bb36192",
+   "started_at": "2026-11-28T13:13:51+0800",
    "ok": true,
    "counts": {
     "kb_unary": 26,
@@ -2123,16 +2719,21 @@
     "kb_binary": 0,
     "kb_scale": 0,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 26,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:13:51+0800",
+   "correctness_cell_id": "3-018-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level3/problem_019/model_new.py",
    "level": 3,
    "arm": "primary",
    "sha256": "71eebf9487b5a7f182f5c32634bda09a0e5178e3cee6dc2c18b9d1307d0988e8",
+   "run_id": "0e743830363244a18838f4abe7e2f1ea",
+   "started_at": "2026-11-28T13:13:51+0800",
    "ok": true,
    "counts": {
     "kb_unary": 27,
@@ -2141,16 +2742,21 @@
     "kb_binary": 0,
     "kb_scale": 0,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 54,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:13:51+0800",
+   "correctness_cell_id": "3-019-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level3/problem_020/model_new.py",
    "level": 3,
    "arm": "primary",
    "sha256": "87c396d4ab6e2b72fe6e3fbcf7fb602dbec9bbd89111884efac695a079cff347",
+   "run_id": "e5d2d7bb4e0a46efaef59de17cc1bcff",
+   "started_at": "2026-11-28T13:13:51+0800",
    "ok": true,
    "counts": {
     "kb_unary": 35,
@@ -2159,16 +2765,21 @@
     "kb_binary": 0,
     "kb_scale": 0,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 87,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:13:51+0800",
+   "correctness_cell_id": "3-020-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level3/problem_021/model_new.py",
    "level": 3,
    "arm": "primary",
    "sha256": "7ed67d064afd5da473bc619968691e9ecf1a0e9a6ae38c53bb5a7dcec9164500",
+   "run_id": "b5ab8b91be464785aa8c2133b466bf97",
+   "started_at": "2026-11-28T13:13:51+0800",
    "ok": true,
    "counts": {
     "kb_unary": 2,
@@ -2177,16 +2788,21 @@
     "kb_binary": 0,
     "kb_scale": 0,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 5,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:13:52+0800",
+   "correctness_cell_id": "3-021-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level3/problem_022/model_new.py",
    "level": 3,
    "arm": "primary",
    "sha256": "958b65f446476326b8adcc94b1793bb962ec9d7df586fa1d6d7aed1c06244462",
+   "run_id": "531f990a8388450b8a4b64634de5bd41",
+   "started_at": "2026-11-28T13:13:52+0800",
    "ok": true,
    "counts": {
     "kb_unary": 27,
@@ -2195,16 +2811,21 @@
     "kb_binary": 0,
     "kb_scale": 0,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 67,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:13:52+0800",
+   "correctness_cell_id": "3-022-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level3/problem_023/model_new.py",
    "level": 3,
    "arm": "primary",
    "sha256": "d245b6010e3ef484106c15c6146e367c6910481e31a480f5e9d118ac5db718f7",
+   "run_id": "721837ddd37f4684b6461c95e7c67312",
+   "started_at": "2026-11-28T13:13:52+0800",
    "ok": true,
    "counts": {
     "kb_unary": 16,
@@ -2213,16 +2834,21 @@
     "kb_binary": 0,
     "kb_scale": 0,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 39,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:13:52+0800",
+   "correctness_cell_id": "3-023-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level3/problem_024/model_new.py",
    "level": 3,
    "arm": "primary",
    "sha256": "abba2efed39b63c3e39b5cba42dedb0a0960bad4c4d42f5a14c870b28c8ce915",
+   "run_id": "336bfa45648444069e5ce725457530c6",
+   "started_at": "2026-11-28T13:13:52+0800",
    "ok": true,
    "counts": {
     "kb_unary": 22,
@@ -2231,16 +2857,21 @@
     "kb_binary": 0,
     "kb_scale": 0,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 39,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:13:53+0800",
+   "correctness_cell_id": "3-024-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level3/problem_025/model_new.py",
    "level": 3,
    "arm": "primary",
    "sha256": "9c4242dd15c434977c8d413e09a9d56713bfeeb7cb756a0a4825868c3f5bd171",
+   "run_id": "593847ebf15444958d2bf990e3657683",
+   "started_at": "2026-11-28T13:13:53+0800",
    "ok": true,
    "counts": {
     "kb_unary": 2,
@@ -2249,16 +2880,21 @@
     "kb_binary": 0,
     "kb_scale": 0,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 6,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:13:54+0800",
+   "correctness_cell_id": "3-025-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level3/problem_026/model_new.py",
    "level": 3,
    "arm": "primary",
    "sha256": "72fc3196e264bf346465c816ca26184bc03d1ea50b199fde90af36f635245ff1",
+   "run_id": "1f4590667e254e09a58c63bd801a092e",
+   "started_at": "2026-11-28T13:13:54+0800",
    "ok": true,
    "counts": {
     "kb_unary": 28,
@@ -2267,16 +2903,21 @@
     "kb_binary": 0,
     "kb_scale": 0,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 72,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:13:54+0800",
+   "correctness_cell_id": "3-026-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level3/problem_027/model_new.py",
    "level": 3,
    "arm": "primary",
    "sha256": "a7b8273580069b88b38ddb2e21a6f0e737153ebf25b92dc8872a7bb523165f62",
+   "run_id": "cfb736bcf09d4318a5de40c422d2ddeb",
+   "started_at": "2026-11-28T13:13:54+0800",
    "ok": true,
    "counts": {
     "kb_unary": 6,
@@ -2285,16 +2926,21 @@
     "kb_binary": 0,
     "kb_scale": 0,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 12,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:13:54+0800",
+   "correctness_cell_id": "3-027-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level3/problem_028/model_new.py",
    "level": 3,
    "arm": "primary",
    "sha256": "e31aec6d72ba9fa5e3851e41b40b6208bc156b9e51a4512267227699cfd6d944",
+   "run_id": "d9150d698b8143b8a26e30686ae6b81e",
+   "started_at": "2026-11-28T13:13:54+0800",
    "ok": true,
    "counts": {
     "kb_unary": 1,
@@ -2303,16 +2949,21 @@
     "kb_binary": 0,
     "kb_scale": 0,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 7,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:13:55+0800",
+   "correctness_cell_id": "3-028-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level3/problem_029/model_new.py",
    "level": 3,
    "arm": "primary",
    "sha256": "f75b3fe3ac137f7c48c543dd7757fb9ec30a9ee07ef7694628eb9f49c9ee676a",
+   "run_id": "c3fbf673cf3e4b3d9cf3abe06575c629",
+   "started_at": "2026-11-28T13:13:55+0800",
    "ok": true,
    "counts": {
     "kb_unary": 12,
@@ -2321,16 +2972,21 @@
     "kb_binary": 0,
     "kb_scale": 0,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 12,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:13:55+0800",
+   "correctness_cell_id": "3-029-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level3/problem_030/model_new.py",
    "level": 3,
    "arm": "primary",
    "sha256": "f7658c489ec0ff2d4337bfd71490b81a472a68b9338c73ec20c70183e17e5491",
+   "run_id": "69bf0c65d2cc4fbeaf23ad60921274cc",
+   "started_at": "2026-11-28T13:13:55+0800",
    "ok": true,
    "counts": {
     "kb_unary": 24,
@@ -2339,16 +2995,21 @@
     "kb_binary": 0,
     "kb_scale": 0,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 24,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:13:55+0800",
+   "correctness_cell_id": "3-030-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level3/problem_031/model_new.py",
    "level": 3,
    "arm": "primary",
    "sha256": "8060aa4234e738f84f9aea2d89a2a4277345e26f67f7c2914da7e37dfe985cb4",
+   "run_id": "0ea87b1302434b618d5400829f3d823d",
+   "started_at": "2026-11-28T13:13:55+0800",
    "ok": true,
    "counts": {
     "kb_unary": 0,
@@ -2357,16 +3018,21 @@
     "kb_binary": 0,
     "kb_scale": 0,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 1,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:14:08+0800",
+   "correctness_cell_id": "3-031-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level3/problem_032/model_new.py",
    "level": 3,
    "arm": "primary",
    "sha256": "757d2d23a2696554c47a8cc2426b94da1f82e5794c253c91d87f71ab26b64732",
+   "run_id": "3332d836a8ed4ef38a4d2cda16abcd80",
+   "started_at": "2026-11-28T13:14:08+0800",
    "ok": true,
    "counts": {
     "kb_unary": 0,
@@ -2375,16 +3041,21 @@
     "kb_binary": 0,
     "kb_scale": 0,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 6,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:14:08+0800",
+   "correctness_cell_id": "3-032-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level3/problem_033/model_new.py",
    "level": 3,
    "arm": "primary",
    "sha256": "db46f0ff5e21b2e0f5e50f2410802dadfcb9ce230b37c5e3bb9aac948185b455",
+   "run_id": "bb7e444cf15440c58be5db18a8e05db7",
+   "started_at": "2026-11-28T13:14:08+0800",
    "ok": true,
    "counts": {
     "kb_unary": 1,
@@ -2393,16 +3064,21 @@
     "kb_binary": 0,
     "kb_scale": 0,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 1,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:14:14+0800",
+   "correctness_cell_id": "3-033-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level3/problem_034/model_new.py",
    "level": 3,
    "arm": "primary",
    "sha256": "d15ae4a804ce1cf4d687b5f7e208b016a5fc91f9031cdc14de8b2f10cdbe4688",
+   "run_id": "e1498697d58c4334bb615d3e9d68a8b2",
+   "started_at": "2026-11-28T13:14:14+0800",
    "ok": true,
    "counts": {
     "kb_unary": 256,
@@ -2411,16 +3087,21 @@
     "kb_binary": 0,
     "kb_scale": 0,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 256,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:14:14+0800",
+   "correctness_cell_id": "3-034-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level3/problem_035/model_new.py",
    "level": 3,
    "arm": "primary",
    "sha256": "43de7246d59af267bb43c3d46ac934eb6927f8fd6f4b8155f5195f26c4fa140d",
+   "run_id": "72bcbd4af6d941d6af82606ebb09530c",
+   "started_at": "2026-11-28T13:14:14+0800",
    "ok": true,
    "counts": {
     "kb_unary": 0,
@@ -2429,16 +3110,21 @@
     "kb_binary": 0,
     "kb_scale": 0,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 0,
-   "runtime_arm": "port"
+   "runtime_arm": "port",
+   "finished_at": "2026-11-28T13:14:15+0800",
+   "correctness_cell_id": "3-035-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level3/problem_036/model_new.py",
    "level": 3,
    "arm": "primary",
    "sha256": "b2b74918620785adadac2474aacc4a989c05a1b9a4291583196b9a26e2601186",
+   "run_id": "bac69639f293410f8ff536070f59f59a",
+   "started_at": "2026-11-28T13:14:15+0800",
    "ok": true,
    "counts": {
     "kb_unary": 0,
@@ -2447,16 +3133,21 @@
     "kb_binary": 0,
     "kb_scale": 0,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 0,
-   "runtime_arm": "port"
+   "runtime_arm": "port",
+   "finished_at": "2026-11-28T13:14:16+0800",
+   "correctness_cell_id": "3-036-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level3/problem_037/model_new.py",
    "level": 3,
    "arm": "primary",
    "sha256": "8baecadbb856ce8bd7ba7e4b5e3708e884333cfb049b04205cc6a3e64a9dc836",
+   "run_id": "4cd9a626684449c29977dcd01120dba4",
+   "started_at": "2026-11-28T13:14:16+0800",
    "ok": true,
    "counts": {
     "kb_unary": 0,
@@ -2465,16 +3156,21 @@
     "kb_binary": 0,
     "kb_scale": 0,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 0,
-   "runtime_arm": "port"
+   "runtime_arm": "port",
+   "finished_at": "2026-11-28T13:14:17+0800",
+   "correctness_cell_id": "3-037-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level3/problem_038/model_new.py",
    "level": 3,
    "arm": "primary",
    "sha256": "54db48bfbfe09ab26c7d0d7d891c5cd05e9d1d948b7c650fe08a573f0f4abd1e",
+   "run_id": "76d2abb9b5784b50b0c95ab7dabd23ef",
+   "started_at": "2026-11-28T13:14:17+0800",
    "ok": true,
    "counts": {
     "kb_unary": 0,
@@ -2483,16 +3179,21 @@
     "kb_binary": 0,
     "kb_scale": 0,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 0,
-   "runtime_arm": "port"
+   "runtime_arm": "port",
+   "finished_at": "2026-11-28T13:14:19+0800",
+   "correctness_cell_id": "3-038-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level3/problem_039/model_new.py",
    "level": 3,
    "arm": "primary",
    "sha256": "a036bda8484aea95467aeea6db7e72ad7d77b40782ec9b8fbf3214b5802ea56b",
+   "run_id": "47bf16980daa4a92bc739142089edd54",
+   "started_at": "2026-11-28T13:14:19+0800",
    "ok": true,
    "counts": {
     "kb_unary": 0,
@@ -2501,16 +3202,21 @@
     "kb_binary": 0,
     "kb_scale": 0,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 0,
-   "runtime_arm": "port"
+   "runtime_arm": "port",
+   "finished_at": "2026-11-28T13:14:19+0800",
+   "correctness_cell_id": "3-039-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level3/problem_040/model_new.py",
    "level": 3,
    "arm": "primary",
    "sha256": "ee9449a7f89f04be26ac0422589572ef9a75a25fc59ce8ebfec613fe67420d04",
+   "run_id": "e1938e4679ee423ca101dafbb8520086",
+   "started_at": "2026-11-28T13:14:19+0800",
    "ok": true,
    "counts": {
     "kb_unary": 0,
@@ -2519,16 +3225,21 @@
     "kb_binary": 0,
     "kb_scale": 0,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 0,
-   "runtime_arm": "port"
+   "runtime_arm": "port",
+   "finished_at": "2026-11-28T13:14:20+0800",
+   "correctness_cell_id": "3-040-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level3/problem_041/model_new.py",
    "level": 3,
    "arm": "primary",
    "sha256": "cc73cf837c6f340be82cc9a20c37196e76bf1d4ef6e39c26cfdec1471b49365d",
+   "run_id": "5b5f0eb9290544d7b928a4cab2eafd74",
+   "started_at": "2026-11-28T13:14:20+0800",
    "ok": true,
    "counts": {
     "kb_unary": 0,
@@ -2537,16 +3248,21 @@
     "kb_binary": 0,
     "kb_scale": 0,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 0,
-   "runtime_arm": "port"
+   "runtime_arm": "port",
+   "finished_at": "2026-11-28T13:14:22+0800",
+   "correctness_cell_id": "3-041-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level3/problem_042/model_new.py",
    "level": 3,
    "arm": "primary",
    "sha256": "0e237271d06aa9e36def4dc08560e1e4feaa66f7cf63575b83b0a7d3338274ce",
+   "run_id": "550834599f3e41aa9e26881cb65c82d0",
+   "started_at": "2026-11-28T13:14:22+0800",
    "ok": true,
    "counts": {
     "kb_unary": 0,
@@ -2555,16 +3271,21 @@
     "kb_binary": 0,
     "kb_scale": 0,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 0,
-   "runtime_arm": "port"
+   "runtime_arm": "port",
+   "finished_at": "2026-11-28T13:14:24+0800",
+   "correctness_cell_id": "3-042-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level3/problem_043/model_new.py",
    "level": 3,
    "arm": "primary",
    "sha256": "73699f83a8d96b6c676dfe2b0bf571688387e3bd0843fffc9b2371caab605aae",
+   "run_id": "1e80680449684f1ba71a7e4a088538e9",
+   "started_at": "2026-11-28T13:14:24+0800",
    "ok": true,
    "counts": {
     "kb_unary": 0,
@@ -2573,16 +3294,21 @@
     "kb_binary": 0,
     "kb_scale": 0,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 1,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:14:24+0800",
+   "correctness_cell_id": "3-043-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level3/problem_044/model_new.py",
    "level": 3,
    "arm": "primary",
    "sha256": "53f55b412d46f66a0872a1a1392fd23884bc14010ad7717e4c75ff2f4e0389ca",
+   "run_id": "37309300fc0744d180121eb6e6797516",
+   "started_at": "2026-11-28T13:14:24+0800",
    "ok": true,
    "counts": {
     "kb_unary": 0,
@@ -2591,16 +3317,21 @@
     "kb_binary": 0,
     "kb_scale": 0,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 1,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:14:25+0800",
+   "correctness_cell_id": "3-044-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level3/problem_045/model_new.py",
    "level": 3,
    "arm": "primary",
    "sha256": "8cfc1acf25546c6d8c935e4cfa9578ee8e687f0563c2905ca7f4c291cd52a2ad",
+   "run_id": "7c233751a19f48efb6113d4048610b55",
+   "started_at": "2026-11-28T13:14:25+0800",
    "ok": true,
    "counts": {
     "kb_unary": 0,
@@ -2609,16 +3340,21 @@
     "kb_binary": 0,
     "kb_scale": 0,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 18,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:14:26+0800",
+   "correctness_cell_id": "3-045-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level3/problem_046/model_new.py",
    "level": 3,
    "arm": "primary",
    "sha256": "2dc47739cfc2412e10a46f32411a04eb5624e0174d7d8ad6cf19c2132ee71d93",
+   "run_id": "e3d43d6f0dd14f58896c108fb8ab9eb4",
+   "started_at": "2026-11-28T13:14:26+0800",
    "ok": true,
    "counts": {
     "kb_unary": 0,
@@ -2627,16 +3363,21 @@
     "kb_binary": 0,
     "kb_scale": 0,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 2,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:14:27+0800",
+   "correctness_cell_id": "3-046-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level3/problem_047/model_new.py",
    "level": 3,
    "arm": "primary",
    "sha256": "50e419936be5d23fc3b7df1fd41e4bc7fcb39dda58a577f32859050fa81721fc",
+   "run_id": "07b7897c96a24a41a3afb3fff976cf9c",
+   "started_at": "2026-11-28T13:14:27+0800",
    "ok": true,
    "counts": {
     "kb_unary": 0,
@@ -2645,16 +3386,21 @@
     "kb_binary": 0,
     "kb_scale": 0,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 2,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:14:28+0800",
+   "correctness_cell_id": "3-047-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level3/problem_048/model_new.py",
    "level": 3,
    "arm": "primary",
    "sha256": "43415be8c2a024d3cf9ae83302405f6d318711aace2fb0135892943e18323c1d",
+   "run_id": "1750051c6e32496695baee01018154b1",
+   "started_at": "2026-11-28T13:14:28+0800",
    "ok": true,
    "counts": {
     "kb_unary": 0,
@@ -2663,16 +3409,21 @@
     "kb_binary": 0,
     "kb_scale": 0,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 0,
-   "runtime_arm": "port"
+   "runtime_arm": "port",
+   "finished_at": "2026-11-28T13:14:30+0800",
+   "correctness_cell_id": "3-048-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level3/problem_049/model_new.py",
    "level": 3,
    "arm": "primary",
    "sha256": "15a5a77068ec5ee3bf69ea3c2f48f90db2f1747c15fbe876941efb2dbbdd59c4",
+   "run_id": "f544472053404c44a02dae2cef0593d3",
+   "started_at": "2026-11-28T13:14:30+0800",
    "ok": true,
    "counts": {
     "kb_unary": 0,
@@ -2681,16 +3432,21 @@
     "kb_binary": 0,
     "kb_scale": 0,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 0,
-   "runtime_arm": "port"
+   "runtime_arm": "port",
+   "finished_at": "2026-11-28T13:14:31+0800",
+   "correctness_cell_id": "3-049-primary-s0-none-cpu_fp32"
   },
   {
    "path": "level3/problem_050/model_new.py",
    "level": 3,
    "arm": "primary",
    "sha256": "28e0794df78660f8535bd6e8d2248b0feb6234ce5fc138923d5aca3323587ca6",
+   "run_id": "fbcf07454ed54e8e89dc036080fbdd90",
+   "started_at": "2026-11-28T13:14:31+0800",
    "ok": true,
    "counts": {
     "kb_unary": 1,
@@ -2699,16 +3455,13 @@
     "kb_binary": 0,
     "kb_scale": 0,
     "kb_reduce": 0,
-    "kb_logsumexp": 0
+    "kb_logsumexp": 0,
+    "kb_ew": 0
    },
    "total": 1,
-   "runtime_arm": "kernel"
+   "runtime_arm": "kernel",
+   "finished_at": "2026-11-28T13:14:31+0800",
+   "correctness_cell_id": "3-050-primary-s0-none-cpu_fp32"
   }
- ],
- "counts": {
-  "total": 150,
-  "kernel": 139,
-  "port": 11,
-  "error": 0
- }
+ ]
 }

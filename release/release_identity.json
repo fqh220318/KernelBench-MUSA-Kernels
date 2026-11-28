@@ -1,7 +1,7 @@
 {
  "schema": "kb_musa_release_identity/2.0.0",
  "protocol_version": "kb-musa-v2",
- "kb_commit": "a40df18280e49e1e1bb517ed2208971af228788d",
+ "kb_commit": "64065d5",
  "eval_source_commit": "de3c1efa054fdafebeb294c48aff91b4322029d1",
  "upstream_source_commit": "8d037710795d00fb23b58a8d43d033ea8f44038e",
  "evidence_release": "kb-musa-v2-evidence",

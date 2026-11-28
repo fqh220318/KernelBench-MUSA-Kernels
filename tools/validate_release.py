@@ -67,7 +67,7 @@ def schema_validate(data, schema_key: str, label: str, errors: list) -> bool:
     if jsonschema is None:
         errors.append(f"jsonschema unavailable: {_JSONSCHEMA_ERR}")
         return False
-    path = os.path.join(HERE, SCHEMA_FILES[schema_key][0])
+    path = os.path.join(os.path.dirname(HERE), SCHEMA_FILES[schema_key][0])
     schema = strictjson.load(path)
     validator = jsonschema.Draft202012Validator(schema)
     problems = sorted(validator.iter_errors(data), key=lambda e: list(e.path))

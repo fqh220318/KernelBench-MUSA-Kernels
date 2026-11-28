@@ -1,30 +1,37 @@
-name: cpu-checks
+name: ci
+
 on:
   push:
+    branches: ["main", "rework/formal-v2"]
   pull_request:
+  workflow_dispatch:
 
 jobs:
-  cpu-checks:
+  cpu-control-plane:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.10"
-      - name: python syntax
-        run: python -m py_compile tools/*.py tests/*.py
-      - name: unit tests (schema/validator fixtures)
-        run: python -m unittest discover -s tests -p "test_*.py" -v
-      - name: static product audit
-        run: python tools/audit_products.py --root . --out /tmp/static_audit.json
-      - name: manifest/schema sanity (no evidence; static files only)
+      - name: Install validator dependency
+        run: python -m pip install --upgrade pip jsonschema==4.23.0
+      - name: Compile all Python files
+        run: python -m compileall -q tools tests
+      - name: Strict JSON check of release/verification files
         run: |
           python - <<'PY'
-          import json
-          for p in ("MANIFEST.json", "verification/matrix.json", "verification/status.json",
-                    "release/release_spec.json", "release/selected_candidates.json",
-                    "release/provenance.json", "release/correctness_contract.json"):
-              with open(p, encoding="utf-8") as fh:
-                  json.load(fh)
-          print("strict JSON parse OK")
+          import glob, sys
+          sys.path.insert(0, "tools")
+          import strictjson
+          files = glob.glob("release/*.json") + glob.glob("verification/*.json")
+          for path in sorted(files):
+              strictjson.load(path)
+              print("ok", path)
+          if not files:
+              raise SystemExit("no release JSON found")
           PY
+      - name: Static product audit
+        run: python tools/audit_products.py --root . --out /tmp/static_audit.json
+      - name: Control-plane tests (valid and invalid fixtures)
+        run: python -m unittest discover -s tests -p "test_*.py" -v

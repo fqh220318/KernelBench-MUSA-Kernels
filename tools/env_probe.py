@@ -58,6 +58,7 @@ def main() -> int:
     ap.add_argument("--upstream-commit", required=True)
     ap.add_argument("--evidence-release", default="kb-musa-v2-evidence")
     ap.add_argument("--out", default=None)
+    ap.add_argument("--kb-commit", default=None)
     args = ap.parse_args()
     root = os.path.abspath(args.root)
     eval_repo = os.path.abspath(args.eval_repo)
@@ -89,7 +90,7 @@ def main() -> int:
         "torch_musa": env["torch_musa"],
     }
     snapshot = "msnap-" + sha256_text(json.dumps(material, sort_keys=True, separators=(",", ":")))[:16]
-    kb_commit = run(["git", "-C", root, "rev-parse", "HEAD"]).strip()
+    kb_commit = args.kb_commit or run(["git", "-C", root, "rev-parse", "HEAD"]).strip()
     eval_commit = run(["git", "-C", eval_repo, "rev-parse", "HEAD"]).strip()
     identity = {
         "schema": "kb_musa_release_identity/2.0.0",

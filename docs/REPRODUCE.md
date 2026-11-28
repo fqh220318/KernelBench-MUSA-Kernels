@@ -1,69 +1,59 @@
-# Reproduce (v1 draft)
+# Reproducing the v2 release candidate
 
-This repository is the public control plane of the KernelBench-MUSA v1 candidate release.
-Correctness evidence is bound to a specific MUSA device; a fresh environment must re-run
-the verification to produce its own evidence.
+## 1. Environments
 
-## 1. What is pinned
+- KB repo: `rework/formal-v2` at the commit in `release/release_identity.json`.
+- Evaluation repo: `fqh220318/MUSA_Operator_Compliance` commit
+  `de3c1efa054fdafebeb294c48aff91b4322029d1` (branch `release/musa-v2-deps`,
+  contains `src/kernelbench/correctness.py`; no `KernelBench/` tree changes).
+- Upstream KernelBench: `8d037710795d00fb23b58a8d43d033ea8f44038e`.
+- Python 3.10.8, torch 2.2.0, torch_musa 1.3.0+81caf0a; see `environment.lock.json`
+  and the two package lists for the recoverable environment.
 
-| Item | Value |
-|---|---|
-| KB repository | branch/commit recorded in the release tag (see `release/release_spec.json`) |
-| Upstream KernelBench | `8d037710795d00fb23b58a8d43d033ea8f44038e` |
-| Evaluation repo | `MUSA_Operator_Compliance` (provides `kernelbench` + upstream problem files) |
-| Python | 3.10.8 |
-| torch / torch_musa | 2.2.0 / 1.3.0+81caf0a |
-| Device | MTT S4000, `device_instance_id=gpu-05dad6a9ba800a3c` |
-| Snapshot label | `musa-5f9d7b9dd1233a68` |
-| Extra dependency | `einops==0.8.2` (L3 48/49 import upstream Mamba2 code) |
-
-## 2. Layout
-
-```text
-level1/                     100 L1 primary candidates (legacy + 27/33 superseded)
-level2/                     100 L2 op-kernel candidates
-level3/                      50 L3 port candidates (+ arms.json)
-solutions/level1/           2 L1 repair candidates (27/33, selected)
-solutions/l3_library/       50 L3 library baselines
-release/                    release spec, selected candidates, provenance, contract
-verification/               matrix, status, numeric report, audits
-tools/                      generators, verifier, validator, build_manifest
-schemas/                    JSON schemas
-```
-
-## 3. Verify a candidate
+## 2. CPU control plane (no GPU)
 
 ```bash
-export KB_EVAL_REPO=/path/to/MUSA_Operator_Compliance
-PYTHONPATH="$KB_EVAL_REPO/src" python3 tools/verify_candidate.py \
-  --level 2 --ids 1 --candidate-root level2 \
-  --out /tmp/evidence --snapshot musa-5f9d7b9dd1233a68 --trials 0
+python -m compileall -q tools tests
+python -m unittest discover -s tests -p "test_*.py" -v
+python tools/audit_products.py --root . --out verification/static_audit.json
 ```
 
-`--eval-repo <path>` is also accepted (the tool re-execs itself with `KB_EVAL_REPO` set).
+The control-plane tests build a synthetic evidence tree in a temp directory; they do
+not need the private evidence or a MUSA device. MUSA kernel tests are skipped when
+the device is unavailable.
 
-## 4. Rebuild the release control plane
+## 3. Release control plane (private evidence)
 
 ```bash
-python3 tools/gen_provenance.py --root . \
-  --upstream-root /path/to/KernelBench --legacy-root /path/to/level1_musa \
-  --upstream-commit 8d037710795d00fb23b58a8d43d033ea8f44038e \
-  --source-commit "$(git rev-parse HEAD)" --out release/provenance.json
-python3 tools/build_manifest.py --root . \
-  --evidence /path/to/evidence/kb_musa_v2 --audit-evidence /path/to/evidence/kb_musa_audit
-python3 tools/validate_release.py --root . \
-  --evidence /path/to/evidence/kb_musa_v2 --audit-evidence /path/to/evidence/kb_musa_audit
-python3 -m unittest discover -s tests -p 'test_*.py'
+EV=/path/to/kb-musa-v2-evidence
+python tools/make_selection.py --root . --evidence-root "$EV"
+python tools/gen_evidence_index.py --evidence-root "$EV"
+python tools/build_manifest.py --root . --evidence-root "$EV"
+python tools/validate_release.py --root . --evidence-root "$EV"
+python tools/numeric_report.py --root . --evidence-root "$EV"
+python tools/build_manifest.py --root . --evidence-root "$EV" --check
 ```
 
-## 5. CI
+`build_manifest.py` refuses to write final artifacts when a required cell is missing
+or a record fails a gate; it writes `*_partial.json` and exits non-zero instead.
 
-`/.github/workflows/ci.yml` runs the CPU-only checks: Python syntax, unit tests,
-static product audit. MUSA hardware verification is a separate, controlled workflow
-(see `docs/EVIDENCE_RELEASE.md`).
+## 4. GPU rerun (approved window)
 
-## 6. Boundaries
+Each cell is produced by:
 
-- Only FP32, eval mode, MTT S4000. No training, dynamic-shape, multi-GPU or non-MUSA claims.
-- `candidate_correctness_pass` is not `ported_verified`; no performance claims in v1.
-- L3 48/49 are parity-only (see `docs/NUMERIC_ERRORS.md` and the contract).
+```bash
+export KB_EVAL_REPO=/path/to/eval-checkout
+python tools/verify_candidate.py --root . --eval-repo "$KB_EVAL_REPO" \
+  --evidence-root "$EV" --level 2 --ids 1 --candidate-root level2 --seed 0 \
+  --timeout 1800
+```
+
+The runner checks the eval/KB tree is clean, writes one `runs/<run_id>/record.json`,
+and stores identity/dependency hashes, metrics, and gates. `same_device_check.py`
+wraps the same runner with `--reference musa_upstream_parity`.
+
+## 5. Expected results
+
+The committed `verification/status.json` is the authoritative summary; the matrix is
+spec-expanded to 604 cells (250 tasks x 2 seeds + 50 library x 2 seeds + 4 parity).
+Any difference between a rebuild and the committed files is reported by `--check`.

@@ -144,8 +144,17 @@ def child_main(args) -> int:
         cand_model = cand.ModelNew(*init).eval().to(device)
         set_seed(args.seed)
         inputs = prob.get_inputs()
-        ref_inputs = [x.to(ref_device) for x in inputs]
-        cand_inputs = [x.to(device) for x in inputs]
+        def move(value, target):
+            if torch.is_tensor(value):
+                return value.to(target)
+            if isinstance(value, (list, tuple)):
+                return type(value)(move(v, target) for v in value)
+            if isinstance(value, dict):
+                return {k: move(v, target) for k, v in value.items()}
+            return value
+
+        ref_inputs = [move(x, ref_device) for x in inputs]
+        cand_inputs = [move(x, device) for x in inputs]
         with torch.no_grad():
             ref_out = ref(*ref_inputs)
             cand_out = cand_model(*cand_inputs)
@@ -322,10 +331,14 @@ def parent_main(args) -> int:
         timed_out = False
         exit_code = None
         stderr = ""
-        proc = subprocess.Popen(cmd, env=env, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+        child_out = os.path.join(rec_dir, ".child.out")
+        child_err = os.path.join(rec_dir, ".child.err")
+        out_fh = open(child_out, "w", encoding="utf-8")
+        err_fh = open(child_err, "w", encoding="utf-8")
+        proc = subprocess.Popen(cmd, env=env, stdout=out_fh, stderr=err_fh,
                                 text=True, start_new_session=True)
         try:
-            _out, stderr = proc.communicate(timeout=args.timeout)
+            proc.communicate(timeout=args.timeout)
             exit_code = proc.returncode
         except subprocess.TimeoutExpired:
             timed_out = True
@@ -333,8 +346,16 @@ def parent_main(args) -> int:
                 os.killpg(proc.pid, signal.SIGKILL)
             except Exception:  # noqa: BLE001
                 pass
-            _out, stderr = proc.communicate()
+            proc.communicate()
             exit_code = proc.returncode
+        out_fh.close()
+        err_fh.close()
+        stderr = ""
+        try:
+            with open(child_err, encoding="utf-8") as fh:
+                stderr = fh.read()
+        except Exception:  # noqa: BLE001
+            pass
         finished = now()
         child = strictjson.load(child_path) if os.path.isfile(child_path) else None
         if timed_out:
@@ -428,8 +449,9 @@ def parent_main(args) -> int:
         }
         record_path = os.path.join(rec_dir, "record.json")
         strictjson.dump(record_path, record)
-        if os.path.isfile(child_path):
-            os.remove(child_path)
+        for scratch in (child_path, os.path.join(rec_dir, ".child.out"), os.path.join(rec_dir, ".child.err")):
+            if os.path.isfile(scratch):
+                os.remove(scratch)
         if result not in (PASS, PARITY_PASS):
             failures += 1
         print(json.dumps({"level": args.level, "problem_id": pid, "arm": arm, "seed": args.seed,

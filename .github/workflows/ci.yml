@@ -2,7 +2,7 @@ name: ci
 
 on:
   push:
-    branches: ["main", "rework/formal-v2", "rework/formal-v3"]
+    branches: ["main", "rework/formal-v2", "rework/formal-v3", "rework/formal-v4"]
   pull_request:
   workflow_dispatch:
 
@@ -53,7 +53,7 @@ jobs:
           import shutil, sys, tempfile
           sys.path.insert(0, "tests")
           import fixtures
-          base = tempfile.mkdtemp(prefix="kbv3-ci-fixture-")
+          base = tempfile.mkdtemp(prefix="kbv4-ci-fixture-")
           try:
               fx = fixtures.make_fixture(base)
               built = fixtures.run_builder(fx)
@@ -66,8 +66,18 @@ jobs:
           finally:
               shutil.rmtree(base, ignore_errors=True)
           PY
-      - name: Control-plane tests (valid and invalid fixtures)
-        run: python -m unittest discover -s tests -p "test_control_plane_v3.py" -v
+      - name: Verify v4 control-plane discovery is non-empty
+        run: |
+          python - <<'PY'
+          import unittest
+          suite = unittest.TestLoader().discover("tests", pattern="test_control_plane_v4.py")
+          count = suite.countTestCases()
+          print("discovered v4 control-plane tests:", count)
+          if count == 0:
+              raise SystemExit("0 tests matched test_control_plane_v4.py")
+          PY
+      - name: Control-plane tests (v4 valid and invalid fixtures)
+        run: python -W error::ResourceWarning -m unittest discover -s tests -p "test_control_plane_v4.py" -v
       - name: Kernel tests (CPU-safe pass; MUSA device cases skip)
         run: |
           python - <<'PY'
@@ -108,7 +118,7 @@ jobs:
                 (len(hardware_skipped), len(hardware_cases), cpu_ran))
           PY
       - name: Full test discovery
-        run: python -m unittest discover -s tests -p "test_*.py" -v
+        run: python -W error::ResourceWarning -m unittest discover -s tests -p "test_*.py" -v
       - name: Evidence boundary note
         run: |
           echo "CPU-only CI: MUSA kernel tests were skipped, not passed. Hardware evidence remains hardware_pending." >> "$GITHUB_STEP_SUMMARY"

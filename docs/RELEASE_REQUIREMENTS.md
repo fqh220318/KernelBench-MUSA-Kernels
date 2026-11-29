@@ -17,11 +17,11 @@ at the maintainer gate.
 
 ## Venue, metadata and reviewer access
 
-The target venue is not frozen. Therefore no Croissant file is generated and no
-conference metadata compliance is claimed. When a venue is chosen, the maintainer will
-generate/validate metadata with the official tooling and record the tool version and
-output. Reviewer access is created by the maintainer under the venue's anonymity rules
-and must be tested from a non-author, low-privilege view; keys are never shared.
+No venue is selected: this is a **dataset-only release**. No Croissant file is
+generated and no venue-specific metadata compliance is claimed. If a venue is chosen
+later, the maintainer must generate/validate metadata with the official tooling, create
+a low-privilege/anonymous review channel, and test it from a non-author view before
+making any venue-compliance claim. Record: `release/approvals/r5_release_decisions_20261129.md`.
 
 ## Public artifacts
 
@@ -43,11 +43,12 @@ and must be tested from a non-author, low-privilege view; keys are never shared.
    cannot substitute. Only after that person signs the final candidate may the
    maintainer merge `rework/formal-v4` into `main` and create a final `v4` annotated
    tag.
-2. Decide whether to accept that the v4 evidence tag was re-pointed before approval
-   (`654cb74` → `1dcd7f8`). If not accepted, create a new immutable versioned tag and
-   re-run the independent acceptance; do not move the tag again.
+2. The v4 tag correction was **accepted** (`654cb74` → `1dcd7f8`; see
+   `release/approvals/r5_release_decisions_20261129.md`). No further tag moves are
+   permitted; any future correction must create a new immutable tag.
 3. File the legacy L1 license basis.
-4. Choose the target venue; generate Croissant only if required.
-5. Create and test the reviewer read-only channel.
+4. The venue decision is recorded as **NONE/dataset-only**; do not generate Croissant
+   or claim venue compliance unless that decision changes.
+5. A venue reviewer channel is therefore not applicable at this time.
 6. Provide or decline a recoverable MUSA wheel/image recipe; if unavailable, continue
    disclosing that the hardware environment is not independently recoverable.

@@ -2185,6 +2185,10 @@
    "sha256": "d36785cb0508a77df77eb1b4d12be25cfcfa6a531beac782ceac58ae0915a29f"
   },
   {
+   "path": "release/approvals/r5_release_decisions_20261129.md",
+   "sha256": "44b8e5e2a027ceab4232e92abb93d869630be6cd5d9ffd595af61b459da81e83"
+  },
+  {
    "path": "release/approvals/scope_protocol_20261128.md",
    "sha256": "7ddaa40752a07729e5e4f2999bbd3924d7a34eac073086d0a3ce3bcf86a74e20"
   },

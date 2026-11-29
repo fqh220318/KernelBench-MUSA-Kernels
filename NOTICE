@@ -33,11 +33,15 @@ licenses/Apache-2.0.txt; per-file provenance is recorded in release/provenance.j
    Upstream: https://github.com/albanie/collaborative-experts
    Affected: level3/problem_046, level3/problem_047 (and library baselines).
 
-5. L1 legacy candidates (level1/)
-   The original generation model, decoding parameters and licensing status of the
-   legacy DeepSeek-API-derived L1 candidates are unknown; they are retained as
-   legacy candidates and are not presented as newly authored reference
-   implementations. See docs/PROVENANCE.md and release/provenance.json.
+5. L1 candidate implementations (level1/)
+   License: MIT (this repository)
+   Copyright (c) 2026 KernelBench-MUSA-Kernels contributors
+   Affected: 100 level1/problem_*/model_new.py candidate files.
+   The maintainer confirmed that these candidate files were authored by the project
+   team and are licensed under the repository MIT LICENSE. See
+   release/approvals/r5_legacy_license_20261129.md and
+   release/approvals/r5_legacy_inventory.tsv. Historical L1 guard coverage remains
+   disclosed in docs/PROVENANCE.md.
 
 6. cudaLLM
    License: Apache License 2.0, Copyright 2025 Bytedance Ltd. and/or its affiliates.

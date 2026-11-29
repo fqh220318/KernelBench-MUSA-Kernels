@@ -52,9 +52,10 @@ python tools/numeric_report.py --root . --evidence-root <private-evidence>
 - No performance, ranking or speedup claims (KB-11 out of scope).
 - Coverage: FP32, eval mode, official shapes, single MTT S4000; not training, dynamic
   shapes, multi-GPU or Level 4.
-- All 100 `level1/` objects are unknown (legacy) provenance; the two repair candidates
-  are hand-written with unknown prior source. L1 legacy guards (68 without launch
-  checks, 18 without dtype guards) are disclosed.
+- All 100 `level1/` candidate `model_new.py` files were authored by the project team
+  and are licensed under the repository MIT LICENSE; the two repair candidates are
+  hand-written and MIT too. Historical L1 guard coverage (68 without launch checks,
+  18 without dtype guards) is still disclosed.
 - Heavy ops may dispatch to the shared library; runtime kernel coverage is reported
   separately.
 

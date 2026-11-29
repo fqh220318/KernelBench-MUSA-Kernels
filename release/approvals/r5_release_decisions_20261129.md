@@ -26,11 +26,14 @@
 
 ## Legacy L1 license (100 objects)
 
-- Status: **PENDING**.
-- Inventory: `release/approvals/r5_legacy_inventory.tsv` (100 `level1/` objects, license
-  `unknown (legacy)`).
-- Public release remains blocked until a license/permission document is filed or a
-  different object set is approved. No object was removed or replaced.
+- Status: **APPROVED — MIT (this repository)**.
+- Decision: the maintainer confirmed the 100 `level1/problem_*/model_new.py` files were
+  authored by the project team and are licensed under the root MIT LICENSE; copyright
+  is "KernelBench-MUSA-Kernels contributors".
+- Signed record: `release/approvals/r5_legacy_license_20261129.md`.
+- Inventory: `release/approvals/r5_legacy_inventory.tsv` (100 objects; sha256
+  `56e15c7b7823b65a63c287f242deeeab6b60a7a5bd0601ed37d70a8dd7be0948`).
+- No object was removed or replaced; other release gates remain separate.
 
 ## MUSA environment
 

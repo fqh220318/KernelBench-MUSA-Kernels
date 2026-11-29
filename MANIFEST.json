@@ -2142,7 +2142,7 @@
   },
   {
    "path": "release/provenance.json",
-   "sha256": "8853d31015e7d6a2f2b5a8d7e21da85ecb2f1f798610513ac33a2162854c9954"
+   "sha256": "0d566ba8e0501a6fcef3cd567fd0c8103056eb9fc5829f1e9b6a4ffcebb25afd"
   },
   {
    "path": "release/approvals/gpu_window_20261128.md",
@@ -2185,8 +2185,12 @@
    "sha256": "d36785cb0508a77df77eb1b4d12be25cfcfa6a531beac782ceac58ae0915a29f"
   },
   {
+   "path": "release/approvals/r5_legacy_license_20261129.md",
+   "sha256": "c6d4871028fa79da9f1b2630b78d7b6b8c14151096abe97678aa8ea5403b0f33"
+  },
+  {
    "path": "release/approvals/r5_release_decisions_20261129.md",
-   "sha256": "44b8e5e2a027ceab4232e92abb93d869630be6cd5d9ffd595af61b459da81e83"
+   "sha256": "3d93a41cf9a1c3f733dda65e475969ccf92eb2aded23ecbd4c8a47862511958b"
   },
   {
    "path": "release/approvals/scope_protocol_20261128.md",

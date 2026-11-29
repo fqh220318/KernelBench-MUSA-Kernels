@@ -9,11 +9,13 @@ ranking or speedup claim. KB-11 (performance chain) remains out of scope. Record
 
 ## Legacy L1 license
 
-The maintainer asserted explicit re-publication permission for the 100 `level1/`
-legacy objects. The supporting license document is **still not filed** (R4-09/R5-06).
-The release documents all 100 as `unknown (legacy)` provenance; disclosure is not
-itself a license. Until the supporting document is filed, public release stays blocked
-at the maintainer gate.
+The 100 `level1/` candidate `model_new.py` files were authored by the project team and
+are licensed under the repository **MIT LICENSE**; copyright is held by
+"KernelBench-MUSA-Kernels contributors". The signed decision is
+`release/approvals/r5_legacy_license_20261129.md`; the scope is the 100-object
+inventory in `release/approvals/r5_legacy_inventory.tsv`. This closes the legacy
+license item. Other release gates (independent acceptance, MUSA environment, tag
+acceptance, final maintainer decision) remain separate.
 
 ## Venue, metadata and reviewer access
 

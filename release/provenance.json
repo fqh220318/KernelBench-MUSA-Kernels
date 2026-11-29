@@ -52,9 +52,9 @@
     "source_commit": null
    },
    "modifications": "legacy candidate copied into this repository; not regenerated",
-   "license": "unknown (legacy)",
+   "license": "MIT (this repository)",
    "third_party": null,
-   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown"
+   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown Authored by the KernelBench-MUSA-Kernels project team; licensed under the repository MIT LICENSE (copyright 2026 contributors); see release/approvals/r5_legacy_license_20261129.md."
   },
   {
    "path": "level1/problem_002/model_new.py",
@@ -73,9 +73,9 @@
     "source_commit": null
    },
    "modifications": "legacy candidate copied into this repository; not regenerated",
-   "license": "unknown (legacy)",
+   "license": "MIT (this repository)",
    "third_party": null,
-   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown"
+   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown Authored by the KernelBench-MUSA-Kernels project team; licensed under the repository MIT LICENSE (copyright 2026 contributors); see release/approvals/r5_legacy_license_20261129.md."
   },
   {
    "path": "level1/problem_003/model_new.py",
@@ -94,9 +94,9 @@
     "source_commit": null
    },
    "modifications": "legacy candidate copied into this repository; not regenerated",
-   "license": "unknown (legacy)",
+   "license": "MIT (this repository)",
    "third_party": null,
-   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown"
+   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown Authored by the KernelBench-MUSA-Kernels project team; licensed under the repository MIT LICENSE (copyright 2026 contributors); see release/approvals/r5_legacy_license_20261129.md."
   },
   {
    "path": "level1/problem_004/model_new.py",
@@ -115,9 +115,9 @@
     "source_commit": null
    },
    "modifications": "legacy candidate copied into this repository; not regenerated",
-   "license": "unknown (legacy)",
+   "license": "MIT (this repository)",
    "third_party": null,
-   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown"
+   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown Authored by the KernelBench-MUSA-Kernels project team; licensed under the repository MIT LICENSE (copyright 2026 contributors); see release/approvals/r5_legacy_license_20261129.md."
   },
   {
    "path": "level1/problem_005/model_new.py",
@@ -136,9 +136,9 @@
     "source_commit": null
    },
    "modifications": "legacy candidate copied into this repository; not regenerated",
-   "license": "unknown (legacy)",
+   "license": "MIT (this repository)",
    "third_party": null,
-   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown"
+   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown Authored by the KernelBench-MUSA-Kernels project team; licensed under the repository MIT LICENSE (copyright 2026 contributors); see release/approvals/r5_legacy_license_20261129.md."
   },
   {
    "path": "level1/problem_006/model_new.py",
@@ -157,9 +157,9 @@
     "source_commit": null
    },
    "modifications": "legacy candidate copied into this repository; not regenerated",
-   "license": "unknown (legacy)",
+   "license": "MIT (this repository)",
    "third_party": null,
-   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown"
+   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown Authored by the KernelBench-MUSA-Kernels project team; licensed under the repository MIT LICENSE (copyright 2026 contributors); see release/approvals/r5_legacy_license_20261129.md."
   },
   {
    "path": "level1/problem_007/model_new.py",
@@ -178,9 +178,9 @@
     "source_commit": null
    },
    "modifications": "legacy candidate copied into this repository; not regenerated",
-   "license": "unknown (legacy)",
+   "license": "MIT (this repository)",
    "third_party": null,
-   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown"
+   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown Authored by the KernelBench-MUSA-Kernels project team; licensed under the repository MIT LICENSE (copyright 2026 contributors); see release/approvals/r5_legacy_license_20261129.md."
   },
   {
    "path": "level1/problem_008/model_new.py",
@@ -199,9 +199,9 @@
     "source_commit": null
    },
    "modifications": "legacy candidate copied into this repository; not regenerated",
-   "license": "unknown (legacy)",
+   "license": "MIT (this repository)",
    "third_party": null,
-   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown"
+   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown Authored by the KernelBench-MUSA-Kernels project team; licensed under the repository MIT LICENSE (copyright 2026 contributors); see release/approvals/r5_legacy_license_20261129.md."
   },
   {
    "path": "level1/problem_009/model_new.py",
@@ -220,9 +220,9 @@
     "source_commit": null
    },
    "modifications": "legacy candidate copied into this repository; not regenerated",
-   "license": "unknown (legacy)",
+   "license": "MIT (this repository)",
    "third_party": null,
-   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown"
+   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown Authored by the KernelBench-MUSA-Kernels project team; licensed under the repository MIT LICENSE (copyright 2026 contributors); see release/approvals/r5_legacy_license_20261129.md."
   },
   {
    "path": "level1/problem_010/model_new.py",
@@ -241,9 +241,9 @@
     "source_commit": null
    },
    "modifications": "legacy candidate copied into this repository; not regenerated",
-   "license": "unknown (legacy)",
+   "license": "MIT (this repository)",
    "third_party": null,
-   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown"
+   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown Authored by the KernelBench-MUSA-Kernels project team; licensed under the repository MIT LICENSE (copyright 2026 contributors); see release/approvals/r5_legacy_license_20261129.md."
   },
   {
    "path": "level1/problem_011/model_new.py",
@@ -262,9 +262,9 @@
     "source_commit": null
    },
    "modifications": "legacy candidate copied into this repository; not regenerated",
-   "license": "unknown (legacy)",
+   "license": "MIT (this repository)",
    "third_party": null,
-   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown"
+   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown Authored by the KernelBench-MUSA-Kernels project team; licensed under the repository MIT LICENSE (copyright 2026 contributors); see release/approvals/r5_legacy_license_20261129.md."
   },
   {
    "path": "level1/problem_012/model_new.py",
@@ -283,9 +283,9 @@
     "source_commit": null
    },
    "modifications": "legacy candidate copied into this repository; not regenerated",
-   "license": "unknown (legacy)",
+   "license": "MIT (this repository)",
    "third_party": null,
-   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown"
+   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown Authored by the KernelBench-MUSA-Kernels project team; licensed under the repository MIT LICENSE (copyright 2026 contributors); see release/approvals/r5_legacy_license_20261129.md."
   },
   {
    "path": "level1/problem_013/model_new.py",
@@ -304,9 +304,9 @@
     "source_commit": null
    },
    "modifications": "legacy candidate copied into this repository; not regenerated",
-   "license": "unknown (legacy)",
+   "license": "MIT (this repository)",
    "third_party": null,
-   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown"
+   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown Authored by the KernelBench-MUSA-Kernels project team; licensed under the repository MIT LICENSE (copyright 2026 contributors); see release/approvals/r5_legacy_license_20261129.md."
   },
   {
    "path": "level1/problem_014/model_new.py",
@@ -325,9 +325,9 @@
     "source_commit": null
    },
    "modifications": "legacy candidate copied into this repository; not regenerated",
-   "license": "unknown (legacy)",
+   "license": "MIT (this repository)",
    "third_party": null,
-   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown"
+   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown Authored by the KernelBench-MUSA-Kernels project team; licensed under the repository MIT LICENSE (copyright 2026 contributors); see release/approvals/r5_legacy_license_20261129.md."
   },
   {
    "path": "level1/problem_015/model_new.py",
@@ -346,9 +346,9 @@
     "source_commit": null
    },
    "modifications": "legacy candidate copied into this repository; not regenerated",
-   "license": "unknown (legacy)",
+   "license": "MIT (this repository)",
    "third_party": null,
-   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown"
+   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown Authored by the KernelBench-MUSA-Kernels project team; licensed under the repository MIT LICENSE (copyright 2026 contributors); see release/approvals/r5_legacy_license_20261129.md."
   },
   {
    "path": "level1/problem_016/model_new.py",
@@ -367,9 +367,9 @@
     "source_commit": null
    },
    "modifications": "legacy candidate copied into this repository; not regenerated",
-   "license": "unknown (legacy)",
+   "license": "MIT (this repository)",
    "third_party": null,
-   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown"
+   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown Authored by the KernelBench-MUSA-Kernels project team; licensed under the repository MIT LICENSE (copyright 2026 contributors); see release/approvals/r5_legacy_license_20261129.md."
   },
   {
    "path": "level1/problem_017/model_new.py",
@@ -388,9 +388,9 @@
     "source_commit": null
    },
    "modifications": "legacy candidate copied into this repository; not regenerated",
-   "license": "unknown (legacy)",
+   "license": "MIT (this repository)",
    "third_party": null,
-   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown"
+   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown Authored by the KernelBench-MUSA-Kernels project team; licensed under the repository MIT LICENSE (copyright 2026 contributors); see release/approvals/r5_legacy_license_20261129.md."
   },
   {
    "path": "level1/problem_018/model_new.py",
@@ -409,9 +409,9 @@
     "source_commit": null
    },
    "modifications": "legacy candidate copied into this repository; not regenerated",
-   "license": "unknown (legacy)",
+   "license": "MIT (this repository)",
    "third_party": null,
-   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown"
+   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown Authored by the KernelBench-MUSA-Kernels project team; licensed under the repository MIT LICENSE (copyright 2026 contributors); see release/approvals/r5_legacy_license_20261129.md."
   },
   {
    "path": "level1/problem_019/model_new.py",
@@ -430,9 +430,9 @@
     "source_commit": null
    },
    "modifications": "legacy candidate copied into this repository; not regenerated",
-   "license": "unknown (legacy)",
+   "license": "MIT (this repository)",
    "third_party": null,
-   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown"
+   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown Authored by the KernelBench-MUSA-Kernels project team; licensed under the repository MIT LICENSE (copyright 2026 contributors); see release/approvals/r5_legacy_license_20261129.md."
   },
   {
    "path": "level1/problem_020/model_new.py",
@@ -451,9 +451,9 @@
     "source_commit": null
    },
    "modifications": "legacy candidate copied into this repository; not regenerated",
-   "license": "unknown (legacy)",
+   "license": "MIT (this repository)",
    "third_party": null,
-   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown"
+   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown Authored by the KernelBench-MUSA-Kernels project team; licensed under the repository MIT LICENSE (copyright 2026 contributors); see release/approvals/r5_legacy_license_20261129.md."
   },
   {
    "path": "level1/problem_021/model_new.py",
@@ -472,9 +472,9 @@
     "source_commit": null
    },
    "modifications": "legacy candidate copied into this repository; not regenerated",
-   "license": "unknown (legacy)",
+   "license": "MIT (this repository)",
    "third_party": null,
-   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown"
+   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown Authored by the KernelBench-MUSA-Kernels project team; licensed under the repository MIT LICENSE (copyright 2026 contributors); see release/approvals/r5_legacy_license_20261129.md."
   },
   {
    "path": "level1/problem_022/model_new.py",
@@ -493,9 +493,9 @@
     "source_commit": null
    },
    "modifications": "legacy candidate copied into this repository; not regenerated",
-   "license": "unknown (legacy)",
+   "license": "MIT (this repository)",
    "third_party": null,
-   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown"
+   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown Authored by the KernelBench-MUSA-Kernels project team; licensed under the repository MIT LICENSE (copyright 2026 contributors); see release/approvals/r5_legacy_license_20261129.md."
   },
   {
    "path": "level1/problem_023/model_new.py",
@@ -514,9 +514,9 @@
     "source_commit": null
    },
    "modifications": "legacy candidate copied into this repository; not regenerated",
-   "license": "unknown (legacy)",
+   "license": "MIT (this repository)",
    "third_party": null,
-   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown"
+   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown Authored by the KernelBench-MUSA-Kernels project team; licensed under the repository MIT LICENSE (copyright 2026 contributors); see release/approvals/r5_legacy_license_20261129.md."
   },
   {
    "path": "level1/problem_024/model_new.py",
@@ -535,9 +535,9 @@
     "source_commit": null
    },
    "modifications": "legacy candidate copied into this repository; not regenerated",
-   "license": "unknown (legacy)",
+   "license": "MIT (this repository)",
    "third_party": null,
-   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown"
+   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown Authored by the KernelBench-MUSA-Kernels project team; licensed under the repository MIT LICENSE (copyright 2026 contributors); see release/approvals/r5_legacy_license_20261129.md."
   },
   {
    "path": "level1/problem_025/model_new.py",
@@ -556,9 +556,9 @@
     "source_commit": null
    },
    "modifications": "legacy candidate copied into this repository; not regenerated",
-   "license": "unknown (legacy)",
+   "license": "MIT (this repository)",
    "third_party": null,
-   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown"
+   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown Authored by the KernelBench-MUSA-Kernels project team; licensed under the repository MIT LICENSE (copyright 2026 contributors); see release/approvals/r5_legacy_license_20261129.md."
   },
   {
    "path": "level1/problem_026/model_new.py",
@@ -577,9 +577,9 @@
     "source_commit": null
    },
    "modifications": "legacy candidate copied into this repository; not regenerated",
-   "license": "unknown (legacy)",
+   "license": "MIT (this repository)",
    "third_party": null,
-   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown"
+   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown Authored by the KernelBench-MUSA-Kernels project team; licensed under the repository MIT LICENSE (copyright 2026 contributors); see release/approvals/r5_legacy_license_20261129.md."
   },
   {
    "path": "level1/problem_027/model_new.py",
@@ -598,9 +598,9 @@
     "source_commit": null
    },
    "modifications": "legacy candidate copied into this repository; not regenerated",
-   "license": "unknown (legacy)",
+   "license": "MIT (this repository)",
    "third_party": null,
-   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown; superseded by solutions/level1/problem_027 (selected repair candidate)"
+   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown; superseded by solutions/level1/problem_027 (selected repair candidate) Authored by the KernelBench-MUSA-Kernels project team; licensed under the repository MIT LICENSE (copyright 2026 contributors); see release/approvals/r5_legacy_license_20261129.md."
   },
   {
    "path": "level1/problem_028/model_new.py",
@@ -619,9 +619,9 @@
     "source_commit": null
    },
    "modifications": "legacy candidate copied into this repository; not regenerated",
-   "license": "unknown (legacy)",
+   "license": "MIT (this repository)",
    "third_party": null,
-   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown"
+   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown Authored by the KernelBench-MUSA-Kernels project team; licensed under the repository MIT LICENSE (copyright 2026 contributors); see release/approvals/r5_legacy_license_20261129.md."
   },
   {
    "path": "level1/problem_029/model_new.py",
@@ -640,9 +640,9 @@
     "source_commit": null
    },
    "modifications": "legacy candidate copied into this repository; not regenerated",
-   "license": "unknown (legacy)",
+   "license": "MIT (this repository)",
    "third_party": null,
-   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown"
+   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown Authored by the KernelBench-MUSA-Kernels project team; licensed under the repository MIT LICENSE (copyright 2026 contributors); see release/approvals/r5_legacy_license_20261129.md."
   },
   {
    "path": "level1/problem_030/model_new.py",
@@ -661,9 +661,9 @@
     "source_commit": null
    },
    "modifications": "legacy candidate copied into this repository; not regenerated",
-   "license": "unknown (legacy)",
+   "license": "MIT (this repository)",
    "third_party": null,
-   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown"
+   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown Authored by the KernelBench-MUSA-Kernels project team; licensed under the repository MIT LICENSE (copyright 2026 contributors); see release/approvals/r5_legacy_license_20261129.md."
   },
   {
    "path": "level1/problem_031/model_new.py",
@@ -682,9 +682,9 @@
     "source_commit": null
    },
    "modifications": "legacy candidate copied into this repository; not regenerated",
-   "license": "unknown (legacy)",
+   "license": "MIT (this repository)",
    "third_party": null,
-   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown"
+   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown Authored by the KernelBench-MUSA-Kernels project team; licensed under the repository MIT LICENSE (copyright 2026 contributors); see release/approvals/r5_legacy_license_20261129.md."
   },
   {
    "path": "level1/problem_032/model_new.py",
@@ -703,9 +703,9 @@
     "source_commit": null
    },
    "modifications": "legacy candidate copied into this repository; not regenerated",
-   "license": "unknown (legacy)",
+   "license": "MIT (this repository)",
    "third_party": null,
-   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown"
+   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown Authored by the KernelBench-MUSA-Kernels project team; licensed under the repository MIT LICENSE (copyright 2026 contributors); see release/approvals/r5_legacy_license_20261129.md."
   },
   {
    "path": "level1/problem_033/model_new.py",
@@ -724,9 +724,9 @@
     "source_commit": null
    },
    "modifications": "legacy candidate copied into this repository; not regenerated",
-   "license": "unknown (legacy)",
+   "license": "MIT (this repository)",
    "third_party": null,
-   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown; superseded by solutions/level1/problem_033 (selected repair candidate)"
+   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown; superseded by solutions/level1/problem_033 (selected repair candidate) Authored by the KernelBench-MUSA-Kernels project team; licensed under the repository MIT LICENSE (copyright 2026 contributors); see release/approvals/r5_legacy_license_20261129.md."
   },
   {
    "path": "level1/problem_034/model_new.py",
@@ -745,9 +745,9 @@
     "source_commit": null
    },
    "modifications": "legacy candidate copied into this repository; not regenerated",
-   "license": "unknown (legacy)",
+   "license": "MIT (this repository)",
    "third_party": null,
-   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown"
+   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown Authored by the KernelBench-MUSA-Kernels project team; licensed under the repository MIT LICENSE (copyright 2026 contributors); see release/approvals/r5_legacy_license_20261129.md."
   },
   {
    "path": "level1/problem_035/model_new.py",
@@ -766,9 +766,9 @@
     "source_commit": null
    },
    "modifications": "legacy candidate copied into this repository; not regenerated",
-   "license": "unknown (legacy)",
+   "license": "MIT (this repository)",
    "third_party": null,
-   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown"
+   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown Authored by the KernelBench-MUSA-Kernels project team; licensed under the repository MIT LICENSE (copyright 2026 contributors); see release/approvals/r5_legacy_license_20261129.md."
   },
   {
    "path": "level1/problem_036/model_new.py",
@@ -787,9 +787,9 @@
     "source_commit": null
    },
    "modifications": "legacy candidate copied into this repository; not regenerated",
-   "license": "unknown (legacy)",
+   "license": "MIT (this repository)",
    "third_party": null,
-   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown"
+   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown Authored by the KernelBench-MUSA-Kernels project team; licensed under the repository MIT LICENSE (copyright 2026 contributors); see release/approvals/r5_legacy_license_20261129.md."
   },
   {
    "path": "level1/problem_037/model_new.py",
@@ -808,9 +808,9 @@
     "source_commit": null
    },
    "modifications": "legacy candidate copied into this repository; not regenerated",
-   "license": "unknown (legacy)",
+   "license": "MIT (this repository)",
    "third_party": null,
-   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown"
+   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown Authored by the KernelBench-MUSA-Kernels project team; licensed under the repository MIT LICENSE (copyright 2026 contributors); see release/approvals/r5_legacy_license_20261129.md."
   },
   {
    "path": "level1/problem_038/model_new.py",
@@ -829,9 +829,9 @@
     "source_commit": null
    },
    "modifications": "legacy candidate copied into this repository; not regenerated",
-   "license": "unknown (legacy)",
+   "license": "MIT (this repository)",
    "third_party": null,
-   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown"
+   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown Authored by the KernelBench-MUSA-Kernels project team; licensed under the repository MIT LICENSE (copyright 2026 contributors); see release/approvals/r5_legacy_license_20261129.md."
   },
   {
    "path": "level1/problem_039/model_new.py",
@@ -850,9 +850,9 @@
     "source_commit": null
    },
    "modifications": "legacy candidate copied into this repository; not regenerated",
-   "license": "unknown (legacy)",
+   "license": "MIT (this repository)",
    "third_party": null,
-   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown"
+   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown Authored by the KernelBench-MUSA-Kernels project team; licensed under the repository MIT LICENSE (copyright 2026 contributors); see release/approvals/r5_legacy_license_20261129.md."
   },
   {
    "path": "level1/problem_040/model_new.py",
@@ -871,9 +871,9 @@
     "source_commit": null
    },
    "modifications": "legacy candidate copied into this repository; not regenerated",
-   "license": "unknown (legacy)",
+   "license": "MIT (this repository)",
    "third_party": null,
-   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown"
+   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown Authored by the KernelBench-MUSA-Kernels project team; licensed under the repository MIT LICENSE (copyright 2026 contributors); see release/approvals/r5_legacy_license_20261129.md."
   },
   {
    "path": "level1/problem_041/model_new.py",
@@ -892,9 +892,9 @@
     "source_commit": null
    },
    "modifications": "legacy candidate copied into this repository; not regenerated",
-   "license": "unknown (legacy)",
+   "license": "MIT (this repository)",
    "third_party": null,
-   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown"
+   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown Authored by the KernelBench-MUSA-Kernels project team; licensed under the repository MIT LICENSE (copyright 2026 contributors); see release/approvals/r5_legacy_license_20261129.md."
   },
   {
    "path": "level1/problem_042/model_new.py",
@@ -913,9 +913,9 @@
     "source_commit": null
    },
    "modifications": "legacy candidate copied into this repository; not regenerated",
-   "license": "unknown (legacy)",
+   "license": "MIT (this repository)",
    "third_party": null,
-   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown"
+   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown Authored by the KernelBench-MUSA-Kernels project team; licensed under the repository MIT LICENSE (copyright 2026 contributors); see release/approvals/r5_legacy_license_20261129.md."
   },
   {
    "path": "level1/problem_043/model_new.py",
@@ -934,9 +934,9 @@
     "source_commit": null
    },
    "modifications": "legacy candidate copied into this repository; not regenerated",
-   "license": "unknown (legacy)",
+   "license": "MIT (this repository)",
    "third_party": null,
-   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown"
+   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown Authored by the KernelBench-MUSA-Kernels project team; licensed under the repository MIT LICENSE (copyright 2026 contributors); see release/approvals/r5_legacy_license_20261129.md."
   },
   {
    "path": "level1/problem_044/model_new.py",
@@ -955,9 +955,9 @@
     "source_commit": null
    },
    "modifications": "legacy candidate copied into this repository; not regenerated",
-   "license": "unknown (legacy)",
+   "license": "MIT (this repository)",
    "third_party": null,
-   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown"
+   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown Authored by the KernelBench-MUSA-Kernels project team; licensed under the repository MIT LICENSE (copyright 2026 contributors); see release/approvals/r5_legacy_license_20261129.md."
   },
   {
    "path": "level1/problem_045/model_new.py",
@@ -976,9 +976,9 @@
     "source_commit": null
    },
    "modifications": "legacy candidate copied into this repository; not regenerated",
-   "license": "unknown (legacy)",
+   "license": "MIT (this repository)",
    "third_party": null,
-   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown"
+   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown Authored by the KernelBench-MUSA-Kernels project team; licensed under the repository MIT LICENSE (copyright 2026 contributors); see release/approvals/r5_legacy_license_20261129.md."
   },
   {
    "path": "level1/problem_046/model_new.py",
@@ -997,9 +997,9 @@
     "source_commit": null
    },
    "modifications": "legacy candidate copied into this repository; not regenerated",
-   "license": "unknown (legacy)",
+   "license": "MIT (this repository)",
    "third_party": null,
-   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown"
+   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown Authored by the KernelBench-MUSA-Kernels project team; licensed under the repository MIT LICENSE (copyright 2026 contributors); see release/approvals/r5_legacy_license_20261129.md."
   },
   {
    "path": "level1/problem_047/model_new.py",
@@ -1018,9 +1018,9 @@
     "source_commit": null
    },
    "modifications": "legacy candidate copied into this repository; not regenerated",
-   "license": "unknown (legacy)",
+   "license": "MIT (this repository)",
    "third_party": null,
-   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown"
+   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown Authored by the KernelBench-MUSA-Kernels project team; licensed under the repository MIT LICENSE (copyright 2026 contributors); see release/approvals/r5_legacy_license_20261129.md."
   },
   {
    "path": "level1/problem_048/model_new.py",
@@ -1039,9 +1039,9 @@
     "source_commit": null
    },
    "modifications": "legacy candidate copied into this repository; not regenerated",
-   "license": "unknown (legacy)",
+   "license": "MIT (this repository)",
    "third_party": null,
-   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown"
+   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown Authored by the KernelBench-MUSA-Kernels project team; licensed under the repository MIT LICENSE (copyright 2026 contributors); see release/approvals/r5_legacy_license_20261129.md."
   },
   {
    "path": "level1/problem_049/model_new.py",
@@ -1060,9 +1060,9 @@
     "source_commit": null
    },
    "modifications": "legacy candidate copied into this repository; not regenerated",
-   "license": "unknown (legacy)",
+   "license": "MIT (this repository)",
    "third_party": null,
-   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown"
+   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown Authored by the KernelBench-MUSA-Kernels project team; licensed under the repository MIT LICENSE (copyright 2026 contributors); see release/approvals/r5_legacy_license_20261129.md."
   },
   {
    "path": "level1/problem_050/model_new.py",
@@ -1081,9 +1081,9 @@
     "source_commit": null
    },
    "modifications": "legacy candidate copied into this repository; not regenerated",
-   "license": "unknown (legacy)",
+   "license": "MIT (this repository)",
    "third_party": null,
-   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown"
+   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown Authored by the KernelBench-MUSA-Kernels project team; licensed under the repository MIT LICENSE (copyright 2026 contributors); see release/approvals/r5_legacy_license_20261129.md."
   },
   {
    "path": "level1/problem_051/model_new.py",
@@ -1102,9 +1102,9 @@
     "source_commit": null
    },
    "modifications": "legacy candidate copied into this repository; not regenerated",
-   "license": "unknown (legacy)",
+   "license": "MIT (this repository)",
    "third_party": null,
-   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown"
+   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown Authored by the KernelBench-MUSA-Kernels project team; licensed under the repository MIT LICENSE (copyright 2026 contributors); see release/approvals/r5_legacy_license_20261129.md."
   },
   {
    "path": "level1/problem_052/model_new.py",
@@ -1123,9 +1123,9 @@
     "source_commit": null
    },
    "modifications": "legacy candidate copied into this repository; not regenerated",
-   "license": "unknown (legacy)",
+   "license": "MIT (this repository)",
    "third_party": null,
-   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown"
+   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown Authored by the KernelBench-MUSA-Kernels project team; licensed under the repository MIT LICENSE (copyright 2026 contributors); see release/approvals/r5_legacy_license_20261129.md."
   },
   {
    "path": "level1/problem_053/model_new.py",
@@ -1144,9 +1144,9 @@
     "source_commit": null
    },
    "modifications": "legacy candidate copied into this repository; not regenerated",
-   "license": "unknown (legacy)",
+   "license": "MIT (this repository)",
    "third_party": null,
-   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown"
+   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown Authored by the KernelBench-MUSA-Kernels project team; licensed under the repository MIT LICENSE (copyright 2026 contributors); see release/approvals/r5_legacy_license_20261129.md."
   },
   {
    "path": "level1/problem_054/model_new.py",
@@ -1165,9 +1165,9 @@
     "source_commit": null
    },
    "modifications": "legacy candidate copied into this repository; not regenerated",
-   "license": "unknown (legacy)",
+   "license": "MIT (this repository)",
    "third_party": null,
-   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown"
+   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown Authored by the KernelBench-MUSA-Kernels project team; licensed under the repository MIT LICENSE (copyright 2026 contributors); see release/approvals/r5_legacy_license_20261129.md."
   },
   {
    "path": "level1/problem_055/model_new.py",
@@ -1186,9 +1186,9 @@
     "source_commit": null
    },
    "modifications": "legacy candidate copied into this repository; not regenerated",
-   "license": "unknown (legacy)",
+   "license": "MIT (this repository)",
    "third_party": null,
-   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown"
+   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown Authored by the KernelBench-MUSA-Kernels project team; licensed under the repository MIT LICENSE (copyright 2026 contributors); see release/approvals/r5_legacy_license_20261129.md."
   },
   {
    "path": "level1/problem_056/model_new.py",
@@ -1207,9 +1207,9 @@
     "source_commit": null
    },
    "modifications": "legacy candidate copied into this repository; not regenerated",
-   "license": "unknown (legacy)",
+   "license": "MIT (this repository)",
    "third_party": null,
-   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown"
+   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown Authored by the KernelBench-MUSA-Kernels project team; licensed under the repository MIT LICENSE (copyright 2026 contributors); see release/approvals/r5_legacy_license_20261129.md."
   },
   {
    "path": "level1/problem_057/model_new.py",
@@ -1228,9 +1228,9 @@
     "source_commit": null
    },
    "modifications": "legacy candidate copied into this repository; not regenerated",
-   "license": "unknown (legacy)",
+   "license": "MIT (this repository)",
    "third_party": null,
-   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown"
+   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown Authored by the KernelBench-MUSA-Kernels project team; licensed under the repository MIT LICENSE (copyright 2026 contributors); see release/approvals/r5_legacy_license_20261129.md."
   },
   {
    "path": "level1/problem_058/model_new.py",
@@ -1249,9 +1249,9 @@
     "source_commit": null
    },
    "modifications": "legacy candidate copied into this repository; not regenerated",
-   "license": "unknown (legacy)",
+   "license": "MIT (this repository)",
    "third_party": null,
-   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown"
+   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown Authored by the KernelBench-MUSA-Kernels project team; licensed under the repository MIT LICENSE (copyright 2026 contributors); see release/approvals/r5_legacy_license_20261129.md."
   },
   {
    "path": "level1/problem_059/model_new.py",
@@ -1270,9 +1270,9 @@
     "source_commit": null
    },
    "modifications": "legacy candidate copied into this repository; not regenerated",
-   "license": "unknown (legacy)",
+   "license": "MIT (this repository)",
    "third_party": null,
-   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown"
+   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown Authored by the KernelBench-MUSA-Kernels project team; licensed under the repository MIT LICENSE (copyright 2026 contributors); see release/approvals/r5_legacy_license_20261129.md."
   },
   {
    "path": "level1/problem_060/model_new.py",
@@ -1291,9 +1291,9 @@
     "source_commit": null
    },
    "modifications": "legacy candidate copied into this repository; not regenerated",
-   "license": "unknown (legacy)",
+   "license": "MIT (this repository)",
    "third_party": null,
-   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown"
+   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown Authored by the KernelBench-MUSA-Kernels project team; licensed under the repository MIT LICENSE (copyright 2026 contributors); see release/approvals/r5_legacy_license_20261129.md."
   },
   {
    "path": "level1/problem_061/model_new.py",
@@ -1312,9 +1312,9 @@
     "source_commit": null
    },
    "modifications": "legacy candidate copied into this repository; not regenerated",
-   "license": "unknown (legacy)",
+   "license": "MIT (this repository)",
    "third_party": null,
-   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown"
+   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown Authored by the KernelBench-MUSA-Kernels project team; licensed under the repository MIT LICENSE (copyright 2026 contributors); see release/approvals/r5_legacy_license_20261129.md."
   },
   {
    "path": "level1/problem_062/model_new.py",
@@ -1333,9 +1333,9 @@
     "source_commit": null
    },
    "modifications": "legacy candidate copied into this repository; not regenerated",
-   "license": "unknown (legacy)",
+   "license": "MIT (this repository)",
    "third_party": null,
-   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown"
+   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown Authored by the KernelBench-MUSA-Kernels project team; licensed under the repository MIT LICENSE (copyright 2026 contributors); see release/approvals/r5_legacy_license_20261129.md."
   },
   {
    "path": "level1/problem_063/model_new.py",
@@ -1354,9 +1354,9 @@
     "source_commit": null
    },
    "modifications": "legacy candidate copied into this repository; not regenerated",
-   "license": "unknown (legacy)",
+   "license": "MIT (this repository)",
    "third_party": null,
-   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown"
+   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown Authored by the KernelBench-MUSA-Kernels project team; licensed under the repository MIT LICENSE (copyright 2026 contributors); see release/approvals/r5_legacy_license_20261129.md."
   },
   {
    "path": "level1/problem_064/model_new.py",
@@ -1375,9 +1375,9 @@
     "source_commit": null
    },
    "modifications": "legacy candidate copied into this repository; not regenerated",
-   "license": "unknown (legacy)",
+   "license": "MIT (this repository)",
    "third_party": null,
-   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown"
+   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown Authored by the KernelBench-MUSA-Kernels project team; licensed under the repository MIT LICENSE (copyright 2026 contributors); see release/approvals/r5_legacy_license_20261129.md."
   },
   {
    "path": "level1/problem_065/model_new.py",
@@ -1396,9 +1396,9 @@
     "source_commit": null
    },
    "modifications": "legacy candidate copied into this repository; not regenerated",
-   "license": "unknown (legacy)",
+   "license": "MIT (this repository)",
    "third_party": null,
-   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown"
+   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown Authored by the KernelBench-MUSA-Kernels project team; licensed under the repository MIT LICENSE (copyright 2026 contributors); see release/approvals/r5_legacy_license_20261129.md."
   },
   {
    "path": "level1/problem_066/model_new.py",
@@ -1417,9 +1417,9 @@
     "source_commit": null
    },
    "modifications": "legacy candidate copied into this repository; not regenerated",
-   "license": "unknown (legacy)",
+   "license": "MIT (this repository)",
    "third_party": null,
-   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown"
+   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown Authored by the KernelBench-MUSA-Kernels project team; licensed under the repository MIT LICENSE (copyright 2026 contributors); see release/approvals/r5_legacy_license_20261129.md."
   },
   {
    "path": "level1/problem_067/model_new.py",
@@ -1438,9 +1438,9 @@
     "source_commit": null
    },
    "modifications": "legacy candidate copied into this repository; not regenerated",
-   "license": "unknown (legacy)",
+   "license": "MIT (this repository)",
    "third_party": null,
-   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown"
+   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown Authored by the KernelBench-MUSA-Kernels project team; licensed under the repository MIT LICENSE (copyright 2026 contributors); see release/approvals/r5_legacy_license_20261129.md."
   },
   {
    "path": "level1/problem_068/model_new.py",
@@ -1459,9 +1459,9 @@
     "source_commit": null
    },
    "modifications": "legacy candidate copied into this repository; not regenerated",
-   "license": "unknown (legacy)",
+   "license": "MIT (this repository)",
    "third_party": null,
-   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown"
+   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown Authored by the KernelBench-MUSA-Kernels project team; licensed under the repository MIT LICENSE (copyright 2026 contributors); see release/approvals/r5_legacy_license_20261129.md."
   },
   {
    "path": "level1/problem_069/model_new.py",
@@ -1480,9 +1480,9 @@
     "source_commit": null
    },
    "modifications": "legacy candidate copied into this repository; not regenerated",
-   "license": "unknown (legacy)",
+   "license": "MIT (this repository)",
    "third_party": null,
-   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown"
+   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown Authored by the KernelBench-MUSA-Kernels project team; licensed under the repository MIT LICENSE (copyright 2026 contributors); see release/approvals/r5_legacy_license_20261129.md."
   },
   {
    "path": "level1/problem_070/model_new.py",
@@ -1501,9 +1501,9 @@
     "source_commit": null
    },
    "modifications": "legacy candidate copied into this repository; not regenerated",
-   "license": "unknown (legacy)",
+   "license": "MIT (this repository)",
    "third_party": null,
-   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown"
+   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown Authored by the KernelBench-MUSA-Kernels project team; licensed under the repository MIT LICENSE (copyright 2026 contributors); see release/approvals/r5_legacy_license_20261129.md."
   },
   {
    "path": "level1/problem_071/model_new.py",
@@ -1522,9 +1522,9 @@
     "source_commit": null
    },
    "modifications": "legacy candidate copied into this repository; not regenerated",
-   "license": "unknown (legacy)",
+   "license": "MIT (this repository)",
    "third_party": null,
-   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown"
+   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown Authored by the KernelBench-MUSA-Kernels project team; licensed under the repository MIT LICENSE (copyright 2026 contributors); see release/approvals/r5_legacy_license_20261129.md."
   },
   {
    "path": "level1/problem_072/model_new.py",
@@ -1543,9 +1543,9 @@
     "source_commit": null
    },
    "modifications": "legacy candidate copied into this repository; not regenerated",
-   "license": "unknown (legacy)",
+   "license": "MIT (this repository)",
    "third_party": null,
-   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown"
+   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown Authored by the KernelBench-MUSA-Kernels project team; licensed under the repository MIT LICENSE (copyright 2026 contributors); see release/approvals/r5_legacy_license_20261129.md."
   },
   {
    "path": "level1/problem_073/model_new.py",
@@ -1564,9 +1564,9 @@
     "source_commit": null
    },
    "modifications": "legacy candidate copied into this repository; not regenerated",
-   "license": "unknown (legacy)",
+   "license": "MIT (this repository)",
    "third_party": null,
-   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown"
+   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown Authored by the KernelBench-MUSA-Kernels project team; licensed under the repository MIT LICENSE (copyright 2026 contributors); see release/approvals/r5_legacy_license_20261129.md."
   },
   {
    "path": "level1/problem_074/model_new.py",
@@ -1585,9 +1585,9 @@
     "source_commit": null
    },
    "modifications": "legacy candidate copied into this repository; not regenerated",
-   "license": "unknown (legacy)",
+   "license": "MIT (this repository)",
    "third_party": null,
-   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown"
+   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown Authored by the KernelBench-MUSA-Kernels project team; licensed under the repository MIT LICENSE (copyright 2026 contributors); see release/approvals/r5_legacy_license_20261129.md."
   },
   {
    "path": "level1/problem_075/model_new.py",
@@ -1606,9 +1606,9 @@
     "source_commit": null
    },
    "modifications": "legacy candidate copied into this repository; not regenerated",
-   "license": "unknown (legacy)",
+   "license": "MIT (this repository)",
    "third_party": null,
-   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown"
+   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown Authored by the KernelBench-MUSA-Kernels project team; licensed under the repository MIT LICENSE (copyright 2026 contributors); see release/approvals/r5_legacy_license_20261129.md."
   },
   {
    "path": "level1/problem_076/model_new.py",
@@ -1627,9 +1627,9 @@
     "source_commit": null
    },
    "modifications": "legacy candidate copied into this repository; not regenerated",
-   "license": "unknown (legacy)",
+   "license": "MIT (this repository)",
    "third_party": null,
-   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown"
+   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown Authored by the KernelBench-MUSA-Kernels project team; licensed under the repository MIT LICENSE (copyright 2026 contributors); see release/approvals/r5_legacy_license_20261129.md."
   },
   {
    "path": "level1/problem_077/model_new.py",
@@ -1648,9 +1648,9 @@
     "source_commit": null
    },
    "modifications": "legacy candidate copied into this repository; not regenerated",
-   "license": "unknown (legacy)",
+   "license": "MIT (this repository)",
    "third_party": null,
-   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown"
+   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown Authored by the KernelBench-MUSA-Kernels project team; licensed under the repository MIT LICENSE (copyright 2026 contributors); see release/approvals/r5_legacy_license_20261129.md."
   },
   {
    "path": "level1/problem_078/model_new.py",
@@ -1669,9 +1669,9 @@
     "source_commit": null
    },
    "modifications": "legacy candidate copied into this repository; not regenerated",
-   "license": "unknown (legacy)",
+   "license": "MIT (this repository)",
    "third_party": null,
-   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown"
+   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown Authored by the KernelBench-MUSA-Kernels project team; licensed under the repository MIT LICENSE (copyright 2026 contributors); see release/approvals/r5_legacy_license_20261129.md."
   },
   {
    "path": "level1/problem_079/model_new.py",
@@ -1690,9 +1690,9 @@
     "source_commit": null
    },
    "modifications": "legacy candidate copied into this repository; not regenerated",
-   "license": "unknown (legacy)",
+   "license": "MIT (this repository)",
    "third_party": null,
-   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown"
+   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown Authored by the KernelBench-MUSA-Kernels project team; licensed under the repository MIT LICENSE (copyright 2026 contributors); see release/approvals/r5_legacy_license_20261129.md."
   },
   {
    "path": "level1/problem_080/model_new.py",
@@ -1711,9 +1711,9 @@
     "source_commit": null
    },
    "modifications": "legacy candidate copied into this repository; not regenerated",
-   "license": "unknown (legacy)",
+   "license": "MIT (this repository)",
    "third_party": null,
-   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown"
+   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown Authored by the KernelBench-MUSA-Kernels project team; licensed under the repository MIT LICENSE (copyright 2026 contributors); see release/approvals/r5_legacy_license_20261129.md."
   },
   {
    "path": "level1/problem_081/model_new.py",
@@ -1732,9 +1732,9 @@
     "source_commit": null
    },
    "modifications": "legacy candidate copied into this repository; not regenerated",
-   "license": "unknown (legacy)",
+   "license": "MIT (this repository)",
    "third_party": null,
-   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown"
+   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown Authored by the KernelBench-MUSA-Kernels project team; licensed under the repository MIT LICENSE (copyright 2026 contributors); see release/approvals/r5_legacy_license_20261129.md."
   },
   {
    "path": "level1/problem_082/model_new.py",
@@ -1753,9 +1753,9 @@
     "source_commit": null
    },
    "modifications": "legacy candidate copied into this repository; not regenerated",
-   "license": "unknown (legacy)",
+   "license": "MIT (this repository)",
    "third_party": null,
-   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown"
+   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown Authored by the KernelBench-MUSA-Kernels project team; licensed under the repository MIT LICENSE (copyright 2026 contributors); see release/approvals/r5_legacy_license_20261129.md."
   },
   {
    "path": "level1/problem_083/model_new.py",
@@ -1774,9 +1774,9 @@
     "source_commit": null
    },
    "modifications": "legacy candidate copied into this repository; not regenerated",
-   "license": "unknown (legacy)",
+   "license": "MIT (this repository)",
    "third_party": null,
-   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown"
+   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown Authored by the KernelBench-MUSA-Kernels project team; licensed under the repository MIT LICENSE (copyright 2026 contributors); see release/approvals/r5_legacy_license_20261129.md."
   },
   {
    "path": "level1/problem_084/model_new.py",
@@ -1795,9 +1795,9 @@
     "source_commit": null
    },
    "modifications": "legacy candidate copied into this repository; not regenerated",
-   "license": "unknown (legacy)",
+   "license": "MIT (this repository)",
    "third_party": null,
-   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown"
+   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown Authored by the KernelBench-MUSA-Kernels project team; licensed under the repository MIT LICENSE (copyright 2026 contributors); see release/approvals/r5_legacy_license_20261129.md."
   },
   {
    "path": "level1/problem_085/model_new.py",
@@ -1816,9 +1816,9 @@
     "source_commit": null
    },
    "modifications": "legacy candidate copied into this repository; not regenerated",
-   "license": "unknown (legacy)",
+   "license": "MIT (this repository)",
    "third_party": null,
-   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown"
+   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown Authored by the KernelBench-MUSA-Kernels project team; licensed under the repository MIT LICENSE (copyright 2026 contributors); see release/approvals/r5_legacy_license_20261129.md."
   },
   {
    "path": "level1/problem_086/model_new.py",
@@ -1837,9 +1837,9 @@
     "source_commit": null
    },
    "modifications": "legacy candidate copied into this repository; not regenerated",
-   "license": "unknown (legacy)",
+   "license": "MIT (this repository)",
    "third_party": null,
-   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown"
+   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown Authored by the KernelBench-MUSA-Kernels project team; licensed under the repository MIT LICENSE (copyright 2026 contributors); see release/approvals/r5_legacy_license_20261129.md."
   },
   {
    "path": "level1/problem_087/model_new.py",
@@ -1858,9 +1858,9 @@
     "source_commit": null
    },
    "modifications": "legacy candidate copied into this repository; not regenerated",
-   "license": "unknown (legacy)",
+   "license": "MIT (this repository)",
    "third_party": null,
-   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown"
+   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown Authored by the KernelBench-MUSA-Kernels project team; licensed under the repository MIT LICENSE (copyright 2026 contributors); see release/approvals/r5_legacy_license_20261129.md."
   },
   {
    "path": "level1/problem_088/model_new.py",
@@ -1879,9 +1879,9 @@
     "source_commit": null
    },
    "modifications": "legacy candidate copied into this repository; not regenerated",
-   "license": "unknown (legacy)",
+   "license": "MIT (this repository)",
    "third_party": null,
-   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown"
+   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown Authored by the KernelBench-MUSA-Kernels project team; licensed under the repository MIT LICENSE (copyright 2026 contributors); see release/approvals/r5_legacy_license_20261129.md."
   },
   {
    "path": "level1/problem_089/model_new.py",
@@ -1900,9 +1900,9 @@
     "source_commit": null
    },
    "modifications": "legacy candidate copied into this repository; not regenerated",
-   "license": "unknown (legacy)",
+   "license": "MIT (this repository)",
    "third_party": null,
-   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown"
+   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown Authored by the KernelBench-MUSA-Kernels project team; licensed under the repository MIT LICENSE (copyright 2026 contributors); see release/approvals/r5_legacy_license_20261129.md."
   },
   {
    "path": "level1/problem_090/model_new.py",
@@ -1921,9 +1921,9 @@
     "source_commit": null
    },
    "modifications": "legacy candidate copied into this repository; not regenerated",
-   "license": "unknown (legacy)",
+   "license": "MIT (this repository)",
    "third_party": null,
-   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown"
+   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown Authored by the KernelBench-MUSA-Kernels project team; licensed under the repository MIT LICENSE (copyright 2026 contributors); see release/approvals/r5_legacy_license_20261129.md."
   },
   {
    "path": "level1/problem_091/model_new.py",
@@ -1942,9 +1942,9 @@
     "source_commit": null
    },
    "modifications": "legacy candidate copied into this repository; not regenerated",
-   "license": "unknown (legacy)",
+   "license": "MIT (this repository)",
    "third_party": null,
-   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown"
+   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown Authored by the KernelBench-MUSA-Kernels project team; licensed under the repository MIT LICENSE (copyright 2026 contributors); see release/approvals/r5_legacy_license_20261129.md."
   },
   {
    "path": "level1/problem_092/model_new.py",
@@ -1963,9 +1963,9 @@
     "source_commit": null
    },
    "modifications": "legacy candidate copied into this repository; not regenerated",
-   "license": "unknown (legacy)",
+   "license": "MIT (this repository)",
    "third_party": null,
-   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown"
+   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown Authored by the KernelBench-MUSA-Kernels project team; licensed under the repository MIT LICENSE (copyright 2026 contributors); see release/approvals/r5_legacy_license_20261129.md."
   },
   {
    "path": "level1/problem_093/model_new.py",
@@ -1984,9 +1984,9 @@
     "source_commit": null
    },
    "modifications": "legacy candidate copied into this repository; not regenerated",
-   "license": "unknown (legacy)",
+   "license": "MIT (this repository)",
    "third_party": null,
-   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown"
+   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown Authored by the KernelBench-MUSA-Kernels project team; licensed under the repository MIT LICENSE (copyright 2026 contributors); see release/approvals/r5_legacy_license_20261129.md."
   },
   {
    "path": "level1/problem_094/model_new.py",
@@ -2005,9 +2005,9 @@
     "source_commit": null
    },
    "modifications": "legacy candidate copied into this repository; not regenerated",
-   "license": "unknown (legacy)",
+   "license": "MIT (this repository)",
    "third_party": null,
-   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown"
+   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown Authored by the KernelBench-MUSA-Kernels project team; licensed under the repository MIT LICENSE (copyright 2026 contributors); see release/approvals/r5_legacy_license_20261129.md."
   },
   {
    "path": "level1/problem_095/model_new.py",
@@ -2026,9 +2026,9 @@
     "source_commit": null
    },
    "modifications": "legacy candidate copied into this repository; not regenerated",
-   "license": "unknown (legacy)",
+   "license": "MIT (this repository)",
    "third_party": null,
-   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown"
+   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown Authored by the KernelBench-MUSA-Kernels project team; licensed under the repository MIT LICENSE (copyright 2026 contributors); see release/approvals/r5_legacy_license_20261129.md."
   },
   {
    "path": "level1/problem_096/model_new.py",
@@ -2047,9 +2047,9 @@
     "source_commit": null
    },
    "modifications": "legacy candidate copied into this repository; not regenerated",
-   "license": "unknown (legacy)",
+   "license": "MIT (this repository)",
    "third_party": null,
-   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown"
+   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown Authored by the KernelBench-MUSA-Kernels project team; licensed under the repository MIT LICENSE (copyright 2026 contributors); see release/approvals/r5_legacy_license_20261129.md."
   },
   {
    "path": "level1/problem_097/model_new.py",
@@ -2068,9 +2068,9 @@
     "source_commit": null
    },
    "modifications": "legacy candidate copied into this repository; not regenerated",
-   "license": "unknown (legacy)",
+   "license": "MIT (this repository)",
    "third_party": null,
-   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown"
+   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown Authored by the KernelBench-MUSA-Kernels project team; licensed under the repository MIT LICENSE (copyright 2026 contributors); see release/approvals/r5_legacy_license_20261129.md."
   },
   {
    "path": "level1/problem_098/model_new.py",
@@ -2089,9 +2089,9 @@
     "source_commit": null
    },
    "modifications": "legacy candidate copied into this repository; not regenerated",
-   "license": "unknown (legacy)",
+   "license": "MIT (this repository)",
    "third_party": null,
-   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown"
+   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown Authored by the KernelBench-MUSA-Kernels project team; licensed under the repository MIT LICENSE (copyright 2026 contributors); see release/approvals/r5_legacy_license_20261129.md."
   },
   {
    "path": "level1/problem_099/model_new.py",
@@ -2110,9 +2110,9 @@
     "source_commit": null
    },
    "modifications": "legacy candidate copied into this repository; not regenerated",
-   "license": "unknown (legacy)",
+   "license": "MIT (this repository)",
    "third_party": null,
-   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown"
+   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown Authored by the KernelBench-MUSA-Kernels project team; licensed under the repository MIT LICENSE (copyright 2026 contributors); see release/approvals/r5_legacy_license_20261129.md."
   },
   {
    "path": "level1/problem_100/model_new.py",
@@ -2131,9 +2131,9 @@
     "source_commit": null
    },
    "modifications": "legacy candidate copied into this repository; not regenerated",
-   "license": "unknown (legacy)",
+   "license": "MIT (this repository)",
    "third_party": null,
-   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown"
+   "notes": "legacy DeepSeek API output; generation model/decoding parameters unknown Authored by the KernelBench-MUSA-Kernels project team; licensed under the repository MIT LICENSE (copyright 2026 contributors); see release/approvals/r5_legacy_license_20261129.md."
   },
   {
    "path": "solutions/level1/problem_027/model_new.py",

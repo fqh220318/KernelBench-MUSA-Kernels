@@ -12,7 +12,7 @@
 
 | group | objects | origin |
 |---|---:|---|
-| `level1/problem_*` | 100 | **unknown (legacy)**: these files predate the provenance chain; the source commit/path/license basis is unknown. The maintainer asserted re-publication permission for them in R3-00; the supporting license document remains a release gate. |
+| `level1/problem_*` | 100 | **MIT (this repository)**: authored by the project team and licensed under the root MIT LICENSE (copyright 2026 contributors). The maintainer decision and the 100-object inventory are in `release/approvals/r5_legacy_license_20261129.md` and `release/approvals/r5_legacy_inventory.tsv`. Historical guard coverage is disclosed separately. |
 | `solutions/level1` | 2 | hand-written repairs for L1 27/33; prior source of the repaired code unknown, recorded as repair candidates |
 | `level2/problem_*` | 100 | `tools/gen_l2_ops.py` + `tools/kb_ops_lib.py` |
 | `level3/problem_*` | 50 | `tools/gen_l3.py` (46 kernel products + 4 port products); v3 regenerated with inplace/GELU semantics preserved |

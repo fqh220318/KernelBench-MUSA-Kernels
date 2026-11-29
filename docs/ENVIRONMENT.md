@@ -256,3 +256,12 @@ Consequences:
 - Rebuilding the exact MUSA environment requires new maintainer-supplied wheels
   or an image with a recorded digest. `environment.pip-freeze.txt` cannot supply
   them.
+
+### R5-06 decision (2026-11-29)
+
+The maintainer accepted **path C: the MUSA environment is not independently
+recoverable**. Path A (original wheels) was not found; path B (private OCI image) is
+not feasible on the current host (no container runtime/skopeo/conda-pack, 8.5 GB free).
+This is a disclosed limitation, not an environment recovery. See
+`release/approvals/r5_musa_environment_20261129.md`. No new hardware evidence or
+reproducibility claim is created.

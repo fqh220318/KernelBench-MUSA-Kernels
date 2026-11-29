@@ -2189,8 +2189,12 @@
    "sha256": "c6d4871028fa79da9f1b2630b78d7b6b8c14151096abe97678aa8ea5403b0f33"
   },
   {
+   "path": "release/approvals/r5_musa_environment_20261129.md",
+   "sha256": "008cbc493d28c8269dac647596687c6f5a8399f8b5dd4a7ce50bd41cec0e7d1b"
+  },
+  {
    "path": "release/approvals/r5_release_decisions_20261129.md",
-   "sha256": "3d93a41cf9a1c3f733dda65e475969ccf92eb2aded23ecbd4c8a47862511958b"
+   "sha256": "91b7d00a96c3ba896fcafbfac758f2858ea72b68dba6f06309befafe209402a5"
   },
   {
    "path": "release/approvals/scope_protocol_20261128.md",

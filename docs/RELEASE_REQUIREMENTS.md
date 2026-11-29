@@ -48,9 +48,11 @@ making any venue-compliance claim. Record: `release/approvals/r5_release_decisio
 2. The v4 tag correction was **accepted** (`654cb74` → `1dcd7f8`; see
    `release/approvals/r5_release_decisions_20261129.md`). No further tag moves are
    permitted; any future correction must create a new immutable tag.
-3. File the legacy L1 license basis.
+3. The legacy L1 license basis is filed: MIT, 100-object inventory and signed
+   decision in `release/approvals/r5_legacy_license_20261129.md`.
 4. The venue decision is recorded as **NONE/dataset-only**; do not generate Croissant
    or claim venue compliance unless that decision changes.
 5. A venue reviewer channel is therefore not applicable at this time.
-6. Provide or decline a recoverable MUSA wheel/image recipe; if unavailable, continue
-   disclosing that the hardware environment is not independently recoverable.
+6. The MUSA environment decision is **accepted non-recoverable** (path C); continue
+   disclosing that limitation. No MUSA reproducibility or new hardware claim is made;
+   R5-05 hardware sample remains incomplete unless separately provided later.

@@ -37,12 +37,11 @@
 
 ## MUSA environment
 
-- Status: **PENDING (path A: restore original wheels)**.
-- Current search found no MUSA wheels: no `torch*`/`torch_musa*`/`torchvision*` wheel
-  under `/root`, `/usr/local`, `/opt`, `/tmp`, `/autodl-tmp`; conda pkgs contain only
-  CPU `pytorch-2.2.0`; the pip HTTP cache contains only `torch-2.2.0+cpu`.
-- If the original three wheels are provided with SHA-256 and pass a clean-environment
-  import/device smoke test, record them and update the environment disclosure. If they
-  cannot be recovered, the maintainer must choose a private OCI image (path B) or
-  explicitly accept non-recoverability (path C). The R5-06 runbook records the
-  recovery procedure and search results.
+- Status: **ACCEPTED — path C, not independently recoverable**.
+- Path A found no MUSA wheels; path B (private OCI image) is not feasible on the current
+  host (no docker/podman/buildah/skopeo/conda-pack; 8.5 GB free).
+- The maintainer accepted non-recoverability; record:
+  `release/approvals/r5_musa_environment_20261129.md`.
+- No MUSA environment reproducibility claim is made. Hardware evidence remains
+  `hardware_pending`; R5-05 hardware sample remains incomplete unless separately
+  provided later.

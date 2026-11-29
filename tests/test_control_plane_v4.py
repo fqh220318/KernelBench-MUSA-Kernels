@@ -16,21 +16,27 @@ TMP = None
 
 def setUpModule():
     global TMP
-    TMP = tempfile.mkdtemp(prefix="kbv3-tests-")
-    fx = fixtures.make_fixture(TMP)
-    built = fixtures.run_builder(fx)
-    assert built.returncode == 0, built.stdout + built.stderr
-    checked = fixtures.run_validator(fx)
-    assert checked.returncode == 0, checked.stdout + checked.stderr
-    FIXTURE.update(fx)
+    TMP = tempfile.mkdtemp(prefix="kbv4-tests-")
+    try:
+        fx = fixtures.make_fixture(TMP)
+        built = fixtures.run_builder(fx)
+        assert built.returncode == 0, built.stdout + built.stderr
+        checked = fixtures.run_validator(fx)
+        assert checked.returncode == 0, checked.stdout + checked.stderr
+        FIXTURE.update(fx)
+    except Exception:
+        shutil.rmtree(TMP, ignore_errors=True)
+        raise
 
 
 def tearDownModule():
     shutil.rmtree(TMP, ignore_errors=True)
 
 
-def copy_fx():
-    base = tempfile.mkdtemp(prefix="kbv3-copy-")
+def copy_fx(case=None):
+    base = tempfile.mkdtemp(prefix="kbv4-copy-")
+    if case is not None:
+        case.addCleanup(shutil.rmtree, base, True)
     root = os.path.join(base, "repo")
     ev = os.path.join(base, "evidence")
     evr = os.path.join(base, "eval")
@@ -86,8 +92,9 @@ class TestReleaseFixture(unittest.TestCase):
         self.assertEqual(fixtures.run_validator(FIXTURE).returncode, 0)
 
     def test_portable_move(self):
-        fx = copy_fx()
-        moved = tempfile.mkdtemp(prefix="kbv3-moved-")
+        fx = copy_fx(self)
+        moved = tempfile.mkdtemp(prefix="kbv4-moved-")
+        self.addCleanup(shutil.rmtree, moved, True)
         shutil.copytree(fx["root"], os.path.join(moved, "r"), dirs_exist_ok=True)
         shutil.copytree(fx["evidence"], os.path.join(moved, "e"), dirs_exist_ok=True)
         shutil.copytree(fx["eval_repo"], os.path.join(moved, "v"), dirs_exist_ok=True)
@@ -96,7 +103,7 @@ class TestReleaseFixture(unittest.TestCase):
         self.assertEqual(fixtures.run_validator(fx2).returncode, 0)
 
     def test_unindexed_extra_file(self):
-        fx = copy_fx()
+        fx = copy_fx(self)
         with open(os.path.join(fx["evidence"], "extra.json"), "w", encoding="utf-8") as fh:
             fh.write("{}")
         proc = fixtures.run_validator(fx)
@@ -104,7 +111,7 @@ class TestReleaseFixture(unittest.TestCase):
         self.assertTrue(any("index coverage" in e or "extra" in e for e in errors_of(proc)))
 
     def test_one_e_9999(self):
-        fx = copy_fx()
+        fx = copy_fx(self)
         path = os.path.join(fx["evidence"], "runs", "huge.json")
         with open(path, "w", encoding="utf-8") as fh:
             fh.write('{"v": 1e9999}')
@@ -114,7 +121,7 @@ class TestReleaseFixture(unittest.TestCase):
         self.assertTrue(any("non-finite" in e for e in errors_of(proc)), errors_of(proc)[:3])
 
     def test_one_e_9999_negative(self):
-        fx = copy_fx()
+        fx = copy_fx(self)
         path = os.path.join(fx["evidence"], "runs", "huge2.json")
         with open(path, "w", encoding="utf-8") as fh:
             fh.write('{"v": -1e9999}')
@@ -124,7 +131,7 @@ class TestReleaseFixture(unittest.TestCase):
         self.assertTrue(any("non-finite" in e for e in errors_of(proc)))
 
     def test_unselected_corrupt_record(self):
-        fx = copy_fx()
+        fx = copy_fx(self)
         rel = "runs/" + "f" * 32 + "/record.json"
         os.makedirs(os.path.dirname(os.path.join(fx["evidence"], rel)), exist_ok=True)
         with open(os.path.join(fx["evidence"], rel), "w", encoding="utf-8") as fh:
@@ -135,7 +142,7 @@ class TestReleaseFixture(unittest.TestCase):
         self.assertTrue(any("strict JSON" in e or "JSON" in e for e in errors_of(proc)))
 
     def test_unselected_wrong_protocol_record(self):
-        fx = copy_fx()
+        fx = copy_fx(self)
         rel = "runs/" + "e" * 32 + "/record.json"
         os.makedirs(os.path.dirname(os.path.join(fx["evidence"], rel)), exist_ok=True)
         fixtures.dump(os.path.join(fx["evidence"], rel),
@@ -145,7 +152,7 @@ class TestReleaseFixture(unittest.TestCase):
         self.assertNotEqual(proc.returncode, 0)
 
     def test_path_traversal_rejected(self):
-        fx = copy_fx()
+        fx = copy_fx(self)
         sel = fixtures.load(os.path.join(fx["evidence"], "EVIDENCE_SELECTION.json"))
         sel["cells"][0]["record_path"] = "../../etc/passwd"
         fixtures.dump(os.path.join(fx["evidence"], "EVIDENCE_SELECTION.json"), sel)
@@ -155,7 +162,7 @@ class TestReleaseFixture(unittest.TestCase):
         self.assertTrue(any("unsafe" in e or "record" in e for e in errors_of(proc)))
 
     def test_absolute_path_rejected(self):
-        fx = copy_fx()
+        fx = copy_fx(self)
         sel = fixtures.load(os.path.join(fx["evidence"], "EVIDENCE_SELECTION.json"))
         sel["cells"][0]["record_path"] = "/root/secret/record.json"
         fixtures.dump(os.path.join(fx["evidence"], "EVIDENCE_SELECTION.json"), sel)
@@ -163,63 +170,63 @@ class TestReleaseFixture(unittest.TestCase):
         self.assertNotEqual(proc.returncode, 0)
 
     def test_missing_required_artifact(self):
-        fx = copy_fx()
+        fx = copy_fx(self)
         os.remove(os.path.join(fx["root"], "verification", "numeric_report.json"))
         proc = fixtures.run_validator(fx)
         self.assertNotEqual(proc.returncode, 0)
         self.assertTrue(any("required artifact" in e for e in errors_of(proc)))
 
     def test_forged_pass_allclose_false(self):
-        fx = copy_fx()
+        fx = copy_fx(self)
         rewrite_record(fx, lambda r: r.update({"allclose": False}))
         proc = fixtures.run_validator(fx)
         self.assertNotEqual(proc.returncode, 0)
         self.assertTrue(any("pass without raw gates" in e for e in errors_of(proc)), errors_of(proc)[:3])
 
     def test_forged_pass_dtype_false(self):
-        fx = copy_fx()
+        fx = copy_fx(self)
         rewrite_record(fx, lambda r: r.update({"dtype_match": False}))
         proc = fixtures.run_validator(fx)
         self.assertNotEqual(proc.returncode, 0)
         self.assertTrue(any("pass without raw gates" in e for e in errors_of(proc)))
 
     def test_forged_tolerance(self):
-        fx = copy_fx()
+        fx = copy_fx(self)
         rewrite_record(fx, lambda r: r["tolerance"].update({"atol": 999.0}))
         proc = fixtures.run_validator(fx)
         self.assertNotEqual(proc.returncode, 0)
         self.assertTrue(any("tolerance" in e for e in errors_of(proc)))
 
     def test_forged_dependency(self):
-        fx = copy_fx()
+        fx = copy_fx(self)
         rewrite_record(fx, lambda r: r["dependency_hashes"].update({"runner": "0" * 64}))
         proc = fixtures.run_validator(fx)
         self.assertNotEqual(proc.returncode, 0)
         self.assertTrue(any("dependency" in e for e in errors_of(proc)), errors_of(proc)[:3])
 
     def test_forged_device(self):
-        fx = copy_fx()
+        fx = copy_fx(self)
         rewrite_record(fx, lambda r: r.update({"device_instance_id": "gpu-deadbeefdeadbeef"}))
         proc = fixtures.run_validator(fx)
         self.assertNotEqual(proc.returncode, 0)
         self.assertTrue(any("device" in e for e in errors_of(proc)))
 
     def test_forged_evidence_commit(self):
-        fx = copy_fx()
+        fx = copy_fx(self)
         rewrite_record(fx, lambda r: r.update({"evidence_code_commit": "b" * 40}))
         proc = fixtures.run_validator(fx)
         self.assertNotEqual(proc.returncode, 0)
         self.assertTrue(any("evidence commit" in e for e in errors_of(proc)))
 
     def test_seed_mismatch(self):
-        fx = copy_fx()
+        fx = copy_fx(self)
         rewrite_record(fx, lambda r: r.update({"seed": 999}))
         proc = fixtures.run_validator(fx)
         self.assertNotEqual(proc.returncode, 0)
         self.assertTrue(any("seed" in e for e in errors_of(proc)))
 
     def test_empty_coverage(self):
-        fx = copy_fx()
+        fx = copy_fx(self)
         path = os.path.join(fx["root"], "verification", "kernel_coverage.json")
         cov = fixtures.load(path)
         cov["candidates"] = []
@@ -230,7 +237,7 @@ class TestReleaseFixture(unittest.TestCase):
         self.assertTrue(any("coverage" in e for e in errors_of(proc)))
 
     def test_forged_coverage_counts(self):
-        fx = copy_fx()
+        fx = copy_fx(self)
         path = os.path.join(fx["root"], "verification", "kernel_coverage.json")
         cov = fixtures.load(path)
         cov["counts"]["kernel"] += 1
@@ -240,7 +247,7 @@ class TestReleaseFixture(unittest.TestCase):
         self.assertTrue(any("coverage count" in e for e in errors_of(proc)))
 
     def test_numeric_wrong_run_set(self):
-        fx = copy_fx()
+        fx = copy_fx(self)
         path = os.path.join(fx["root"], "verification", "numeric_report.json")
         num = fixtures.load(path)
         num["source_run_ids"] = num["source_run_ids"][:-1]
@@ -250,7 +257,7 @@ class TestReleaseFixture(unittest.TestCase):
         self.assertTrue(any("numeric" in e for e in errors_of(proc)))
 
     def test_audit_syntax_bad(self):
-        fx = copy_fx()
+        fx = copy_fx(self)
         path = os.path.join(fx["root"], "verification", "static_audit.json")
         audit = fixtures.load(path)
         audit["syntax_bad"] = 1
@@ -259,7 +266,7 @@ class TestReleaseFixture(unittest.TestCase):
         self.assertNotEqual(proc.returncode, 0)
 
     def test_builder_check_valid(self):
-        fx = copy_fx()
+        fx = copy_fx(self)
         proc = fixtures.run_builder(fx)
         self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
         check = __import__("subprocess").run(
@@ -272,7 +279,7 @@ class TestReleaseFixture(unittest.TestCase):
         self.assertEqual(check.returncode, 0, check.stdout + check.stderr)
 
     def test_builder_check_partial_is_nonzero(self):
-        fx = copy_fx()
+        fx = copy_fx(self)
         sel = fixtures.load(os.path.join(fx["evidence"], "EVIDENCE_SELECTION.json"))
         sel["cells"] = sel["cells"][1:]
         fixtures.dump(os.path.join(fx["evidence"], "EVIDENCE_SELECTION.json"), sel)
@@ -286,7 +293,7 @@ class TestReleaseFixture(unittest.TestCase):
         self.assertNotEqual(check.returncode, 0, check.stdout)
 
     def test_builder_check_diff_is_nonzero(self):
-        fx = copy_fx()
+        fx = copy_fx(self)
         path = os.path.join(fx["root"], "verification", "matrix.json")
         matrix = fixtures.load(path)
         matrix["cells"][0]["status"] = "blocked"
@@ -319,7 +326,8 @@ class TestReleaseFixture(unittest.TestCase):
 
 class TestRunnerCpu(unittest.TestCase):
     def setUp(self):
-        self.tmp = tempfile.mkdtemp(prefix="kbv3-runner-")
+        self.tmp = tempfile.mkdtemp(prefix="kbv4-runner-")
+        self.addCleanup(shutil.rmtree, self.tmp, True)
         self.eval = os.path.join(self.tmp, "eval")
         os.makedirs(os.path.join(self.eval, "src", "kernelbench"), exist_ok=True)
         os.makedirs(os.path.join(self.eval, "KernelBench", "level2"), exist_ok=True)
@@ -427,6 +435,7 @@ class ModelNew(torch.nn.Module):
 class TestExactIntegerRunner(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.mkdtemp(prefix="kbv4-int-")
+        self.addCleanup(shutil.rmtree, self.tmp, True)
         self.eval = os.path.join(self.tmp, "eval")
         os.makedirs(os.path.join(self.eval, "src", "kernelbench"), exist_ok=True)
         os.makedirs(os.path.join(self.eval, "KernelBench", "level2"), exist_ok=True)
@@ -513,7 +522,7 @@ class TestV4SemanticRegressions(unittest.TestCase):
         refresh_index(fx["evidence"])
 
     def test_parity_to_candidate_rejected(self):
-        fx = copy_fx()
+        fx = copy_fx(self)
         self._mutate_parity(fx)
         b = fixtures.run_builder(fx)
         self.assertNotEqual(b.returncode, 0, b.stdout)
@@ -521,7 +530,7 @@ class TestV4SemanticRegressions(unittest.TestCase):
         self.assertNotEqual(v.returncode, 0, v.stdout)
 
     def test_cleared_output_metadata_rejected(self):
-        fx = copy_fx()
+        fx = copy_fx(self)
 
         def mutate(rec):
             rec["outputs"] = []
@@ -535,7 +544,7 @@ class TestV4SemanticRegressions(unittest.TestCase):
         self.assertNotEqual(b.returncode, 0, b.stdout)
 
     def test_matrix_object_type_non_null(self):
-        fx = copy_fx()
+        fx = copy_fx(self)
         b = fixtures.run_builder(fx)
         self.assertEqual(b.returncode, 0, b.stdout)
         matrix = fixtures.load(os.path.join(fx["root"], "verification", "matrix.json"))

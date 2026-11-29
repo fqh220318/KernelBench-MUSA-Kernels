@@ -1,8 +1,17 @@
-# Fresh-clone verification (KB-MUSA v3)
+# Fresh-clone verification (KB-MUSA v4)
 
-This document is the independent CPU-side acceptance procedure for the v3 release
+This document is the independent CPU-side acceptance procedure for the v4 release
 candidate. Run it from a clean clone, not from a maintainer working copy. It does
 not require a MUSA device, private evidence, or any path from the producing host.
+
+- Final candidate: `rework/formal-v4` HEAD at the time of R5-04 verification.
+  The full commit SHA is recorded in
+  `reports/2026-11-29_KB_FIFTH_REWORK_COMPLETE.md`; use `git rev-parse HEAD`
+  on the verified checkout.
+- Evidence-code commit: `be22bad9f3c29b06c46de4eedb83d6bd7b0d7af1` (the commit
+  bound by all 604 v4 evidence records; it is intentionally different from the
+  final candidate when later docs/CI-only commits exist).
+- Protocol: `kb-musa-v4`.
 
 See `docs/ENVIRONMENT.md` for artifact sources, hashes, and the public/private
 recoverability boundary.
@@ -12,7 +21,8 @@ recoverability boundary.
 ```bash
 git clone https://github.com/fqh220318/KernelBench-MUSA-Kernels.git
 cd KernelBench-MUSA-Kernels
-git checkout rework/formal-v3
+git checkout rework/formal-v4
+git rev-parse HEAD   # record this full SHA as the verified candidate
 python3.10 -m venv .venv
 . .venv/bin/activate
 python -m pip install --upgrade pip
@@ -41,8 +51,8 @@ those are dead local paths from the producing host. See `docs/ENVIRONMENT.md`.
 ```bash
 python -m compileall -q tools tests
 
-# Control-plane valid + counterexample tests (no skips expected).
-python -m unittest discover -s tests -p "test_control_plane_v3.py" -v
+# Control-plane valid + counterexample tests (v4; no skips expected).
+python -m unittest discover -s tests -p "test_control_plane_v4.py" -v
 
 # Kernel/generator tests: CPU-safe tests run, MUSA-device cases skip.
 python -m unittest discover -s tests -p "test_kb_ops_musa.py" -v
@@ -56,14 +66,11 @@ python tools/audit_products.py --root . --out /tmp/static_audit.json
 
 Expected:
 
-- control-plane suite: `OK` with no failures or skips (33 tests at the time of
-  writing);
-- kernel/generator suite: `OK`; CPU-safe tests pass and only the
-  `TestKernelLibrary` device cases skip. At the time of writing: 72 tests,
-  44 CPU-safe passes, 28 skips — the skips are **not** a MUSA pass;
-- full discovery: `OK` with no failures (105 tests, 28 skips at the time of
-  writing; test counts may grow, but no failures are allowed and only MUSA-device
-  tests may skip);
+- control-plane suite: **40 tests, OK** with no failures or skips;
+- kernel/generator suite: **78 tests, OK**; 48 CPU-safe tests pass and only the
+  `TestKernelLibrary` device cases skip (30 skips). The skips are **not** a MUSA pass;
+- full discovery: **126 tests, OK, 0 failures/0 errors**; only MUSA-device
+  tests may skip (30 skips; counts may grow, failures are not allowed);
 - static audit: `"syntax_bad": 0` (the audit may report known CUDA-token,
   launch-check, dtype-guard and contiguity findings; those are reported data, not
   this command's exit condition).
@@ -79,7 +86,7 @@ import shutil, sys, tempfile
 sys.path.insert(0, "tests")
 import fixtures
 
-base = tempfile.mkdtemp(prefix="kbv3-fresh-clone-")
+base = tempfile.mkdtemp(prefix="kbv4-fresh-clone-")
 try:
     fx = fixtures.make_fixture(base)
     built = fixtures.run_builder(fx)
@@ -114,7 +121,28 @@ PY
 Expected: every listed file prints `ok`; duplicate keys, `NaN`, `Infinity` and
 non-finite overflow values are rejected.
 
-## 5. MUSA public sample (approved hardware window)
+## 5. Private v4 evidence (authorized environment only)
+
+The formal evidence is a private tag, not part of the public clone:
+
+- tag: `kb-musa-v4-evidence`
+- annotated object: `1dcd7f8f26e835cfecdc2e26295a1136fb05072f`
+- commit: `bcb7238e67b72e907ad785f70a993c39bedd8ffa`
+- evidence-code commit: `be22bad9f3c29b06c46de4eedb83d6bd7b0d7af1`
+- tag tree: 2,487 files; `EVIDENCE_INDEX.json`: 2,486 entries
+- matrix: 604 cells = 592 candidate pass + 8 L3 48/49 mismatch + 4 parity
+
+```bash
+EV=/path/to/kb-musa-v4-evidence/evidence/kb_musa_release/kb-musa-v4
+python3 tools/validate_release.py --root . --evidence-root "$EV" --eval-repo /root/eval-v2
+python3 tools/build_manifest.py --root . --evidence-root "$EV" --eval-repo /root/eval-v2 --check
+```
+
+The evidence root must come from the tag's read-only checkout, not from a dirty
+working tree. Each selected run keeps `record.json`, `.child.json`, `.child.out`
+and `.child.err`; each batch keeps `batch.json`, `stdout.log` and `stderr.log`.
+
+## 6. MUSA public sample (approved hardware window)
 
 This section is run only on the approved MTT S4000 window, with the private
 evaluation checkout. It is not part of CPU CI.
@@ -125,7 +153,7 @@ python tools/verify_candidate.py \
   --root . --eval-repo "$KB_EVAL_REPO" \
   --evidence-root /tmp/public-sample \
   --level 2 --ids 1 --candidate-root level2 --seed 0 \
-  --timeout 1800
+  --batch-id fresh-clone-sample --timeout 1800
 ```
 
 `KB_EVAL_REPO` must be checked out at the evaluation commit recorded in
@@ -135,7 +163,7 @@ Expected: one record under `/tmp/public-sample/runs/<run_id>/record.json` with
 `result=candidate_correctness_pass`, `dtype_match=true`, `shape_match=true`, and
 the release identity values for the device/snapshot.
 
-## 6. What this proves / does not prove
+## 7. What this proves / does not prove
 
 - Proves: the public code, schemas, builder/validator, fixtures, CPU-safe kernel
   tests and CPU tests run without author-machine paths or untracked files.
@@ -143,6 +171,8 @@ the release identity values for the device/snapshot.
 - Does not prove: MUSA hardware behavior. MUSA-device tests are skipped on CPU;
   skipped is `hardware_pending`, never a pass. CPU-safe passes are not hardware
   evidence.
-- Does not prove: the private formal evidence set. That set is released as a
-  private evidence tag and validated only with the evidence root supplied by the
-  maintainer.
+- Does not prove: the private formal evidence set. That set is released as the
+  private `kb-musa-v4-evidence` tag and validated only with the evidence root
+  supplied by the maintainer; validator success is not a MUSA pass.
+- Does not prove: performance, `ported_verified`, license status, or venue
+  compliance.

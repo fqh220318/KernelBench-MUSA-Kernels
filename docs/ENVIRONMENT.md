@@ -1,6 +1,6 @@
-# Environment and recoverability (KB-MUSA v3)
+# Environment and recoverability (KB-MUSA v4)
 
-This page records the environment used by the v3 release candidate and states the
+This page records the environment used by the v4 release candidate and states the
 recoverability boundary: what is publicly installable, what is a private/vendor
 artifact, what is a local build, and what has been lost. It complements
 `environment.conda-explicit.txt`, `environment.pip-freeze.txt` and
@@ -111,8 +111,8 @@ ran and 28 device tests were skipped in that module.
 The public part can be created from the conda explicit list:
 
 ```bash
-conda create -n kb-musa-v3 --file environment.conda-explicit.txt
-conda activate kb-musa-v3
+conda create -n kb-musa-v4 --file environment.conda-explicit.txt
+conda activate kb-musa-v4
 python -m pip install --no-cache-dir "einops==0.8.2" "jsonschema==4.23.0"
 ```
 
@@ -192,7 +192,7 @@ from their public indexes, and the MUSA packages require the private artifacts
 described above.
 
 `environment.lock.json` is the machine-readable summary (`kb_musa_environment_lock/3.0.0`,
-protocol `kb-musa-v3`) generated from `release/release_identity.json` and
+protocol `kb-musa-v4`) generated from `release/release_identity.json` and
 `release/release_spec.json` by `tools/gen_environment_lock.py`. It records the
 resolved identity and versions; it does not contain wheel bytes or hashes.
 

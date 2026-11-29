@@ -2350,7 +2350,11 @@
   },
   {
    "path": "tests/test_control_plane_v4.py",
-   "sha256": "00b42f7fbb54b947af3fe857705b59f4310c4a8ebf6415030f9e38628f6c7734"
+   "sha256": "85e74e1e44d53d67f8899b25cc9a6465d2a3020c532e5e207afae74d26b0dc6c"
+  },
+  {
+   "path": "tests/test_docs_v4_entry.py",
+   "sha256": "7fe201c12177ab1a12d7cdb320819614bd4d397205044f306872b56d844e4b1a"
   },
   {
    "path": "tests/test_kb_ops_musa.py",
@@ -2370,7 +2374,7 @@
   },
   {
    "path": ".github/workflows/ci.yml",
-   "sha256": "d46f67c7bb75f10fcade493d674fb1af4dc5538600a447fe35e538fb967c3774"
+   "sha256": "6e53d557117665e576b033e5a746b348581b9e2a4865819d18ba0c947746d63f"
   }
  ],
  "counts": {

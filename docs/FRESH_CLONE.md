@@ -4,10 +4,8 @@ This document is the independent CPU-side acceptance procedure for the v4 releas
 candidate. Run it from a clean clone, not from a maintainer working copy. It does
 not require a MUSA device, private evidence, or any path from the producing host.
 
-- Final candidate: `rework/formal-v4` HEAD at the time of R5-04 verification.
-  The full commit SHA is recorded in
-  `reports/2026-11-29_KB_FIFTH_REWORK_COMPLETE.md`; use `git rev-parse HEAD`
-  on the verified checkout.
+- Final candidate: the `rework/formal-v4` commit being verified. Record it with
+  `git rev-parse HEAD` on the checkout; the R5-04 gate ran on this checkout.
 - Evidence-code commit: `be22bad9f3c29b06c46de4eedb83d6bd7b0d7af1` (the commit
   bound by all 604 v4 evidence records; it is intentionally different from the
   final candidate when later docs/CI-only commits exist).

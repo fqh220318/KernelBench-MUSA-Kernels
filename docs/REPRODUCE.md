@@ -4,8 +4,8 @@
 
 - KB repo: `rework/formal-v4`; the evidence-code commit bound by the records is
   `be22bad9f3c29b06c46de4eedb83d6bd7b0d7af1` (recorded in
-  `release/release_identity.json`). The final R5 candidate commit is recorded in
-  `reports/2026-11-29_KB_FIFTH_REWORK_COMPLETE.md`.
+  `release/release_identity.json`). The final candidate is this checkout's HEAD;
+  record it with `git rev-parse HEAD`.
 - Evaluation repo: `fqh220318/MUSA_Operator_Compliance` commit
   `de3c1efa054fdafebeb294c48aff91b4322029d1` (branch `release/musa-v2-deps`).
 - Upstream KernelBench: `8d037710795d00fb23b58a8d43d033ea8f44038e`.

@@ -1,0 +1,25 @@
+{
+  "candidate_collection": "Reference asset in sibling sources directory; not benchmark reference or performance baseline.",
+  "schema_version": 1,
+  "sources": [
+    {
+      "commit": "de3c1efa054fdafebeb294c48aff91b4322029d1",
+      "file_count": 956,
+      "git_tree": "0d5140ce9859546fea6c7a04ba30f2dcb928bea6",
+      "name": "eval-v2",
+      "snapshot_type": "tracked-file export, independent of source Git metadata"
+    },
+    {
+      "commit": "e953e07ca7d27d0991c7bc67651dc7496e688a6a",
+      "file_count": 408,
+      "git_tree": "845bb4d00ff725c2e32278a4f3266b978143e238",
+      "name": "KernelBench-MUSA-Kernels",
+      "snapshot_type": "tracked-file export, independent of source Git metadata"
+    }
+  ],
+  "task_source_byte_comparison": {
+    "compared": 250,
+    "mismatches": 0,
+    "reference_snapshot_commit": "8d037710795d00fb23b58a8d43d033ea8f44038e"
+  }
+}
